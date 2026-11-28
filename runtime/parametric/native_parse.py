@@ -12,6 +12,26 @@ BLOCKED = {"what": "SolidCraft's own generator.parse on every code",
            "needs": "SolidCraft with #23175 (generator packages)"}
 
 
+SEPARATOR_EXAMPLES = {
+    "misumi.hbl.bracket": "HBLTS5-",
+    "misumi.hnt.t-nut": "HNTT5-",
+    "misumi.lb.linear-bushing": "E-LBF20UU-",
+    "misumi.scs.collar": "E-SCD12-",
+    "misumi.shf.shaft-holder": "E-SHSTM8-25-",
+    "misumi.sth.dowel-flanged-shaft-support": "E-STHWRBK12-",
+    "misumi.sth.flanged-shaft-support": "E-STHRB8-",
+    "misumi.sth.pilot-flanged-shaft-support": "E-STHWIRB8-",
+}
+
+
+def separator_dependency(generator_id):
+    code = SEPARATOR_EXAMPLES.get(generator_id)
+    if code is None:
+        return None
+    return {"what": f"a dangling separator (e.g. {code}) is refused",
+            "needs": "SolidCraft #23175 at a22649b5 or later (a dangling separator makes the template miss)"}
+
+
 @lru_cache(maxsize=1)
 def supports_parse():
     reply = subprocess.run([sc.CLI, 'commands'], capture_output=True, text=True, check=True)
@@ -58,6 +78,9 @@ def check_parse(generator_dir, outdir):
     generator_dir, outdir = Path(generator_dir).resolve(), Path(outdir)
     path = outdir / 'faithfulness.json'
     result = json.loads(path.read_text())
+    dependency = separator_dependency(registry.Generator(generator_dir).id)
+    if dependency is not None and dependency not in result['blocked']:
+        result['blocked'].append(dependency)
     if not supports_parse():
         if BLOCKED not in result['blocked']:
             result['blocked'].append(dict(BLOCKED))

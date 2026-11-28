@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Targeted harness contract tests; never starts SolidCraft or the Rhai host."""
+"""Targeted offline harness contracts; real-Rhai cases run when RHAI_RUN is set."""
 import json
 import subprocess
 import sys
@@ -187,6 +187,94 @@ class HarnessContracts(unittest.TestCase):
         with self.assertRaises(ValueError) as error:
             registry.Generator(package.parent.parent).build("MGN9C1R195ZFH", caps=True)
         self.assertEqual(reply["message"], str(error.exception))
+
+    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    def test_native_sfj_description_uses_resolved_state(self):
+        from runtime.parametric import rhai
+        package = ROOT / "vendors/misumi/sfj/shaft/parametric/sfj-shaft"
+        code = "E-PSFJT12-60-M6"
+        fields = fieldtemplate.load(package).match(code)[1]
+        # The old describe(s) was a state helper; the native host passed these
+        # original code fields to it after resolve, yielding + ((), ()).
+        fault = rhai(package, "describe_state", fields)
+        self.assertFalse(fault["ok"])
+        self.assertIn("+ ((), ())", fault["message"])
+        reply = rhai(package, "resolve", fields)
+        self.assertTrue(reply["ok"], reply)
+        part, _ = registry.Generator(package.parent.parent).build(code)
+        self.assertEqual(reply["value"]["description"], part.description)
+
+    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    def test_housing_g_checker_reconstructs_every_valid_part_offline(self):
+        import runpy
+        from runtime.parametric import kit
+        source = ROOT / "vendors/misumi/lhb/housing-g/parametric/run_codes.py"
+        module = runpy.run_path(str(source))
+        runner = kit.Runner(module["GEN"])
+        for line in runner.gen.codes():
+            if not line.valid: continue
+            state = runner.resolve(line.code)
+            self.assertEqual(state[0], "ok", state)
+            actual = module["part_from_result"](runner, state[1], line.code)
+            expected, _ = runner.gen.build(line.code)
+            self.assertEqual(actual.description, expected.description)
+
+    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    def test_structured_refusal_messages_without_template_defaults(self):
+        from runtime.parametric import rhai
+        cases = {
+            "hnt.t-nut": ["XHNTT5", "HNST5", "HNTT"],
+            "sth.dowel-flanged-shaft-support": ["E-STHWRBK09"],
+            "sth.pilot-flanged-shaft-support": ["E-STHWIRB09"],
+            "sfj.shaft": ["E-PSFJX6-20", "E-PFPG8-200", "E-SFPK8-200-F4-P6-M3-SC0"],
+        }
+        for name, codes in cases.items():
+            generator = registry.Generator(ROOT / "vendors/misumi" / name.replace(".", "/"))
+            manifest, = (generator.dir / "parametric").glob("*/generator.toml")
+            templates = fieldtemplate.load(manifest.parent)
+            for code in codes:
+                with self.subTest(code=code):
+                    with self.assertRaises(ValueError) as error:
+                        generator.build(code)
+                    fields = templates.match(code)[1]
+                    reply = rhai(manifest.parent, "resolve", fields)
+                    self.assertFalse(reply["ok"], reply)
+                    self.assertEqual(reply["message"], str(error.exception))
+
+    def test_valid_codes_expose_structured_fields(self):
+        cases = {
+            "hbl.bracket": ("HBLTS5", "base"),
+            "hnt.t-nut": ("HNTT5-4", "type"),
+            "lb.linear-bushing": ("E-LBF20UU", "dr"),
+            "scs.collar": ("E-SCD12", "d"),
+            "sfj.shaft": ("E-PSFJT12-60-M6", "type"),
+            "shf.shaft-holder": ("E-SHSTM8-25", "h"),
+            "sth.dowel-flanged-shaft-support": ("E-STHWRBK12", "d"),
+            "sth.flanged-shaft-support": ("E-STHRB8", "d"),
+            "sth.pilot-flanged-shaft-support": ("E-STHWIRB8", "d"),
+        }
+        for name, (code, key) in cases.items():
+            folder = ROOT / "vendors/misumi" / name.replace(".", "/")
+            manifest, = (folder / "parametric").glob("*/generator.toml")
+            fields = fieldtemplate.load(manifest.parent).match(code)[1]
+            self.assertIn(key, fields, code)
+            self.assertNotIn("raw", fields, code)
+
+    def test_separator_dependency_preserves_rejects_and_is_not_duplicated(self):
+        from runtime.parametric import native_parse as native
+        for gid, example in native.SEPARATOR_EXAMPLES.items():
+            folder = ROOT / "vendors" / gid.replace(".", "/")
+            rejects = [{"code": example, "python": "refused", "parametric": None}]
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "faithfulness.json"
+                path.write_text(json.dumps({"blocked": [], "rejects": rejects}))
+                with patch.object(native, "supports_parse", return_value=False):
+                    native.check_parse(folder, tmp)
+                    native.check_parse(folder, tmp)
+                result = json.loads(path.read_text())
+                self.assertEqual(result["rejects"], rejects)
+                self.assertEqual(result["blocked"].count(native.separator_dependency(gid)), 1)
+        self.assertIsNone(native.separator_dependency("hiwin.mg.rail-set"))
 
     def test_options_catalogue_capability(self):
         from runtime.parametric import options

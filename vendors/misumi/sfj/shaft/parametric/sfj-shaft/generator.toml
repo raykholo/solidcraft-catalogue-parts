@@ -5,6 +5,7 @@ license = "CC0-1.0"
 model = "sfj-shaft.sc"
 
 [parameters]
+unknown_type = { type = "text", min = 1, max = 128, escape = "[A-Z]" }
 type = { type = "choice", values = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "PSFG", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "PSFGC", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "PSFGZ", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "PSFGW", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "PSFGT"] }
 raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9._ /-]" }
 part_type = { type = "text", default = "E-PSFJ" }
@@ -14,6 +15,9 @@ length = { type = "decimal", min = 10, max = 1500, step = 0.1, unit = "mm" }
 # one template for the ordering code, a catch-all behind it so that the script gives the 'expected ...' refusal of the Python generator
 [[template]]
 pattern = 'E\-{type}{d: int 0..99}\-{length: decimal 0..999999}[{opts: rest}]'
+
+[[template]]
+pattern = 'E\-{unknown_type}{unknown_d: int 0..99}\-{length: decimal 0..999999}[{opts: rest}]'
 
 [[template]]
 pattern = '{raw}'

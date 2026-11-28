@@ -472,7 +472,7 @@ fn flat_parameters(s, p) {
     }
     p
 }
-fn describe(s) {
+fn describe_state(s) {
     let nm = s.typ + s.tt + s.D;
     let t0 = fmt3(s.tol[0]); let t1 = fmt3(s.tol[1]);
     let d = `MISUMI linear shaft ${nm}, L=${g(s.L)} mm, D tolerance ${s.cls} (${t0}/${t1} mm, drawn at the nominal diameter), `;
@@ -485,14 +485,31 @@ fn describe(s) {
     if s.length_tol > 0.0 { d += `, length tolerance L+-${g(s.length_tol)} (LKC)`; }
     d + ". Generated from the published catalogue dimensions; no end chamfer (not given in the catalogue)."
 }
+// This structured fallback is used only when the declared catalogue types do not fit.
+// Native text also accepts digits; remove only the diameter digits it backtracked over.
+fn unknown_type(fields) {
+    let name = fields.unknown_type;
+    while name.len() > 0 {
+        let last = name.sub_string(name.len() - 1, 1);
+        if !"0123456789".contains(last) { break; }
+        name = name.sub_string(0, name.len() - 1);
+    }
+    let valid = name != "";
+    for ch in name.chars() { if !"ABCDEFGHIJKLMNOPQRSTUVWXYZ".contains(ch) { valid = false; } }
+    if !valid { usage(code_template(fields)); }
+    resolve_type("E-" + name);
+    // A known type with a malformed spelling keeps the shape refusal.
+    usage(code_template(fields));
+}
 fn resolve(fields) {
+    if fields.unknown_type != () { unknown_type(fields); }
     if fields.raw != () { usage(fields.raw); }
     let s = parse_code(fields);
-    let desc = describe(s);
+    let desc = describe_state(s);
     let material = `${s.material}; ${s.hardness}`;
     if s.surface != "-" { material += `; ${s.surface}`; }
     let pnum = code_template(fields);
-    #{ configuration: s.D.to_string(), parameters: make_parameters(s),
+    #{ configuration: s.D.to_string(), parameters: make_parameters(s), description: desc,
        properties: #{ part_number: pnum, description: desc, material: material, type: s.typ, type_name: s.name, family: s.fam, tolerance_class: s.cls, tol: s.tol,
                       hardness: s.hardness, surface: s.surface, base_material: s.material, tapped: s.tapped, M: s.M, lkc: s.lkc, length_tol: s.length_tol,
                       F: s.F, P: s.P, T: s.T, ymax: s.ymax, md: s.md, taps: s.taps, flats: s.flats, notes: s.notes } }

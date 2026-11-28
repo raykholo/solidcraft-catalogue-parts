@@ -87,7 +87,7 @@ fn describe(typ, D, d, series, family, long, nst, material, surface) {
 fn resolve(fields) {
     if fields.raw != () { refuse("invalid", no_match(fields.raw)); }
     let typ = typ_of(fields);
-    let digits = fields.d.to_string();
+    let digits = fields.d.to_int().to_string();
     let t = table("types", typ);
     if t == () { refuse("invalid", expected(typ + digits)); }
     let D = parse_int(digits);

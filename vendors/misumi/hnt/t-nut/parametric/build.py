@@ -103,7 +103,7 @@ def build(out: Path):
         csv.writer(f, lineterminator="\n").writerows([["types", "|".join(P.TYPES), "", "S9", "p.559 table", "labelled"],
                                                       ["other_types", other, "", "S9", "p.557 overview", "labelled"]])
     lines = ['format = "solidcraft-generator/2"', f'id = "{PKG}"', 'name = "MISUMI 5 series pre-assembly T-nuts (HNTT family)"', 'license = "CC0-1.0"',
-             f'model = "{PKG}.sc"', "", "[parameters]", 'type = { type = "text", default = "HNTT5" }', 'm = { type = "text", default = "5" }', "",
+             f'model = "{PKG}.sc"', "", "[parameters]", 'type = { type = "text" }', 'm = { type = "text" }', "",
              "[[template]]", "pattern = '{type}[\\-{m}]'", "",
              "# a catch-all behind it, so that the script gives the Python 'expected ...' refusal for a code that is not a code", "[[template]]",
              "pattern = '{raw}'", ""]

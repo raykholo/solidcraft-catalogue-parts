@@ -5,8 +5,10 @@ RHAI_RUN is required. --native-tables also checks scripts with native null cells
 using a temporary wrapper around the stand-in's table() (whose blanks are strings).
 """
 import argparse
+import ast
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -34,7 +36,25 @@ fn offline_table(name, key, column) {
 def sweep(generator, package):
     templates = fieldtemplate.load(package)
     rows = []
-    for line in generator.codes():
+    lines = generator.codes()
+    seen = {line.code for line in lines}
+    for source in (generator.dir / 'parametric').glob('*.py'):
+        for node in ast.walk(ast.parse(source.read_text())):
+            value = None
+            valid = False
+            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id in ('EXTRA_REFUSALS', 'EXTRA_VALID') for target in node.targets):
+                value = node.value
+                valid = any(isinstance(target, ast.Name) and target.id == 'EXTRA_VALID' for target in node.targets)
+            elif isinstance(node, ast.keyword) and node.arg in ('extra_refusals', 'extra_valid'):
+                value = node.value
+                valid = node.arg == 'extra_valid'
+            if value is None: continue
+            try: extra = ast.literal_eval(value)
+            except (ValueError, TypeError): continue
+            for code in extra:
+                if code not in seen:
+                    lines.append(registry.CodeLine(code, valid)); seen.add(code)
+    for line in lines:
         row = {'code': line.code, 'valid': line.valid, 'ok': False}
         try:
             try:
@@ -50,6 +70,14 @@ def sweep(generator, package):
                     response = {'ok': False, 'message': response['value']}
             else:
                 response = rhai(package, 'resolve', matched[1])
+                # Native resolve_fields invokes describe(original_fields) when the
+                # script did not return a top-level description, not properties.description.
+                value = response.get('value', {})
+                source = (package / 'generator.rhai').read_text()
+                if response.get('ok') and not isinstance(value.get('description'), str) and re.search(r'fn describe\(\w+\)', source):
+                    description = rhai(package, 'describe', matched[1])
+                    if not description.get('ok'):
+                        response = description
             if line.valid:
                 value = response.get('value')
                 row['ok'] = bool(python is None and response.get('ok') and isinstance(value, dict)

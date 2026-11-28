@@ -15,7 +15,7 @@ from runtime.parametric import kit as pk
 def part_from_result(R, res, code):
     """The object src/check.py takes, built from the Rhai result and the package tables (never from the Python parser)."""
     pr = res["properties"]
-    d = dict(R.tables["housing-g"][str(pr["dr"])])
+    d = dict(R.tables["housing_g"][str(pr["dr"])])
     d["H_choices"] = [int(x) for x in str(d["H_choices"]).split("|")]
     return R.gen.module("housing").Housing(pr["part_number"], pr["type"], pr["series"], pr["dr"], pr["h"], d)
 

@@ -166,6 +166,7 @@ def write_tables(pkg: Path):
         csv.writer(fh, lineterminator="\n").writerows(rows)
 
 TEMPLATES = [r"E\-{type}{d: int 0..99}\-{length: decimal 0..999999}[{opts: rest}]",
+             r"E\-{unknown_type}{unknown_d: int 0..99}\-{length: decimal 0..999999}[{opts: rest}]",
              "{raw}"]
 
 def write_toml(pkg: Path):
@@ -181,7 +182,7 @@ def write_toml(pkg: Path):
         lines += [f'[rows."{r["D"]}"]', f'source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), {r["page"]}"', f'page = "{r["page"]}"', 'status = "verified"',
                   'note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"', ""]
     from runtime.parametric.manifest import write_manifest
-    write_manifest((pkg / "generator.toml"), "\n".join(lines), {'type': {'type': 'choice', 'values': type_names}, 'raw': {'type': 'text', 'min': 1, 'max': 128, 'escape': '[A-Za-z0-9._ /-]'}})
+    write_manifest((pkg / "generator.toml"), "\n".join(lines), {'unknown_type': {'type': 'text', 'min': 1, 'max': 128, 'escape': '[A-Z]'}, 'type': {'type': 'choice', 'values': type_names}, 'raw': {'type': 'text', 'min': 1, 'max': 128, 'escape': '[A-Za-z0-9._ /-]'}})
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(HERE)); a = ap.parse_args()
