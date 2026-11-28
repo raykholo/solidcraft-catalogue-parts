@@ -1,7 +1,9 @@
 """Sweep every declared code through the host's package loader and parser."""
 import json
 import subprocess
+import shutil
 import tempfile
+import tomllib
 from functools import lru_cache
 from pathlib import Path
 
@@ -48,19 +50,19 @@ def supports_parse():
 
 
 @lru_cache(maxsize=1)
-def supports_separator_rule():
+def supports_separator_rule(model):
     """Probe parsing behavior after supports_parse(), without reading a version.
 
-    Parse only needs the model path to exist; it never reads or inserts the model.
+    The host loads the package's model, so the probe borrows the generator's own .sc design.
     The positive control prevents package/loading faults becoming a false result.
     """
     with tempfile.TemporaryDirectory() as temporary:
         package = Path(temporary)
-        (package / "model.json").write_text("{}")
+        shutil.copyfile(model, package / "model.sc")
         (package / "generator.toml").write_text('''format = "solidcraft-generator/2"
 id = "separator-probe"
 name = "Separator capability probe"
-model = "model.json"
+model = "model.sc"
 [[template]]
 pattern = "HBLTS{size: int 1..9}[-{suffix: C}]"
 ''')
@@ -114,13 +116,14 @@ def check_parse(generator_dir, outdir):
         # Remove stale entries too: offline-only hosts now use the corrected matcher.
         result['blocked'] = [row for row in result['blocked'] if row.get('what') != dependency['what']]
     native = supports_parse()
-    if native and dependency is not None and not supports_separator_rule():
+    package, = (generator_dir / 'parametric').glob('*/generator.toml')
+    model = package.parent / tomllib.loads(package.read_text())['model']
+    if native and dependency is not None and not supports_separator_rule(model):
         result['blocked'].append(dependency)
     if not native:
         if BLOCKED not in result['blocked']:
             result['blocked'].append(dict(BLOCKED))
     else:
-        package, = (generator_dir / 'parametric').glob('*/generator.toml')
         refusals = {r['code'].lstrip('!'): r['python'] for r in result['rejects']}
         rows = [parse_row(package.parent, line, refusals) for line in registry.Generator(generator_dir).codes()]
         result.setdefault('parse', []).extend(rows)

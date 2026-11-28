@@ -70,6 +70,9 @@ for path in sys.argv[1:]:
         print(f"| generator.parse: {x['code']} | {json.dumps(expected, sort_keys=True)} | {json.dumps(actual, sort_keys=True)} | - | {'identical' if ok else 'DIFFERS'} |")
     for x in r.get("blocked", []):
         print(f"| blocked: {x['what']} | - | - | - | needs: {x['needs']} |")
+    if not r.get("parse") and not any("generator.parse" in str(x.get("what")) for x in r.get("blocked", [])):
+        # nothing records native parsing as missing, so an empty sweep means the sweep never ran
+        bad += 1; print("| generator.parse: (no rows and not blocked) | | | | DIFFERS |")
     nvalid = len(r.get("valid", []))
     if nvalid == 0:
         bad += 1; print("| (no valid codes) | | | | DIFFERS |")

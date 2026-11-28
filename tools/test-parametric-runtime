@@ -351,20 +351,21 @@ class HarnessContracts(unittest.TestCase):
         self.assertIsNone(native.separator_dependency("hiwin.mg.rail-set"))
 
     def test_separator_probe_checks_behavior_and_caches(self):
+        PROBE_MODEL = next((ROOT / "vendors/hiwin/mg/rail-set/parametric").glob("*/*.sc"))
         from runtime.parametric import native_parse as native
         good = {"ok": True, "fields": {"size": 5}}
         miss = {"ok": False, "reason": "invalid", "message": "no ordering code"}
         for replies, expected in [([good, good, good, good], False), ([good, miss, miss, miss], True)]:
             native.supports_separator_rule.cache_clear()
             with patch.object(native, "cli", return_value=(replies, None)) as call:
-                self.assertEqual(native.supports_separator_rule(), expected)
-                self.assertEqual(native.supports_separator_rule(), expected)
+                self.assertEqual(native.supports_separator_rule(PROBE_MODEL), expected)
+                self.assertEqual(native.supports_separator_rule(PROBE_MODEL), expected)
                 self.assertEqual(call.call_count, 1)
                 self.assertEqual([c["params"]["code"] for c in call.call_args.args[0]], ["HBLTS5", "HBLTS5-", "-HBLTS5", "HBLTS5--C"])
         for replies, error in [([], "package error"), ([miss] * 4, None), ([good] + [{"ok": False, "reason": "limit"}] * 3, None)]:
             native.supports_separator_rule.cache_clear()
             with patch.object(native, "cli", return_value=(replies, error)), self.assertRaisesRegex(ValueError, "separator capability probe"):
-                native.supports_separator_rule()
+                native.supports_separator_rule(PROBE_MODEL)
 
     def test_options_catalogue_capability(self):
         from runtime.parametric import options
@@ -564,15 +565,22 @@ class HarnessContracts(unittest.TestCase):
 
     def test_verdict_refusals_and_existing_geometry_rules(self):
         valid = {"code": "sample", "python": M, "parametric": M, "spec_python": "1/1", "spec_parametric": "1/1"}
+        parse = [{"code": "sample", "expected": {"configuration": "1"}, "actual": {"configuration": "1"}}]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "faithfulness.json"
+            # a host with native parsing that recorded no sweep differs; a recorded sweep or a blocked entry does not
+            for extra, expected in [({}, 1), ({"parse": parse}, 0),
+                                    ({"blocked": [{"what": "SolidCraft's own generator.parse on every code", "needs": "x"}]}, 0)]:
+                path.write_text(json.dumps({"valid": [valid], **extra}))
+                result = subprocess.run([str(ROOT / "tools/parametric-verdict"), str(path)], capture_output=True)
+                self.assertEqual(result.returncode, expected)
             for changed, expected in [({"refused": True}, 0), ({"refused": False}, 1), ({"error": "failed"}, 1)]:
-                path.write_text(json.dumps({"valid": [valid], "rebuild": [{"label": "link: out-of-range refused", "direct": {"refused": True}, "changed": changed}]}))
+                path.write_text(json.dumps({"valid": [valid], "parse": parse, "rebuild": [{"label": "link: out-of-range refused", "direct": {"refused": True}, "changed": changed}]}))
                 result = subprocess.run([str(ROOT / "tools/parametric-verdict"), str(path)], capture_output=True)
                 self.assertEqual(result.returncode, expected)
             for key, value in (("volume", 100), ("area", 100), ("faces", 7), ("bodies", 2), ("bbox", [1, 2, 3])):
                 row = dict(valid, parametric=dict(M, **{key: value}))
-                path.write_text(json.dumps({"valid": [row]}))
+                path.write_text(json.dumps({"valid": [row], "parse": parse}))
                 self.assertEqual(subprocess.run([str(ROOT / "tools/parametric-verdict"), str(path)], capture_output=True).returncode, 1)
 
     def test_all_link_fixture_codes_build_without_cli(self):
