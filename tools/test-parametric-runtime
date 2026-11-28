@@ -22,6 +22,8 @@ M = {"volume": 42, "area": 20, "bbox": [3, 4, 5], "faces": 6, "bodies": 1}
 class HarnessContracts(unittest.TestCase):
     def tearDown(self):
         supports_link_parameters.cache_clear()
+        from runtime.parametric import native_parse
+        native_parse.supports_separator_rule.cache_clear()
 
     def test_package_manifest_keys_match_native_structs(self):
         import tomllib
@@ -110,7 +112,7 @@ class HarnessContracts(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "faithfulness.json"
                 path.write_text(json.dumps({"rejects": [], "blocked": []}))
-                with patch.object(native, "supports_parse", return_value=True), patch.object(native, "parse_row", return_value={"checked": True}) as row:
+                with patch.object(native, "supports_parse", return_value=True), patch.object(native, "supports_separator_rule", return_value=True), patch.object(native, "parse_row", return_value={"checked": True}) as row:
                     native.check_parse(generator.dir, tmp)
                 lines = generator.codes()
                 self.assertEqual(row.call_count, len(lines))
@@ -148,12 +150,82 @@ class HarnessContracts(unittest.TestCase):
                 result = subprocess.run([str(ROOT / "tools/parametric-verdict"), str(path)], capture_output=True, text=True)
                 self.assertEqual(result.returncode, expected_exit, result.stdout + result.stderr)
 
+    def test_upstream_separator_skip_and_numeric_signs(self):
+        t = fieldtemplate.Template.parse("TN-M{m: int 1..9}-{length: int 1..99}")
+        for code in ("TN-M4-40-", "TN-M4--40", "TN-M4-_40", "-TN-M4-40"):
+            self.assertIsNone(t.match(code), code)
+        for code in ("TN-M4-40", "tn m4 40", "TNM440", "  TN-M4-40 \n"):
+            self.assertIsNotNone(t.match(code), code)
+        self.assertIsNotNone(t.match(" " * 150 + "TN-M4-40" + " " * 150))
+        optional = fieldtemplate.Template.parse("HBLTS5[-{alt: C}]")
+        self.assertEqual(optional.match("HBLTS5C"), {"alt": "C"})
+        self.assertIsNone(optional.match("HBLTS5--C"))
+        signed = fieldtemplate.Template.parse("X{n: int -10..10}")
+        self.assertEqual(signed.match("X-5")["n"], -5)
+        self.assertEqual(signed.match("X5")["n"], 5)
+        self.assertIsNone(signed.match("X--5"))
+        decimal = fieldtemplate.Template.parse("X{n: decimal -10..10 digits 2}")
+        self.assertEqual(decimal.match("X-0.25")["n"], -0.25)
+        self.assertIsNone(decimal.match("X-0.250"))
+        # Explicit required literals and raw fields keep their own separator text.
+        self.assertIsNotNone(fieldtemplate.Template.parse(r"X\-").match("X-"))
+        self.assertEqual(fieldtemplate.Template.parse("{raw: rest}").match("-X--")["raw"], "-X--")
+
+    def test_upstream_default_no_match_diagnostic_and_raw_fallback(self):
+        from runtime.parametric.package import Package
+        base = "format='solidcraft-generator/2'\nid='probe'\nname='Metric T-nut'\nmodel='model.json'\n[[template]]\npattern='TN-M{m: int 1..9}-{length: int 1..99}'\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "generator.toml"
+            path.write_text(base)
+            package = Package(tmp)
+            for code, shown, char, pos in [("TN-M4-40-", "TN-M4-40-", "-", 9), ("  TN-M4-40- \n", "TN-M4-40-", "-", 9), ("TN-M4--40", "TN-M4--40", "-", 7), ("TN-M4-_40", "TN-M4-_40", "_", 7), ("-TN-M4-40", "-TN-M4-40", "-", 1)]:
+                self.assertEqual(package.parse(code)["message"], f"`{shown}` is not a Metric T-nut ordering code: unexpected '{char}' at character {pos}")
+            path.write_text(base + "[[template]]\npattern='{raw: rest}'\n")
+            package = Package(tmp)
+            for code in ("TN-M4-40-", "TN-M4--40", "-TN-M4-40"):
+                self.assertEqual(package.templates.match(code)[0], 1)
+                with patch.object(package, "rhai", return_value={"ok": False, "reason": "invalid", "message": "Please check the catalog code."}):
+                    self.assertEqual(package.parse(code)["message"], "Please check the catalog code.")
+
+    def test_required_separator_code_matrix_on_structured_templates(self):
+        must_miss = {
+            "hbl.bracket": ["HBLTS5-", "HBLTS5--C"],
+            "hnt.t-nut": ["HNTT5-", "HNTT5-4-", "HNTT5--4", "-HNTT5-4"],
+            "scs.collar": ["E-SCD12-", "E-SCSPD6-", "E-SCDJ12-10-"],
+            "shf.shaft-holder": ["E-SHSTM8-25-", "E-SHSTM8--25"],
+            "sth.dowel-flanged-shaft-support": ["E-STHWRBK12-"],
+            "sth.flanged-shaft-support": ["E-STHRB8-", "_E-STHRB8"],
+            "sth.pilot-flanged-shaft-support": ["E-STHWIRB8-"],
+            "lb.linear-bushing": ["E-LBF20UU-", "E-LB10TUU_"],
+        }
+        must_parse = {
+            "hbl.bracket": ["HBLTS5-4", "HBLTS5-C", "HBLTS5-4-C", "HBLTS5C"],
+            "hnt.t-nut": ["HNTT5-4", "HNTTSN5-3", "hntt5-4"],
+            "scs.collar": ["C-SCSAW12-10", "E-SCDJ12-10"],
+            "shf.shaft-holder": ["E-SHSTM8-25", "E-SHSTB12-15"],
+            "sth.dowel-flanged-shaft-support": ["E-STHWRBK12"],
+            "sth.flanged-shaft-support": ["E-STHRB12"],
+            "sth.pilot-flanged-shaft-support": ["E-STHWIRB8"],
+            "lb.linear-bushing": ["E-LB20TUU", "E-LB12DUU"],
+            "sfj.shaft": ["E-PSFJ6-20", "E-PSFJT6-30-M3", "E-PSFG16-250-FC20-A10", "E-PSSFJ30-500-WFC40-A10-E20-LKC"],
+        }
+        self.assertEqual(sum(map(len, must_miss.values())), 17)
+        self.assertEqual(sum(map(len, must_parse.values())), 20)
+        for cases, expected in ((must_miss, False), (must_parse, True)):
+            for name, codes in cases.items():
+                folder = ROOT / "vendors/misumi" / name.replace(".", "/")
+                manifest, = (folder / "parametric").glob("*/generator.toml")
+                templates = fieldtemplate.load(manifest.parent)
+                structured = fieldtemplate.TemplateSet([t for t in templates.templates if t.pattern != "{raw}"])
+                for code in codes:
+                    self.assertEqual(structured.match(code) is not None, expected, code)
+
     def test_native_matching_literals_defaults_maps_and_text(self):
         template = fieldtemplate.Template.parse("AB{kind: C=compact, R=round}[-{x}]", parameters={"x": {"type": "text", "min": 1, "max": 8, "default": "none", "escape": "[/]"}})
         self.assertEqual(template.match("ABc"), {"kind": "compact", "kind_code": "C", "x": "none"})
         self.assertEqual(template.match("ABr-a/B")["x"], "a/B")
         self.assertIsNone(template.match("A Bc"))
-        self.assertEqual(template.match("ABc-_"), {"kind": "compact", "kind_code": "C", "x": "none"})
+        self.assertIsNone(template.match("ABc-_"))
         optional = fieldtemplate.Template.parse("X[{x: int 0..99}]")
         self.assertEqual(optional.match("X"), {})
         with self.assertRaises(fieldtemplate.TemplateError):
@@ -260,21 +332,39 @@ class HarnessContracts(unittest.TestCase):
             self.assertIn(key, fields, code)
             self.assertNotIn("raw", fields, code)
 
-    def test_separator_dependency_preserves_rejects_and_is_not_duplicated(self):
+    def test_separator_dependency_only_for_older_native_behavior(self):
         from runtime.parametric import native_parse as native
         for gid, example in native.SEPARATOR_EXAMPLES.items():
             folder = ROOT / "vendors" / gid.replace(".", "/")
             rejects = [{"code": example, "python": "refused", "parametric": None}]
-            with tempfile.TemporaryDirectory() as tmp:
-                path = Path(tmp) / "faithfulness.json"
-                path.write_text(json.dumps({"blocked": [], "rejects": rejects}))
-                with patch.object(native, "supports_parse", return_value=False):
-                    native.check_parse(folder, tmp)
-                    native.check_parse(folder, tmp)
-                result = json.loads(path.read_text())
-                self.assertEqual(result["rejects"], rejects)
-                self.assertEqual(result["blocked"].count(native.separator_dependency(gid)), 1)
+            for has_native, has_rule, count in [(False, False, 0), (True, False, 1), (True, True, 0)]:
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "faithfulness.json"
+                    path.write_text(json.dumps({"blocked": [native.separator_dependency(gid)], "rejects": rejects}))
+                    with patch.object(native, "supports_parse", return_value=has_native), patch.object(native, "supports_separator_rule", return_value=has_rule) as probe, patch.object(native, "parse_row", return_value={"checked": True}):
+                        native.check_parse(folder, tmp)
+                        native.check_parse(folder, tmp)
+                        if not has_native: probe.assert_not_called()
+                    result = json.loads(path.read_text())
+                    self.assertEqual(result["rejects"], rejects)
+                    self.assertEqual(result["blocked"].count(native.separator_dependency(gid)), count)
         self.assertIsNone(native.separator_dependency("hiwin.mg.rail-set"))
+
+    def test_separator_probe_checks_behavior_and_caches(self):
+        from runtime.parametric import native_parse as native
+        good = {"ok": True, "fields": {"size": 5}}
+        miss = {"ok": False, "reason": "invalid", "message": "no ordering code"}
+        for replies, expected in [([good, good, good, good], False), ([good, miss, miss, miss], True)]:
+            native.supports_separator_rule.cache_clear()
+            with patch.object(native, "cli", return_value=(replies, None)) as call:
+                self.assertEqual(native.supports_separator_rule(), expected)
+                self.assertEqual(native.supports_separator_rule(), expected)
+                self.assertEqual(call.call_count, 1)
+                self.assertEqual([c["params"]["code"] for c in call.call_args.args[0]], ["HBLTS5", "HBLTS5-", "-HBLTS5", "HBLTS5--C"])
+        for replies, error in [([], "package error"), ([miss] * 4, None), ([good] + [{"ok": False, "reason": "limit"}] * 3, None)]:
+            native.supports_separator_rule.cache_clear()
+            with patch.object(native, "cli", return_value=(replies, error)), self.assertRaisesRegex(ValueError, "separator capability probe"):
+                native.supports_separator_rule()
 
     def test_options_catalogue_capability(self):
         from runtime.parametric import options

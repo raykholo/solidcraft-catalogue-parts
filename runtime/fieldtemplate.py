@@ -6,18 +6,21 @@ r"""Reference implementation of SolidCraft's generator field templates (docs/for
 
 Elements: literals; {name} (a choice listed in `choices`), {name: a|b|c} (longest listed value that fits), {name: C=standard, H=heavy}
 (letter -> value; printing writes the letter), {name: int LO..HI}, {name: decimal LO..HI [step S] [digits D]}, {name: text MIN..MAX}
-(characters from the escape class), [optional part] (fields in it are absent -> None / their default), [E:flag] (a literal that sets a
+(characters from the escape class), [optional part] (omitted fields stay absent or take their declared default), [E:flag] (a literal that sets a
 boolean), `\-` (a REQUIRED separator: the character must be present exactly as written, so `E-SFJ12\-5` reads `E-SFJ12-5` and not `E-SFJ125`),
 {name: bag(M:num, F:int, LKC)} (an unordered option bag: tokens each preceded by a `-`, in any order and any number of times, each token one of
 the listed options with an optional argument (`int` = digits, `num` = digits and at most one decimal digit; no argument = a bare flag), every other
 token kept as the option `?` with its raw text; the value is the ordered list `[[name, argument text | null], ...]`, so the script can reproduce
 the refusals that depend on order and repeats; the doc's `set(...)` is the same grammar with each option at most once and an object value, which
-cannot say which of two `A` arguments belongs to which option). A text field takes its escape class from its declared parameter and is referenced as {name}. Separators " -_/." and case are ignored when parsing: they are skipped between elements (never inside a
-text field whose class allows them), printing uses the template's own spelling. Matching backtracks, longest value first, the first complete
+cannot say which of two `A` arguments belongs to which option). A text field takes its escape class from its declared parameter and is
+referenced as {name}. One separator " -_/." at a part boundary is optional. An edge separator or a run makes that template miss;
+required literals and raw fields consume their own text. Literal and choice matching ignores case; text captures retain their spelling.
+Printing uses the template's spelling. Matching backtracks, longest value first, the first complete
 match wins; limits as the doc: code <= 128 characters, template <= 256, 32 fields, 20000 steps.
 """
 from __future__ import annotations
 import re
+import math
 
 SEPARATORS = " -_/."
 MAX_CODE, MAX_TEMPLATE, MAX_FIELDS, MAX_STEPS = 128, 256, 32, 20000
@@ -25,6 +28,19 @@ MAX_CODE, MAX_TEMPLATE, MAX_FIELDS, MAX_STEPS = 128, 256, 32, 20000
 class TemplateError(ValueError): pass
 class Refusal(ValueError):
     def __init__(self, kind, message): super().__init__(message); self.kind, self.message = kind, message
+
+def default_no_match(code, name):
+    """a22649b5 package default diagnostic; never wrap a script's own refusal."""
+    code = code.strip()
+    message = f"`{code[:40]}` is not a {name} ordering code"
+    previous = False
+    for i, character in enumerate(code):
+        separator = character in SEPARATORS
+        if separator and (i == 0 or previous or i + 1 == len(code)):
+            return message + f": unexpected '{character}' at character {i + 1}"
+        previous = separator
+    return message
+
 
 def _norm(s):
     return "".join(ch for ch in s.upper() if ch not in SEPARATORS)
@@ -57,8 +73,7 @@ def _unescape(lit):
     return re.sub(r"\\(.)", r"\1", lit)
 
 def _lit(text, pos, value):
-    """Where the listed value `value` ends when it is read at `pos`: its characters in order, separators of the code skipped between them
-    (so `C-MUFZ` is read from `C-MUFZ5-10`, and from `c mufz`); None when it does not fit."""
+    """Match a contiguous choice/map spelling at pos, ignoring case as native starts() does."""
     end = pos + len(value)
     return end if text[pos:end].upper() == value.upper() else None
 
@@ -114,23 +129,29 @@ class _Field:
                 p = _lit(text, pos, k)
                 if p is not None: yield self.map[k], p
         elif self.kind == "int":
-            m = re.compile(r"[1-9]\d*|0").match(text, pos)
-            if m:
-                full = m.group(0)
-                for ln in range(len(full), 0, -1):
-                    s = full[:ln]
-                    if not re.fullmatch(r"[1-9]\d*|0", s): continue
-                    if self.lo <= int(s) <= self.hi and (int(s) - self.lo) % self.step == 0: yield int(s), pos + ln
+            sign = int(text[pos:pos + 1] == "-")
+            m = re.match(r"[0-9]{0,15}", text[pos + sign:])
+            run = sign + len(m.group(0))
+            for length in range(run, 0, -1):
+                raw = text[pos:pos + length]
+                digits = raw[sign:]
+                if not digits or len(digits) > 1 and digits.startswith("0"): continue
+                value = int(raw)
+                if self.lo <= value <= self.hi and (value - self.lo) % self.step == 0:
+                    yield value, pos + length
         elif self.kind == "decimal":
-            m = re.compile(r"\d+(?:\.\d+)?").match(text, pos)
-            if m:
-                full = m.group(0)
-                for ln in range(len(full), 0, -1):
-                    s = full[:ln]
-                    if s.endswith(".") or len(s.partition(".")[2]) > self.digits: continue
-                    v = float(s)
-                    if self.lo <= v <= self.hi and (not self.step or abs((v - self.lo) / self.step - round((v - self.lo) / self.step)) < 1e-9):
-                        yield v, pos + ln
+            sign = int(text[pos:pos + 1] == "-")
+            m = re.match(r"[0-9.]{0,24}", text[pos + sign:])
+            run = sign + len(m.group(0))
+            for length in range(run, 0, -1):
+                raw = text[pos:pos + length]
+                if raw.count(".") > 1 or raw.startswith(".") or raw.endswith("."): continue
+                if len(raw.partition(".")[2]) > self.digits: continue
+                try: value = float(raw)
+                except ValueError: continue
+                if not math.isfinite(value) or not self.lo <= value <= self.hi: continue
+                if self.step and abs((value - self.lo) / self.step - round((value - self.lo) / self.step)) > 1e-9: continue
+                yield value, pos + length
         elif self.kind == "bag":
             items, p = [], pos
             while p < len(text) and text[p] == "-":
@@ -231,12 +252,17 @@ class Template:
 
     # ---- code -> fields
     def match(self, code, _steps=None):
-        if len(code) > MAX_CODE: raise Refusal("invalid", "code longer than 128 characters")
-        text = code.strip(); steps = _steps if _steps is not None else [0]
+        text = code.strip()
+        if len(text) > MAX_CODE: raise Refusal("invalid", "code longer than 128 characters")
+        steps = _steps if _steps is not None else [0]
         def skip(p):
-            while p < len(text) and text[p] in SEPARATORS: p += 1
-            return p
-        names = {f.name for f in self.fields} | {n[2] for n in self._walk() if n[0] == "lit" and n[2]}
+            # a22649b5 Matcher::skip: one interior separator, never an edge/run.
+            # A required literal consumes itself; a raw field keeps its text.
+            if p >= len(text) or text[p] not in SEPARATORS:
+                return p
+            if p == 0 or text[p - 1] in SEPARATORS or p + 1 == len(text) or text[p + 1] in SEPARATORS:
+                return None
+            return p + 1
         def run(nodes, i, pos, acc, k):
             """match nodes[i:] at pos, then continue with k(pos, acc); returns the final acc or None"""
             steps[0] += 1
@@ -245,9 +271,11 @@ class Template:
             n = nodes[i]
             if n[0] == "lit":
                 p = pos if n[1] and n[1][0][1] else skip(pos)
-                for c, req in n[1]:                 # separators in the code are skipped between the literal's characters, but not before a required one
+                if p is None: return None
+                for c, req in n[1]:
                     if c in SEPARATORS and not req:
                         p = skip(p)
+                        if p is None: return None
                     elif text[p:p + 1].upper() == c:
                         p += 1
                     else:
@@ -256,12 +284,21 @@ class Template:
                 if n[2]: a[n[2]] = True
                 return run(nodes, i + 1, p, a, k)
             if n[0] == "field":
-                for v, p in n[1].options(text, pos if n[1].kind in ("bag", "rest") else skip(pos), self.escape):
-                    values = {**acc, n[1].name: v}
-                    if n[1].kind == "map":
-                        values[n[1].name + "_code"] = next(code for code, value in n[1].map.items() if value == v)
-                    r = run(nodes, i + 1, p, values, k)
-                    if r is not None: return r
+                field = n[1]
+                skipped = pos if field.kind in ("bag", "rest") else skip(pos)
+                if skipped is None: return None
+                sign_at = skipped - 1
+                starts = [skipped]
+                if field.kind in ("int", "decimal") and sign_at >= 0 and text[sign_at] == "-":
+                    starts = [sign_at, skipped]
+                for at in starts:
+                    for v, p in field.options(text, at, self.escape):
+                        values = {**acc, field.name: v}
+                        if field.kind == "map":
+                            values[field.name + "_code"] = next(code for code, value in field.map.items()
+                                                               if value == v and _lit(text, at, code) == p)
+                        r = run(nodes, i + 1, p, values, k)
+                        if r is not None: return r
                 return None
             if n[0] == "opt":
                 r = run(n[1], 0, pos, acc, lambda p, a: run(nodes, i + 1, p, a, k))
@@ -273,7 +310,7 @@ class Template:
                     elif child[0] == "lit" and child[2]:
                         absent[child[2]] = False
                 return run(nodes, i + 1, pos, absent, k)
-        out = run(self.nodes, 0, 0, {}, lambda p, a: a if skip(p) == len(text) else None)   # a dangling separator is not a code
+        out = run(self.nodes, 0, 0, {}, lambda p, a: a if p == len(text) else None)
         if out is None: return None
         return out
 
@@ -302,7 +339,7 @@ class Template:
 
 class TemplateSet:
     """Several templates tried in order: the first complete match wins."""
-    def __init__(self, templates): self.templates = templates
+    def __init__(self, templates, name="generator"): self.templates, self.name = templates, name
     def match(self, code):
         steps = [0]
         for i, t in enumerate(self.templates):
@@ -326,7 +363,7 @@ def load(gen_dir):
     ch = {k: v["values"] for k, v in toml.get("parameters", {}).items() if v.get("type") == "choice"}
     if any("escape" in t for t in toml["template"]):
         raise TemplateError("escape belongs on a text parameter, not a template")
-    return TemplateSet([Template.parse(t["pattern"], ch, toml.get("parameters", {})) for t in toml["template"]])
+    return TemplateSet([Template.parse(t["pattern"], ch, toml.get("parameters", {})) for t in toml["template"]], toml.get("name", "generator"))
 
 if __name__ == "__main__":      # python3 runtime/fieldtemplate.py parse|print PACKAGE_DIR CODE|JSON   (the Rhai host's code_template() uses print)
     import json, sys
@@ -335,7 +372,7 @@ if __name__ == "__main__":      # python3 runtime/fieldtemplate.py parse|print P
     try:
         if cmd == "parse":
             m = ts.match(arg)
-            print(json.dumps({"template": m[0], "fields": m[1]} if m else {"refusal": {"kind": "invalid", "message": "no template matches"}}))
+            print(json.dumps({"template": m[0], "fields": m[1]} if m else {"refusal": {"kind": "invalid", "message": default_no_match(arg, ts.name)}}))
         else:
             print(ts.print(json.loads(arg)))
     except (Refusal, ValueError) as e:
