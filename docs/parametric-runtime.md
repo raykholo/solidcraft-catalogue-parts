@@ -45,7 +45,7 @@ All three packages have a final `{raw: ...}` refusal template. Invalid block gra
 
 ## CI
 
-The workflow uses `matrix.sc_ver` for `0.50.0` and `0.51.1`. A manual `solidcraft_run` adds `pr23175` and downloads `solidcraft-cli` from that run in `raykholo/solidcraft` using `GH_TOKEN`. The artifact may contain the CLI directly or inside a `.tar.gz`. The cached origin/main ref had the original single-version workflow; this uses PR #16's requested matrix shape to ease rebasing. Remote merge status and artifact retrieval were not verified locally.
+The workflow uses `matrix.sc_ver` for `0.50.0`, `0.51.1` and `0.52.0`. A manual `solidcraft_run` adds `pr23175` and downloads `solidcraft-cli` from that run in `raykholo/solidcraft` using `GH_TOKEN`. The artifact may contain the CLI directly or inside a `.tar.gz`. The cached origin/main ref had the original single-version workflow; this uses PR #16's requested matrix shape to ease rebasing. Remote merge status and artifact retrieval were not verified locally.
 
 ## API
 
