@@ -111,7 +111,7 @@ The supplied #23175 artifact includes 6 link checks; the added ordinary-edit enf
 
 ## Current result: parameter-driven threads
 
-SolidCraft #23604 (merged, next release) is selected by one shared behavioral
+SolidCraft #23604 is selected by one shared behavioral
 probe: both a tapped hole and a cosmetic thread must change designation after a
 text-parameter edit. Capable hosts use one thread feature per hole group instead
 of one per size. Other hosts retain the original geometry and configuration
@@ -122,13 +122,14 @@ thread size on a saved built part, compares the restored target with a fresh
 parametric instance and the Python code, and checks that the thread records
 actually changed and match Python. Host measurements remain CI results, not a
 claim made by the offline tests. The missing-thread dependency is emitted only
-when the probe fails, with needs `SolidCraft #23604 (merged, next release)`.
+when the probe fails, with needs `SolidCraft #23604`.
 
-The separate #23605 probe requires stable template names through count edits.
-Capable hosts pattern the finished block body with `body_name_template="Block {i}"`.
-Python names the original `Block 1` and first copy `Block 2`; the template keeps
-original `Block` and names the first copy `Block 1`. This exact name difference
-remains recorded: the supplied rule has no index offset. CI grows, shrinks and
-regrows the built pattern and checks names and geometry at each count. Hosts
-without support retain the `Body<N>` dependency with needs
-`SolidCraft #23605 body_name_template (merged, next release)`.
+Guideways retain feature patterns on every host because they carry the seed's
+cosmetic threads to the copies. Body-pattern copies do not copy thread records;
+switching to a body pattern loses the second block's mounting threads. The
+body-name-template probe is reported but never selects a guideway build path.
+CI confirmed body_name_template support on 0.52.0 and pr23175; #23605 covers body
+patterns only, starts {i} at 1, and leaves the original name unchanged. The
+`Body<N>` blocked record therefore remains on every host, with needs:
+
+SolidCraft: body_name_template on a feature pattern with body_name_start, so the seed is Block 1 and copies Block 2..n (upstream PR being opened; #23605 covers body patterns only, {i} from 1, original unchanged)

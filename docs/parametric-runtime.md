@@ -227,18 +227,22 @@ Generated index and package metadata were refreshed with `tools/build-index` and
 - `vendors/hiwin/rg/guideway/parametric/rg-guideway/generator.rhai`
 - `vendors/hiwin/rg/guideway/parametric/rg-guideway/generator.toml`
 
-The #23175 surface is capability-gated by the command catalogue. Thread designations (#23604) and copy templates (#23605) now have capability-probed adoption in the ten generators listed below. The Python-versus-template numbering difference remains recorded. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
+The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in ten generators. Guideways retain feature patterns and the Body<N> blocked record on every host to preserve copied cosmetic threads. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
 
-## Adopted thread and pattern capabilities
+## Thread adoption and guideway pattern gap
 
 EG/HG/RG, HNT, both LHB housings, SFJ and all three STH generators select
-parameter-driven threads with a shared rebuild probe for SolidCraft #23604
-(merged, next release). The original per-size alternatives remain on unsupported
-hosts. EG/HG/RG independently probe #23605 body_name_template (merged, next
-release), using body-copy names `Block {i}` and checking count grow/shrink/regrow.
-Python `Block 1` (seed), `Block 2` (first copy) versus template `Block` (seed),
-`Block 1` (first copy) remains a recorded naming gap: there is no index offset.
-0.50.0/0.51.1/0.52.0/pr23175 are all probed, never version-selected. The historical
-missing-feature observations above apply to the older hosts; other generators
-listed here retain their existing thread paths. CI retains every existing case
-and adds designation-edit, fresh-instance and Python comparisons on capable hosts.
+parameter-driven threads with a shared rebuild probe for SolidCraft #23604.
+The cosmetic-thread probe changes shaft diameter and designation together;
+the original per-size alternatives remain on unsupported hosts. Release support
+for #23604 awaits CI confirmation; all four hosts are probed without version tests.
+
+EG/HG/RG keep feature patterns on every host. Body-pattern copies do not carry
+the seed's cosmetic thread records, so body-name-template support alone cannot
+be used without losing the copies' threads and changing spec counts. CI already
+confirmed body_name_template on 0.52.0 and pr23175, but #23605 covers body patterns
+only, {i} starts at 1, and the original name is unchanged. Its probe value remains
+in the capability report; template-specific guideway rebuild tests are removed.
+The Body<N> blocked record remains on every host with needs:
+
+SolidCraft: body_name_template on a feature pattern with body_name_start, so the seed is Block 1 and copies Block 2..n (upstream PR being opened; #23605 covers body patterns only, {i} from 1, original unchanged)
