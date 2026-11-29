@@ -32,7 +32,8 @@ def build(S: m.Series, par: Path, out: Path):
     log = {}
     for mode in ("expr", "literal"):
         script = out / f"template-{mode}.json"
-        script.write_text(json.dumps({"commands": m.commands(S, mode)}))
+        commands = m.commands(S, mode)
+        script.write_text(json.dumps({"commands": commands}))
         sc = out / f"{pkg.name}-{mode}.sc"
         j, err = cli(script, out / f"template-{mode}.res.json", save=sc)
         if err:
@@ -47,6 +48,11 @@ def build(S: m.Series, par: Path, out: Path):
             log[mode] = "ok"
             dest = pkg / f"{pkg.name}.sc"
             dest.write_bytes(sc.read_bytes())
+            from runtime.parametric.capabilities import supports_thread_parameter
+            if supports_thread_parameter():
+                from runtime.parametric.thread_table import write_plan
+                write_plan(pkg, commands, [(x["params"]["name"], x["params"]["values"])
+                                          for x in commands if x["command"] == "config.row" and "values" in x["params"]])
             (out / "build.json").write_text(json.dumps(dict(rules=mode, log=log, rows=len(names), size=dest.stat().st_size), indent=1))
             print(f"built {dest} ({dest.stat().st_size} bytes, {len(names)} rows, rules: {mode})", flush=True)
             return mode

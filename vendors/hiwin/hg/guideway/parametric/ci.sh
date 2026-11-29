@@ -10,3 +10,5 @@ python3 $G/gw_faith.py HG "$O/harness" "$O/faithfulness.json"
 python3 -m runtime.parametric.links "vendors/hiwin/hg/guideway" "$O"
 
 python3 -m runtime.parametric.native_parse "vendors/hiwin/hg/guideway" "$O"
+
+python3 -m runtime.parametric.adoption "vendors/hiwin/hg/guideway" "$O"

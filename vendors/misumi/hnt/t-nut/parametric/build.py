@@ -98,12 +98,6 @@ def build(out: Path):
             add("timeline.suppress", feature=f"Thread M{m} {vname(E, T)}", suppressed=True)
     add("parameters.change", changes={"T": f"{g(variants[0][1])} mm"})
     add("browser.visibility", items=[f"Profile {vname(E, T)}" for E, T in variants], visible=False)
-    res = run(cmds, save=wd / "stage1.sc")
-    ids = {}
-    for c, r in zip(cmds, res):
-        nm = c["params"].get("name")
-        if c["command"] == "sketch.create": ids[nm] = r["sketch"]
-        elif isinstance(r, dict) and r.get("feature") is not None and nm and c["command"].startswith("solid."): ids[nm] = r["feature"]
     sec = [f for E, T in variants for f in features(E, T)]
     cfg = [{"command": "config.configure", "params": {"params": ["T", "pilot"], "features": sec}}]
     for name, t, m, E, T in rows_of_table():
@@ -114,8 +108,29 @@ def build(out: Path):
             for k in SIZES:
                 vals[f"suppress:Thread M{k} {vname(E2, T2)}"] = (E2, T2) != (E, T) or k != m
         cfg.append({"command": "config.row", "params": {"name": name, "values": vals}})
+    from runtime.parametric.capabilities import supports_thread_parameter
+    from runtime.parametric.thread_table import adopt, write_plan
+    if supports_thread_parameter():
+        groups = [(f"thread_size_{i}", [f"Thread M{m} {vname(E, T)}" for m in SIZES])
+                  for i, (E, T) in enumerate(variants, 1)]
+        rows = [(x["params"]["name"], x["params"]["values"]) for x in cfg[1:]]
+        # The face picker must follow the pilot bore on every rebuild as well.
+        for command in cmds:
+            if command["command"] == "solid.thread":
+                command["params"]["face"][0] = f"{g(w)} mm + pilot / 2"
+        cmds, columns, sec, rows = adopt(cmds, ["T", "pilot"], sec, rows, groups)
+        cfg = [{"command": "config.configure", "params": {"params": columns, "features": sec}}]
+        cfg += [{"command": "config.row", "params": {"name": n, "values": v}} for n, v in rows]
+    res = run(cmds, save=wd / "stage1.sc")
+    ids = {}
+    for c, r in zip(cmds, res):
+        nm = c["params"].get("name")
+        if c["command"] == "sketch.create": ids[nm] = r["sketch"]
+        elif isinstance(r, dict) and r.get("feature") is not None and nm and c["command"].startswith("solid."): ids[nm] = r["feature"]
     cfg.append({"command": "config.activate", "params": {"row": "HNTT5-5"}})
     run(cfg, src=wd / "stage1.sc", save=pkg / f"{PKG}.sc")
+    if supports_thread_parameter():
+        write_plan(pkg, cmds, rows)
     # tables (the single source of every number is data/*.csv) and the manifest
     t = pkg / "tables"
     for f in ("params", "tap", "types"): shutil.copy(DATA / f"{f}.csv", t / f"{f}.csv")

@@ -288,6 +288,33 @@ def commands(S: Series, rules_mode="expr"):
                           effect=dict(type="parameter_range", parameter="blocks", minimum="1", maximum="99")))
     from runtime.parametric import limit_rules
     cm.append(c("config.rule", rules=limit_rules(rules)))
+    from runtime.parametric.capabilities import supports_thread_parameter, supports_body_name_template
+    if supports_thread_parameter():
+        from runtime.parametric.thread_table import adopt
+        groups = [("block_thread" + ("_" + tag.replace(" ", "_") if tag else ""),
+                   [f"Block threads {m}" + (f" {tag}" if tag else "") for m in ms])
+                  for tag in layout_tags(S)]
+        if taps:
+            groups.append(("rail_thread", [f"Rail hole tap {tp}" for tp in taps]))
+            # Only the retained tap sketch supplies a hole; it stays at E.
+            for command in cm:
+                if command["command"] == "sketch.point" and command["params"].get("point") == [f"E + max(tap - {taps[0][1:]}, {taps[0][1:]} - tap) * 20 mm", 0]:
+                    command["params"]["point"] = ["E", 0]
+        table_rows = [(x["params"]["name"], x["params"]["values"]) for x in cm
+                      if x["command"] == "config.row" and "values" in x["params"]]
+        cm, new_columns, new_features, new_rows = adopt(cm, cols + ["length", "blocks"], allf, table_rows, groups)
+        values_by_name = dict(new_rows)
+        for command in cm:
+            if command["command"] == "config.configure":
+                command["params"] = dict(params=new_columns, features=new_features)
+            elif command["command"] == "config.row" and "values" in command["params"]:
+                command["params"]["values"] = values_by_name[command["params"]["name"]]
+    if supports_body_name_template():
+        for command in cm:
+            if command["command"] == "solid.pattern.rectangular" and command["params"].get("name") == "Blocks":
+                p = command["params"]
+                p.pop("features")
+                p.update(bodies=["Block"], body_name_template="Block {i}")
     return cm
 
 if __name__ == "__main__":

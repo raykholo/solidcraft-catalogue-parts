@@ -127,7 +127,7 @@ A free parameter changed on a built part (`parameters.change` on the instance) a
 | Thread designation from a parameter | `thread: "M5"` is a literal | one hole feature per designation (M4, M5, M6, M8, M10, M12, M14, M16), the row suppresses all but its own |
 | Names of pattern copies | the copies of a feature pattern are named `Body<N>` | the harness renames them `Block 1..n` by position before `src/check.py` reads them |
 
-Using free parameters on inserted links, `component.set_link_parameters`, `generator.parse` / `generator.insert`, field templates, Rhai and rules by feature name requires the #23175 surface (unavailable on 0.50.0/0.51.1). Historical 0.50.0 errors above remain quoted verbatim. On capable hosts, link overrides and ordinary source `parameters.change` enforce opted-in source limit rules. Parameter-driven thread designations and named pattern copies remain follow-ups outside #23175.
+Using free parameters on inserted links, `component.set_link_parameters`, `generator.parse` / `generator.insert`, field templates, Rhai and rules by feature name requires the #23175 surface (unavailable on 0.50.0/0.51.1). Historical 0.50.0 errors above remain quoted verbatim. On capable hosts, link overrides and ordinary source `parameters.change` enforce opted-in source limit rules. Thread designations and body-copy templates are adopted independently of #23175 after behavioral probes (see the current result below).
 
 The optional link proof in `link_checks.json` runs through `runtime.parametric.links` after the legacy conversion. Only a command catalogue containing `component.set_link_parameters` enables its insertion, link-edit and out-of-range refusal rows. Unsupported builds retain the legacy faithfulness rows and dependency item.
 
@@ -135,6 +135,30 @@ The optional link proof in `link_checks.json` runs through `runtime.parametric.l
 
 The 0.50.0/0.51.1 results above remain release observations. The #23175 CI artifact records 29 valid, 17 rejects, 11 rebuild checks and 2 blocked records. The next CI run also checks link overrides and ordinary edit refusal with `enforce_on_edit` where limit rules exist; these new checks are pending. Differences remain differences.
 
-Remaining follow-ups: thread designation from a parameter: tangency-labs/solidcraft#9594; feature-pattern copy body names: tangency-labs/solidcraft#23457.
+Current thread and copy-name support is selected by capability probes; see the current result below.
 
 The supplied #23175 artifact includes 6 link checks; the added ordinary-edit enforcement check awaits CI.
+
+## Current result: parameter-driven threads
+
+SolidCraft #23604 (merged, next release) is selected by one shared behavioral
+probe: both a tapped hole and a cosmetic thread must change designation after a
+text-parameter edit. Capable hosts use one thread feature per hole group instead
+of one per size. Other hosts retain the original geometry and configuration
+command stream. No version comparison is used, including for 0.52.0.
+
+The existing valid/reject/spec/rebuild sweep is retained. CI additionally edits
+thread size on a saved built part, compares the restored target with a fresh
+parametric instance and the Python code, and checks that the thread records
+actually changed and match Python. Host measurements remain CI results, not a
+claim made by the offline tests. The missing-thread dependency is emitted only
+when the probe fails, with needs `SolidCraft #23604 (merged, next release)`.
+
+The separate #23605 probe requires stable template names through count edits.
+Capable hosts pattern the finished block body with `body_name_template="Block {i}"`.
+Python names the original `Block 1` and first copy `Block 2`; the template keeps
+original `Block` and names the first copy `Block 1`. This exact name difference
+remains recorded: the supplied rule has no index offset. CI grows, shrinks and
+regrows the built pattern and checks names and geometry at each count. Hosts
+without support retain the `Body<N>` dependency with needs
+`SolidCraft #23605 body_name_template (merged, next release)`.

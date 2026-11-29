@@ -10,3 +10,5 @@ python3 -m runtime.parametric.kit package-files vendors/misumi/lhb/bushing-housi
 python3 -m runtime.parametric.links "vendors/misumi/lhb/bushing-housing" "$O"
 
 python3 -m runtime.parametric.native_parse "vendors/misumi/lhb/bushing-housing" "$O"
+
+python3 -m runtime.parametric.adoption "vendors/misumi/lhb/bushing-housing" "$O"

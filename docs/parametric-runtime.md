@@ -227,4 +227,18 @@ Generated index and package metadata were refreshed with `tools/build-index` and
 - `vendors/hiwin/rg/guideway/parametric/rg-guideway/generator.rhai`
 - `vendors/hiwin/rg/guideway/parametric/rg-guideway/generator.toml`
 
-The #23175 surface is capability-gated by the command catalogue. Remaining gaps: parameter thread designations (#9594), feature-pattern copy body names (#23457), optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
+The #23175 surface is capability-gated by the command catalogue. Thread designations (#23604) and copy templates (#23605) now have capability-probed adoption in the ten generators listed below. The Python-versus-template numbering difference remains recorded. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
+
+## Adopted thread and pattern capabilities
+
+EG/HG/RG, HNT, both LHB housings, SFJ and all three STH generators select
+parameter-driven threads with a shared rebuild probe for SolidCraft #23604
+(merged, next release). The original per-size alternatives remain on unsupported
+hosts. EG/HG/RG independently probe #23605 body_name_template (merged, next
+release), using body-copy names `Block {i}` and checking count grow/shrink/regrow.
+Python `Block 1` (seed), `Block 2` (first copy) versus template `Block` (seed),
+`Block 1` (first copy) remains a recorded naming gap: there is no index offset.
+0.50.0/0.51.1/0.52.0/pr23175 are all probed, never version-selected. The historical
+missing-feature observations above apply to the older hosts; other generators
+listed here retain their existing thread paths. CI retains every existing case
+and adds designation-edit, fresh-instance and Python comparisons on capable hosts.

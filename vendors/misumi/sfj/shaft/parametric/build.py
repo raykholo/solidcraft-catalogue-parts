@@ -69,6 +69,8 @@ DEFAULT["part_type"] = "E-PSFJ"; DEFAULT["xw"] = "0"; DEFAULT["lfd"] = "1"
 def build(out: Path):
     pkg = out / PKG; (pkg / "tables").mkdir(parents=True, exist_ok=True)
     wd = Path(tempfile.mkdtemp())
+    from runtime.parametric.capabilities import supports_thread_parameter
+    dynamic_threads = supports_thread_parameter()
     cmds = []
     def add(c, **kw): cmds.append({"command": c, "params": kw})
     for n, e, u, c in PARAMS: add("parameters.add", name=n, expression=e, unit=u, comment=c)
@@ -83,9 +85,11 @@ def build(out: Path):
         add("timeline.suppress", feature="Left step", suppressed=not left); add("timeline.suppress", feature="Right step", suppressed=not right)
     def group(tag, pos, depth, sz, left, right):
         steps(left, right)
-        for m in sz:
+        for m in (sz[:1] if dynamic_threads else sz):
             nm = f"Tap {tag} M{g(m)}"
-            add("solid.hole", position=pos, thread=f"M{g(m)}", depth=depth, targets=["Shaft"], name=nm)
+            size = ("m_left" if tag.startswith("L") else "m_right")
+            designation = f"'M' + number(max({size}, {g(min(sz))} mm) / (1 mm), 0)" if dynamic_threads else f"M{g(m)}"
+            add("solid.hole", position=pos, thread=designation, depth=depth, targets=["Shaft"], name=nm)
             add("timeline.suppress", feature=nm, suppressed=True)
             holes.append((nm, tag, m))
     group("L shaft", [0, 0, 0], "tl_depth", L_SHAFT, False, False)
@@ -141,6 +145,8 @@ def build(out: Path):
     onoff("Left step", pc("F", "gt", "0 mm")); onoff("Right step", pc("T", "gt", "0 mm"))
     for nm, tag, m in holes:
         end = pc("m_left", "eq", f"{g(m)} mm") if tag.startswith("L") else pc("m_right", "eq", f"{g(m)} mm")
+        if dynamic_threads:
+            end = pc("m_left" if tag.startswith("L") else "m_right", "gt", "0 mm")
         stp = pc("F", "gt", "0 mm") if tag.startswith("L") else pc("T", "gt", "0 mm")
         onoff(nm, {"type": "all", "conditions": [end, stp if tag.endswith("step") else {"type": "not", "condition": stp}]})
     for nm, c in boxes: onoff(nm, pc(c, "ge", "0 mm"))
