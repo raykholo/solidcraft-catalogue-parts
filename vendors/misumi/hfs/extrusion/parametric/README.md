@@ -136,7 +136,8 @@ reports a code that matches no template through the `a length is required` / `ex
 after the hole cut, so its length is shortened (`[0, 6.984]`, `[293.016, 300]`); the parametric model has to place the thread BEFORE the cuts (see
 "SolidCraft 0.50.0 observations", first item) so it stays full length (`[0, 15]`, `[285, 300]`). The bores and the solid are identical (the spec
 check, whose rule for tapped ends crossed by a wrench hole is "depth <= 15", passes); the other tapped-end codes (no wrench hole on that end) have
-identical thread ranges.
+identical thread ranges. On SolidCraft 0.52.0 the Python thread keeps its full length too (SolidCraft #23507, fixed by #23530), so the ranges
+agree there and the faithfulness record of this difference is written only on a host where the measured ranges still differ.
 
 ## It stays parametric (item 4)
 
@@ -194,6 +195,6 @@ The optional link proof is declared in `link_checks.json` and run by `ci.sh` thr
 
 The 0.50.0/0.51.1 results above remain release observations. The #23175 CI artifact records 16 valid, 26 rejects, 6 rebuild checks and 1 blocked records. The next CI run also checks link overrides and ordinary edit refusal with `enforce_on_edit` where limit rules exist; these new checks are pending. Differences remain differences.
 
-A cosmetic thread created after a cross cut stops at the cut: follow-up: tangency-labs/solidcraft#23507.
+A cosmetic thread created after a cross cut stops at the cut: tangency-labs/solidcraft#23507, fixed by #23530 (in SolidCraft 0.52.0; not yet in the #23175 build).
 
 The supplied #23175 artifact includes 3 link checks; the added ordinary-edit enforcement check awaits CI.

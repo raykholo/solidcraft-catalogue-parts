@@ -14,10 +14,41 @@ def dependencies(blocked):
         what = row["what"].lower()
         if "free parameter values on an inserted link" in what:
             row = dict(LINK_BLOCKED)
-        elif "cosmetic thread created after a cross cut" in what:
-            row["needs"] = "follow-up: tangency-labs/solidcraft#23507"
+        elif CROSS_CUT in what:
+            row["needs"] = "follow-up: tangency-labs/solidcraft#23507, fixed by #23530 (SolidCraft 0.52.0)"
         elif "thread" in what:
             row["needs"] = "follow-up: tangency-labs/solidcraft#9594"
+        rows.append(row)
+    return rows
+
+
+CROSS_CUT = "cosmetic thread created after a cross cut"
+
+
+def _ranges(value):
+    """Thread ranges rounded to 0.001 mm (-0.0 reads as 0.0), or None when the measure has none."""
+    if not isinstance(value, dict) or "threads" not in value:
+        return None
+    return [[round(x, 3) + 0.0 for x in t] for t in value["threads"]]
+
+
+def cross_cut_threads(blocked, codes):
+    """Keep the cross-cut thread record only where the measured thread ranges still differ, and name them.
+
+    SolidCraft #23507 (a cosmetic thread created after a cross cut stops at the cut) is fixed by #23530: on a build with
+    the fix the Python part's thread keeps its full length, the same as the parametric one, and the record is dropped.
+    A build whose measures carry no thread ranges keeps the record unchanged."""
+    pairs = [(row["code"], _ranges(row.get("python")), _ranges(row.get("parametric"))) for row in codes]
+    pairs = [p for p in pairs if p[1] is not None and p[2] is not None]
+    differ = [p for p in pairs if p[1] != p[2]]
+    rows = []
+    for row in blocked:
+        if CROSS_CUT in row["what"].lower() and pairs:
+            if not differ:
+                continue
+            row = dict(row, what="a cosmetic thread created after a cross cut stops at the cut; thread ranges python vs parametric: "
+                       + "; ".join(f"{c} {py} vs {pa}" for c, py, pa in differ)
+                       + "; the parametric model places the threads before the wrench cuts, so they keep their full length; the solid is identical")
         rows.append(row)
     return rows
 
@@ -41,7 +72,7 @@ def spec(value):
 
 def convert(results, gid, blocked, layout="standard"):
     """Convert a results dictionary without changing its row order or numeric values."""
-    out = {"generator": gid, "valid": [], "rejects": [], "rebuild": [], "blocked": dependencies(blocked)}
+    out = {"generator": gid, "valid": [], "rejects": [], "rebuild": [], "blocked": dependencies(cross_cut_threads(blocked, results["codes"]))}
     for row in results["codes"]:
         v = {"code": row["code"], "python": measurement(row.get("python")),
              "parametric": measurement(row.get("parametric")),

@@ -55,12 +55,13 @@ drawing dimensions is within 0.3 % of the printed sectional area and within 1 % 
 - Section values read from the vector drawing rather than printed: lip thickness on the 5 series, where the cavity wall ends and the floor half width (measured to 0.01 mm; on the 3030 the wall end 5.31 follows from the 45 degree flank closing on the printed numbers); the lip-tip round R0.3 (the pages show a tip round but do not size it)
 - The central voids of the 2040 / 4040 (measured) and the 4040 bore-block inner-corner notch (3.6 mm square, fitted so that the section area meets the printed 472 mm2; the drawing shows 3.0 to 3.4): with them the section matches the printed area within 0.3 % and Ix / Iy within 1 % (sources.toml rows 1900-1904)
 - Wrench access hole depth (through the whole section) and, on 2040 / 4040 / 3030, the H / V axis convention
-- The cosmetic M5 / M8 end thread on the bore (its length and the effect of a wrench hole cutting the bore)
+- The cosmetic M5 / M8 end thread on the bore (its length and the effect of a wrench hole cutting the bore: on SolidCraft 0.50.0 and 0.51.1 a thread made after the hole cut stops at the hole, from 0.52.0 it keeps its full length; SolidCraft #23507, fixed by #23530)
 - FL / FR on the 5 series (the catalogue table lists the 6 and 8 series only)
 
 Known gaps: only the 2014 FA catalogue pages were read. Other sizes and the other 3030 sections (NEFS6 / EFS6 296 mm2, light, GFS6) are refused until their
 drawings are read. Wrench holes are drawn through the whole section; `P` (crisscross) is not built; with a wrench hole at 10 mm (H) the first M5 thread
-segment ends at the hole, because the hole cuts the bore.
+segment ends at the hole on SolidCraft 0.50.0 and 0.51.1, because the hole cuts the bore; from 0.52.0 it keeps its full 15 mm
+(SolidCraft #23507, fixed by #23530).
 
 ## Section properties against the printed table
 

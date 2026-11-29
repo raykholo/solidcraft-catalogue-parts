@@ -693,5 +693,23 @@ class HarnessContracts(unittest.TestCase):
             self.assertEqual(out["valid"][0]["python"]["bbox"], [-2, 0, 1, 1, 4, 6])
 
 
+    def test_cross_cut_thread_record_follows_measured_ranges(self):
+        record = {"what": "a cosmetic thread created after a cross cut stops at the cut (old text)", "needs": "x"}
+        link = {"what": "free parameter values on an inserted link", "needs": "x"}
+        meas = {"volume": 1, "area": 1, "bbox": [1, 1, 1], "faces": 1, "bodies": 1}
+        def results(py_end):
+            return {"codes": [{"code": "A", "python": dict(meas, threads=[[-0.0, 15.0], [py_end, 300.0]]),
+                               "parametric": dict(meas, threads=[[0.0, 15.0], [285.0, 300.0]])}],
+                    "refusals": [], "parametric": []}
+        shortened = convert(results(293.016), "g", [link, record], "extrusion")["blocked"]
+        self.assertEqual(len(shortened), 2)
+        self.assertIn("A [[0.0, 15.0], [293.016, 300.0]] vs [[0.0, 15.0], [285.0, 300.0]]", shortened[1]["what"])
+        self.assertIn("#23507", shortened[1]["needs"])
+        fixed = convert(results(285.0), "g", [link, record], "extrusion")["blocked"]
+        self.assertEqual([b["what"] for b in fixed], ["free parameter values on an inserted link"])
+        unmeasured = {"codes": [{"code": "A", "python": meas, "parametric": meas}], "refusals": [], "parametric": []}
+        kept = convert(unmeasured, "g", [record], "extrusion")["blocked"]
+        self.assertEqual(kept[0]["what"], record["what"])
+
 if __name__ == "__main__":
     unittest.main()
