@@ -53,19 +53,33 @@ class HarnessContracts(unittest.TestCase):
                         "changes": {"shaft_d": "6 mm", "thread_size": "M6"}}}])
         supports_thread_parameter.cache_clear()
 
-    def test_body_template_capability_requires_stable_names(self):
-        from runtime.parametric.capabilities import supports_body_name_template
-        def bodies(*names):
-            return {"bodies": [{"name": n} for n in names]}
-        result = [{}, {}, {}, bodies("Seed", "Copy 1", "Copy 2"), {},
-                  bodies("Seed", "Copy 1", "Copy 2", "Copy 3"), {}, bodies("Seed", "Copy 1")]
-        for expected in (True, False):
-            supports_body_name_template.cache_clear()
-            if not expected:
-                result[-1] = bodies("Seed", "Body7")
-            with patch("runtime.parametric.capabilities.cli", return_value=(result, None)):
-                self.assertEqual(supports_body_name_template(), expected)
-        supports_body_name_template.cache_clear()
+    def test_feature_pattern_probe_requires_names_and_threads_through_regrow(self):
+        from runtime.parametric.capabilities import supports_feature_pattern_names
+        import copy
+        results = [{} for _ in range(18)]
+        for index, count in ((10, 3), (13, 2), (16, 4)):
+            results[index] = {"bodies": [{"name": f"Block {i}"} for i in range(1, count + 1)]}
+            results[index + 1] = {"threads": [{"body": f"Block {i}", "designation": "M5"} for i in range(1, count + 1)]}
+        cases = [(results, None, True), ([], "unsupported", False)]
+        for index in (10, 13, 16):
+            bad = copy.deepcopy(results)
+            bad[index]["bodies"][0]["name"] = "Body7"
+            cases.append((bad, None, False))
+            bad = copy.deepcopy(results)
+            bad[index + 1]["threads"].pop()
+            cases.append((bad, None, False))
+        for replies, error, expected in cases:
+            supports_feature_pattern_names.cache_clear()
+            with patch("runtime.parametric.capabilities.cli", return_value=(replies, error)) as call:
+                self.assertEqual(supports_feature_pattern_names(), expected)
+                commands = call.call_args.args[0]
+                pattern = commands[9]["params"]
+                self.assertEqual(pattern["features"], ["Block", "Threads"])
+                self.assertEqual(pattern["body_name_template"], "Block {i}")
+                self.assertEqual(pattern["body_name_start"], 2)
+                self.assertEqual(commands[4]["params"]["body_name"], "Block 1")
+                self.assertEqual([c["params"]["changes"] for c in commands if c["command"] == "parameters.change"], [{"blocks": "2"}, {"blocks": "4"}])
+        supports_feature_pattern_names.cache_clear()
 
     def test_sth_thread_units_preserve_every_row_selection(self):
         import importlib
@@ -140,7 +154,7 @@ class HarnessContracts(unittest.TestCase):
                             [{"command": "config.row", "params": {"name": "Default", "delete": True}}], save=target)))
                     stack.enter_context(patch("subprocess.run", side_effect=AssertionError("host execution forbidden in command capture")))
                     stack.enter_context(patch("runtime.parametric.capabilities.supports_thread_parameter", return_value=baseline == "supported"))
-                    stack.enter_context(patch("runtime.parametric.capabilities.supports_body_name_template", return_value=baseline == "supported"))
+                    stack.enter_context(patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=baseline == "supported"))
                     stack.enter_context(patch("runtime.parametric.thread_table.write_plan"))
                     stack.enter_context(patch("runtime.parametric.supports_link_parameters", return_value=False))
                     if path.name == "build_template.py":
@@ -224,19 +238,24 @@ class HarnessContracts(unittest.TestCase):
         for pattern in (False, True):
             for thread in (False, True):
                 result = conditional_blocked(blocked, thread, pattern, True)
-                self.assertIn({"what": "feature-pattern copies are named Body<N>", "needs": PATTERN_NEEDS}, result)
+                self.assertEqual({"what": "feature-pattern copies are named Body<N>", "needs": PATTERN_NEEDS} in result, not pattern)
                 self.assertIn({"what": "another gap", "needs": "unchanged"}, result)
-                self.assertEqual(len(result), 2 if thread else 3)
+                self.assertEqual(len(result), 3 - int(thread) - int(pattern))
                 self.assertFalse(any("Python names:" in r["what"] for r in result))
                 if not thread:
                     self.assertEqual(result[0]["needs"], THREAD_NEEDS)
         old = [{"what": "Python names: Block 1 (original); template names: Block", "needs": "old"}]
-        self.assertEqual(conditional_blocked(old, True, True, True),
-                         [{"what": PATTERN_WHAT, "needs": PATTERN_NEEDS}])
+        self.assertEqual(conditional_blocked(old, True, True, True), [])
         self.assertEqual(conditional_blocked(blocked[:1], True, True, False), [])
 
     def test_guideways_keep_thread_carrying_feature_patterns_with_body_template_support(self):
         import importlib
+        import types
+        source = ROOT / "vendors/hiwin/guideway-parametric/gw_model.py"
+        reference = types.ModuleType("guideway_before_native_names")
+        reference.__file__ = str(source)
+        sys.modules[reference.__name__] = reference
+        exec(compile(subprocess.check_output(["git", "show", "c2e6030:vendors/hiwin/guideway-parametric/gw_model.py"], text=True), str(source), "exec"), reference.__dict__)
         folder = str(ROOT / "vendors/hiwin/guideway-parametric")
         sys.path.insert(0, folder)
         try:
@@ -245,7 +264,7 @@ class HarnessContracts(unittest.TestCase):
             sys.path.remove(folder)
         for thread in (False, True):
             with patch("runtime.parametric.capabilities.supports_thread_parameter", return_value=thread), \
-                 patch("runtime.parametric.capabilities.supports_body_name_template", return_value=True), \
+                 patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=True), \
                  patch("runtime.parametric.supports_link_parameters", return_value=False):
                 for series in model.SERIES.values():
                     commands = model.commands(series)
@@ -253,9 +272,24 @@ class HarnessContracts(unittest.TestCase):
                     self.assertIn("Block", pattern["features"])
                     self.assertTrue(any(f.startswith("Block threads") for f in pattern["features"]))
                     self.assertNotIn("bodies", pattern)
-                    self.assertNotIn("body_name_template", pattern)
+                    self.assertEqual(pattern["body_name_template"], "Block {i}")
+                    self.assertEqual(pattern["body_name_start"], 2)
+                    seed = next(c["params"] for c in commands if c["command"] == "solid.extrude" and c["params"].get("name") == "Block")
+                    self.assertEqual(seed["body_name"], "Block 1")
+                    import copy
+                    expected_fallback = copy.deepcopy(commands)
+                    for command in expected_fallback:
+                        p = command["params"]
+                        if command["command"] == "solid.extrude" and p.get("name") == "Block":
+                            p["body_name"] = "Block"
+                        if command["command"] == "solid.pattern.rectangular" and p.get("name") == "Blocks":
+                            p.pop("body_name_template")
+                            p.pop("body_name_start")
+                    with patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=False):
+                        self.assertEqual(model.commands(series), expected_fallback)
+                        self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(reference.SERIES[series.key])))
 
-    def test_guideway_adoption_reports_body_probe_without_pattern_rebuilds(self):
+    def test_guideway_adoption_reports_feature_probe_and_gates_pattern_rebuilds(self):
         from runtime.parametric import adoption
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -269,13 +303,15 @@ class HarnessContracts(unittest.TestCase):
                 path.write_text(json.dumps(initial))
                 with patch.object(adoption.registry, "Generator", return_value=generator), \
                      patch.object(adoption, "supports_thread_parameter", return_value=False), \
-                     patch.object(adoption, "supports_body_name_template", return_value=pattern), \
-                     patch.object(adoption, "cli", side_effect=AssertionError("unexpected host call")):
+                     patch.object(adoption, "supports_feature_pattern_names", return_value=pattern), \
+                     patch.object(adoption, "cli", side_effect=AssertionError("unexpected host call")), \
+                     patch.object(adoption, "pattern_rows", return_value=[{"label": "pattern proof"}]) as proof:
                     adoption.check(root, root)
                 result = json.loads(path.read_text())
-                self.assertEqual(result["capabilities"], {"thread_parameter": False, "body_name_template": pattern})
-                self.assertEqual(result["rebuild"], initial["rebuild"])
-                self.assertEqual(result["blocked"], [{"what": adoption.PATTERN_WHAT, "needs": adoption.PATTERN_NEEDS}])
+                self.assertEqual(result["capabilities"], {"thread_parameter": False, "feature_pattern_names": pattern})
+                self.assertEqual(result["rebuild"], initial["rebuild"] + ([{"label": "pattern proof"}] if pattern else []))
+                self.assertEqual(proof.call_count, int(pattern))
+                self.assertEqual(result["blocked"], [] if pattern else [{"what": adoption.PATTERN_WHAT, "needs": adoption.PATTERN_NEEDS}])
 
     def test_sfj_retains_thread_gap_when_host_probe_passes(self):
         from runtime.parametric import adoption
@@ -291,13 +327,53 @@ class HarnessContracts(unittest.TestCase):
             generator = SimpleNamespace(dir=root, id="misumi.sfj.shaft")
             with patch.object(adoption.registry, "Generator", return_value=generator), \
                  patch.object(adoption, "supports_thread_parameter", return_value=True), \
-                 patch.object(adoption, "supports_body_name_template", return_value=True), \
+                 patch.object(adoption, "supports_feature_pattern_names", return_value=True), \
                  patch.object(adoption, "thread_rows", side_effect=AssertionError("SFJ is not adopted")):
                 adoption.check(root, root)
             result = json.loads(path.read_text())
             self.assertTrue(result["capabilities"]["thread_parameter"])
             self.assertEqual(result["rebuild"], initial["rebuild"])
             self.assertEqual(result["blocked"], [{"what": "thread designation from a parameter", "needs": adoption.SFJ_THREAD_NEEDS}])
+
+    def test_native_guideway_check_does_not_relabel_bodies_or_threads(self):
+        from runtime.parametric.guideway import check_part
+        from unittest.mock import Mock
+        measured = {"bodies": [{"name": "Body7"}]}
+        records = {"threads": [{"body": "Body7", "axis_point": [0, 0, 0]}]}
+        original = Mock(return_value=[measured, records])
+        checker = SimpleNamespace(run_measure=original)
+        def check(part, path, out, appearance):
+            replies = checker.run_measure(path, [{"command": "inspect.measure", "params": {}},
+                                                 {"command": "model.threads", "params": {}}], out, "spec")
+            self.assertEqual(replies[0]["bodies"][0]["name"], "Body7")
+            self.assertEqual(replies[1]["threads"][0]["body"], "Body7")
+            return SimpleNamespace(rows=[(True, "test")])
+        checker.check = check
+        self.assertEqual(check_part(checker, None, "part.sc", "out", True), "1/1")
+        self.assertIs(checker.run_measure, original)
+        self.assertEqual(original.call_count, 1)
+
+    def test_pattern_rebuild_proof_compares_every_count_to_fresh_and_python(self):
+        from runtime.parametric import adoption
+        commands = []
+        gen = SimpleNamespace(codes=lambda: [SimpleNamespace(valid=True, code="EGH20CA2R1000")],
+                              build=lambda code, **kw: (code, []), module=lambda name: None)
+        resolved = {"configuration": "row", "parameters": {"blocks": "2"}}
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(adoption, "resolve", return_value=resolved), \
+             patch.object(adoption, "source_part"), \
+             patch.object(adoption, "run", side_effect=lambda cmds, *a: commands.extend(cmds)), \
+             patch.object(adoption.sc, "run_script", return_value=("python.sc", None)), \
+             patch.object(adoption, "measure", return_value=M), \
+             patch.object(adoption, "body_threads", return_value={"Rail": [], "Block 1": ["M5"]}), \
+             patch("runtime.parametric.guideway.check_part", return_value="35/37") as spec:
+            rows = adoption.pattern_rows(gen, None, "model.sc", Path(temporary))
+        self.assertEqual([c["params"]["changes"]["blocks"] for c in commands if c["command"] == "parameters.change"], ["3", "1", "2"])
+        self.assertEqual(len(rows), 21)
+        self.assertEqual(spec.call_count, 9)  # rebuilt, fresh, Python at every count
+        self.assertTrue(all(call.args[-1] is True for call in spec.call_args_list))
+        name_rows = [r for r in rows if r["label"].endswith("native names")]
+        self.assertEqual(["error" in r["changed"] for r in name_rows], [True, False, True])  # one-block fixture matches only at shrink
 
     def test_package_manifest_keys_match_native_structs(self):
         import tomllib

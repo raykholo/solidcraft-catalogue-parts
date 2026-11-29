@@ -56,19 +56,27 @@ def instance(parsed, code, tag, extra=None):
 # ---- the spec check on the parametric part: block bodies are pattern copies named Body<N>; the check wants Block 1..n (left to right),
 # answers component.metadata from the design's document metadata (no component exists in the instance file)
 def param_check(s, path, tag):
-    m = measure(path, f"nm-{tag}")
-    blocks = sorted([(n, b) for n, b in m["names"] if n != "Rail"], key=lambda nb: nb[1]["min"][0])
-    inv = {f"Block {i + 1}": n for i, (n, _) in enumerate(blocks)}
-    fwd = {n: f"Block {i + 1}" for i, (n, _) in enumerate(blocks)}
-    boxes = [(f"Block {i + 1}", b) for i, (_, b) in enumerate(blocks)]
-    real = rc.run_measure
+    from runtime.parametric.capabilities import supports_feature_pattern_names
+    return check_part(Ctx.chk, s, path, Ctx.OUT / "chk-param", supports_feature_pattern_names())
+
+
+def check_part(check_module, s, path, out, native_names):
+    """Adapt document metadata; adapt legacy body names only without native support."""
+    inv, fwd, boxes = {}, {}, []
+    if not native_names:
+        measured = rc.run_measure(path, [c("inspect.measure")], str(out), "legacy-names")[0]
+        blocks = sorted((b for b in measured["bodies"] if b["name"] != "Rail"), key=lambda b: b["bbox"]["min"][0])
+        inv = {f"Block {i + 1}": b["name"] for i, b in enumerate(blocks)}
+        fwd = {v: k for k, v in inv.items()}
+        boxes = [(f"Block {i + 1}", b["bbox"]) for i, b in enumerate(blocks)]
+    real = check_module.run_measure
     def inside(p, b, t=1e-6): return all(b["min"][i] - t <= p[i] <= b["max"][i] + t for i in range(3))
     def wrapped(sc_path, cmds, out_dir, name):
         send = []
         for x in cmds:
             if x["command"] == "component.metadata": continue
             p = dict(x.get("params", {}))
-            if p.get("body") in inv: p["body"] = inv[p["body"]]
+            if not native_names and p.get("body") in inv: p["body"] = inv[p["body"]]
             send.append({"command": x["command"], "params": p})
         res = real(sc_path, send, out_dir, name)
         it = iter(res); out = []
@@ -76,21 +84,21 @@ def param_check(s, path, tag):
             out.append(None if x["command"] == "component.metadata" else next(it))
         pn = None
         for x, r in zip(cmds, out):
-            if x["command"] == "inspect.measure":
+            if x["command"] == "inspect.measure" and not native_names:
                 for b in r["bodies"]:
                     if b["name"] in fwd: b["name"] = fwd[b["name"]]
-            elif x["command"] == "model.threads":
+            elif x["command"] == "model.threads" and not native_names:
                 for t in r["threads"]:
                     for nm, bb in boxes:
                         if inside(t["axis_point"], bb): t["body"] = nm
             elif x["command"] == "document.metadata":
                 mm = re.search(r'"part_number":\s*"([^"]+)"', json.dumps(r)); pn = mm.group(1) if mm else None
         return [({"metadata": {"part_number": pn, "description": ""}} if r is None else r) for r in out]
-    Ctx.chk.run_measure = wrapped
+    check_module.run_measure = wrapped
     try:
-        R = Ctx.chk.check(s, path, str(Ctx.OUT / "chk-param"), appearance=False)
+        R = check_module.check(s, path, str(out), appearance=False)
     finally:
-        Ctx.chk.run_measure = real
+        check_module.run_measure = real
     bad = [r[1] for r in R.rows if not r[0]]
     return f"{len(R.rows) - len(bad)}/{len(R.rows)}" + (" FAIL: " + "; ".join(bad) if bad else "")
 

@@ -124,12 +124,24 @@ actually changed and match Python. Host measurements remain CI results, not a
 claim made by the offline tests. The missing-thread dependency is emitted only
 when the probe fails, with needs `SolidCraft #23604`.
 
-Guideways retain feature patterns on every host because they carry the seed's
-cosmetic threads to the copies. Body-pattern copies do not copy thread records;
-switching to a body pattern loses the second block's mounting threads. The
-body-name-template probe is reported but never selects a guideway build path.
-CI confirmed body_name_template support on 0.52.0 and pr23175; #23605 covers body
-patterns only, starts {i} at 1, and leaves the original name unchanged. The
-`Body<N>` blocked record therefore remains on every host, with needs:
+## Native guideway block names
 
-SolidCraft: body_name_template on a feature pattern with body_name_start, so the seed is Block 1 and copies Block 2..n (upstream PR being opened; #23605 covers body patterns only, {i} from 1, original unchanged)
+EG/HG/RG probe feature-pattern names and per-body cosmetic threads before using
+`body_name_template="Block {i}"` with `body_name_start=2`. The seed is `Block 1`;
+copies are `Block 2`, `Block 3`, and so on, exactly as in Python. The existing
+feature pattern is retained, including its thread features. This path does not
+require #23175. Unsupported hosts keep the exact previous command stream and
+Body<N> dependency.
+
+The probe checks names and threads at counts 3, 2 and 4. On capable hosts, CI
+edits a saved guideway through counts 2 -> 3 -> 1 -> 2, comparing names, per-body
+thread designations/counts, geometry and spec checks against fresh parametric
+instances and Python codes. The spec harness does not rename bodies or assign
+threads by position on this path: the native names and thread ownership must
+pass directly. The Body<N> dependency is removed only when the probe passes.
+
+Upstream references: tangency-labs/solidcraft #24102 adds feature-pattern templates
+and body_name_start; tangency-labs/solidcraft #24101 adds copied threads to body
+patterns/mirrors (feature patterns already replay threads). These are not released;
+no host release or version comparison is assumed. Hosts without these features,
+including the older release matrix, retain their legacy path.

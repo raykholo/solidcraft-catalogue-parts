@@ -6,7 +6,7 @@ from pathlib import Path
 
 from runtime import registry, sc
 from runtime.parametric import cli, measure
-from runtime.parametric.capabilities import supports_thread_parameter, supports_body_name_template
+from runtime.parametric.capabilities import supports_thread_parameter, supports_feature_pattern_names
 from runtime.parametric.links import resolve
 from runtime.parametric.results import measurement
 
@@ -24,7 +24,7 @@ PATTERN_WHAT = ('feature-pattern copies are named Body<N>, not Block 1..n: the s
 
 
 def conditional_blocked(rows, thread, pattern, guideway, thread_needs=THREAD_NEEDS):
-    # Pattern capability is report-only: guideways need feature patterns for threads.
+    # Native feature-pattern names eliminate the legacy name adapter.
     out, named = [], False
     for row in rows:
         what = row['what'].lower()
@@ -34,12 +34,12 @@ def conditional_blocked(rows, thread, pattern, guideway, thread_needs=THREAD_NEE
         elif guideway and 'python names:' in what:
             continue
         elif guideway and 'feature-pattern copies' in what:
-            if not named:
+            if not named and not pattern:
                 out.append(dict(row, needs=PATTERN_NEEDS))
                 named = True
         else:
             out.append(row)
-    if guideway and not named:
+    if guideway and not named and not pattern:
         out.append(dict(what=PATTERN_WHAT, needs=PATTERN_NEEDS))
     return out
 
@@ -118,6 +118,48 @@ def thread_rows(generator, package, model, work):
     return rows
 
 
+def body_threads(path):
+    replies = run([c('inspect.measure'), c('model.threads')], path)
+    result = {b['name']: [] for b in replies[0]['bodies']}
+    for thread in replies[1]['threads']:
+        result.setdefault(thread['body'], []).append(thread['designation'])
+    return {name: sorted(values) for name, values in sorted(result.items())}
+
+
+def pattern_rows(generator, package, model, work):
+    """Edit a saved set through grow/shrink/regrow, using native names throughout."""
+    import re
+    from runtime.parametric.guideway import check_part
+    code = next(line.code for line in generator.codes() if line.valid and '2R' in line.code)
+    current = work / 'pattern-start.sc'
+    source_part(model, resolve(package, code), current)
+    rows = []
+    for index, count in enumerate((3, 1, 2)):
+        target = re.sub(r'2R', f'{count}R', code, count=1)
+        resolved = resolve(package, target)
+        rebuilt, fresh = (work / f'pattern-{index}-{tag}.sc' for tag in ('rebuilt', 'fresh'))
+        run([c('parameters.change', changes={'blocks': str(count)}),
+             c('document.metadata.set', values={'part_number': target})], current, rebuilt)
+        source_part(model, resolved, fresh)
+        run([c('document.metadata.set', values={'part_number': target})], fresh, fresh)
+        part, commands = generator.build(target, appearance=False)
+        python, _ = sc.run_script(commands, str(work), f'pattern-{index}-python')
+        changed = measurement(measure(rebuilt, work, f'pattern-{index}-changed', threads=False))
+        changed_names = body_threads(rebuilt)
+        changed_spec = check_part(generator.module('check'), part, rebuilt, work, True)
+        for label, path in (('fresh parametric', fresh), ('Python', python)):
+            reference = measurement(measure(path, work, f'pattern-{index}-{label}', threads=False))
+            prefix = f'pattern count {count} vs {target} ({label})'
+            rows.append(dict(label=prefix, direct=reference, changed=changed))
+            rows.append(assertion(prefix + ' names and per-body threads', body_threads(path), changed_names, changed))
+            rows.append(assertion(prefix + ' spec check', check_part(generator.module('check'), part, path, work, True), changed_spec, changed))
+        rows.append(assertion(f'pattern count {count} native names',
+                              sorted(['Rail'] + [f'Block {i}' for i in range(1, count + 1)]),
+                              sorted(changed_names), changed))
+        current = rebuilt
+    return rows
+
+
 def check(generator_dir, outdir):
     generator = registry.Generator(Path(generator_dir).resolve())
     package = next(p.parent for p in (generator.dir / 'parametric').glob('*/generator.toml'))
@@ -125,10 +167,10 @@ def check(generator_dir, outdir):
     model = package / manifest['model']
     result_path = Path(outdir) / 'faithfulness.json'
     result = json.loads(result_path.read_text())
-    thread, pattern = supports_thread_parameter(), supports_body_name_template()
+    thread, pattern = supports_thread_parameter(), supports_feature_pattern_names()
     guideway = generator.id.startswith('hiwin.')
-    result['capabilities'] = dict(thread_parameter=thread, body_name_template=pattern)
-    print(f'{generator.id}: thread_parameter={thread}, body_name_template={pattern}')
+    result['capabilities'] = dict(thread_parameter=thread, feature_pattern_names=pattern)
+    print(f'{generator.id}: thread_parameter={thread}, feature_pattern_names={pattern}')
     # SFJ retains per-size holes: resolve has no host-specific text-size contract.
     adopted_thread = thread and generator.id != 'misumi.sfj.shaft'
     needs = SFJ_THREAD_NEEDS if thread and not adopted_thread else THREAD_NEEDS
@@ -139,6 +181,12 @@ def check(generator_dir, outdir):
                 result['rebuild'].extend(thread_rows(generator, package, model, Path(temporary)))
             except Exception as error:
                 result['rebuild'].append(dict(label='thread adoption', direct={'error': str(error)}, changed={'error': str(error)}))
+    if guideway and pattern:
+        with tempfile.TemporaryDirectory() as temporary:
+            try:
+                result['rebuild'].extend(pattern_rows(generator, package, model, Path(temporary)))
+            except Exception as error:
+                result['rebuild'].append(dict(label='feature pattern names', direct={'error': str(error)}, changed={'error': str(error)}))
     result_path.write_text(json.dumps(result, indent=1))
 
 

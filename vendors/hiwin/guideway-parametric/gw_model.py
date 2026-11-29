@@ -288,7 +288,7 @@ def commands(S: Series, rules_mode="expr"):
                           effect=dict(type="parameter_range", parameter="blocks", minimum="1", maximum="99")))
     from runtime.parametric import limit_rules
     cm.append(c("config.rule", rules=limit_rules(rules)))
-    from runtime.parametric.capabilities import supports_thread_parameter
+    from runtime.parametric.capabilities import supports_thread_parameter, supports_feature_pattern_names
     if supports_thread_parameter():
         from runtime.parametric.thread_table import adopt
         groups = [("block_thread" + ("_" + tag.replace(" ", "_") if tag else ""),
@@ -309,6 +309,13 @@ def commands(S: Series, rules_mode="expr"):
                 command["params"] = dict(params=new_columns, features=new_features)
             elif command["command"] == "config.row" and "values" in command["params"]:
                 command["params"]["values"] = values_by_name[command["params"]["name"]]
+    if supports_feature_pattern_names():
+        for command in cm:
+            p = command["params"]
+            if command["command"] == "solid.extrude" and p.get("name") == "Block":
+                p["body_name"] = "Block 1"
+            elif command["command"] == "solid.pattern.rectangular" and p.get("name") == "Blocks":
+                p.update(body_name_template="Block {i}", body_name_start=2)
     return cm
 
 if __name__ == "__main__":
