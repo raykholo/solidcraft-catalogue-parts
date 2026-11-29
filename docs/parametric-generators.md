@@ -163,7 +163,7 @@ that carry meaning (`E-SFJ12-5` against `E-SFJ125`, the `-` between `d` and `l` 
 or search accepts a spaceless run of digits; and the unordered option tails (HFS, SFJ) and the free `+...` tail (HIWIN) need the
 kinds marked (*) above, otherwise those generators declare only the prefix up to the tail.
 
-The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in nine generators. Guideways retain feature patterns and the Body<N> blocked record on every host to preserve copied cosmetic threads. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
+The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in nine generators. Guideways retain feature patterns and capability-probe native block naming; unsupported hosts keep the Body<N> record. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
 
 ## Thread adoption and guideway pattern gap
 
@@ -173,15 +173,27 @@ The cosmetic-thread probe changes shaft diameter and designation together;
 the original per-size alternatives remain on unsupported hosts. Release support
 for #23604 awaits CI confirmation; all four hosts are probed without version tests.
 
-EG/HG/RG keep feature patterns on every host. Body-pattern copies do not carry
-the seed's cosmetic thread records, so body-name-template support alone cannot
-be used without losing the copies' threads and changing spec counts. CI already
-confirmed body_name_template on 0.52.0 and pr23175, but #23605 covers body patterns
-only, {i} starts at 1, and the original name is unchanged. Its probe value remains
-in the capability report; template-specific guideway rebuild tests are removed.
-The Body<N> blocked record remains on every host with needs:
+## Native guideway block names
 
-SolidCraft: body_name_template on a feature pattern with body_name_start, so the seed is Block 1 and copies Block 2..n (upstream PR being opened; #23605 covers body patterns only, {i} from 1, original unchanged)
+EG/HG/RG probe feature-pattern names and per-body cosmetic threads before using
+`body_name_template="Block {i}"` with `body_name_start=2`. The seed is `Block 1`;
+copies are `Block 2`, `Block 3`, and so on, exactly as in Python. The existing
+feature pattern is retained, including its thread features. This path does not
+require #23175. Unsupported hosts keep the exact previous command stream and
+Body<N> dependency.
+
+The probe checks names and threads at counts 3, 2 and 4. On capable hosts, CI
+edits a saved guideway through counts 2 -> 3 -> 1 -> 2, comparing names, per-body
+thread designations/counts, geometry and spec checks against fresh parametric
+instances and Python codes. The spec harness does not rename bodies or assign
+threads by position on this path: the native names and thread ownership must
+pass directly. The Body<N> dependency is removed only when the probe passes.
+
+Upstream references: tangency-labs/solidcraft #24102 adds feature-pattern templates
+and body_name_start; tangency-labs/solidcraft #24101 adds copied threads to body
+patterns/mirrors (feature patterns already replay threads). These are not released;
+no host release or version comparison is assumed. Hosts without these features,
+including the older release matrix, retain their legacy path.
 
 SFJ retains its original per-size holes on every host and its `SolidCraft #23604`
 blocked record. Its resolver supplies numeric end sizes, not text designations;

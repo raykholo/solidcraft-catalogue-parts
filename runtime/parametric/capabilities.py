@@ -55,22 +55,35 @@ def supports_thread_parameter():
 
 
 @lru_cache(maxsize=1)
-def supports_body_name_template():
-    """Require template names to survive both growing and shrinking a pattern."""
-    results, error = cli([
-        c("parameters.add", name="copies", expression="3", unit="none"),
-        c("solid.box", length=1, width=1, height=1, body_name="Seed"),
-        c("solid.pattern.rectangular", bodies=["Seed"], dir1=[1, 0, 0],
-          spacing1=3, count1="copies", body_name_template="Copy {i}"),
-        c("inspect.measure"),
-        c("parameters.change", changes={"copies": "4"}),
-        c("inspect.measure"),
-        c("parameters.change", changes={"copies": "2"}),
-        c("inspect.measure"),
-    ])
-    if error or not results or len(results) != 8:
-        return _no("body_name_template", error or results)
-    ok = all({b["name"] for b in results[i].get("bodies", [])}
-               == {"Seed", *(f"Copy {j}" for j in range(1, count))}
-               for i, count in ((3, 3), (5, 4), (7, 2)))
-    return ok or _no("body_name_template", [results[i].get("bodies") for i in (3, 5, 7)])
+def supports_feature_pattern_names():
+    """Require feature-copy names and cosmetic threads through shrink/regrow."""
+    commands = [
+        c("parameters.add", name="blocks", expression="3", unit=""),
+        c("sketch.create", plane={"origin": [0, 0, 0], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name="Profile"),
+        c("sketch.line", points=[[0, 0], [20, 0], [20, 20], [0, 20]], closed=True),
+        c("sketch.finish"),
+        c("solid.extrude", distance=10, body_name="Block 1", name="Block", operation="new"),
+        c("sketch.create", plane={"origin": [0, 0, 10], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name="Holes"),
+        c("sketch.point", point=[10, 10]),
+        c("sketch.finish"),
+        c("solid.hole", sketch="Holes", thread="M5", depth=8, name="Threads"),
+        c("solid.pattern.rectangular", features=["Block", "Threads"], dir1=[1, 0, 0],
+          spacing1=30, count1="blocks", body_name_template="Block {i}", body_name_start=2, name="Blocks"),
+        c("inspect.measure"), c("model.threads"),
+        c("parameters.change", changes={"blocks": "2"}),
+        c("inspect.measure"), c("model.threads"),
+        c("parameters.change", changes={"blocks": "4"}),
+        c("inspect.measure"), c("model.threads"),
+    ]
+    results, error = cli(commands)
+    if error or not results or len(results) != len(commands):
+        return _no("feature_pattern_names", error or results)
+    for index, count in ((10, 3), (13, 2), (16, 4)):
+        expected = {f"Block {i}" for i in range(1, count + 1)}
+        bodies = results[index].get("bodies", [])
+        threads = results[index + 1].get("threads", [])
+        names = [b.get("name") for b in bodies]
+        owners = [t.get("body") for t in threads if t.get("designation") == "M5"]
+        if len(names) != count or set(names) != expected or len(threads) != count or len(owners) != count or set(owners) != expected:
+            return _no("feature_pattern_names", dict(count=count, names=names, threads=threads))
+    return True
