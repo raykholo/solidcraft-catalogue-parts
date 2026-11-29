@@ -11,6 +11,9 @@ from runtime.parametric.links import resolve
 from runtime.parametric.results import measurement
 
 THREAD_NEEDS = 'SolidCraft #23604'
+SFJ_THREAD_NEEDS = ('SolidCraft: a hole thread designation computed from a length parameter '
+                    "(e.g. 'M' + number(m_left / 1 mm)); #23604 takes a literal or a text parameter name only, "
+                    'and the SFJ resolve script sets the numeric m_left/m_right')
 PATTERN_NEEDS = ("SolidCraft: body_name_template on a feature pattern with body_name_start, "
                  "so the seed is Block 1 and copies Block 2..n "
                  "(upstream PR being opened; #23605 covers body patterns only, "
@@ -20,14 +23,14 @@ PATTERN_WHAT = ('feature-pattern copies are named Body<N>, not Block 1..n: the s
                 'the blocks by position (the harness renames them)')
 
 
-def conditional_blocked(rows, thread, pattern, guideway):
+def conditional_blocked(rows, thread, pattern, guideway, thread_needs=THREAD_NEEDS):
     # Pattern capability is report-only: guideways need feature patterns for threads.
     out, named = [], False
     for row in rows:
         what = row['what'].lower()
         if 'thread' in what and ('designation' in what or 'one thread feature per' in what):
             if not thread:
-                out.append(dict(what='thread designation from a parameter', needs=THREAD_NEEDS))
+                out.append(dict(what='thread designation from a parameter', needs=thread_needs))
         elif guideway and 'python names:' in what:
             continue
         elif guideway and 'feature-pattern copies' in what:
@@ -72,32 +75,28 @@ def source_part(model, resolved, path):
 
 
 def thread_rows(generator, package, model, work):
-    if generator.id == 'misumi.sfj.shaft':
-        code = 'E-PSFGZ12-200-M6-N8-SC10'
-        fixtures = [(code, 'm_left', '5 mm', '6 mm')]
-    else:
-        plan = json.loads((package / 'thread-plan.json').read_text())
-        fixtures = []
-        used = set()
-        # Prefer the largest designation available in codes.txt so that a smaller
-        # catalogue size also fits its host face during the intermediate edit.
-        candidates = []
-        for line in generator.codes():
-            if not line.valid:
-                continue
-            result = resolve(package, line.code)
-            for parameter, size in plan.get(result['configuration'], {}).items():
-                candidates.append((float(size[1:]), line.code, parameter, size))
-        for _, code, parameter, size in sorted(candidates, reverse=True):
-            if parameter in used:
-                continue
-            alternatives = {r[parameter] for r in plan.values() if parameter in r}
-            smaller = sorted((s for s in alternatives if float(s[1:]) < float(size[1:])), key=lambda s: float(s[1:]))
-            if smaller:
-                fixtures.append((code, parameter, smaller[0], size))
-                used.add(parameter)
-        if not fixtures:
-            raise ValueError('no active catalogue thread-size rebuild fixture')
+    plan = json.loads((package / 'thread-plan.json').read_text())
+    fixtures = []
+    used = set()
+    # Prefer the largest designation available in codes.txt so that a smaller
+    # catalogue size also fits its host face during the intermediate edit.
+    candidates = []
+    for line in generator.codes():
+        if not line.valid:
+            continue
+        result = resolve(package, line.code)
+        for parameter, size in plan.get(result['configuration'], {}).items():
+            candidates.append((float(size[1:]), line.code, parameter, size))
+    for _, code, parameter, size in sorted(candidates, reverse=True):
+        if parameter in used:
+            continue
+        alternatives = {r[parameter] for r in plan.values() if parameter in r}
+        smaller = sorted((s for s in alternatives if float(s[1:]) < float(size[1:])), key=lambda s: float(s[1:]))
+        if smaller:
+            fixtures.append((code, parameter, smaller[0], size))
+            used.add(parameter)
+    if not fixtures:
+        raise ValueError('no active catalogue thread-size rebuild fixture')
     rows = []
     for i, (code, parameter, before, after) in enumerate(fixtures):
         resolved = resolve(package, code)
@@ -130,8 +129,11 @@ def check(generator_dir, outdir):
     guideway = generator.id.startswith('hiwin.')
     result['capabilities'] = dict(thread_parameter=thread, body_name_template=pattern)
     print(f'{generator.id}: thread_parameter={thread}, body_name_template={pattern}')
-    result['blocked'] = conditional_blocked(result['blocked'], thread, pattern, guideway)
-    if thread:
+    # SFJ retains per-size holes: resolve has no host-specific text-size contract.
+    adopted_thread = thread and generator.id != 'misumi.sfj.shaft'
+    needs = SFJ_THREAD_NEEDS if thread and not adopted_thread else THREAD_NEEDS
+    result['blocked'] = conditional_blocked(result['blocked'], adopted_thread, pattern, guideway, needs)
+    if adopted_thread:
         with tempfile.TemporaryDirectory() as temporary:
             try:
                 result['rebuild'].extend(thread_rows(generator, package, model, Path(temporary)))

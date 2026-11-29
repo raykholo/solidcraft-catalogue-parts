@@ -33,7 +33,7 @@ Paths are in the SolidCraft repository. "Registry" is the command reference from
 | Pattern counts that are expressions: `sketch.pattern.rectangular/circular` (count 2..500), `solid.pattern.rectangular` (`count1`), features, bodies and components as sources | exists | registry; `crates/engine/src/cmd/features.rs`; `docs/feature-patterns.md` does not mention expression counts |
 | Pattern alignment `right` (copies run on from the original), `center` (original stays fixed, copies on both sides: four instances sit at 0, +1, -1, +2 spacings, so an even count is not centred) | exists | `docs/feature-patterns.md` |
 | Feature suppression per row or by rule | exists | `docs/configurations.md`, `timeline.suppress` |
-| Thread and hole designation (`M5`, `thread:`) from a parameter | capability-probed adoption in ten generators; per-size fallback on older hosts | SolidCraft #23604 |
+| Thread and hole designation (`M5`, `thread:`) from a parameter | capability-probed adoption in nine generators; per-size fallback on older hosts | SolidCraft #23604 |
 | Drive a design from the command line: `solidcraft-cli run ... --param NAME=EXPR --params-file F.json` | exists | `solidcraft-cli run` usage |
 | Check a design over a parameter range: `inspect.parameter_sweep` (failed and warned features, lost joints, rebuild time), `inspect.parameter_variants` (volume, mass, body count for up to 12 variants) | exists | `docs/book/src/guide/parameters.md`, registry |
 | Measure: `inspect.measure` (per body bbox, volume, area, mass; face and edge distances, diameters), `model.faces`, `model.threads`, `inspect.interference`, `inspect.hole_stacks`, `component.metadata`, `document.metadata`, `assembly.mass_properties` | exists | registry |
@@ -98,7 +98,7 @@ by row (the Python builders give every alternative the same body name), and how 
 | S9 | Source id, page and status per configuration row | 18 | missing | generate rows from the CSVs; keep `PROVENANCE.md` generated from them |
 | S11 | Cross-field validity with a message ("no such row") | 18 | proposal only (Rhai `table`, `refuse`) | the template checks one field at a time; the table has no "no row" |
 | S1 | Per-row feature suppression and suppress-if (rule on a parameter) | 17 (all but housing-g) | exists | `docs/configurations.md` |
-| S8 | Thread / hole designation from a parameter | 14 | #23604 capability-probed in ten generators | one thread per hole group on capable hosts; original per-size alternatives otherwise |
+| S8 | Thread / hole designation from a parameter | 14 | #23604 capability-probed in nine generators | one thread per hole group on capable hosts; original per-size alternatives otherwise |
 | S3 | Arithmetic functions in expressions (`floor`, `min`, `tan`, `sqrt`, `mod`) | 13 | exists | `docs/book/src/guide/parameters.md` |
 | S2 | Parameter-driven pattern count (rail holes, blocks, wrench rows, screw stations) | 10 | exists | registry; a count of 1 is suppression (the Python builders guard `> 1` too) |
 | S5 | Allowed values or ranges for a free number per row (max length per size, length lists, heights) | 8 (mg, eg, hg, rg, hfs, ofb, sfj, shf) | exists | `allow_parameter_values`, `parameter_range` rules, one set per key |
@@ -163,11 +163,11 @@ that carry meaning (`E-SFJ12-5` against `E-SFJ125`, the `-` between `d` and `l` 
 or search accepts a spaceless run of digits; and the unordered option tails (HFS, SFJ) and the free `+...` tail (HIWIN) need the
 kinds marked (*) above, otherwise those generators declare only the prefix up to the tail.
 
-The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in ten generators. Guideways retain feature patterns and the Body<N> blocked record on every host to preserve copied cosmetic threads. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
+The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in nine generators. Guideways retain feature patterns and the Body<N> blocked record on every host to preserve copied cosmetic threads. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
 
 ## Thread adoption and guideway pattern gap
 
-EG/HG/RG, HNT, both LHB housings, SFJ and all three STH generators select
+EG/HG/RG, HNT, both LHB housings and all three STH generators select
 parameter-driven threads with a shared rebuild probe for SolidCraft #23604.
 The cosmetic-thread probe changes shaft diameter and designation together;
 the original per-size alternatives remain on unsupported hosts. Release support
@@ -182,3 +182,8 @@ in the capability report; template-specific guideway rebuild tests are removed.
 The Body<N> blocked record remains on every host with needs:
 
 SolidCraft: body_name_template on a feature pattern with body_name_start, so the seed is Block 1 and copies Block 2..n (upstream PR being opened; #23605 covers body patterns only, {i} from 1, original unchanged)
+
+SFJ retains its original per-size holes on every host and its `SolidCraft #23604`
+blocked record. Its resolver supplies numeric end sizes, not text designations;
+the command accepts a catalogue literal or text parameter name, not a computed
+string. Cosmetic-thread face pickers must be literal numeric points.
