@@ -711,5 +711,12 @@ class HarnessContracts(unittest.TestCase):
         kept = convert(unmeasured, "g", [record], "extrusion")["blocked"]
         self.assertEqual(kept[0]["what"], record["what"])
 
+    def test_package_scripts_do_not_use_this(self):
+        # SolidCraft's script runtime disables `this` (its nesting limit checks every variable read).
+        import re
+        offenders = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("vendors/*/*/*/parametric/*/*.rhai"))
+                     if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
+        self.assertEqual(offenders, [])
+
 if __name__ == "__main__":
     unittest.main()
