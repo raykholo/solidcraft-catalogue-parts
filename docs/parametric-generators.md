@@ -33,7 +33,7 @@ Paths are in the SolidCraft repository. "Registry" is the command reference from
 | Pattern counts that are expressions: `sketch.pattern.rectangular/circular` (count 2..500), `solid.pattern.rectangular` (`count1`), features, bodies and components as sources | exists | registry; `crates/engine/src/cmd/features.rs`; `docs/feature-patterns.md` does not mention expression counts |
 | Pattern alignment `right` (copies run on from the original), `center` (original stays fixed, copies on both sides: four instances sit at 0, +1, -1, +2 spacings, so an even count is not centred) | exists | `docs/feature-patterns.md` |
 | Feature suppression per row or by rule | exists | `docs/configurations.md`, `timeline.suppress` |
-| Thread and hole designation (`M5`, `thread:`) from a parameter | capability-probed adoption in ten generators; per-size fallback on older hosts | SolidCraft #23604 (merged, next release) |
+| Thread and hole designation (`M5`, `thread:`) from a parameter | capability-probed adoption in ten generators; per-size fallback on older hosts | SolidCraft #23604 |
 | Drive a design from the command line: `solidcraft-cli run ... --param NAME=EXPR --params-file F.json` | exists | `solidcraft-cli run` usage |
 | Check a design over a parameter range: `inspect.parameter_sweep` (failed and warned features, lost joints, rebuild time), `inspect.parameter_variants` (volume, mass, body count for up to 12 variants) | exists | `docs/book/src/guide/parameters.md`, registry |
 | Measure: `inspect.measure` (per body bbox, volume, area, mass; face and edge distances, diameters), `model.faces`, `model.threads`, `inspect.interference`, `inspect.hole_stacks`, `component.metadata`, `document.metadata`, `assembly.mass_properties` | exists | registry |
@@ -163,18 +163,22 @@ that carry meaning (`E-SFJ12-5` against `E-SFJ125`, the `-` between `d` and `l` 
 or search accepts a spaceless run of digits; and the unordered option tails (HFS, SFJ) and the free `+...` tail (HIWIN) need the
 kinds marked (*) above, otherwise those generators declare only the prefix up to the tail.
 
-The #23175 surface is capability-gated by the command catalogue. Thread designations (#23604) and copy templates (#23605) now have capability-probed adoption in the ten generators listed below. The Python-versus-template numbering difference remains recorded. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
+The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in ten generators. Guideways retain feature patterns and the Body<N> blocked record on every host to preserve copied cosmetic threads. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
 
-## Adopted thread and pattern capabilities
+## Thread adoption and guideway pattern gap
 
 EG/HG/RG, HNT, both LHB housings, SFJ and all three STH generators select
-parameter-driven threads with a shared rebuild probe for SolidCraft #23604
-(merged, next release). The original per-size alternatives remain on unsupported
-hosts. EG/HG/RG independently probe #23605 body_name_template (merged, next
-release), using body-copy names `Block {i}` and checking count grow/shrink/regrow.
-Python `Block 1` (seed), `Block 2` (first copy) versus template `Block` (seed),
-`Block 1` (first copy) remains a recorded naming gap: there is no index offset.
-0.50.0/0.51.1/0.52.0/pr23175 are all probed, never version-selected. The historical
-missing-feature observations above apply to the older hosts; other generators
-listed here retain their existing thread paths. CI retains every existing case
-and adds designation-edit, fresh-instance and Python comparisons on capable hosts.
+parameter-driven threads with a shared rebuild probe for SolidCraft #23604.
+The cosmetic-thread probe changes shaft diameter and designation together;
+the original per-size alternatives remain on unsupported hosts. Release support
+for #23604 awaits CI confirmation; all four hosts are probed without version tests.
+
+EG/HG/RG keep feature patterns on every host. Body-pattern copies do not carry
+the seed's cosmetic thread records, so body-name-template support alone cannot
+be used without losing the copies' threads and changing spec counts. CI already
+confirmed body_name_template on 0.52.0 and pr23175, but #23605 covers body patterns
+only, {i} starts at 1, and the original name is unchanged. Its probe value remains
+in the capability report; template-specific guideway rebuild tests are removed.
+The Body<N> blocked record remains on every host with needs:
+
+SolidCraft: body_name_template on a feature pattern with body_name_start, so the seed is Block 1 and copies Block 2..n (upstream PR being opened; #23605 covers body patterns only, {i} from 1, original unchanged)

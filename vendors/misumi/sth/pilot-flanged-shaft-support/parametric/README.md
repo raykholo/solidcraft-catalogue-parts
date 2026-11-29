@@ -189,7 +189,7 @@ The supplied #23175 artifact includes 0 link checks; the added ordinary-edit enf
 
 ## Current result: parameter-driven threads
 
-SolidCraft #23604 (merged, next release) is selected by one shared behavioral
+SolidCraft #23604 is selected by one shared behavioral
 probe: both a tapped hole and a cosmetic thread must change designation after a
 text-parameter edit. Capable hosts use one thread feature per hole group instead
 of one per size. Other hosts retain the original geometry and configuration
@@ -200,4 +200,4 @@ thread size on a saved built part, compares the restored target with a fresh
 parametric instance and the Python code, and checks that the thread records
 actually changed and match Python. Host measurements remain CI results, not a
 claim made by the offline tests. The missing-thread dependency is emitted only
-when the probe fails, with needs `SolidCraft #23604 (merged, next release)`.
+when the probe fails, with needs `SolidCraft #23604`.

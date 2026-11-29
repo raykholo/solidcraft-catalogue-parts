@@ -10,26 +10,34 @@ from runtime.parametric.capabilities import supports_thread_parameter, supports_
 from runtime.parametric.links import resolve
 from runtime.parametric.results import measurement
 
-THREAD_NEEDS = 'SolidCraft #23604 (merged, next release)'
-PATTERN_NEEDS = 'SolidCraft #23605 body_name_template (merged, next release)'
+THREAD_NEEDS = 'SolidCraft #23604'
+PATTERN_NEEDS = ("SolidCraft: body_name_template on a feature pattern with body_name_start, "
+                 "so the seed is Block 1 and copies Block 2..n "
+                 "(upstream PR being opened; #23605 covers body patterns only, "
+                 "{i} from 1, original unchanged)")
+
+PATTERN_WHAT = ('feature-pattern copies are named Body<N>, not Block 1..n: the spec check reads '
+                'the blocks by position (the harness renames them)')
 
 
 def conditional_blocked(rows, thread, pattern, guideway):
-    out = []
+    # Pattern capability is report-only: guideways need feature patterns for threads.
+    out, named = [], False
     for row in rows:
         what = row['what'].lower()
         if 'thread' in what and ('designation' in what or 'one thread feature per' in what):
             if not thread:
                 out.append(dict(what='thread designation from a parameter', needs=THREAD_NEEDS))
+        elif guideway and 'python names:' in what:
+            continue
         elif guideway and 'feature-pattern copies' in what:
-            if not pattern:
-                out.append(dict(what='feature-pattern copies are named Body<N>', needs=PATTERN_NEEDS))
+            if not named:
+                out.append(dict(row, needs=PATTERN_NEEDS))
+                named = True
         else:
             out.append(row)
-    if guideway and pattern:
-        out.append(dict(what='Python names: Block 1 (original), Block 2 (first copy); '
-                             'template names: Block (original), Block 1 (first copy)',
-                        needs='A template index offset or an expression for copy names'))
+    if guideway and not named:
+        out.append(dict(what=PATTERN_WHAT, needs=PATTERN_NEEDS))
     return out
 
 
@@ -111,31 +119,6 @@ def thread_rows(generator, package, model, work):
     return rows
 
 
-def pattern_rows(generator, package, model, work):
-    # Use an existing valid multi-block code. Length and all dimensions stay fixed.
-    code = next(line.code for line in generator.codes() if line.valid and '2R' in line.code)
-    resolved = resolve(package, code)
-    current = work / 'pattern-start.sc'
-    source_part(model, resolved, current)
-    rows = []
-    for index, count in enumerate((3, 1, 3)):
-        changed = work / f'pattern-{index}.sc'
-        run([c('parameters.change', changes={'blocks': str(count)})], current, changed)
-        replies = run([c('inspect.measure')], changed)
-        names = sorted(b['name'] for b in replies[0]['bodies'])
-        expected = sorted(['Rail', 'Block'] + [f'Block {i}' for i in range(1, count)])
-        reference = measurement(measure(changed, work, f'pattern-names-{index}', threads=False))
-        rows.append(assertion(f'pattern names: grow/shrink/regrow {count}', expected, names, reference))
-        # Geometry remains subject to the same strict verdict on each count edit.
-        direct = work / f'pattern-direct-{index}.sc'
-        source_part(model, dict(resolved, parameters={**resolved.get('parameters', {}), 'blocks': str(count)}), direct)
-        rows.append(dict(label=f'pattern count edit {count} vs fresh',
-                         direct=measurement(measure(direct, work, f'pattern-direct-{index}', threads=False)),
-                         changed=measurement(measure(changed, work, f'pattern-changed-{index}', threads=False))))
-        current = changed
-    return rows
-
-
 def check(generator_dir, outdir):
     generator = registry.Generator(Path(generator_dir).resolve())
     package = next(p.parent for p in (generator.dir / 'parametric').glob('*/generator.toml'))
@@ -148,15 +131,12 @@ def check(generator_dir, outdir):
     result['capabilities'] = dict(thread_parameter=thread, body_name_template=pattern)
     print(f'{generator.id}: thread_parameter={thread}, body_name_template={pattern}')
     result['blocked'] = conditional_blocked(result['blocked'], thread, pattern, guideway)
-    with tempfile.TemporaryDirectory() as temporary:
-        for enabled, label, proof in ((thread, 'thread adoption', thread_rows),
-                                      (guideway and pattern, 'pattern adoption', pattern_rows)):
-            if not enabled:
-                continue
+    if thread:
+        with tempfile.TemporaryDirectory() as temporary:
             try:
-                result['rebuild'].extend(proof(generator, package, model, Path(temporary)))
+                result['rebuild'].extend(thread_rows(generator, package, model, Path(temporary)))
             except Exception as error:
-                result['rebuild'].append(dict(label=label, direct={'error': str(error)}, changed={'error': str(error)}))
+                result['rebuild'].append(dict(label='thread adoption', direct={'error': str(error)}, changed={'error': str(error)}))
     result_path.write_text(json.dumps(result, indent=1))
 
 

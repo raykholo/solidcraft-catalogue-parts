@@ -37,15 +37,16 @@ def supports_thread_parameter():
         return _no("thread_parameter (hole)", [before, after])
     results, error = cli([
         c("parameters.add", name="thread_size", expression="M5", unit="text"),
-        c("solid.cylinder", radius=2.5, height=10),
+        c("parameters.add", name="shaft_d", expression="5 mm", unit="mm"),
+        c("solid.cylinder", radius="shaft_d / 2", height=10),
         c("solid.thread", face=[2.5, 0, 5], designation="thread_size"),
         c("model.threads"),
-        c("parameters.change", changes={"thread_size": "M6"}),
+        c("parameters.change", changes={"shaft_d": "6 mm", "thread_size": "M6"}),
         c("model.threads"),
     ])
-    if error or not results or len(results) != 6:
+    if error or not results or len(results) != 7:
         return _no("thread_parameter (thread)", error or results)
-    before, after = (results[i].get("threads", []) for i in (3, 5))
+    before, after = (results[i].get("threads", []) for i in (4, 6))
     if not (len(before) == len(after) == 1
             and before[0].get("designation") == "M5"
             and after[0].get("designation") == "M6"):
