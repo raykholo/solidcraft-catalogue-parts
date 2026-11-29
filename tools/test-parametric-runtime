@@ -109,6 +109,8 @@ class HarnessContracts(unittest.TestCase):
         import types
         from contextlib import ExitStack
         from runtime.parametric import build as shared_build, kit
+        from runtime.parametric.thread_table import write_plan
+        from runtime.parametric.adoption import thread_fixtures
         root = ROOT
         paths = [root / "vendors/hiwin/guideway-parametric/gw_model.py"]
         paths += [root / f"vendors/misumi/{tail}/parametric/build.py" for tail in (
@@ -141,6 +143,11 @@ class HarnessContracts(unittest.TestCase):
             for baseline in (True, False, "supported"):
                 mod = load(path, baseline is True and path in adoption_paths)
                 recorded = []
+                captured_plans = []
+                def capture_plan(package, commands, rows):
+                    with tempfile.TemporaryDirectory() as plan_dir:
+                        write_plan(plan_dir, commands, rows)
+                        captured_plans.append(json.loads(Path(plan_dir, "thread-plan.json").read_text()))
                 def fake_run(*args, **kwargs):
                     commands = args[1] if isinstance(args[0], str) else args[0]
                     recorded.append(copy.deepcopy(commands))
@@ -155,7 +162,7 @@ class HarnessContracts(unittest.TestCase):
                     stack.enter_context(patch("subprocess.run", side_effect=AssertionError("host execution forbidden in command capture")))
                     stack.enter_context(patch("runtime.parametric.capabilities.supports_thread_parameter", return_value=baseline == "supported"))
                     stack.enter_context(patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=baseline == "supported"))
-                    stack.enter_context(patch("runtime.parametric.thread_table.write_plan"))
+                    stack.enter_context(patch("runtime.parametric.thread_table.write_plan", side_effect=capture_plan))
                     stack.enter_context(patch("runtime.parametric.supports_link_parameters", return_value=False))
                     if path.name == "build_template.py":
                         recorded.append(mod.commands())
@@ -173,6 +180,30 @@ class HarnessContracts(unittest.TestCase):
                     else:
                         stack.enter_context(patch.object(mod, "run", side_effect=fake_run))
                         mod.build(Path(temporary))
+                if baseline == "supported" and path in adoption_paths and "/sfj/" not in str(path):
+                    if path.name == "gw_model.py":
+                        for commands in recorded:
+                            capture_plan(None, commands, [(c["params"]["name"], c["params"]["values"])
+                                for c in commands if c["command"] == "config.row" and "values" in c["params"]])
+                        folders = [root / f"vendors/hiwin/{series.dirname}/guideway" for series in mod.SERIES.values()]
+                    else:
+                        folders = [path.parent.parent]
+                    self.assertEqual(len(captured_plans), len(folders))
+                    for folder, plan in zip(folders, captured_plans):
+                        package = next(p.parent for p in (folder / "parametric").glob("*/generator.toml"))
+                        fixtures = thread_fixtures(registry.Generator(folder), package, plan)
+                        self.assertTrue(fixtures, str(folder))
+                        for fixture in fixtures:
+                            source, target = fixture["source"]["values"], fixture["target"]["values"]
+                            differences = {k for k in source if source[k] != target[k]}
+                            self.assertEqual(set(fixture["forward"]), differences)
+                            self.assertEqual(set(fixture["backward"]), differences)
+                            self.assertEqual({**source, **fixture["forward"]}, target)
+                            self.assertEqual({**target, **fixture["backward"]}, source)
+                        if "/hnt/" in str(folder):
+                            for fixture in fixtures:
+                                self.assertIn("pilot", fixture["forward"])
+                                self.assertIn(fixture["parameter"], fixture["forward"])
                 snapshots.append(json.dumps(recorded, sort_keys=True))
             self.assertEqual(snapshots[0], snapshots[1], str(path.relative_to(root)))
             adopted = path in adoption_paths and "/sfj/" not in str(path)
@@ -374,6 +405,38 @@ class HarnessContracts(unittest.TestCase):
         self.assertTrue(all(call.args[-1] is True for call in spec.call_args_list))
         name_rows = [r for r in rows if r["label"].endswith("native names")]
         self.assertEqual(["error" in r["changed"] for r in name_rows], [True, False, True])  # one-block fixture matches only at shrink
+
+    def test_thread_fixture_changes_every_differing_column_atomically_and_restores(self):
+        from runtime.parametric import adoption
+        small = {"thread_size_1": "M3", "pilot": "2.5", "T": "4.1", "unchanged": "7"}
+        large = {"thread_size_1": "M5", "pilot": "4.2", "T": "4.3", "unchanged": "7"}
+        plan = {"rows": {code: {"parameters": values, "threads": {"thread_size_1": values["thread_size_1"]},
+                                "suppressed": {"Thread": False}}
+                         for code, values in (("HNTT5-3", small), ("HNTT5-5", large))}}
+        generator = SimpleNamespace(id="misumi.hnt.t-nut",
+            codes=lambda: [SimpleNamespace(valid=True, code=code) for code in plan["rows"]],
+            build=lambda code, **options: (None, []))
+        captured = []
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(adoption, "resolve", side_effect=lambda package, code: {"configuration": code}), \
+             patch.object(adoption, "source_part"), \
+             patch.object(adoption, "run", side_effect=lambda commands, *a: captured.extend(commands)), \
+             patch.object(adoption, "threads", side_effect=lambda path: ["M5" if "larger" in str(path) else "M3"]), \
+             patch.object(adoption.sc, "run_script", side_effect=lambda commands, work, tag: (tag, None)), \
+             patch.object(adoption, "measure", return_value=M):
+            package = Path(temporary)
+            (package / "thread-plan.json").write_text(json.dumps(plan))
+            fixtures = adoption.thread_fixtures(generator, package, plan)
+            self.assertEqual(fixtures[0]["source"]["code"], "HNTT5-3")
+            self.assertEqual(fixtures[0]["target"]["code"], "HNTT5-5")
+            rows = adoption.thread_rows(generator, package, "model.sc", package)
+        self.assertEqual(captured, [
+            {"command": "parameters.change", "params": {"changes": {k: large[k] for k in ("thread_size_1", "pilot", "T")}}},
+            {"command": "parameters.change", "params": {"changes": {k: small[k] for k in ("thread_size_1", "pilot", "T")}}}])
+        self.assertEqual(len(rows), 8)  # both references and both assertions, larger AND restored
+        self.assertTrue(all(row["direct"] == row["changed"] for row in rows))
+        with self.assertRaises(ValueError):
+            adoption.configuration_changes(small, {"thread_size_1": "M5"})
 
     def test_package_manifest_keys_match_native_structs(self):
         import tomllib
@@ -971,7 +1034,8 @@ class HarnessContracts(unittest.TestCase):
         def capture(commands, **kwargs):
             batches.append(commands)
             return [{"sketch": i, "feature": i} for i, _ in enumerate(commands)]
-        with tempfile.TemporaryDirectory() as tmp, patch.object(builder, "run", side_effect=capture):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(builder, "run", side_effect=capture), \
+             patch("runtime.parametric.capabilities.supports_thread_parameter", return_value=False):
             builder.build(Path(tmp))
         commands, config = batches
         owners = [c for c in commands if "body_name" in c["params"]]
