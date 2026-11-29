@@ -239,6 +239,13 @@ for #23604 awaits CI confirmation; all four hosts are probed without version tes
 
 ## Native guideway block names
 
+CI status: adoption is still waiting on the tangency-labs/solidcraft #24102
+lineage fix. On patcombo2 the behavioral probe refuses with "Cannot determine
+feature pattern copy instance for body `Body1` from its lineage". The probe
+therefore returns false and the legacy commands, name adapter and Body<N>
+dependency stay active. No working native-name result is claimed yet.
+
+
 EG/HG/RG probe feature-pattern names and per-body cosmetic threads before using
 `body_name_template="Block {i}"` with `body_name_start=2`. The seed is `Block 1`;
 copies are `Block 2`, `Block 3`, and so on, exactly as in Python. The existing

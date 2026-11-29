@@ -58,7 +58,11 @@ def write_plan(package, commands, rows):
     holes = [(c['params'].get('thread', c['params'].get('designation')), c['params']['name'])
              for c in commands if c['command'] in {'solid.hole', 'solid.thread'}]
     groups = {p: name for p, name in holes if p in parameters}
-    plan = {name: {p: values['param:' + p] for p, f in groups.items()
-                   if 'param:' + p in values and str(values.get('suppress:' + f, False)).lower() != 'true'}
-            for name, values in rows}
-    Path(package, 'thread-plan.json').write_text(json.dumps(plan, indent=1))
+    plan = {name: {
+        'parameters': {k.removeprefix('param:'): str(v) for k, v in values.items() if k.startswith('param:')},
+        'threads': {p: values['param:' + p] for p, f in groups.items()
+                    if 'param:' + p in values and str(values.get('suppress:' + f, False)).lower() != 'true'},
+        'suppressed': {k.removeprefix('suppress:'): str(v).lower() == 'true'
+                       for k, v in values.items() if k.startswith('suppress:')},
+    } for name, values in rows}
+    Path(package, 'thread-plan.json').write_text(json.dumps({'rows': plan}, indent=1))

@@ -74,47 +74,96 @@ def source_part(model, resolved, path):
     run(commands, model, path)
 
 
+def configuration_changes(before, after):
+    """All differing columns in one atomic edit, with a reversible column set."""
+    if before.keys() != after.keys():
+        raise ValueError('paired configurations have different parameter columns')
+    return {name: value for name, value in after.items() if value != before[name]}
+
+
+def thread_fixtures(generator, package, plan):
+    """Pair valid codes with the same feature layout, preserving every thread group."""
+    candidates = []
+    codes = [line.code for line in generator.codes() if line.valid]
+    source_codes = list(codes)
+    if generator.id == 'misumi.hnt.t-nut':
+        # HNT configuration keys are the canonical type-thread ordering codes.
+        source_codes += list(plan['rows'])
+    if generator.id.startswith('hiwin.'):
+        # Some rail thread sizes have only one representative in codes.txt.
+        # Keep those target cases, deriving additional valid smaller codes from
+        # the package's own size column rather than inventing thread/bore values.
+        import re
+        sizes = {row['parameters']['size'] for row in plan['rows'].values()}
+        source_codes += [re.sub(r'^((?:EG|HG|RG)[HWR])[0-9]+', lambda m: m[1] + size, code)
+                         for code in codes for size in sorted(sizes)]
+    for code in dict.fromkeys(source_codes):
+        try:
+            if code not in codes:
+                generator.build(code, **({"appearance": False} if generator.id.startswith("hiwin.") else {}))  # validate without a host
+            resolved = resolve(package, code)
+        except ValueError:
+            if code in codes:
+                raise
+            continue
+        row = plan['rows'][resolved['configuration']]
+        values = {**row['parameters'], **resolved.get('parameters', {})}
+        for parameter, size in row['threads'].items():
+            candidates.append(dict(code=code, listed=code in codes, resolved=resolved, parameter=parameter,
+                                   size=float(size[1:]), designation=size,
+                                   values=values, suppressed=row['suppressed']))
+    fixtures, used = [], set()
+    for target in sorted(candidates, key=lambda c: (c['size'], c['code'], c['parameter']), reverse=True):
+        parameter = target['parameter']
+        if not target['listed'] or parameter in used:
+            continue
+        smaller = [c for c in candidates if c['parameter'] == parameter and c['size'] < target['size']
+                   and c['suppressed'] == target['suppressed']]
+        if not smaller:
+            continue
+        source = min(smaller, key=lambda c: (c['size'], c['code']))
+        fixtures.append(dict(parameter=parameter, source=source, target=target,
+                             forward=configuration_changes(source['values'], target['values']),
+                             backward=configuration_changes(target['values'], source['values'])))
+        used.add(parameter)
+    # Exactly the groups exercised before this fix: a listed target and some
+    # smaller catalogue size. Do not silently lose a previously recorded group.
+    required = {c['parameter'] for c in candidates if c['listed'] and any(
+        c['parameter'] in row['threads'] and float(row['threads'][c['parameter']][1:]) < c['size']
+        for row in plan['rows'].values())}
+    if not fixtures or used != required:
+        raise ValueError(f'missing valid-code thread-size pair for {sorted(required - used)}')
+    return fixtures
+
+
 def thread_rows(generator, package, model, work):
     plan = json.loads((package / 'thread-plan.json').read_text())
-    fixtures = []
-    used = set()
-    # Prefer the largest designation available in codes.txt so that a smaller
-    # catalogue size also fits its host face during the intermediate edit.
-    candidates = []
-    for line in generator.codes():
-        if not line.valid:
-            continue
-        result = resolve(package, line.code)
-        for parameter, size in plan.get(result['configuration'], {}).items():
-            candidates.append((float(size[1:]), line.code, parameter, size))
-    for _, code, parameter, size in sorted(candidates, reverse=True):
-        if parameter in used:
-            continue
-        alternatives = {r[parameter] for r in plan.values() if parameter in r}
-        smaller = sorted((s for s in alternatives if float(s[1:]) < float(size[1:])), key=lambda s: float(s[1:]))
-        if smaller:
-            fixtures.append((code, parameter, smaller[0], size))
-            used.add(parameter)
-    if not fixtures:
-        raise ValueError('no active catalogue thread-size rebuild fixture')
     rows = []
-    for i, (code, parameter, before, after) in enumerate(fixtures):
-        resolved = resolve(package, code)
-        fresh, initial, rebuilt = (work / f'{i}-{tag}.sc' for tag in ('fresh', 'initial', 'rebuilt'))
-        source_part(model, resolved, fresh)
-        run([c('parameters.change', changes={parameter: before})], fresh, initial)
-        before_threads = threads(initial)
-        run([c('parameters.change', changes={parameter: after})], initial, rebuilt)
-        options = {'appearance': False} if generator.id.startswith('hiwin.') else {}
-        _, commands = generator.build(code, **options)
-        python, _ = sc.run_script(commands, str(work), f'{i}-python')
-        changed = measurement(measure(rebuilt, work, f'{i}-changed', threads=False))
-        for label, path in (('fresh parametric', fresh), ('Python', python)):
-            direct = measurement(measure(path, work, f'{i}-{label}', threads=False))
-            rows.append(dict(label=f'thread edit: {parameter} {before} -> {after} vs {code} ({label})',
-                             direct=direct, changed=changed))
-        rows.append(assertion(f'thread edit: {parameter} follows parameter', True, before_threads != threads(rebuilt), changed))
-        rows.append(assertion(f'thread edit: {parameter} designations vs Python', threads(python), threads(rebuilt), changed))
+    for i, fixture in enumerate(thread_fixtures(generator, package, plan)):
+        parameter = fixture['parameter']
+        source, target = fixture['source'], fixture['target']
+        initial, larger, restored = (work / f'{i}-{tag}.sc' for tag in ('initial', 'larger', 'restored'))
+        source_part(model, source['resolved'], initial)
+        initial_threads = threads(initial)
+        run([c('parameters.change', changes=fixture['forward'])], initial, larger)
+        larger_threads = threads(larger)
+        run([c('parameters.change', changes=fixture['backward'])], larger, restored)
+        for tag, before, after, rebuilt, previous_threads in (
+                ('larger', source, target, larger, initial_threads),
+                ('restored', target, source, restored, larger_threads)):
+            code = after['code']
+            fresh = work / f'{i}-{tag}-fresh.sc'
+            source_part(model, after['resolved'], fresh)
+            options = {'appearance': False} if generator.id.startswith('hiwin.') else {}
+            _, commands = generator.build(code, **options)
+            python, _ = sc.run_script(commands, str(work), f'{i}-{tag}-python')
+            changed = measurement(measure(rebuilt, work, f'{i}-{tag}-changed', threads=False))
+            label = f"thread edit: {parameter} {before['designation']} -> {after['designation']} vs {code}"
+            for reference, path in (('fresh parametric', fresh), ('Python', python)):
+                direct = measurement(measure(path, work, f'{i}-{tag}-{reference}', threads=False))
+                rows.append(dict(label=f'{label} ({reference})', direct=direct, changed=changed))
+            rows.append(assertion(f'{label} follows parameter', True, previous_threads != threads(rebuilt), changed))
+            rows.append(assertion(f'{label} designations vs Python', threads(python), threads(rebuilt), changed))
     return rows
 
 
