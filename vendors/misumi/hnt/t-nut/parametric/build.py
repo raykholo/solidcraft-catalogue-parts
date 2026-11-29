@@ -114,10 +114,6 @@ def build(out: Path):
         groups = [(f"thread_size_{i}", [f"Thread M{m} {vname(E, T)}" for m in SIZES])
                   for i, (E, T) in enumerate(variants, 1)]
         rows = [(x["params"]["name"], x["params"]["values"]) for x in cfg[1:]]
-        # The face picker must follow the pilot bore on every rebuild as well.
-        for command in cmds:
-            if command["command"] == "solid.thread":
-                command["params"]["face"][0] = f"{g(w)} mm + pilot / 2"
         cmds, columns, sec, rows = adopt(cmds, ["T", "pilot"], sec, rows, groups)
         cfg = [{"command": "config.configure", "params": {"params": columns, "features": sec}}]
         cfg += [{"command": "config.row", "params": {"name": n, "values": v}} for n, v in rows]

@@ -147,3 +147,11 @@ parametric instance and the Python code, and checks that the thread records
 actually changed and match Python. Host measurements remain CI results, not a
 claim made by the offline tests. The missing-thread dependency is emitted only
 when the probe fails, with needs `SolidCraft #23604`.
+
+## Thread command contract
+
+A `solid.thread` face is a literal numeric point `[x, y, z]`, not coordinate
+expressions. Keep the original face picker when the pilot bore changes: the
+stored face reference survives rebuilds. A hole/thread designation is either a
+catalogued literal or a declared text parameter name, never a computed string
+expression. HNT keeps its text-parameter adoption with the original literal face.

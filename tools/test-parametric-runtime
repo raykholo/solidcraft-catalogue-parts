@@ -100,37 +100,52 @@ class HarnessContracts(unittest.TestCase):
         paths += [root / f"vendors/misumi/{tail}/parametric/build.py" for tail in (
             "hnt/t-nut", "sfj/shaft", "lhb/bushing-housing", "lhb/tall-housing",
             "sth/flanged-shaft-support", "sth/pilot-flanged-shaft-support", "sth/dowel-flanged-shaft-support")]
+        adoption_paths = set(paths)
+        paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
+        paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
+        self.assertEqual(len(paths) + 2, 18)  # shared guideway builder covers three series
         def load(path, baseline):
             name = "adoption_fixture_" + str(paths.index(path)) + str(baseline)
             module = types.ModuleType(name)
             module.__file__ = str(path)
             sys.modules[name] = module
             source = subprocess.check_output(["git", "show", "5f4a533:" + str(path.relative_to(root))], text=True) if baseline else path.read_text()
+            prior_path = list(sys.path)
             sys.path.insert(0, str(path.parent))
-            prior = sys.modules.pop("pkgfiles", None)
+            prior_modules = {n: sys.modules.pop(n, None) for n in ("pkgfiles", "rows")}
             try:
                 exec(compile(source, str(path), "exec"), module.__dict__)
             finally:
-                sys.path.remove(str(path.parent))
-                sys.modules.pop("pkgfiles", None)
-                if prior is not None:
-                    sys.modules["pkgfiles"] = prior
+                sys.path[:] = prior_path
+                for n, prior in prior_modules.items():
+                    sys.modules.pop(n, None)
+                    if prior is not None:
+                        sys.modules[n] = prior
             return module
         for path in paths:
             snapshots = []
             for baseline in (True, False, "supported"):
-                mod = load(path, baseline is True)
+                mod = load(path, baseline is True and path in adoption_paths)
                 recorded = []
                 def fake_run(*args, **kwargs):
                     commands = args[1] if isinstance(args[0], str) else args[0]
                     recorded.append(copy.deepcopy(commands))
+                    if kwargs.get("save"):
+                        Path(kwargs["save"]).parent.mkdir(parents=True, exist_ok=True)
+                        Path(kwargs["save"]).write_text("offline fixture")
                     return [{"sketch": i, "feature": i} for i, _ in enumerate(commands)]
                 with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
+                    stack.enter_context(patch("runtime.parametric.process.drop_default",
+                        side_effect=lambda source, target, wd, exe: fake_run(
+                            [{"command": "config.row", "params": {"name": "Default", "delete": True}}], save=target)))
+                    stack.enter_context(patch("subprocess.run", side_effect=AssertionError("host execution forbidden in command capture")))
                     stack.enter_context(patch("runtime.parametric.capabilities.supports_thread_parameter", return_value=baseline == "supported"))
                     stack.enter_context(patch("runtime.parametric.capabilities.supports_body_name_template", return_value=baseline == "supported"))
                     stack.enter_context(patch("runtime.parametric.thread_table.write_plan"))
                     stack.enter_context(patch("runtime.parametric.supports_link_parameters", return_value=False))
-                    if path.name == "gw_model.py":
+                    if path.name == "build_template.py":
+                        recorded.append(mod.commands())
+                    elif path.name == "gw_model.py":
                         for series in mod.SERIES.values():
                             recorded.append(mod.commands(series))
                     elif "/sth/" in str(path):
@@ -146,23 +161,44 @@ class HarnessContracts(unittest.TestCase):
                         mod.build(Path(temporary))
                 snapshots.append(json.dumps(recorded, sort_keys=True))
             self.assertEqual(snapshots[0], snapshots[1], str(path.relative_to(root)))
-            self.assertNotEqual(snapshots[1], snapshots[2], str(path.relative_to(root)))
-            # Every retained hole/thread must bind to a text parameter or an
-            # expression on the capable path, never to a literal size.
+            adopted = path in adoption_paths and "/sfj/" not in str(path)
+            if adopted:
+                self.assertNotEqual(snapshots[1], snapshots[2], str(path.relative_to(root)))
+            else:
+                self.assertEqual(snapshots[1], snapshots[2], str(path.relative_to(root)))
             def walk(value):
                 if isinstance(value, list):
                     for item in value:
                         yield from walk(item)
                 elif isinstance(value, dict):
-                    if value.get("command") in {"solid.hole", "solid.thread"}:
-                        yield value["params"]
+                    if "command" in value:
+                        yield value
                     else:
                         for item in value.values():
                             yield from walk(item)
-            holes = [p.get("thread", p.get("designation")) for p in walk(json.loads(snapshots[2]))
-                     if "thread" in p or "designation" in p]
-            self.assertTrue(holes)
-            self.assertTrue(all(not __import__("re").fullmatch(r"M[0-9.]+", h) for h in holes), holes)
+            # The original per-size path supplies the catalogue literal whitelist.
+            literals = {c["params"].get("thread", c["params"].get("designation"))
+                        for c in walk(json.loads(snapshots[0]))
+                        if c["command"] in {"solid.hole", "solid.thread"}}
+            literals = {value for value in literals if isinstance(value, str)
+                        and __import__("re").fullmatch(r"M[0-9]+(?:\.[0-9]+)?(?:x[0-9]+(?:\.[0-9]+)?)?", value)}
+            for snapshot in snapshots:
+                commands = list(walk(json.loads(snapshot)))
+                text = {c["params"]["name"] for c in commands if c["command"] == "parameters.add"
+                        and c["params"].get("unit") == "text"}
+                for command in commands:
+                    p = command["params"]
+                    if command["command"] == "solid.thread":
+                        self.assertEqual(len(p["face"]), 3, str(path))
+                        self.assertTrue(all(type(x) in (int, float) for x in p["face"]), (str(path), p))
+                    if command["command"] in {"solid.hole", "solid.thread"}:
+                        designation = p.get("thread", p.get("designation"))
+                        if designation is not None:
+                            self.assertIn(designation, literals | text, (str(path), p))
+                            if adopted:
+                                if snapshot == snapshots[2]:
+                                    self.assertIn(designation, text, (str(path), p))
+
 
     def test_thread_table_preserves_optional_group_and_rejects_overlap(self):
         from runtime.parametric.thread_table import adopt
@@ -240,6 +276,28 @@ class HarnessContracts(unittest.TestCase):
                 self.assertEqual(result["capabilities"], {"thread_parameter": False, "body_name_template": pattern})
                 self.assertEqual(result["rebuild"], initial["rebuild"])
                 self.assertEqual(result["blocked"], [{"what": adoption.PATTERN_WHAT, "needs": adoption.PATTERN_NEEDS}])
+
+    def test_sfj_retains_thread_gap_when_host_probe_passes(self):
+        from runtime.parametric import adoption
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            package = root / "parametric/test"
+            package.mkdir(parents=True)
+            (package / "generator.toml").write_text('model = "test.sc"\n')
+            path = root / "faithfulness.json"
+            initial = {"rebuild": [{"label": "existing"}], "blocked": [
+                {"what": "thread designation from a parameter", "needs": "old"}]}
+            path.write_text(json.dumps(initial))
+            generator = SimpleNamespace(dir=root, id="misumi.sfj.shaft")
+            with patch.object(adoption.registry, "Generator", return_value=generator), \
+                 patch.object(adoption, "supports_thread_parameter", return_value=True), \
+                 patch.object(adoption, "supports_body_name_template", return_value=True), \
+                 patch.object(adoption, "thread_rows", side_effect=AssertionError("SFJ is not adopted")):
+                adoption.check(root, root)
+            result = json.loads(path.read_text())
+            self.assertTrue(result["capabilities"]["thread_parameter"])
+            self.assertEqual(result["rebuild"], initial["rebuild"])
+            self.assertEqual(result["blocked"], [{"what": "thread designation from a parameter", "needs": adoption.SFJ_THREAD_NEEDS}])
 
     def test_package_manifest_keys_match_native_structs(self):
         import tomllib

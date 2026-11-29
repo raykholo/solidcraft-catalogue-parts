@@ -227,11 +227,11 @@ Generated index and package metadata were refreshed with `tools/build-index` and
 - `vendors/hiwin/rg/guideway/parametric/rg-guideway/generator.rhai`
 - `vendors/hiwin/rg/guideway/parametric/rg-guideway/generator.toml`
 
-The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in ten generators. Guideways retain feature patterns and the Body<N> blocked record on every host to preserve copied cosmetic threads. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
+The #23175 surface is capability-gated by the command catalogue. Thread designations (SolidCraft #23604) have capability-probed adoption in nine generators. Guideways retain feature patterns and the Body<N> blocked record on every host to preserve copied cosmetic threads. Remaining gaps: optional `no_match(raw)` after #23175, an ordered bag/list beside `set(...)`, and a cosmetic thread created after a cross cut stops at the cut (#23507). Hosts without `component.set_link_parameters` retain the inserted-link blocked record.
 
 ## Thread adoption and guideway pattern gap
 
-EG/HG/RG, HNT, both LHB housings, SFJ and all three STH generators select
+EG/HG/RG, HNT, both LHB housings and all three STH generators select
 parameter-driven threads with a shared rebuild probe for SolidCraft #23604.
 The cosmetic-thread probe changes shaft diameter and designation together;
 the original per-size alternatives remain on unsupported hosts. Release support
@@ -246,3 +246,21 @@ in the capability report; template-specific guideway rebuild tests are removed.
 The Body<N> blocked record remains on every host with needs:
 
 SolidCraft: body_name_template on a feature pattern with body_name_start, so the seed is Block 1 and copies Block 2..n (upstream PR being opened; #23605 covers body patterns only, {i} from 1, original unchanged)
+
+## Literal faces and text thread parameters
+
+A `solid.thread` face must be a literal numeric point `[x, y, z]`. Coordinate
+expressions are not accepted. The stored face reference survives a bore/shaft
+size rebuild, so HNT retains its original literal point.
+
+A `solid.hole` thread or `solid.thread` designation must be a catalogued literal
+or a declared text parameter name. A computed string expression is not accepted
+at that command argument. The shared probe tests a text parameter and a literal
+face, changing shaft diameter and designation atomically. Offline command capture
+checks these restrictions across all 18 parametric generators on both paths.
+
+SFJ retains per-size holes and its `SolidCraft #23604` blocked record on every
+host. Its existing host-independent resolver supplies numeric end sizes; this
+fix avoids changing that contract for models without text-size parameters.
+Capability reporting still records actual host support; adoption rebuild rows
+are appended only for the nine generators that use text designations.
