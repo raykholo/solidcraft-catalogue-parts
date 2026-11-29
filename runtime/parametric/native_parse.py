@@ -1,9 +1,6 @@
 """Sweep every declared code through the host's package loader and parser."""
 import json
 import subprocess
-import shutil
-import tempfile
-import tomllib
 from functools import lru_cache
 from pathlib import Path
 
@@ -49,33 +46,23 @@ def supports_parse():
     return contains(json.loads(reply.stdout))
 
 
-@lru_cache(maxsize=1)
-def supports_separator_rule(model):
+@lru_cache(maxsize=None)
+def supports_separator_rule(package, valid_code, dangling_code):
     """Probe parsing behavior after supports_parse(), without reading a version.
 
-    The host loads the package's model, so the probe borrows the generator's own .sc design.
-    The positive control prevents package/loading faults becoming a false result.
+    Parse the generator's own package: a host with the #23175 separator rule (a22649b5) does not
+    read `dangling_code` (e.g. HBLTS5-) as a code. `valid_code` is the positive control, so a
+    package or loading fault raises instead of becoming a false result.
     """
-    with tempfile.TemporaryDirectory() as temporary:
-        package = Path(temporary)
-        shutil.copyfile(model, package / "model.sc")
-        (package / "generator.toml").write_text('''format = "solidcraft-generator/2"
-id = "separator-probe"
-name = "Separator capability probe"
-model = "model.sc"
-[[template]]
-pattern = "HBLTS{size: int 1..9}[-{suffix: C}]"
-''')
-        codes = ("HBLTS5", "HBLTS5-", "-HBLTS5", "HBLTS5--C")
-        replies, error = cli([{"command": "generator.parse", "params": {
-            "generator": str(package), "code": code}} for code in codes])
+    codes = (valid_code, dangling_code)
+    replies, error = cli([{"command": "generator.parse", "params": {
+        "generator": str(package), "code": code}} for code in codes])
     if error or not replies or len(replies) != len(codes) or replies[0].get("ok") is not True:
         raise ValueError(f"separator capability probe failed: {error or replies}")
-    for reply in replies[1:]:
-        if reply.get("ok") is True:
-            return False
-        if reply.get("ok") is not False or reply.get("reason") != "invalid":
-            raise ValueError(f"separator capability probe returned an unexpected refusal: {reply}")
+    if replies[1].get("ok") is True:
+        return False
+    if replies[1].get("ok") is not False or replies[1].get("reason") != "invalid":
+        raise ValueError(f"separator capability probe returned an unexpected refusal: {replies[1]}")
     return True
 
 
@@ -117,9 +104,11 @@ def check_parse(generator_dir, outdir):
         result['blocked'] = [row for row in result['blocked'] if row.get('what') != dependency['what']]
     native = supports_parse()
     package, = (generator_dir / 'parametric').glob('*/generator.toml')
-    model = package.parent / tomllib.loads(package.read_text())['model']
-    if native and dependency is not None and not supports_separator_rule(model):
-        result['blocked'].append(dependency)
+    if native and dependency is not None:
+        valid = next(line.code for line in registry.Generator(generator_dir).codes() if line.valid)
+        dangling = SEPARATOR_EXAMPLES[registry.Generator(generator_dir).id]
+        if not supports_separator_rule(str(package.parent), valid, dangling):
+            result['blocked'].append(dependency)
     if not native:
         if BLOCKED not in result['blocked']:
             result['blocked'].append(dict(BLOCKED))

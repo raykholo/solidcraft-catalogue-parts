@@ -351,21 +351,20 @@ class HarnessContracts(unittest.TestCase):
         self.assertIsNone(native.separator_dependency("hiwin.mg.rail-set"))
 
     def test_separator_probe_checks_behavior_and_caches(self):
-        PROBE_MODEL = next((ROOT / "vendors/hiwin/mg/rail-set/parametric").glob("*/*.sc"))
         from runtime.parametric import native_parse as native
         good = {"ok": True, "fields": {"size": 5}}
         miss = {"ok": False, "reason": "invalid", "message": "no ordering code"}
-        for replies, expected in [([good, good, good, good], False), ([good, miss, miss, miss], True)]:
+        for replies, expected in [([good, good], False), ([good, miss], True)]:
             native.supports_separator_rule.cache_clear()
             with patch.object(native, "cli", return_value=(replies, None)) as call:
-                self.assertEqual(native.supports_separator_rule(PROBE_MODEL), expected)
-                self.assertEqual(native.supports_separator_rule(PROBE_MODEL), expected)
+                self.assertEqual(native.supports_separator_rule("pkg", "HBLTS5", "HBLTS5-"), expected)
+                self.assertEqual(native.supports_separator_rule("pkg", "HBLTS5", "HBLTS5-"), expected)
                 self.assertEqual(call.call_count, 1)
-                self.assertEqual([c["params"]["code"] for c in call.call_args.args[0]], ["HBLTS5", "HBLTS5-", "-HBLTS5", "HBLTS5--C"])
-        for replies, error in [([], "package error"), ([miss] * 4, None), ([good] + [{"ok": False, "reason": "limit"}] * 3, None)]:
+                self.assertEqual([c["params"]["code"] for c in call.call_args.args[0]], ["HBLTS5", "HBLTS5-"])
+        for replies, error in [([], "package error"), ([miss] * 2, None), ([good, {"ok": False, "reason": "limit"}], None)]:
             native.supports_separator_rule.cache_clear()
             with patch.object(native, "cli", return_value=(replies, error)), self.assertRaisesRegex(ValueError, "separator capability probe"):
-                native.supports_separator_rule(PROBE_MODEL)
+                native.supports_separator_rule("pkg", "HBLTS5", "HBLTS5-")
 
     def test_options_catalogue_capability(self):
         from runtime.parametric import options
