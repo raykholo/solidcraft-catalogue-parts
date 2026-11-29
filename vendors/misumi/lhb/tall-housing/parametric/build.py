@@ -141,8 +141,18 @@ def rules(ids):
     return out
 
 def build():
-    rows = rows_of()
-    pk.build_model(PKG, MODEL, geometry(), COLUMNS, FEATURES, rows, rules, rows[0][0])
+    from runtime.parametric.capabilities import supports_thread_parameter
+    from runtime.parametric.thread_table import adopt, write_plan
+    geometry_commands, rows = geometry(), rows_of()
+    columns, features = COLUMNS, FEATURES
+    if supports_thread_parameter():
+        groups = [("m1_thread", [f"Thread M1 {m}" for m in THREADS]),
+                  ("m2_thread", [f"Thread M2 {m}" for m in THREADS]),
+                  ("m2_middle_thread", [f"Thread M2 mid {m}" for m in THREADS])]
+        geometry_commands, columns, features, rows = adopt(geometry_commands, columns, features, rows, groups)
+    pk.build_model(PKG, MODEL, geometry_commands, columns, features, rows, rules, rows[0][0])
+    if supports_thread_parameter():
+        write_plan(PKG, geometry_commands, rows)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--package-only", action="store_true"); a = ap.parse_args()

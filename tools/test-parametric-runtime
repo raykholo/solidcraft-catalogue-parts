@@ -25,6 +25,159 @@ class HarnessContracts(unittest.TestCase):
         from runtime.parametric import native_parse
         native_parse.supports_separator_rule.cache_clear()
 
+    def test_thread_capability_requires_rebuilt_designation(self):
+        from runtime.parametric.capabilities import supports_thread_parameter
+        supports_thread_parameter.cache_clear()
+        before = {"threads": [{"designation": "M5"}]}
+        after = {"threads": [{"designation": "M6"}]}
+        for result, error, expected in [
+            ([{}, {}, {}, before, {}, after], None, True),
+            ([{}, {}, {}, before, {}, before], None, False),
+            ([], "unsupported", False),
+        ]:
+            supports_thread_parameter.cache_clear()
+            with patch("runtime.parametric.capabilities.cli", return_value=(result, error)):
+                self.assertEqual(supports_thread_parameter(), expected)
+        supports_thread_parameter.cache_clear()
+
+    def test_body_template_capability_requires_stable_names(self):
+        from runtime.parametric.capabilities import supports_body_name_template
+        def bodies(*names):
+            return {"bodies": [{"name": n} for n in names]}
+        result = [{}, {}, {}, bodies("Seed", "Copy 1", "Copy 2"), {},
+                  bodies("Seed", "Copy 1", "Copy 2", "Copy 3"), {}, bodies("Seed", "Copy 1")]
+        for expected in (True, False):
+            supports_body_name_template.cache_clear()
+            if not expected:
+                result[-1] = bodies("Seed", "Body7")
+            with patch("runtime.parametric.capabilities.cli", return_value=(result, None)):
+                self.assertEqual(supports_body_name_template(), expected)
+        supports_body_name_template.cache_clear()
+
+    def test_sth_thread_units_preserve_every_row_selection(self):
+        import importlib
+        from runtime.parametric.thread_units import collapse_thread_units
+        for name in ("flanged-shaft-support", "pilot-flanged-shaft-support", "dowel-flanged-shaft-support"):
+            folder = str(ROOT / "vendors/misumi/sth" / name / "parametric")
+            sys.path.insert(0, folder)
+            try:
+                mod = importlib.import_module(f"vendors.misumi.sth.{name}.parametric.build")
+            finally:
+                sys.path.remove(folder)
+            original = mod.spec()
+            collapsed = collapse_thread_units(original)
+            old_holes = [u for u in original.units if u.temp and len(u.cmds) == 1
+                         and "thread" in u.cmds[0]["params"]]
+            new_holes = [u for u in collapsed.units if u.temp and len(u.cmds) == 1
+                         and "thread" in u.cmds[0]["params"]]
+            self.assertLess(len(new_holes), len(old_holes))
+            for key, row in original.rows.items():
+                expected = sorted(u.cmds[0]["params"]["thread"] for u in old_holes if u.names[0] not in row.suppress)
+                got = sorted(collapsed.rows[key].cells[u.cmds[0]["params"]["thread"]]
+                             for u in new_holes if u.names[0] not in collapsed.rows[key].suppress)
+                self.assertEqual(got, expected, (name, key))
+
+    def test_adoption_builders_keep_unsupported_command_streams(self):
+        import copy
+        import types
+        from contextlib import ExitStack
+        from runtime.parametric import build as shared_build, kit
+        root = ROOT
+        paths = [root / "vendors/hiwin/guideway-parametric/gw_model.py"]
+        paths += [root / f"vendors/misumi/{tail}/parametric/build.py" for tail in (
+            "hnt/t-nut", "sfj/shaft", "lhb/bushing-housing", "lhb/tall-housing",
+            "sth/flanged-shaft-support", "sth/pilot-flanged-shaft-support", "sth/dowel-flanged-shaft-support")]
+        def load(path, baseline):
+            name = "adoption_fixture_" + str(paths.index(path)) + str(baseline)
+            module = types.ModuleType(name)
+            module.__file__ = str(path)
+            sys.modules[name] = module
+            source = subprocess.check_output(["git", "show", "5f4a533:" + str(path.relative_to(root))], text=True) if baseline else path.read_text()
+            sys.path.insert(0, str(path.parent))
+            prior = sys.modules.pop("pkgfiles", None)
+            try:
+                exec(compile(source, str(path), "exec"), module.__dict__)
+            finally:
+                sys.path.remove(str(path.parent))
+                sys.modules.pop("pkgfiles", None)
+                if prior is not None:
+                    sys.modules["pkgfiles"] = prior
+            return module
+        for path in paths:
+            snapshots = []
+            for baseline in (True, False, "supported"):
+                mod = load(path, baseline is True)
+                recorded = []
+                def fake_run(*args, **kwargs):
+                    commands = args[1] if isinstance(args[0], str) else args[0]
+                    recorded.append(copy.deepcopy(commands))
+                    return [{"sketch": i, "feature": i} for i, _ in enumerate(commands)]
+                with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
+                    stack.enter_context(patch("runtime.parametric.capabilities.supports_thread_parameter", return_value=baseline == "supported"))
+                    stack.enter_context(patch("runtime.parametric.capabilities.supports_body_name_template", return_value=baseline == "supported"))
+                    stack.enter_context(patch("runtime.parametric.thread_table.write_plan"))
+                    stack.enter_context(patch("runtime.parametric.supports_link_parameters", return_value=False))
+                    if path.name == "gw_model.py":
+                        for series in mod.SERIES.values():
+                            recorded.append(mod.commands(series))
+                    elif "/sth/" in str(path):
+                        stack.enter_context(patch.object(shared_build, "run", side_effect=fake_run))
+                        shared_build.build_model(mod.spec(), Path(temporary), "unused")
+                    elif "/lhb/" in str(path):
+                        def capture(pkg, model, commands, columns, features, rows, rules, first):
+                            recorded.append(copy.deepcopy([commands, columns, features, rows, first]))
+                        stack.enter_context(patch.object(kit, "build_model", side_effect=capture))
+                        mod.build()
+                    else:
+                        stack.enter_context(patch.object(mod, "run", side_effect=fake_run))
+                        mod.build(Path(temporary))
+                snapshots.append(json.dumps(recorded, sort_keys=True))
+            self.assertEqual(snapshots[0], snapshots[1], str(path.relative_to(root)))
+            self.assertNotEqual(snapshots[1], snapshots[2], str(path.relative_to(root)))
+            # Every retained hole/thread must bind to a text parameter or an
+            # expression on the capable path, never to a literal size.
+            def walk(value):
+                if isinstance(value, list):
+                    for item in value:
+                        yield from walk(item)
+                elif isinstance(value, dict):
+                    if value.get("command") in {"solid.hole", "solid.thread"}:
+                        yield value["params"]
+                    else:
+                        for item in value.values():
+                            yield from walk(item)
+            holes = [p.get("thread", p.get("designation")) for p in walk(json.loads(snapshots[2]))
+                     if "thread" in p or "designation" in p]
+            self.assertTrue(holes)
+            self.assertTrue(all(not __import__("re").fullmatch(r"M[0-9.]+", h) for h in holes), holes)
+
+    def test_thread_table_preserves_optional_group_and_rejects_overlap(self):
+        from runtime.parametric.thread_table import adopt
+        commands = [{"command": "solid.hole", "params": {"name": n, "thread": n}} for n in ("M4", "M5")]
+        rows = [("four", {"suppress:M4": False, "suppress:M5": True}),
+                ("off", {"suppress:M4": True, "suppress:M5": True})]
+        changed, columns, features, result = adopt(commands, [], ["M4", "M5"], rows, [("size", ["M4", "M5"])])
+        self.assertEqual(columns, ["size"])
+        self.assertEqual(features, ["M4"])
+        self.assertEqual(result[0][1], {"param:size": "M4", "suppress:M4": False})
+        self.assertEqual(result[1][1], {"param:size": "M4", "suppress:M4": True})
+        self.assertEqual(len([x for x in changed if x["command"] == "solid.hole"]), 1)
+        self.assertEqual(commands[0]["params"]["thread"], "M4")
+        with self.assertRaises(ValueError):
+            adopt(commands, [], ["M4", "M5"], [("bad", {})], [("size", ["M4", "M5"])])
+
+    def test_adoption_dependencies_are_conditional_and_preserve_other_gaps(self):
+        from runtime.parametric.adoption import conditional_blocked, THREAD_NEEDS, PATTERN_NEEDS
+        blocked = [{"what": "thread designation from a parameter", "needs": "old"},
+                   {"what": "feature-pattern copies are named Body<N>", "needs": "old"},
+                   {"what": "another gap", "needs": "unchanged"}]
+        unsupported = conditional_blocked(blocked, False, False, True)
+        self.assertEqual([x["needs"] for x in unsupported], [THREAD_NEEDS, PATTERN_NEEDS, "unchanged"])
+        supported = conditional_blocked(blocked, True, True, True)
+        self.assertEqual(len(supported), 2)
+        self.assertIn("Block 2 (first copy)", supported[1]["what"])
+        self.assertIn("Block 1 (first copy)", supported[1]["what"])
+
     def test_package_manifest_keys_match_native_structs(self):
         import tomllib
         allowed = {"top": set("format id name description license author model min_solidcraft script row_from parameters template rows example".split()),

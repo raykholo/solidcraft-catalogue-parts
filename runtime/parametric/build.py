@@ -57,6 +57,10 @@ def run(cli, cmds, workdir, src=None, save=None):
     return out if isinstance(out, list) else out["results"]
 
 def build_model(spec: Spec, pkg: Path, cli: str):
+    from runtime.parametric.capabilities import supports_thread_parameter
+    from runtime.parametric.thread_units import collapse_thread_units
+    if supports_thread_parameter():
+        spec = collapse_thread_units(spec)
     pkg.mkdir(parents=True, exist_ok=True)
     wd = Path(tempfile.mkdtemp())
     first = next(iter(spec.rows.values()))
@@ -103,6 +107,11 @@ def build_model(spec: Spec, pkg: Path, cli: str):
         cfg.append({"command": "config.rule", "params": {"rules": limit_rules(spec.rules(ids))}})
     cfg.append({"command": "config.activate", "params": {"row": next(iter(spec.rows))}})
     run(cli, cfg, wd, src=wd / "stage1.sc", save=pkg / f"{spec.name}.sc")
+    if supports_thread_parameter():
+        from runtime.parametric.thread_table import write_plan
+        write_plan(pkg, cmds, [(key, {**{"param:" + n: str(v) for n, v in row.cells.items()},
+                                     **{"suppress:" + n: n in row.suppress for n in feats}})
+                               for key, row in spec.rows.items()])
     for bak in pkg.glob("*.bak"):
         bak.unlink()
     shutil.rmtree(wd, ignore_errors=True)

@@ -9,3 +9,5 @@ python3 $P/faithfulness.py "$O/results.json" "$O/faithfulness.json"
 python3 -m runtime.parametric.links "vendors/misumi/hnt/t-nut" "$O"
 
 python3 -m runtime.parametric.native_parse "vendors/misumi/hnt/t-nut" "$O"
+
+python3 -m runtime.parametric.adoption "vendors/misumi/hnt/t-nut" "$O"

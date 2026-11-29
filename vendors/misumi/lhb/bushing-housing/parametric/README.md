@@ -171,3 +171,18 @@ The optional link proof is declared in `link_checks.json` and run by `ci.sh` thr
 The 0.50.0/0.51.1 results above remain release observations. The #23175 CI artifact records 13 valid, 25 rejects, 7 rebuild checks and 1 blocked records. The next CI run also checks link overrides and ordinary edit refusal with `enforce_on_edit` where limit rules exist; these new checks are pending. Differences remain differences.
 
 The supplied #23175 artifact includes 3 link checks; the added ordinary-edit enforcement check awaits CI.
+
+## Current result: parameter-driven threads
+
+SolidCraft #23604 (merged, next release) is selected by one shared behavioral
+probe: both a tapped hole and a cosmetic thread must change designation after a
+text-parameter edit. Capable hosts use one thread feature per hole group instead
+of one per size. Other hosts retain the original geometry and configuration
+command stream. No version comparison is used, including for 0.52.0.
+
+The existing valid/reject/spec/rebuild sweep is retained. CI additionally edits
+thread size on a saved built part, compares the restored target with a fresh
+parametric instance and the Python code, and checks that the thread records
+actually changed and match Python. Host measurements remain CI results, not a
+claim made by the offline tests. The missing-thread dependency is emitted only
+when the probe fails, with needs `SolidCraft #23604 (merged, next release)`.

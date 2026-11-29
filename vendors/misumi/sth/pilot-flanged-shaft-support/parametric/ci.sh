@@ -8,3 +8,5 @@ python3 $P/run_codes.py --out "$O"
 python3 -m runtime.parametric.links "vendors/misumi/sth/pilot-flanged-shaft-support" "$O"
 
 python3 -m runtime.parametric.native_parse "vendors/misumi/sth/pilot-flanged-shaft-support" "$O"
+
+python3 -m runtime.parametric.adoption "vendors/misumi/sth/pilot-flanged-shaft-support" "$O"
