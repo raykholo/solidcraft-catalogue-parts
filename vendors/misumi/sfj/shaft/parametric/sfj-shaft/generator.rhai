@@ -127,11 +127,13 @@ fn new_state(name, typ, tflag, fields) {
     s
 }
 // the positional first token: M / N / F / P / T / MD with its argument
-fn take_tok(name) {               // method on the state: the argument text (and removes the token) or ()
-    if this.toks.len() > 0 && this.toks[0][0] == name && this.toks[0][1] != () {
-        let a = this.toks[0][1]; this.toks.remove(0); return a;
-    }
-    ()
+// SolidCraft's script runtime disables `this`, so the token state is passed in and the remaining tokens handed back:
+//   let a = tok_arg(s, "N"); s.toks = tok_rest(s, "N");
+fn tok_arg(s, name) { if peek_tok(s, name) { s.toks[0][1] } else { () } }     // the argument text of a leading `name` token, or ()
+fn tok_rest(s, name) {                                                           // the tokens without that leading token
+    let t = s.toks;
+    if peek_tok(s, name) { t.remove(0); }
+    t
 }
 fn peek_tok(s, name) { s.toks.len() > 0 && s.toks[0][0] == name && s.toks[0][1] != () }
 fn tuple_to_tok(t) { #{ n: t[0], a: t[1] } }
@@ -144,7 +146,7 @@ fn tap_hint(fam, typ, D, L, ms) {
 }
 fn second_tap(s, ms, tail, M) {   // Z, W: the thread N of the right end
     let D = s.D; let page = s.page; let L = s.L;
-    let na = s.take_tok("N");
+    let na = tok_arg(s, "N"); s.toks = tok_rest(s, "N");
     if na == () { let l = mlist(ms, "N"); refuse("invalid", `both ends tapped: the second thread N follows M, e.g. ${tail} (choices for D${D}: ${l})`); }
     let N = parse_float(na);
     if !has(ms, N) { let l = mlist(ms, "N"); refuse("invalid", `N${g(N)} is not offered for D${D} (coarse selection p.${page}: ${l})`); }
@@ -167,7 +169,7 @@ fn tap_family(s) {                // T, C, Z, W: M (and N) after the length
     s.lrange = [row.lmin, row.lmax];
     let ms = nums(row.m_options);
     let tail = tap_hint(fam, typ, D, L, ms);
-    let ma = s.take_tok("M");
+    let ma = tok_arg(s, "M"); s.toks = tok_rest(s, "M");
     if ma == () { let l = mlist(ms, "M"); refuse("invalid", `a tapped shaft needs its thread after the length, e.g. ${tail} (choices for D${D}: ${l})`); }
     let M = parse_float(ma);
     if !has(ms, M) { let l = mlist(ms, "M"); refuse("invalid", `M${g(M)} is not offered for D${D} (coarse selection p.${page}: ${l})`); }
@@ -197,15 +199,15 @@ fn stepped_family(s) {            // PG, PH: F, P, M (MD) [, T] after the length
     s.lrange = [row.lmin, row.lmax];
     let ms = nums(row.m_options);
     let ex = `${typ}${D}-200-F4-P${g(row.pmin)}-M${g(ms[0])}` + (if fam == "PH" { "-T4" } else { "" }) + "-SC0";
-    let ft = s.take_tok("F"); let pt = s.take_tok("P");
+    let ft = tok_arg(s, "F"); s.toks = tok_rest(s, "F"); let pt = tok_arg(s, "P"); s.toks = tok_rest(s, "P");
     if ft == () || pt == () { refuse("invalid", `a stepped shaft needs the step length F and diameter P after L, e.g. ${ex}`); }
     let F = to_i(ft); let P = to_i(pt);
     if !(row.pmin <= P && P <= row.pmax) { refuse("invalid", `P${P} is outside P ${g(row.pmin)}-${g(row.pmax)} for D${D} (p.${page} table)`); }
     let fmax = pn("step_f_max_factor") * P;
     if !(pn("step_f_min") <= F && F <= fmax) { let t = g(fmax); refuse("invalid", `F${F} is outside 2 <= F <= P x 4 = ${t} (p.${page})`); }
     let md = false; let M = 0.0;
-    if peek_tok(s, "MD") { md = true; M = parse_float(s.take_tok("MD")); }
-    else if peek_tok(s, "M") { M = parse_float(s.take_tok("M")); }
+    if peek_tok(s, "MD") { md = true; M = parse_float(tok_arg(s, "MD")); s.toks = tok_rest(s, "MD"); }
+    else if peek_tok(s, "M") { M = parse_float(tok_arg(s, "M")); s.toks = tok_rest(s, "M"); }
     else { let l = mlist(ms, "M"); refuse("invalid", `a stepped shaft needs its thread M after P, e.g. ${ex} (choices for D${D}: ${l})`); }
     if !has(ms, M) { let l = mlist(ms, "M"); refuse("invalid", `M${g(M)} is not offered for D${D} (coarse selection p.${page}: ${l})`); }
     if M >= P.to_float() { refuse("invalid", `M${g(M)} does not fit into the step P${P}`); }
@@ -213,7 +215,7 @@ fn stepped_family(s) {            // PG, PH: F, P, M (MD) [, T] after the length
     if md { depth = md_checks(fam, D, M, L); }
     let T = 0;
     if fam == "PH" {
-        let tt = s.take_tok("T");
+        let tt = tok_arg(s, "T"); s.toks = tok_rest(s, "T");
         if tt == () { refuse("invalid", `both ends stepped: the right step length T follows M, e.g. ${ex}`); }
         T = to_i(tt);
         if !(pn("step_f_min") <= T && T <= fmax) { let t = g(fmax); refuse("invalid", `T${T} is outside 2 <= T <= P x 4 = ${t} (p.${page})`); }
