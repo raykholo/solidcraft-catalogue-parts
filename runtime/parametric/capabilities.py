@@ -87,3 +87,28 @@ def supports_feature_pattern_names():
         if len(names) != count or set(names) != expected or len(threads) != count or len(owners) != count or set(owners) != expected:
             return _no("feature_pattern_names", dict(count=count, names=names, threads=threads))
     return True
+
+
+@lru_cache(maxsize=1)
+def supports_thread_expression():
+    """Require the tapped bore and designation to follow a length edit (the SFJ hole shape: no diameter)."""
+    commands = [
+        c("parameters.add", name="m_left", expression="5 mm", unit="mm"),
+        c("solid.box", length=20, width=20, height=10),
+        c("solid.hole", position=[10, 10, 10],
+          thread="'M' + number(max(m_left, 2 mm) / (1 mm), 0)", depth=8),
+        c("inspect.measure"), c("model.threads"),
+        c("parameters.change", changes={"m_left": "4 mm"}),
+        c("inspect.measure"), c("model.threads"),
+    ]
+    results, error = cli(commands)
+    if error or not results or len(results) != len(commands):
+        return _no("thread_expression", error or results)
+    before, after = (results[i].get("threads", []) for i in (4, 7))
+    volumes = [results[i].get("total", {}).get("volume_mm3", 0) for i in (3, 6)]
+    if not (len(before) == len(after) == 1
+            and before[0].get("designation") == "M5"
+            and after[0].get("designation") == "M4"
+            and 0 < volumes[0] < volumes[1]):
+        return _no("thread_expression", [before, after, volumes])
+    return True

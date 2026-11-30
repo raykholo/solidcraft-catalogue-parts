@@ -288,19 +288,18 @@ Unordered option set with arguments: follow-up after #23175: an ordered bag/list
 
 The supplied #23175 artifact includes 3 link checks; the added ordinary-edit enforcement check awaits CI.
 
-## Current result: per-size threads retained
+## Computed thread adoption
 
-SFJ retains its original per-size tapped holes on every host. Without the
-capability the blocked record needs `SolidCraft #23604`. Where the shared probe
-reports true, SFJ stays unadopted and the record needs a hole thread designation
-computed from a length parameter (e.g. `'M' + number(m_left / 1 mm)`), since #23604
-takes a literal or a text parameter name only. The host-independent `resolve` contract supplies numeric
-`m_left`/`m_right`; adding text overrides only for capable models needs a separate
-host-specific contract. This fix preserves older models and leaves the Rhai
-resolver and token parser unchanged. All existing code/refusal/rebuild cases stay.
+SFJ uses four tapped hole groups when the independent `thread_expression`
+behavioral probe passes: `'M' + number(max(m_left, 2 mm) / (1 mm), 0)`
+(and `m_right`) follows numeric resolver values on rebuild. This adopts
+[tangency-labs/solidcraft #24641](https://github.com/tangency-labs/solidcraft/pull/24641),
+which is not released; support is probed rather than inferred from a version.
+Without support the exact per-size command stream remains. The blocked record
+needs the computed designation feature when text parameters work, or #23604
+otherwise. Saved-part edits go smaller, larger, then back with all differing
+catalogue columns edited atomically, compared with fresh parametric and Python
+parts for geometry, threads and spec checks.
 
-A `solid.thread` face must be a literal numeric point `[x, y, z]`, not coordinate
-expressions. Hole/thread designations must be catalogued literals or declared
-text parameter names; computed strings such as `'M' + number(...)` are refused.
-SFJ therefore uses catalogue literals selected through its original suppression
-rules, rather than passing computed strings as hole designations.
+`solid.thread` face points remain literal numeric coordinates. Only the supported
+SFJ `solid.hole` thread argument accepts a computed designation expression.

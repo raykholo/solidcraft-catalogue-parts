@@ -6,7 +6,7 @@ from pathlib import Path
 
 from runtime import registry, sc
 from runtime.parametric import cli, measure
-from runtime.parametric.capabilities import supports_thread_parameter, supports_feature_pattern_names
+from runtime.parametric.capabilities import supports_thread_parameter, supports_feature_pattern_names, supports_thread_expression
 from runtime.parametric.links import resolve
 from runtime.parametric.results import measurement
 
@@ -97,6 +97,8 @@ def thread_fixtures(generator, package, plan):
         sizes = {row['parameters']['size'] for row in plan['rows'].values()}
         source_codes += [re.sub(r'^((?:EG|HG|RG)[HWR])[0-9]+', lambda m: m[1] + size, code)
                          for code in codes for size in sorted(sizes)]
+    if generator.id == 'misumi.sfj.shaft':
+        source_codes += list(plan['rows'])
     for code in dict.fromkeys(source_codes):
         try:
             if code not in codes:
@@ -106,7 +108,7 @@ def thread_fixtures(generator, package, plan):
             if code in codes:
                 raise
             continue
-        row = plan['rows'][resolved['configuration']]
+        row = plan['rows'][code if generator.id == 'misumi.sfj.shaft' else resolved['configuration']]
         values = {**row['parameters'], **resolved.get('parameters', {})}
         for parameter, size in row['threads'].items():
             candidates.append(dict(code=code, listed=code in codes, resolved=resolved, parameter=parameter,
@@ -136,8 +138,65 @@ def thread_fixtures(generator, package, plan):
     return fixtures
 
 
+def sfj_thread_plan(generator, package):
+    # Resolve valid catalogue codes; pair by diameter and active end/step layout.
+    rows = {}
+    import re
+    codes = [line.code for line in generator.codes() if line.valid]
+    alternatives = list(codes)
+    from importlib import import_module
+    build = import_module('vendors.misumi.sfj.shaft.parametric.build')
+    for code in codes:
+        for size in sorted(set(build.L_SHAFT + build.R_SHAFT + build.L_STEP + build.R_STEP)):
+            for end in ('M', 'N'):
+                candidate = re.sub(rf'-{end}[0-9]+(?:\.[0-9]+)?', f'-{end}{size:g}', code)
+                try:
+                    generator.build(candidate)
+                except ValueError:
+                    continue
+                alternatives.append(candidate)
+    for code in dict.fromkeys(alternatives):
+        resolved = resolve(package, code)
+        values = resolved['parameters']
+        active = {p: f"M{float(values[p].split()[0]):g}" for p in ('m_left', 'm_right')
+                  if float(values[p].split()[0]) > 0}
+        layout = [p for p in ('F', 'T', 'm_left', 'm_right')
+                  if float(values[p].split()[0]) > 0]
+        rows[code] = dict(parameters=values, threads=active,
+                                suppressed=[resolved['configuration'], *layout])
+    return dict(rows=rows)
+
+def hole_threads(path):
+    return sorted((t['designation'], tuple(round(v, 6) for v in t['axis_point']))
+                  for t in run([c('model.threads')], path)[0]['threads'])
+
+
+def thread_spec(generator, part, path, work):
+    if generator.id.startswith('hiwin.'):
+        from runtime.parametric.guideway import check_part
+        return check_part(generator.module('check'), part, path, work, True)
+    module = generator.module('check')
+    original = module.run_measure
+    if generator.id == 'misumi.sfj.shaft':
+        names = run([c('inspect.measure')], path)[0]['bodies']
+        body = names[0]['name']
+        def adapted(source, commands, out, name):
+            commands = [dict(command=x['command'], params={**x['params'], 'body': body})
+                        if x['command'] == 'model.faces' else x for x in commands]
+            commands = [c('document.metadata') if x['command'] == 'component.metadata' else x for x in commands]
+            return original(source, commands, out, name)
+        module.run_measure = adapted
+    try:
+        result = module.check(part, path, str(work))
+    finally:
+        module.run_measure = original
+    if not result.rows or any(not row[0] for row in result.rows):
+        raise ValueError(f'spec check failed: {result.rows}')
+    return [(row[0], row[1]) for row in result.rows]
+
+
 def thread_rows(generator, package, model, work):
-    plan = json.loads((package / 'thread-plan.json').read_text())
+    plan = sfj_thread_plan(generator, package) if generator.id == 'misumi.sfj.shaft' else json.loads((package / 'thread-plan.json').read_text())
     rows = []
     for i, fixture in enumerate(thread_fixtures(generator, package, plan)):
         parameter = fixture['parameter']
@@ -155,13 +214,21 @@ def thread_rows(generator, package, model, work):
             fresh = work / f'{i}-{tag}-fresh.sc'
             source_part(model, after['resolved'], fresh)
             options = {'appearance': False} if generator.id.startswith('hiwin.') else {}
-            _, commands = generator.build(code, **options)
+            part, commands = generator.build(code, **options)
             python, _ = sc.run_script(commands, str(work), f'{i}-{tag}-python')
             changed = measurement(measure(rebuilt, work, f'{i}-{tag}-changed', threads=False))
             label = f"thread edit: {parameter} {before['designation']} -> {after['designation']} vs {code}"
+            if generator.id == 'misumi.sfj.shaft':
+                for path in (rebuilt, fresh):
+                    run([c('document.metadata.set', values={'part_number': code})], path, path)
+            changed_spec = thread_spec(generator, part, rebuilt, work) if generator.id == 'misumi.sfj.shaft' else None
+            designations = hole_threads if generator.id == 'misumi.sfj.shaft' else threads
             for reference, path in (('fresh parametric', fresh), ('Python', python)):
                 direct = measurement(measure(path, work, f'{i}-{tag}-{reference}', threads=False))
                 rows.append(dict(label=f'{label} ({reference})', direct=direct, changed=changed))
+                rows.append(assertion(f'{label} designations vs {reference}', designations(path), designations(rebuilt), changed))
+                if generator.id == 'misumi.sfj.shaft':
+                    rows.append(assertion(f'{label} spec vs {reference}', thread_spec(generator, part, path, work), changed_spec, changed))
             rows.append(assertion(f'{label} follows parameter', True, previous_threads != threads(rebuilt), changed))
             rows.append(assertion(f'{label} designations vs Python', threads(python), threads(rebuilt), changed))
     return rows
@@ -218,10 +285,11 @@ def check(generator_dir, outdir):
     result = json.loads(result_path.read_text())
     thread, pattern = supports_thread_parameter(), supports_feature_pattern_names()
     guideway = generator.id.startswith('hiwin.')
-    result['capabilities'] = dict(thread_parameter=thread, feature_pattern_names=pattern)
-    print(f'{generator.id}: thread_parameter={thread}, feature_pattern_names={pattern}')
-    # SFJ retains per-size holes: resolve has no host-specific text-size contract.
-    adopted_thread = thread and generator.id != 'misumi.sfj.shaft'
+    expression = supports_thread_expression()
+    result['capabilities'] = dict(thread_parameter=thread, thread_expression=expression, feature_pattern_names=pattern)
+    print(f'{generator.id}: thread_parameter={thread}, feature_pattern_names={pattern}, thread_expression={expression}')
+    # SFJ needs the independently probed computed designation contract.
+    adopted_thread = expression if generator.id == 'misumi.sfj.shaft' else thread
     needs = SFJ_THREAD_NEEDS if thread and not adopted_thread else THREAD_NEEDS
     result['blocked'] = conditional_blocked(result['blocked'], adopted_thread, pattern, guideway, needs)
     if adopted_thread:

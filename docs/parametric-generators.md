@@ -202,7 +202,16 @@ patterns/mirrors (feature patterns already replay threads). These are not releas
 no host release or version comparison is assumed. Hosts without these features,
 including the older release matrix, retain their legacy path.
 
-SFJ retains its original per-size holes on every host and its `SolidCraft #23604`
-blocked record. Its resolver supplies numeric end sizes, not text designations;
-the command accepts a catalogue literal or text parameter name, not a computed
-string. Cosmetic-thread face pickers must be literal numeric points.
+SFJ uses four tapped hole groups when the independent `thread_expression`
+behavioral probe passes: `'M' + number(max(m_left, 2 mm) / (1 mm), 0)`
+(and `m_right`) follows numeric resolver values on rebuild. This adopts
+[tangency-labs/solidcraft #24641](https://github.com/tangency-labs/solidcraft/pull/24641),
+which is not released; support is probed rather than inferred from a version.
+Without support the exact per-size command stream remains. The blocked record
+needs the computed designation feature when text parameters work, or #23604
+otherwise. Saved-part edits go smaller, larger, then back with all differing
+catalogue columns edited atomically, compared with fresh parametric and Python
+parts for geometry, threads and spec checks.
+
+`solid.thread` face points remain literal numeric coordinates. Only the supported
+SFJ `solid.hole` thread argument accepts a computed designation expression.
