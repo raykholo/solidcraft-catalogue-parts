@@ -53,6 +53,38 @@ class HarnessContracts(unittest.TestCase):
                         "changes": {"shaft_d": "6 mm", "thread_size": "M6"}}}])
         supports_thread_parameter.cache_clear()
 
+    def test_thread_expression_probe(self):
+        from runtime.parametric.capabilities import supports_thread_expression
+        replies = [{} for _ in range(8)]
+        replies[3] = {"total": {"volume_mm3": 1800}}
+        replies[6] = {"total": {"volume_mm3": 1850}}
+        replies[4] = {"threads": [{"designation": "M5"}]}
+        replies[7] = {"threads": [{"designation": "M4"}]}
+        for error, expected in ((None, True), ("unknown tapped thread", False)):
+            supports_thread_expression.cache_clear()
+            with patch("runtime.parametric.capabilities.cli", return_value=(replies, error)) as call:
+                self.assertEqual(supports_thread_expression(), expected)
+                commands = call.call_args.args[0]
+                self.assertNotIn("diameter", commands[2]["params"])
+                self.assertEqual(commands[5]["params"]["changes"], {"m_left": "4 mm"})
+        replies[6] = replies[3]
+        supports_thread_expression.cache_clear()
+        with patch("runtime.parametric.capabilities.cli", return_value=(replies, None)):
+            self.assertFalse(supports_thread_expression())
+        supports_thread_expression.cache_clear()
+
+    def test_sfj_catalogue_thread_fixture(self):
+        from runtime import registry
+        from runtime.parametric.adoption import sfj_thread_plan, thread_fixtures
+        folder = ROOT / "vendors/misumi/sfj/shaft"
+        generator = registry.Generator(folder)
+        package = folder / "parametric/sfj-shaft"
+        fixtures = thread_fixtures(generator, package, sfj_thread_plan(generator, package))
+        self.assertTrue(fixtures)
+        for fixture in fixtures:
+            self.assertIn(fixture["parameter"], fixture["forward"])
+            self.assertEqual({**fixture["source"]["values"], **fixture["forward"]}, fixture["target"]["values"])
+
     def test_feature_pattern_probe_requires_names_and_threads_through_regrow(self):
         from runtime.parametric.capabilities import supports_feature_pattern_names
         import copy
@@ -160,6 +192,7 @@ class HarnessContracts(unittest.TestCase):
                         side_effect=lambda source, target, wd, exe: fake_run(
                             [{"command": "config.row", "params": {"name": "Default", "delete": True}}], save=target)))
                     stack.enter_context(patch("subprocess.run", side_effect=AssertionError("host execution forbidden in command capture")))
+                    stack.enter_context(patch("runtime.parametric.capabilities.supports_thread_expression", return_value=baseline == "supported"))
                     stack.enter_context(patch("runtime.parametric.capabilities.supports_thread_parameter", return_value=baseline == "supported"))
                     stack.enter_context(patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=baseline == "supported"))
                     stack.enter_context(patch("runtime.parametric.thread_table.write_plan", side_effect=capture_plan))
@@ -206,7 +239,7 @@ class HarnessContracts(unittest.TestCase):
                                 self.assertIn(fixture["parameter"], fixture["forward"])
                 snapshots.append(json.dumps(recorded, sort_keys=True))
             self.assertEqual(snapshots[0], snapshots[1], str(path.relative_to(root)))
-            adopted = path in adoption_paths and "/sfj/" not in str(path)
+            adopted = path in adoption_paths
             if adopted:
                 self.assertNotEqual(snapshots[1], snapshots[2], str(path.relative_to(root)))
             else:
@@ -227,7 +260,7 @@ class HarnessContracts(unittest.TestCase):
                         if c["command"] in {"solid.hole", "solid.thread"}}
             literals = {value for value in literals if isinstance(value, str)
                         and __import__("re").fullmatch(r"M[0-9]+(?:\.[0-9]+)?(?:x[0-9]+(?:\.[0-9]+)?)?", value)}
-            for snapshot in snapshots:
+            for snapshot_index, snapshot in enumerate(snapshots):
                 commands = list(walk(json.loads(snapshot)))
                 text = {c["params"]["name"] for c in commands if c["command"] == "parameters.add"
                         and c["params"].get("unit") == "text"}
@@ -239,9 +272,13 @@ class HarnessContracts(unittest.TestCase):
                     if command["command"] in {"solid.hole", "solid.thread"}:
                         designation = p.get("thread", p.get("designation"))
                         if designation is not None:
-                            self.assertIn(designation, literals | text, (str(path), p))
+                            expression = "/sfj/" in str(path) and snapshot_index == 2 and command["command"] == "solid.hole"
+                            if expression:
+                                self.assertRegex(designation, r"^'M' \+ number\(max\(m_(left|right), 2 mm\) / \(1 mm\), 0\)$")
+                            else:
+                                self.assertIn(designation, literals | text, (str(path), p))
                             if adopted:
-                                if snapshot == snapshots[2]:
+                                if snapshot == snapshots[2] and not expression:
                                     self.assertIn(designation, text, (str(path), p))
 
 
@@ -333,13 +370,14 @@ class HarnessContracts(unittest.TestCase):
             for pattern in (False, True):
                 path.write_text(json.dumps(initial))
                 with patch.object(adoption.registry, "Generator", return_value=generator), \
+                     patch.object(adoption, "supports_thread_expression", return_value=False), \
                      patch.object(adoption, "supports_thread_parameter", return_value=False), \
                      patch.object(adoption, "supports_feature_pattern_names", return_value=pattern), \
                      patch.object(adoption, "cli", side_effect=AssertionError("unexpected host call")), \
                      patch.object(adoption, "pattern_rows", return_value=[{"label": "pattern proof"}]) as proof:
                     adoption.check(root, root)
                 result = json.loads(path.read_text())
-                self.assertEqual(result["capabilities"], {"thread_parameter": False, "feature_pattern_names": pattern})
+                self.assertEqual(result["capabilities"], {"thread_parameter": False, "thread_expression": False, "feature_pattern_names": pattern})
                 self.assertEqual(result["rebuild"], initial["rebuild"] + ([{"label": "pattern proof"}] if pattern else []))
                 self.assertEqual(proof.call_count, int(pattern))
                 self.assertEqual(result["blocked"], [] if pattern else [{"what": adoption.PATTERN_WHAT, "needs": adoption.PATTERN_NEEDS}])
@@ -356,15 +394,44 @@ class HarnessContracts(unittest.TestCase):
                 {"what": "thread designation from a parameter", "needs": "old"}]}
             path.write_text(json.dumps(initial))
             generator = SimpleNamespace(dir=root, id="misumi.sfj.shaft")
-            with patch.object(adoption.registry, "Generator", return_value=generator), \
-                 patch.object(adoption, "supports_thread_parameter", return_value=True), \
-                 patch.object(adoption, "supports_feature_pattern_names", return_value=True), \
-                 patch.object(adoption, "thread_rows", side_effect=AssertionError("SFJ is not adopted")):
-                adoption.check(root, root)
-            result = json.loads(path.read_text())
-            self.assertTrue(result["capabilities"]["thread_parameter"])
-            self.assertEqual(result["rebuild"], initial["rebuild"])
-            self.assertEqual(result["blocked"], [{"what": "thread designation from a parameter", "needs": adoption.SFJ_THREAD_NEEDS}])
+            for expression in (False, True):
+                for thread in (False, True):
+                    path.write_text(json.dumps(initial))
+                    with patch.object(adoption.registry, "Generator", return_value=generator), \
+                         patch.object(adoption, "supports_thread_expression", return_value=expression), \
+                         patch.object(adoption, "supports_thread_parameter", return_value=thread), \
+                         patch.object(adoption, "supports_feature_pattern_names", return_value=True), \
+                         patch.object(adoption, "thread_rows", return_value=[{"label": "proof"}]) as proof:
+                        adoption.check(root, root)
+                    result = json.loads(path.read_text())
+                    self.assertEqual(proof.call_count, int(expression))
+                    self.assertEqual(result["rebuild"], initial["rebuild"] + ([{"label": "proof"}] if expression else []))
+                    self.assertEqual(result["blocked"], [] if expression else [
+                        {"what": "thread designation from a parameter",
+                         "needs": adoption.SFJ_THREAD_NEEDS if thread else adoption.THREAD_NEEDS}])
+
+    def test_sfj_thread_spec_requires_passing_rows_and_preserves_threads(self):
+        from runtime.parametric import adoption
+        from unittest.mock import Mock
+        original = Mock(return_value=[{"faces": []}, {"threads": [{"designation": "M5"}]}])
+        checker = SimpleNamespace(run_measure=original)
+        generator = SimpleNamespace(id="misumi.sfj.shaft", module=lambda name: checker)
+        for passed in (True, False):
+            def check(part, path, out):
+                replies = checker.run_measure(path, [
+                    {"command": "model.faces", "params": {"body": "code"}},
+                    {"command": "model.threads", "params": {}}], out, "spec")
+                self.assertEqual(replies[1]["threads"][0]["designation"], "M5")
+                return SimpleNamespace(rows=[(passed, "bore")])
+            checker.check = check
+            with patch.object(adoption, "run", return_value=[{"bodies": [{"name": "Shaft"}]}]):
+                if passed:
+                    self.assertEqual(adoption.thread_spec(generator, None, "part.sc", "."), [(True, "bore")])
+                else:
+                    with self.assertRaisesRegex(ValueError, "spec check failed"):
+                        adoption.thread_spec(generator, None, "part.sc", ".")
+            self.assertIs(checker.run_measure, original)
+            self.assertEqual(original.call_args.args[1][0]["params"]["body"], "Shaft")
 
     def test_native_guideway_check_does_not_relabel_bodies_or_threads(self):
         from runtime.parametric.guideway import check_part
@@ -415,7 +482,7 @@ class HarnessContracts(unittest.TestCase):
                          for code, values in (("HNTT5-3", small), ("HNTT5-5", large))}}
         generator = SimpleNamespace(id="misumi.hnt.t-nut",
             codes=lambda: [SimpleNamespace(valid=True, code=code) for code in plan["rows"]],
-            build=lambda code, **options: (None, []))
+            build=lambda code, **options: (None, []), module=lambda name: None)
         captured = []
         with tempfile.TemporaryDirectory() as temporary, \
              patch.object(adoption, "resolve", side_effect=lambda package, code: {"configuration": code}), \
@@ -423,6 +490,7 @@ class HarnessContracts(unittest.TestCase):
              patch.object(adoption, "run", side_effect=lambda commands, *a: captured.extend(commands)), \
              patch.object(adoption, "threads", side_effect=lambda path: ["M5" if "larger" in str(path) else "M3"]), \
              patch.object(adoption.sc, "run_script", side_effect=lambda commands, work, tag: (tag, None)), \
+             patch.object(adoption, "thread_spec", return_value=[]), \
              patch.object(adoption, "measure", return_value=M):
             package = Path(temporary)
             (package / "thread-plan.json").write_text(json.dumps(plan))
@@ -433,7 +501,7 @@ class HarnessContracts(unittest.TestCase):
         self.assertEqual(captured, [
             {"command": "parameters.change", "params": {"changes": {k: large[k] for k in ("thread_size_1", "pilot", "T")}}},
             {"command": "parameters.change", "params": {"changes": {k: small[k] for k in ("thread_size_1", "pilot", "T")}}}])
-        self.assertEqual(len(rows), 8)  # both references and both assertions, larger AND restored
+        self.assertEqual(len(rows), 12)  # both references and both assertions, larger AND restored
         self.assertTrue(all(row["direct"] == row["changed"] for row in rows))
         with self.assertRaises(ValueError):
             adoption.configuration_changes(small, {"thread_size_1": "M5"})

@@ -272,14 +272,16 @@ A `solid.thread` face must be a literal numeric point `[x, y, z]`. Coordinate
 expressions are not accepted. The stored face reference survives a bore/shaft
 size rebuild, so HNT retains its original literal point.
 
-A `solid.hole` thread or `solid.thread` designation must be a catalogued literal
-or a declared text parameter name. A computed string expression is not accepted
-at that command argument. The shared probe tests a text parameter and a literal
-face, changing shaft diameter and designation atomically. Offline command capture
-checks these restrictions across all 18 parametric generators on both paths.
+SFJ uses four tapped hole groups when the independent `thread_expression`
+behavioral probe passes: `'M' + number(max(m_left, 2 mm) / (1 mm), 0)`
+(and `m_right`) follows numeric resolver values on rebuild. This adopts
+[tangency-labs/solidcraft #24641](https://github.com/tangency-labs/solidcraft/pull/24641),
+which is not released; support is probed rather than inferred from a version.
+Without support the exact per-size command stream remains. The blocked record
+needs the computed designation feature when text parameters work, or #23604
+otherwise. Saved-part edits go smaller, larger, then back with all differing
+catalogue columns edited atomically, compared with fresh parametric and Python
+parts for geometry, threads and spec checks.
 
-SFJ retains per-size holes and its `SolidCraft #23604` blocked record on every
-host. Its existing host-independent resolver supplies numeric end sizes; this
-fix avoids changing that contract for models without text-size parameters.
-Capability reporting still records actual host support; adoption rebuild rows
-are appended only for the nine generators that use text designations.
+`solid.thread` face points remain literal numeric coordinates. Only the supported
+SFJ `solid.hole` thread argument accepts a computed designation expression.
