@@ -20,6 +20,8 @@ PLANS = {
                insert=("RGH-CA-20", "RGH20CA1R400")),
 }
 
+PLANS["QE"] = dict(rebuild=[(label, before.replace("EG", "QE"), params, after.replace("EG", "QE")) for label, before, params, after in PLANS["EG"]["rebuild"]], insert=("QEH-CA-20", "QEH20CA1R400"))
+
 if __name__ == "__main__":
     key = sys.argv[1]
     main(gm.SERIES[key], PLANS[key], sys.argv[2], sys.argv[3])
