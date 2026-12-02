@@ -69,7 +69,7 @@ tools/provenance && tools/lint && tools/build-index
 tools/release                             # the parts-library zip + parts-index manifest (docs/parts-library.md)
 ```
 
-`SC_VER` (default 0.50.0) picks the SolidCraft release; `SC_CLI`, `SC_APP`, `SC_RELEASES` say where the binaries are; `SC_SHOTS_TOOLS` is a prefix holding Xvfb
+`SC_VER` (default 0.53.0) picks the SolidCraft release; `SC_CLI`, `SC_APP`, `SC_RELEASES` say where the binaries are; `SC_SHOTS_TOOLS` is a prefix holding Xvfb
 and ImageMagick for the screenshots. Python 3.11 or newer, no packages.
 
 ## Add a generator

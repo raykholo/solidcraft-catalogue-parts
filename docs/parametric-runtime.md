@@ -45,7 +45,9 @@ All three packages have a final `{raw: ...}` refusal template. Invalid block gra
 
 ## CI
 
-The workflow uses `matrix.sc_ver` for `0.50.0`, `0.51.1` and `0.52.0`. A manual `solidcraft_run` adds `pr23175` and downloads `solidcraft-cli` from that run in `raykholo/solidcraft` using `GH_TOKEN`. The artifact may contain the CLI directly or inside a `.tar.gz`. The cached origin/main ref had the original single-version workflow; this uses PR #16's requested matrix shape to ease rebasing. Remote merge status and artifact retrieval were not verified locally.
+The workflow uses `matrix.sc_ver` for `0.50.0`, `0.51.1`, `0.52.0` and `0.53.0`. A manual `solidcraft_run` adds `pr23175` and downloads `solidcraft-cli` from that run in `raykholo/solidcraft` using `GH_TOKEN`. The artifact may contain the CLI directly or inside a `.tar.gz`. The cached origin/main ref had the original single-version workflow; this uses PR #16's requested matrix shape to ease rebasing. Remote merge status and artifact retrieval were not verified locally.
+
+The optional worker remains last: index 4 with all four releases present. Artifact names use `strategy.job-index`, so no fixed host stride is needed. SolidCraft 0.53.0 runs the unchanged behavioral probes for feature-pattern names (#24102) and thread expressions (#24641); their capability and faithfulness results must be confirmed by CI, rather than inferred from the version.
 
 ## API
 
@@ -235,7 +237,7 @@ EG/HG/RG, HNT, both LHB housings and all three STH generators select
 parameter-driven threads with a shared rebuild probe for SolidCraft #23604.
 The cosmetic-thread probe changes shaft diameter and designation together;
 the original per-size alternatives remain on unsupported hosts. Release support
-for #23604 awaits CI confirmation; all four hosts are probed without version tests.
+for #23604 awaits CI confirmation; all five hosts (four releases and the optional worker build) are probed without version tests.
 
 ## Native guideway block names
 
