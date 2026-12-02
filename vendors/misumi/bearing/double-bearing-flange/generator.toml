@@ -1,0 +1,65 @@
+id = "misumi.bearing.double-bearing-flange"
+name = "MISUMI Economy double bearing flange bearing housings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LBGREB606ZZ"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["double bearing flange bearing housing"]
+keywords = ["bearing housing", "Economy series", "double bearing flange"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "double-bearing-flange-0"
+generator = "double-bearing-flange"
+pattern = '^(?:E\-LBACB|E\-LBACC|E\-LBACE|E\-LBARB|E\-LBARC|E\-LBARE|E\-LBASB|E\-LBASC|E\-LBASE|E\-LBGCB|E\-LBGCBB|E\-LBGCC)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LBARE606ZZ"]
+negative_examples = ["E-LBARE606ZZ-BAD", "UNKNOWN6000ZZ"]
+[[declares.matches]]
+id = "double-bearing-flange-1"
+generator = "double-bearing-flange"
+pattern = '^(?:E\-LBGCCB|E\-LBGCE|E\-LBGCEB|E\-LBGRB|E\-LBGRBB|E\-LBGRC|E\-LBGRCB|E\-LBGRE|E\-LBGREB|E\-LBGSB|E\-LBGSBB|E\-LBGSC)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LBGREB606ZZ"]
+negative_examples = ["E-LBGREB606ZZ-BAD", "UNKNOWN6000ZZ"]
+[[declares.matches]]
+id = "double-bearing-flange-2"
+generator = "double-bearing-flange"
+pattern = '^(?:E\-LBGSCB|E\-LBGSE|E\-LBGSEB|E\-LSBACB|E\-LSBACC|E\-LSBARB|E\-LSBARC|E\-LSBASB|E\-LSBASC|E\-LSBGCB|E\-LSBGCC|E\-LSBGCE)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LBGSEB606ZZ"]
+negative_examples = ["E-LBGSEB606ZZ-BAD", "UNKNOWN6000ZZ"]
+[[declares.matches]]
+id = "double-bearing-flange-3"
+generator = "double-bearing-flange"
+pattern = '^(?:E\-LSBGRB|E\-LSBGRC|E\-LSBGRE|E\-LSBGSB|E\-LSBGSC|E\-LSBGSE)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LSBGRE606ZZ"]
+negative_examples = ["E-LSBGRE606ZZ-BAD", "UNKNOWN6000ZZ"]
+[inputs]
+type = { choices = ["E-LBACB", "E-LBACC", "E-LBACE", "E-LBARB", "E-LBARC", "E-LBARE", "E-LBASB", "E-LBASC", "E-LBASE", "E-LBGCB", "E-LBGCBB", "E-LBGCC", "E-LBGCCB", "E-LBGCE", "E-LBGCEB", "E-LBGRB", "E-LBGRBB", "E-LBGRC", "E-LBGRCB", "E-LBGRE", "E-LBGREB", "E-LBGSB", "E-LBGSBB", "E-LBGSC", "E-LBGSCB", "E-LBGSE", "E-LBGSEB", "E-LSBACB", "E-LSBACC", "E-LSBARB", "E-LSBARC", "E-LSBASB", "E-LSBASC", "E-LSBGCB", "E-LSBGCC", "E-LSBGCE", "E-LSBGRB", "E-LSBGRC", "E-LSBGRE", "E-LSBGSB", "E-LSBGSC", "E-LSBGSE"] }
+bearing = { min = 1, max = 9999 }
+alteration = { choices = ["none", "NA"] }
+[guarantee]
+not_guaranteed = [
+  "Bearing internals, rolling elements, shields, retaining rings and retaining-ring grooves are omitted; bearings are envelope solids only.",
+  "Undimensioned edge breaks, surface finishes, dimensional tolerances, masses and load ratings are not simulated.",
+  "Housing internal shoulders are simplified to cylindrical seats at the bearing envelopes and a nominal dh connecting bore; groove and cover screw details are omitted.",
+  "Captured covers are simple annular envelopes: oil-seal and O-ring grooves, collars, spacers, seal lips and screws are omitted (appearance, approximate).",
+  "Compact outlines use the H circle clipped to width W; square outlines use circle H clipped by square K. Lightweight reference profile dimensions are approximate catalogue reference values.",
+  "Mounting tapped holes use the printed tap-drill diameter (nominal M on page 813); helical threads are omitted (appearance, approximate).",
+  "KKC and KCC chamfer alterations and combinations of alterations are not modelled and are rejected explicitly. NA changes delivery metadata, not assembly placement.",
+  "Captured long pilot reliefs on starred lengths are omitted (appearance, approximate); the nominal pilot envelope is retained."
+]
