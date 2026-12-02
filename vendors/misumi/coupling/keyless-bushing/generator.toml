@@ -1,0 +1,30 @@
+id = "misumi.coupling.keyless-bushing"
+name = "MISUMI Economy keyless-bushing"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-MLA19"
+[entry]
+build = "coupling:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["E-MCK", "E-MCZ", "E-MLA", "E-MLAT", "E-MLM"]
+keywords = ["shaft coupling", "economy", "keyless-bushing"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "keyless-bushing"
+generator = "keyless-bushing"
+pattern = '^(?:E-MCK|E-MCZ|E-MLA|E-MLAT|E-MLM)(?P<size>\d+)$'
+flags = "i"
+confidence = "exact"
+params = {size = "{size}"}
+examples = ["E-MLA22", "E-MLAT35", "E-MLM30", "E-MCK16"]
+negative_examples = ["E-UNKNOWN20-6-8", "E-MCK"]
+[inputs]
+type = {choices = ["E-MCK", "E-MCZ", "E-MLA", "E-MLAT", "E-MLM"]}
+size = {min = 5, max = 105}
+d1 = {min = 3, max = 60}
+d2 = {min = 3, max = 60}
+[guarantee]
+not_guaranteed = ["Unprinted hub lengths for Oldham/jaw and single-disc set-screw types; spacer outlines, disc pack details, taper radii, flexure cuts, slit widths, seats, chamfers and hardware head shapes (appearance, approximate)", "Keyless bushing screw circle, screw head diameter, sockets and internal taper geometry (appearance, approximate); nominal supplied screw shanks and published screw count/length are represented", "Jaw clamp assignment where the table gives two M alternatives without a bore mapping (appearance, approximate); first printed alternative is rendered", "Bore tolerances, torque, speed, mass, stiffness, temperature and misalignment ratings are not simulated; nominal geometry only", "Keyway alterations LK/RK are refused with an explicit unsupported-option message"]

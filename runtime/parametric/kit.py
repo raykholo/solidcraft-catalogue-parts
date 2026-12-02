@@ -79,7 +79,7 @@ class Gen:
     model: str                                 # <name>.sc
     part_from_result: Callable                 # (runner, res, code) -> the object the generator's src/check.py takes, built from the Rhai result
     extra_refusals: list = field(default_factory=list)
-    rebuilds: list = field(default_factory=list)      # (base code, parameter, expression, direct code)
+    rebuilds: list = field(default_factory=list)      # (base code, parameter, expression or atomic changes map, direct code)
     probes: dict = field(default_factory=dict)        # label -> function(host, wc) -> command list
     blocked: list = field(default_factory=list)
     free_param: str = ""                       # for the "cannot express" probes
@@ -231,7 +231,7 @@ def rebuild_and_probes(g: Gen, R: Runner, results, work):
             dres = R.resolve(direct)[1]
             wc = work / f"pc_{scrun.slug(base)}.sc"
             cmds = R.code_row_cmds(res) + [{"command": "config.activate", "params": {"row": res["properties"]["part_number"]}},
-                                           {"command": "parameters.change", "params": {"name": param, "expression": expr}}]
+                                           {"command": "parameters.change", "params": {"changes": expr} if isinstance(expr, dict) else {"name": param, "expression": expr}}]
             r, err = cli(cmds, src=g.pkg / g.model, save=wc)
             if err: ent["error"] = json.dumps(err)[:600]
             else:
