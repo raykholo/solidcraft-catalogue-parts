@@ -1,0 +1,47 @@
+id = "misumi.bearing.guided-flange"
+name = "MISUMI Economy guided flange bearing housings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LBGRRB623ZZ"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["guided flange bearing housing"]
+keywords = ["bearing housing", "Economy series", "guided flange"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "guided-flange-0"
+generator = "guided-flange"
+pattern = '^(?:E\-LBACR|E\-LBARR|E\-LBASR|E\-LBGCR|E\-LBGCRB|E\-LBGRR|E\-LBGRRB|E\-LBGSR|E\-LBGSRB|E\-LSBACR|E\-LSBARR|E\-LSBASR)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LBGRRB623ZZ"]
+negative_examples = ["E-LBGRRB623ZZ-BAD", "UNKNOWN6000ZZ"]
+[[declares.matches]]
+id = "guided-flange-1"
+generator = "guided-flange"
+pattern = '^(?:E\-LSBGCR|E\-LSBGRR|E\-LSBGSR)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LSBGRR623ZZ"]
+negative_examples = ["E-LSBGRR623ZZ-BAD", "UNKNOWN6000ZZ"]
+[inputs]
+type = { choices = ["E-LBACR", "E-LBARR", "E-LBASR", "E-LBGCR", "E-LBGCRB", "E-LBGRR", "E-LBGRRB", "E-LBGSR", "E-LBGSRB", "E-LSBACR", "E-LSBARR", "E-LSBASR", "E-LSBGCR", "E-LSBGRR", "E-LSBGSR"] }
+bearing = { min = 1, max = 9999 }
+alteration = { choices = ["none", "NA"] }
+[guarantee]
+not_guaranteed = [
+  "Bearing internals, rolling elements, shields, retaining rings and retaining-ring grooves are omitted; bearings are envelope solids only.",
+  "Undimensioned edge breaks, surface finishes, dimensional tolerances, masses and load ratings are not simulated.",
+  "Housing internal shoulders are simplified to cylindrical seats at the bearing envelopes and a nominal dh connecting bore; groove and cover screw details are omitted.",
+  "Captured covers are simple annular envelopes: oil-seal and O-ring grooves, collars, spacers, seal lips and screws are omitted (appearance, approximate).",
+  "Compact outlines use the H circle clipped to width W; square outlines use circle H clipped by square K. Lightweight reference profile dimensions are approximate catalogue reference values.",
+  "Mounting tapped holes use the printed tap-drill diameter (nominal M on page 813); helical threads are omitted (appearance, approximate).",
+  "KKC and KCC chamfer alterations and combinations of alterations are not modelled and are rejected explicitly. NA changes delivery metadata, not assembly placement.",
+  "Captured long pilot reliefs on starred lengths are omitted (appearance, approximate); the nominal pilot envelope is retained."
+]

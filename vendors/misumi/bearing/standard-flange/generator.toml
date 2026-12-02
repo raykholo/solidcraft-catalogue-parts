@@ -1,0 +1,56 @@
+id = "misumi.bearing.standard-flange"
+name = "MISUMI Economy standard flange bearing housings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LBGRNB623ZZ"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["standard flange bearing housing"]
+keywords = ["bearing housing", "Economy series", "standard flange"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "standard-flange-0"
+generator = "standard-flange"
+pattern = '^(?:E\-LBACA|E\-LBACN|E\-LBARA|E\-LBARN|E\-LBASA|E\-LBASN|E\-LBGCA|E\-LBGCAB|E\-LBGCN|E\-LBGCNB|E\-LBGRA|E\-LBGRAB)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LBARN623ZZ"]
+negative_examples = ["E-LBARN623ZZ-BAD", "UNKNOWN6000ZZ"]
+[[declares.matches]]
+id = "standard-flange-1"
+generator = "standard-flange"
+pattern = '^(?:E\-LBGRN|E\-LBGRNB|E\-LBGSA|E\-LBGSAB|E\-LBGSN|E\-LBGSNB|E\-LSBACA|E\-LSBACN|E\-LSBARA|E\-LSBARN|E\-LSBASA|E\-LSBASN)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LBGRNB623ZZ"]
+negative_examples = ["E-LBGRNB623ZZ-BAD", "UNKNOWN6000ZZ"]
+[[declares.matches]]
+id = "standard-flange-2"
+generator = "standard-flange"
+pattern = '^(?:E\-LSBGCA|E\-LSBGCN|E\-LSBGRA|E\-LSBGRN|E\-LSBGSA|E\-LSBGSN)(?P<size>\d{1,4})(?:ZZ)?(?:-[NSR])?(?:-\d+){0,2}(?:-NA)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing = "{size}" }
+examples = ["E-LSBGRN623ZZ"]
+negative_examples = ["E-LSBGRN623ZZ-BAD", "UNKNOWN6000ZZ"]
+[inputs]
+type = { choices = ["E-LBACA", "E-LBACN", "E-LBARA", "E-LBARN", "E-LBASA", "E-LBASN", "E-LBGCA", "E-LBGCAB", "E-LBGCN", "E-LBGCNB", "E-LBGRA", "E-LBGRAB", "E-LBGRN", "E-LBGRNB", "E-LBGSA", "E-LBGSAB", "E-LBGSN", "E-LBGSNB", "E-LSBACA", "E-LSBACN", "E-LSBARA", "E-LSBARN", "E-LSBASA", "E-LSBASN", "E-LSBGCA", "E-LSBGCN", "E-LSBGRA", "E-LSBGRN", "E-LSBGSA", "E-LSBGSN"] }
+bearing = { min = 1, max = 9999 }
+alteration = { choices = ["none", "NA"] }
+[guarantee]
+not_guaranteed = [
+  "Bearing internals, rolling elements, shields, retaining rings and retaining-ring grooves are omitted; bearings are envelope solids only.",
+  "Undimensioned edge breaks, surface finishes, dimensional tolerances, masses and load ratings are not simulated.",
+  "Housing internal shoulders are simplified to cylindrical seats at the bearing envelopes and a nominal dh connecting bore; groove and cover screw details are omitted.",
+  "Captured covers are simple annular envelopes: oil-seal and O-ring grooves, collars, spacers, seal lips and screws are omitted (appearance, approximate).",
+  "Compact outlines use the H circle clipped to width W; square outlines use circle H clipped by square K. Lightweight reference profile dimensions are approximate catalogue reference values.",
+  "Mounting tapped holes use the printed tap-drill diameter (nominal M on page 813); helical threads are omitted (appearance, approximate).",
+  "KKC and KCC chamfer alterations and combinations of alterations are not modelled and are rejected explicitly. NA changes delivery metadata, not assembly placement.",
+  "Captured long pilot reliefs on starred lengths are omitted (appearance, approximate); the nominal pilot envelope is retained."
+]
