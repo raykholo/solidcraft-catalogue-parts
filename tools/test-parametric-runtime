@@ -19,6 +19,20 @@ from runtime.parametric.results import convert, convert_hiwin
 M = {"volume": 42, "area": 20, "bbox": [3, 4, 5], "faces": 6, "bodies": 1}
 
 
+class LocatingPinContracts(unittest.TestCase):
+    def test_catalogue_parametric_registration(self):
+        import importlib.util
+        for folder in (ROOT / "vendors/misumi/pin").glob("*/generator.toml"):
+            package = folder.parent / "parametric/pin"
+            self.assertTrue((package / "generator.rhai").is_file())
+            self.assertTrue((folder.parent / "parametric/ci.sh").is_file())
+            name = "runtime.package_export.misumi_pin_" + folder.parent.name.replace("-", "_")
+            self.assertIsNotNone(importlib.util.find_spec(name))
+            from runtime.parametric.package import Package
+            manifest = Package(package)
+            self.assertIsNotNone(manifest.templates.match("UNKNOWN1"))
+
+
 class HarnessContracts(unittest.TestCase):
     def tearDown(self):
         supports_link_parameters.cache_clear()

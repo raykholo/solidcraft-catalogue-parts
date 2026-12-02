@@ -1,0 +1,31 @@
+id = "misumi.pin.straight-tapered-c"
+name = "MISUMI Economy locating pins: straight tapered c"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "CUG4-10"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "straight tapered c"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "straight-tapered-c"
+generator = "straight-tapered-c"
+pattern = '^(?:CUG|CUM)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["CUG4-10"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [3.0, 4.0, 5.0, 6.0, 8.0] }
+shape = { choices = ["round"] }
+mounting = { choices = ["press-fit"] }
+tolerance = { choices = ["g6", "m6"] }
+
+[guarantee]
+not_guaranteed = ["Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]

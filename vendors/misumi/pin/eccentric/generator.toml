@@ -1,0 +1,31 @@
+id = "misumi.pin.eccentric"
+name = "MISUMI Economy locating pins: eccentric"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-CJPEA10"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "eccentric"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "eccentric"
+generator = "eccentric"
+pattern = '^(?:E-CJPEA|E-GJPEA|E-JPEA|E-SJPEA)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-CJPEA10"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [10.0, 12.0, 16.0, 20.0, 25.0, 32.0, 40.0] }
+shape = { choices = ["round"] }
+mounting = { choices = ["eccentric"] }
+tolerance = { choices = ["m7"] }
+
+[guarantee]
+not_guaranteed = ["Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]

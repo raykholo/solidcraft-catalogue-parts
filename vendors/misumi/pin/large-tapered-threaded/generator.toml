@@ -1,0 +1,34 @@
+id = "misumi.pin.large-tapered-threaded"
+name = "MISUMI Economy locating pins: large tapered threaded"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-BFPNA3-P4-L5-B2"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "large tapered threaded"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "large-tapered-threaded"
+generator = "large-tapered-threaded"
+pattern = '^(?:E-BFPNA|E-BFPND|E-CFPNA|E-CFPND|E-CJPNA|E-CJPNBB|E-CJPND|E-FPNA|E-FPND|E-GFPNA|E-GFPND|E-GJPNA|E-GJPND|E-HFPNA|E-HFPND|E-HJPNA|E-HJPND|E-JPNA|E-JPNBB|E-JPND|E-SFPNA|E-SFPND|E-SJPNA|E-SJPNBB|E-SJPND)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-BFPNA3-P4-L5-B2"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0] }
+shape = { choices = ["diamond", "round"] }
+mounting = { choices = ["threaded"] }
+tolerance = { choices = ["g7"] }
+B = { min = 1.0, max = 30.0 }
+L = { min = 0.0, max = 20.0 }
+P = { min = 3.5, max = 30.0 }
+
+[guarantee]
+not_guaranteed = ["Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]

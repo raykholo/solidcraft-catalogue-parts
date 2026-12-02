@@ -1,0 +1,34 @@
+id = "misumi.pin.flat-flanged"
+name = "MISUMI Economy locating pins: flat flanged"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-HMASAA5-P3-B4-T5"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "flat flanged"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "flat-flanged"
+generator = "flat-flanged"
+pattern = '^(?:E-HMASAA|E-HMASAB|E-HMATAA|E-HMATAB|E-MASAA|E-MASAB|E-MASDA|E-MASDB|E-MATAA|E-MATAB|E-MATDA|E-MATDB|E-SMASAA|E-SMASAB|E-SMATAA|E-SMATAB)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-HMASAA5-P3-B4-T5"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0] }
+shape = { choices = ["diamond", "round"] }
+mounting = { choices = ["flange-compact", "flange-round"] }
+tolerance = { choices = ["h7"] }
+B = { min = 3.0, max = 20.0 }
+P = { min = 3.0, max = 20.0 }
+T = { min = 5.0, max = 20.0 }
+
+[guarantee]
+not_guaranteed = ["Compact flange width is not specified for D5 and D6; the round outline is retained (appearance, approximate)", "Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]
