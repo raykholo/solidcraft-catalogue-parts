@@ -1,0 +1,11 @@
+QEH20CB	CodeError: QEH is mounted from the top only: QEH20CA (the catalogue lists QEH-SA / QEH-CA)
+QEW20CAZB	CodeError: 'QEW20CAZB': expected a set QE<H|W><size><C|S><A|B><n>R<length>[Z0|ZA|ZB][C|H|P], e.g. QEH20CA2R1000ZAH, a rail EGR<size>R<length>, e.g. EGR25R1600, or a block QEW25CA
+QEW20CA1T1000	NotModelled: EGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalogue prints no tapped-hole dimensions for it (tables (1)-(3) on p.116-118 are the top-mounted R rail), so it is not drawn
+QEW20CA+KK	NotModelled: dust-protection codes ZZ, DD and KK are valid HIWIN grammar; they change the overall block length (p.114), which is not drawn: leave the option out for the standard end seal and bottom seal length
+QEW20CAM	CodeError: stainless steel (M) exists for QE15 only (model number note 4, p.108)
+QEW25CA0R640	CodeError: a set has at least one block (the digit before R is the number of blocks per rail)
+QEW99CA	CodeError: QE size 99: catalogue sizes are 15, 20, 25, 30, 35
+QEW25CA2R80	CodeError: rail length 80 mm below the catalogue minimum 100 mm (Table 2-6-1)
+QEW25CA+E2	NotModelled: unsupported option: only RC is accepted; dust equipment and other options are not modelled
+QEW25CA+UNKNOWN	NotModelled: unsupported option: only RC is accepted; dust equipment and other options are not modelled
+EGR25R640SP	CodeError: 'EGR25R640SP': expected a set QE<H|W><size><C|S><A|B><n>R<length>[Z0|ZA|ZB][C|H|P], e.g. QEH20CA2R1000ZAH, a rail EGR<size>R<length>, e.g. EGR25R1600, or a block QEW25CA

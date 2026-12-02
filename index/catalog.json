@@ -250,6 +250,105 @@
    "sources_hash": "sha256:6ff5d57a3813d897b01f9627dd87de888e0a251acf36ecddc34b7d567cffeb26"
   },
   {
+   "id": "hiwin.qe.guideway",
+   "name": "HIWIN QE SynchMotion low-profile linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "QE rail",
+    "QE block",
+    "QEH",
+    "QEW",
+    "EGR",
+    "Low profile guideway"
+   ],
+   "keywords": [
+    "low profile guideway",
+    "low profile ball type linear guide",
+    "flange block",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "qe-set",
+     "generator": "guideway",
+     "pattern": "^QE(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35)\\s*(?P<load>[CS])\\s*(?P<mount>[AB])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RUT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "QE{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "QEH20CA2R1000ZAH",
+      "QEW25CB1R640ZAP",
+      "QEH15SA1R280"
+     ],
+     "negative_examples": [
+      "QEH20CA",
+      "EGR15R160M",
+      "QEH20CA2",
+      "QE20"
+     ]
+    },
+    {
+     "id": "qe-block",
+     "generator": "guideway",
+     "pattern": "^QE(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35)\\s*(?P<load>[CS])\\s*(?P<mount>[AB])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[CHP])?\\s*M?\\s*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "QE{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "QEW35CA",
+      "QEH20SA"
+     ],
+     "negative_examples": [
+      "QEH20CA2R1000ZAH",
+      "EGR15R160M",
+      "QEH20",
+      "QEW35"
+     ]
+    },
+    {
+     "id": "qe-rail",
+     "generator": "guideway",
+     "pattern": "^EGR\\s*(?P<size>15|20|25|30|35)\\s*(?P<rm>[RUT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "possible",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "EGR15R160",
+      "EGR25R640",
+      "EGR30R1000"
+     ],
+     "negative_examples": [
+      "EGR15",
+      "QEH20CA",
+      "EGR99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/qe/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:0cc892785f358235d8da6dab810e003c0ce18444a936643b827bff766031b5dc"
+  },
+  {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
    "version": "0.2.4",

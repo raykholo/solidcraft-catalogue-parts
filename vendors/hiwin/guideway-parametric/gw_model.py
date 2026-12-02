@@ -49,6 +49,7 @@ class Series:
         return len(self.rail_mounts) > 1
 
 SERIES = {
+    "QE": Series("QE", "qe", "hiwin.qe.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "EG": Series("EG", "eg", "hiwin.eg.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "HG": Series("HG", "hg", "hiwin.hg.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R", "T"), extra_columns=("hT", "tap")),
     "RG": Series("RG", "rg", "hiwin.rg.guideway", "HW", "CH", {"H": "A", "W": "C"}, ("R",), extra_columns=("C1",)),
@@ -120,7 +121,7 @@ def rail_threads(S: Series):
 
 # ----------------------------------------------------------------------------------------------------------------------- features
 def layout_tags(S: Series):
-    return ("col 1", "col 2") if S.key == "EG" else ("",)
+    return ("col 1", "col 2") if S.key in ("EG", "QE") else ("",)
 
 def feature_names(S: Series, blocks):
     ms, through = thread_set(S, blocks)
@@ -243,7 +244,7 @@ def commands(S: Series, rules_mode="expr"):
     hidden = ["Rail hole", "Block profile"] + [f"Rail hole bottom {tp}" for tp in taps]
     cx = "x0 + L1 / 2"
     for tag in layout_tags(S):
-        if S.key == "EG":
+        if S.key in ("EG", "QE"):
             dx = "-" if tag == "col 1" else "+"
             points = [[f"{cx} {dx} C / 2", f"({sy}) * B / 2"] for sy in ("-1", "1")]
         elif S.key == "HG":
