@@ -149,7 +149,8 @@ class HarnessContracts(unittest.TestCase):
             "hnt/t-nut", "sfj/shaft", "lhb/bushing-housing", "lhb/tall-housing",
             "sth/flanged-shaft-support", "sth/pilot-flanged-shaft-support", "sth/dowel-flanged-shaft-support")]
         adoption_paths = set(paths)
-        paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
+        # Bearing housings use their own catalogue/feature contract below.
+        paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths and "bearing" not in p.parts)
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
         self.assertEqual(len(paths) + 2, 18)  # shared guideway builder covers three series
         def load(path, baseline):
@@ -1199,6 +1200,57 @@ class HarnessContracts(unittest.TestCase):
         offenders = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("vendors/*/*/*/parametric/*/*.rhai"))
                      if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
         self.assertEqual(offenders, [])
+
+class BearingHousingContracts(unittest.TestCase):
+    def test_every_catalogue_row_has_a_valid_fixture_and_cited_source(self):
+        from runtime import registry
+        from runtime.bearing_housing import Catalogue
+        folders=sorted((ROOT/'vendors/misumi/bearing').glob('*/generator.toml'))
+        self.assertEqual(len(folders), 12)
+        for manifest in folders:
+            gen=registry.Generator(manifest.parent);cat=Catalogue(manifest.parent)
+            covered=set()
+            for line in gen.codes():
+                if line.valid:
+                    part=cat.parse(line.code)
+                    self.assertTrue(gen.matches(line.code),line.code)
+                    base=part.d['code'];covered.add(base)
+                else:
+                    with self.assertRaisesRegex(ValueError,'Unsupported bearing housing'):
+                        cat.parse(line.code)
+            self.assertEqual(covered,set(cat.rows),gen.id)
+
+    def test_configuration_feature_selection_matches_direct_commands(self):
+        from runtime.bearing_housing import Catalogue, commands, suppression
+        from runtime.bearing_housing_parametric import specification
+        from runtime import registry
+        for manifest in sorted((ROOT/'vendors/misumi/bearing').glob('*/generator.toml')):
+            folder=manifest.parent;cat=Catalogue(folder);spec=specification(folder)
+            names={n for u in spec.units for n in u.names}
+            for key,row in cat.rows.items():
+                self.assertEqual(names-spec.rows[key].suppress,suppression(row),(folder.name,key))
+            # Multiple representative sizes exercise actual command dimensions,
+            # including both ends of the configurable length/position ranges.
+            valid=[line.code for line in registry.Generator(folder).codes() if line.valid]
+            for code in (valid[0],valid[len(valid)//2],valid[-1]):
+                part=cat.parse(code);stream=commands(part)
+                primary=[c for c in stream if c['params'].get('name')=='Housing']
+                self.assertEqual(len(primary),1,(folder.name,code))
+                bearings=[c for c in stream if c['params'].get('body_name','').startswith('Bearing ')]
+                self.assertEqual(len(bearings),part.d['count'])
+                self.assertTrue(all(c['params'].get('diameter',1)>0 for c in stream))
+
+    def test_configurable_pilot_rejects_outside_bounds_and_defaults_position(self):
+        from runtime.bearing_housing import Catalogue
+        cat=Catalogue(ROOT/'vendors/misumi/bearing/configurable-pilot-flange')
+        for key,row in cat.rows.items():
+            lo,hi=int(row['Lmin']),int(row['Lmax'])
+            minimum=cat.parse(f'{key}-{lo}')
+            self.assertEqual(minimum.d['fz'],row['Smin'])
+            if row['Smax']+row['T']>lo:
+                with self.assertRaises(ValueError):cat.parse(f"{key}-{lo}-{int(row['Smax'])}")
+            for raw in [key,f'{key}-{lo-1}',f'{key}-{hi+1}',f"{key}-{lo}-{int(row['Smax'])+1}",f'{key}-1.5',f'{key}--70']:
+                with self.assertRaises(ValueError,msg=raw):cat.parse(raw)
 
 if __name__ == "__main__":
     unittest.main()
