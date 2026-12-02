@@ -1,0 +1,28 @@
+id = "misumi.roller.molded-bearing"
+name = "MISUMI Economy molded-bearing"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-UMBBK3-10"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Roller", "MISUMI Economy molded-bearing"]
+keywords = ["roller", "conveyor", "catalogue dimensions"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "roller-molded-bearing"
+generator = "molded-bearing"
+pattern = '^(?:E-UMBB|E-UMBBK|E-UMBBKW|E-UMBD|E-UMBG|E-UMBGW|E-UMBL|E-UMBLW|E-UMBW|E-UMSB|E-UMSBK|E-UMSBKW|E-UMSG|E-UMSGW|E-UMSW)[0-9]+[A-Z]?(?:-(?:[A-Z]{0,2})?[0-9]+(?:\.[0-9]+)?[A-Z]?)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-UMBBK3-10", "E-UMBBK3-12"]
+negative_examples = ["E-UMBBK3-10-UNSUPPORTED", "INVALID"]
+[inputs]
+outer_diameter_mm = { min = 10.0, max = 65.0 }
+bore_mm = { min = 3.0, max = 25.0 }
+length_mm = { min = 3.0, max = 19.0 }
+[guarantee]
+not_guaranteed = ["Bearing internals, seals, cages, balls and retaining ring cross sections (appearance, approximate)", "Chamfers, edge breaks, knurl texture, surface finish and colors (appearance, approximate)", "Crown curves between the printed endpoint and maximum radii use straight segments (appearance, approximate)", "Fits and tolerance extremes are recorded nominally; hardness, loads, runout and service life are not simulated", "The pipe d1 and C-series dh reference diameters are nominal drawing representations (appearance, approximate)", "Unprinted screw rod head contour, hex socket depth, thread runout and edge breaks (appearance, approximate)"]

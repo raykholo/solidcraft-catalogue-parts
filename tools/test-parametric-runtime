@@ -149,7 +149,9 @@ class HarnessContracts(unittest.TestCase):
             "hnt/t-nut", "sfj/shaft", "lhb/bushing-housing", "lhb/tall-housing",
             "sth/flanged-shaft-support", "sth/pilot-flanged-shaft-support", "sth/dowel-flanged-shaft-support")]
         adoption_paths = set(paths)
-        paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
+        # The historical baseline predates rollers; their native builders and legacy
+        # command streams are covered by RollerCatalogueContracts below.
+        paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths and "roller" not in p.relative_to(root).parts)
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
         self.assertEqual(len(paths) + 2, 18)  # shared guideway builder covers three series
         def load(path, baseline):
@@ -514,7 +516,7 @@ class HarnessContracts(unittest.TestCase):
                    "rows": set("source page status note description".split()),
                    "example": set("code invalid message_contains volume_mm3 bbox_mm faces".split())}
         packages = list(ROOT.glob("vendors/*/*/*/parametric/*/generator.toml"))
-        self.assertEqual(len(packages), 18)
+        self.assertEqual(len(packages), 37)  # 18 existing packages plus 19 roller families
         for path in packages:
             data = tomllib.loads(path.read_text())
             self.assertFalse(data.keys() - allowed["top"], path)
@@ -1199,6 +1201,77 @@ class HarnessContracts(unittest.TestCase):
         offenders = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("vendors/*/*/*/parametric/*/*.rhai"))
                      if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
         self.assertEqual(offenders, [])
+
+class RollerCatalogueContracts(unittest.TestCase):
+    def test_every_roller_row_is_declared_cited_and_configurable(self):
+        import csv
+        from vendors.misumi.roller import model
+        from vendors.misumi.roller.parametric import groups
+        for gen in registry.generators():
+            if not gen.id.startswith("misumi.roller."):
+                continue
+            rows=model.table(gen.dir)
+            codes=[c.code for c in gen.codes() if c.valid]
+            self.assertEqual(set(codes),set(rows),gen.id)
+            self.assertEqual(len(codes),len(rows),gen.id)
+            pkg=gen.dir/"parametric/roller"
+            with (pkg/"tables/sizes.csv").open() as f:
+                self.assertEqual(list(rows.values()),list(csv.DictReader(f)),gen.id)
+            templates=fieldtemplate.load(pkg)
+            for code,row in rows.items():
+                self.assertTrue(gen.matches(code),code)
+                self.assertEqual(templates.print(templates.match(code)[1]),code)
+                self.assertTrue(row["source"] and row["page"] and row["status"],code)
+            for group in groups(list(rows.values())):
+                layouts=[model.parameterize(json.loads(r["recipe"]),"test_") for r in group]
+                self.assertTrue(all(set(v)==set(layouts[0][1]) for _,v in layouts),gen.id)
+            for line in gen.codes():
+                if not line.valid:
+                    with self.assertRaisesRegex(ValueError,"Unsupported catalogue"):
+                        gen.build(line.code)
+
+    def test_roller_native_builders_configure_every_row_without_host_execution(self):
+        from vendors.misumi.roller import model, parametric
+        generators=[g for g in registry.generators() if g.id.startswith("misumi.roller.")]
+        self.assertEqual(len(generators),19)
+        for gen in generators:
+            with patch.object(parametric,"build_model") as build, patch.object(parametric,"package_files_json") as export:
+                parametric.build(gen.dir)
+            self.assertEqual(build.call_count,1,gen.id)
+            self.assertEqual(export.call_count,1,gen.id)
+            pkg,name,commands,columns,features,configs,rules,first=build.call_args.args
+            self.assertEqual(pkg,gen.dir/"parametric/roller")
+            self.assertEqual(name,"roller.sc")
+            rows=model.table(gen.dir)
+            self.assertEqual({code for code,_ in configs},set(rows))
+            self.assertIn(first,rows)
+            self.assertEqual(len(columns),len(set(columns)))
+            self.assertEqual(len(features),len(set(features)),gen.id)
+            for code,values in configs:
+                self.assertTrue(any(not values["suppress:"+f] for f in features),code)
+                self.assertTrue(all("suppress:"+f in values for f in features),code)
+                self.assertTrue(all(k[6:] in columns for k in values if k.startswith("param:")),code)
+            self.assertTrue(all(c["command"] not in ("generator.parse","component.insert_design") for c in commands))
+
+    def test_roller_legacy_package_commands_match_reference_recipes(self):
+        from vendors.misumi.roller.export import describe
+        from vendors.misumi.roller import model
+        from runtime.package import Package, Refusal, diff
+        for gen in registry.generators():
+            if not gen.id.startswith("misumi.roller."):
+                continue
+            described=describe(gen)["package"]
+            package=Package(dict(format="solidcraft-generator/1",id=gen.id.replace(".","-"),name=gen.manifest["name"],**described))
+            self.assertEqual(package.validate(),[],gen.id)
+            rows=list(model.table(gen.dir).values())
+            # Exercise each feature topology, not just one representative size.
+            from vendors.misumi.roller.parametric import groups
+            for group in groups(rows):
+                for row in [group[0],group[-1]]:
+                    part=model.Roller(row["code"],row)
+                    _,commands=package.run(part.code)
+                    self.assertEqual(diff(commands,model.commands(part)),[],part.code)
+            with self.assertRaises(Refusal): package.run(rows[0]["code"]+"-UNSUPPORTED")
 
 if __name__ == "__main__":
     unittest.main()
