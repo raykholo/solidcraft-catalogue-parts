@@ -1,0 +1,30 @@
+id = "misumi.coupling.disc"
+name = "MISUMI Economy disc"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LMCPS12-3-3"
+[entry]
+build = "coupling:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["E-LMCPS", "E-LMCPSS", "E-LMCPSW", "E-LMCPW"]
+keywords = ["shaft coupling", "economy", "disc"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "disc"
+generator = "disc"
+pattern = '^(?:E-LMCPS|E-LMCPSS|E-LMCPSW|E-LMCPW)(?P<size>\d+)-(?P<d1>\d+(?:\.\d+)?)-(?P<d2>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = {size = "{size}"}
+examples = ["E-LMCPS12-3-5", "E-LMCPS20-4-6", "E-LMCPW12-3-5", "E-LMCPW20-4-6", "E-LMCPSS26-10-11", "E-LMCPSW26-6-10"]
+negative_examples = ["E-UNKNOWN20-6-8", "E-LMCPS"]
+[inputs]
+type = {choices = ["E-LMCPS", "E-LMCPSS", "E-LMCPSW", "E-LMCPW"]}
+size = {min = 5, max = 105}
+d1 = {min = 3, max = 60}
+d2 = {min = 3, max = 60}
+[guarantee]
+not_guaranteed = ["Unprinted hub lengths for Oldham/jaw and single-disc set-screw types; spacer outlines, disc pack details, taper radii, flexure cuts, slit widths, seats, chamfers and hardware head shapes (appearance, approximate)", "Keyless bushing screw circle, screw head diameter, sockets and internal taper geometry (appearance, approximate); nominal supplied screw shanks and published screw count/length are represented", "Jaw clamp assignment where the table gives two M alternatives without a bore mapping (appearance, approximate); first printed alternative is rendered", "Bore tolerances, torque, speed, mass, stiffness, temperature and misalignment ratings are not simulated; nominal geometry only", "Keyway alterations LK/RK are refused with an explicit unsupported-option message"]
