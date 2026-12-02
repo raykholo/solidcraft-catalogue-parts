@@ -20,6 +20,16 @@ M = {"volume": 42, "area": 20, "bbox": [3, 4, 5], "faces": 6, "bodies": 1}
 
 
 class HarnessContracts(unittest.TestCase):
+    def test_timing_pulley_catalogue_contracts(self):
+        import importlib.util
+        path = ROOT / 'vendors/misumi/pulley/timing-pulley/parametric/test_catalogue.py'
+        spec = importlib.util.spec_from_file_location('timing_pulley_catalogue_contracts', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        result = unittest.TestResult()
+        unittest.defaultTestLoader.loadTestsFromModule(module).run(result)
+        self.assertTrue(result.wasSuccessful(), '\n'.join(text for _, text in result.failures + result.errors))
+
     def tearDown(self):
         supports_link_parameters.cache_clear()
         from runtime.parametric import native_parse
@@ -151,7 +161,7 @@ class HarnessContracts(unittest.TestCase):
         adoption_paths = set(paths)
         paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
-        self.assertEqual(len(paths) + 2, 18)  # shared guideway builder covers three series
+        self.assertEqual(len(paths) + 2, 19)  # shared guideway builder covers three series
         def load(path, baseline):
             name = "adoption_fixture_" + str(paths.index(path)) + str(baseline)
             module = types.ModuleType(name)
@@ -514,7 +524,7 @@ class HarnessContracts(unittest.TestCase):
                    "rows": set("source page status note description".split()),
                    "example": set("code invalid message_contains volume_mm3 bbox_mm faces".split())}
         packages = list(ROOT.glob("vendors/*/*/*/parametric/*/generator.toml"))
-        self.assertEqual(len(packages), 18)
+        self.assertEqual(len(packages), 19)
         for path in packages:
             data = tomllib.loads(path.read_text())
             self.assertFalse(data.keys() - allowed["top"], path)
@@ -1065,7 +1075,7 @@ class HarnessContracts(unittest.TestCase):
 
     def test_all_link_fixture_codes_build_without_cli(self):
         fixtures = list((ROOT / "vendors").glob("*/*/*/parametric/link_checks.json"))
-        self.assertEqual(len(fixtures), 14)
+        self.assertEqual(len(fixtures), 15)
         for path in fixtures:
             data = json.loads(path.read_text())
             gen = registry.Generator(path.parents[1])

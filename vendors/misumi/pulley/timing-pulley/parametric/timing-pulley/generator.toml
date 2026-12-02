@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "timing-pulley"
+name = "MISUMI Economy timing pulleys, standard and keyless"
+license = "CC0-1.0"
+model = "timing-pulley.sc"
+
+[parameters]
+type = {type="text", min=3, max=8, escape="[A-Za-z-]"}
+teeth = {type="text", min=1, max=3, escape="[0-9]"}
+profile = {type="text", min=1, max=3, escape="[A-Za-z0-9]"}
+width = {type="text", min=3, max=3, escape="[0-9]"}
+shape = {type="text", min=1, max=1, escape="[A-Za-z]"}
+spec = {type="text", min=0, max=2, escape="[A-Za-z]", default=""}
+d = {type="text", min=1, max=8, escape="[0-9.]"}
+raw = {type="text", min=1, max=128, escape="[ -~]"}
+
+[[template]]
+pattern = 'E\-{type: HTPA|HTPB|HTPK|HTPM|HTPP|HTPS|ATPA|ATPB|ATPK|ATPP|ATP|TTPA|TTPB|TTPK|TTPT|TTPM|TTPP}{teeth}{profile: S2M|S3M|S5M|S8M|MXL|XL|L|T10|T5}{width}\-{shape: A|B|K}\-{spec: H|P|NK|N}{d}'
+
+[[template]]
+pattern = 'E\-{type: HTLA|HTLK|HTPL|HTLG|HHAA|HHTA}{teeth}{profile: S5M|S8M}{width}\-{shape: E|F}\-{d}'
+
+[[template]]
+pattern = '{raw}'
+
+[rows.Catalogue]
+source = "MISUMI FA Economy series Products Catalog 2025, sources.toml S648-S671; exact row citations in tables"
+page = "07-009 to 07-032"
+status = "needs_review"
+note = "All resolved parameters and availability come from the cited catalogue tables; appearance exclusions match the Python manifest."
