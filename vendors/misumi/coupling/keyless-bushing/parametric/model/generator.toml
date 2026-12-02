@@ -1,0 +1,347 @@
+format = "solidcraft-generator/2"
+id = "model"
+name = "MISUMI Economy keyless-bushing"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+raw = {type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.\\-]"}
+[[template]]
+pattern = '{kind: E-MCK|E-MCZ|E-MLA|E-MLAT|E-MLM}{size: int 0..999}'
+[[template]]
+pattern = '{raw: rest}'
+
+[rows."E-MLA19"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA20"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA22"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA25"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA30"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA32"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA35"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA40"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLA50"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLAT30"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLAT35"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLAT40"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLAT45"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLAT50"]
+source = "S1"
+page = "p.621"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM5"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM8"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM10"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM12"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM14"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM15"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM16"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM19"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM20"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM22"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM25"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM30"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM32"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM35"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM40"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM42"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM45"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MLM50"]
+source = "S1"
+page = "p.622"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK8"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK9"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK10"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK12"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK14"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK15"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK16"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK19"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK20"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK22"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK25"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK30"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCK35"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ14"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ16"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ19"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ20"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ22"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ25"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ30"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ32"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ35"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ36"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"
+
+[rows."E-MCZ40"]
+source = "S1"
+page = "p.623"
+status = "needs_review"
+note = "Internal shapes and unprinted details are appearance, approximate"

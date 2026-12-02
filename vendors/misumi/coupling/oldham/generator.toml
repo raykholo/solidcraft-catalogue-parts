@@ -1,0 +1,30 @@
+id = "misumi.coupling.oldham"
+name = "MISUMI Economy oldham"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LMPOC16L29-4-4"
+[entry]
+build = "coupling:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["E-LMPO", "E-LMPOC"]
+keywords = ["shaft coupling", "economy", "oldham"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "oldham"
+generator = "oldham"
+pattern = '^(?:E-LMPO|E-LMPOC)(?P<size>\d+)L(?P<length>\d+)-(?P<d1>\d+(?:\.\d+)?)-(?P<d2>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = {size = "{size}"}
+examples = ["E-LMPOC25L39-8-10", "E-LMPO25L28-8-10"]
+negative_examples = ["E-UNKNOWN20-6-8", "E-LMPO"]
+[inputs]
+type = {choices = ["E-LMPO", "E-LMPOC"]}
+size = {min = 5, max = 105}
+d1 = {min = 3, max = 60}
+d2 = {min = 3, max = 60}
+[guarantee]
+not_guaranteed = ["Unprinted hub lengths for Oldham/jaw and single-disc set-screw types; spacer outlines, disc pack details, taper radii, flexure cuts, slit widths, seats, chamfers and hardware head shapes (appearance, approximate)", "Keyless bushing screw circle, screw head diameter, sockets and internal taper geometry (appearance, approximate); nominal supplied screw shanks and published screw count/length are represented", "Jaw clamp assignment where the table gives two M alternatives without a bore mapping (appearance, approximate); first printed alternative is rendered", "Bore tolerances, torque, speed, mass, stiffness, temperature and misalignment ratings are not simulated; nominal geometry only", "Keyway alterations LK/RK are refused with an explicit unsupported-option message"]

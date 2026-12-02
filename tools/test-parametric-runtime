@@ -151,7 +151,7 @@ class HarnessContracts(unittest.TestCase):
         adoption_paths = set(paths)
         paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
-        self.assertEqual(len(paths) + 2, 18)  # shared guideway builder covers three series
+        self.assertEqual(len(paths) + 2, 23)  # shared guideway builder covers three series
         def load(path, baseline):
             name = "adoption_fixture_" + str(paths.index(path)) + str(baseline)
             module = types.ModuleType(name)
@@ -202,7 +202,7 @@ class HarnessContracts(unittest.TestCase):
                     elif path.name == "gw_model.py":
                         for series in mod.SERIES.values():
                             recorded.append(mod.commands(series))
-                    elif "/sth/" in str(path):
+                    elif "/sth/" in str(path) or "/coupling/" in str(path):
                         stack.enter_context(patch.object(shared_build, "run", side_effect=fake_run))
                         shared_build.build_model(mod.spec(), Path(temporary), "unused")
                     elif "/lhb/" in str(path):
@@ -514,7 +514,7 @@ class HarnessContracts(unittest.TestCase):
                    "rows": set("source page status note description".split()),
                    "example": set("code invalid message_contains volume_mm3 bbox_mm faces".split())}
         packages = list(ROOT.glob("vendors/*/*/*/parametric/*/generator.toml"))
-        self.assertEqual(len(packages), 18)
+        self.assertEqual(len(packages), 23)
         for path in packages:
             data = tomllib.loads(path.read_text())
             self.assertFalse(data.keys() - allowed["top"], path)
@@ -531,6 +531,55 @@ class HarnessContracts(unittest.TestCase):
             templates = fieldtemplate.load(path.parent)
             for template in templates.templates:
                 self.assertNotIn("bag(", template.pattern)
+
+    def test_coupling_rebuild_edits_are_atomic(self):
+        from runtime.parametric import kit
+        from types import SimpleNamespace
+        changes={'right':'4','midbore':'4'}
+        base={'configuration':'base','parameters':{},'properties':{'part_number':'base'}}
+        direct={'configuration':'direct','parameters':{},'properties':{'part_number':'direct'}}
+        runner=SimpleNamespace(resolve=lambda code:('ok',base if code=='base' else direct),
+            code_row_cmds=lambda result:[],measure=lambda *args:M,
+            insert_code=lambda *args:('host','copy',None),python_part=lambda *args:(None,'python'))
+        gen=kit.Gen(gid='fixture',sample='base',pkg=Path('.'),model='model.sc',part_from_result=lambda *args:None,
+            rebuilds=[('base','catalogue parameters',changes,'direct')])
+        result={'parametric':[], 'limits':{}}
+        with patch.object(kit,'cli',return_value=([],None)) as call:
+            kit.rebuild_and_probes(gen,runner,result,Path('.'))
+        self.assertEqual(call.call_args_list[0].args[0][-1],{'command':'parameters.change','params':{'changes':changes}})
+        self.assertNotIn('error',result['parametric'][0])
+
+    def test_coupling_catalogue_rows_and_parameter_plans(self):
+        import importlib.util
+        for name in ('disc', 'oldham', 'jaw', 'slit', 'keyless-bushing'):
+            folder = ROOT / 'vendors/misumi/coupling' / name
+            generator = registry.Generator(folder)
+            module = generator.module('coupling')
+            represented = set()
+            for fixture in generator.codes():
+                if fixture.valid:
+                    part = module.parse(fixture.code)
+                    represented.add(module.row_code(part.row))
+                    values = module.values(part)
+                    self.assertGreater(values['od'], max(part.d1, part.d2))
+                    self.assertGreater(values['length'], 0)
+                    if name == 'keyless-bushing':
+                        self.assertGreaterEqual(values['body_length'] - values['sleeve_length'] - values['flange_length'], 0)
+                    else:
+                        self.assertLessEqual(part.d1, part.d2)
+                else:
+                    with self.assertRaises(ValueError): module.parse(fixture.code)
+            self.assertEqual(represented, {module.row_code(row) for row in module.ROWS})
+            package = folder / 'parametric/model'
+            templates = fieldtemplate.load(package)
+            self.assertIsNotNone(templates.match(generator.manifest['preview_code']))
+            spec = importlib.util.spec_from_file_location('coupling_plan_' + name, folder / 'parametric/build.py')
+            plan = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(plan)
+            model = plan.spec()
+            self.assertEqual(set(model.rows), {f.code for f in generator.codes() if f.valid})
+            features = {n for unit in model.units for n in unit.names}
+            for row in model.rows.values():self.assertFalse(row.suppress - features)
 
     def test_text_escape_is_declared_and_not_template_level(self):
         with tempfile.TemporaryDirectory() as tmp:
