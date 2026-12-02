@@ -171,7 +171,7 @@ EG/HG/RG, HNT, both LHB housings and all three STH generators select
 parameter-driven threads with a shared rebuild probe for SolidCraft #23604.
 The cosmetic-thread probe changes shaft diameter and designation together;
 the original per-size alternatives remain on unsupported hosts. Release support
-for #23604 awaits CI confirmation; all four hosts are probed without version tests.
+for #23604 awaits CI confirmation; all five hosts (four releases and the optional worker build) are probed without version tests.
 
 ## Native guideway block names
 

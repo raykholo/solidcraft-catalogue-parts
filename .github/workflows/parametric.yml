@@ -36,7 +36,7 @@ jobs:
         run: |
           python3 - <<'PYVERS' >> "$GITHUB_OUTPUT"
           import json, os
-          versions = ["0.50.0", "0.51.1", "0.52.0"]
+          versions = ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
           if os.environ.get("SOLIDCRAFT_RUN"):
               versions.append("pr23175")
           print("sc_vers=" + json.dumps(versions))

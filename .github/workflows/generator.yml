@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.50.0", "0.51.1", "0.52.0"]
+        sc_ver: ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
