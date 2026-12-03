@@ -1,6 +1,6 @@
 id = "misumi.sth.flanged-shaft-support"
-name = "MISUMI Economy flanged shaft supports, steel and stainless: standard and long sleeve (E-STHRB / E-STHSB / E-STHCB / E-SSTHC and ...L), thickened (E-STHRBN / E-STHCBN), end mounting (E-STHXRB / E-STHXCB), flanged with slit (E-STHWRB / E-STHWSB / E-STHWCB) and compact clamp (E-STHMRB)"
-version = "0.2.5"
+name = "MISUMI Economy flanged shaft supports, steel, stainless and aluminium: standard and long sleeve (E-STHRB / E-STHSB / E-STHCB / E-SSTHC and ...L), thickened (E-STHRBN / E-STHCBN), end mounting (E-STHXRB / E-STHXCB), flanged with slit (E-STHWRB / E-STHWSB / E-STHWCB) and compact clamp (E-STHMRB)"
+version = "0.3.0"
 kind = "generator"
 min_host_version = "0.49.1"
 preview_code = "E-STHRB12"
@@ -75,12 +75,23 @@ params     = { hole_diameter_mm = "{d}" }
 examples          = ["E-STHMRB8", "E-STHMR20", "E-STHMRBL12", "E-STHMRL30"]
 negative_examples = ["E-STHMRB", "E-STHMC8", "E-STHMRLB12", "E-STHMRB8-"]
 
+[[declares.matches]]
+id = "sth-aluminium-short"
+generator = "flanged-shaft-support"
+pattern = '^E-ATHW(?:SB|CB)(?P<d>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { hole_diameter_mm = "{d}" }
+examples = ["E-ATHWSB8", "E-ATHWCB30"]
+negative_examples = ["E-ATHWSB", "E-ATHWRB8", "E-ATHWSBL12", "E-ATHWCB8-SET"]
+
 [inputs]
-type = { choices = ["E-STHRB", "E-STHR", "E-STHSB", "E-STHS", "E-STHCB", "E-STHC", "E-SSTHC", "E-STHRBL", "E-STHRL", "E-STHSBL", "E-STHSL", "E-STHCBL", "E-STHCL", "E-STHRBN", "E-STHRN", "E-STHCBN", "E-STHCN", "E-STHRBNL", "E-STHRNL", "E-STHCBNL", "E-STHCNL", "E-STHXRB", "E-STHXR", "E-STHXCB", "E-STHXC", "E-STHMRB", "E-STHMR", "E-STHMRBL", "E-STHMRL", "E-STHWRB", "E-STHWR", "E-SSTHWR", "E-STHWSB", "E-STHWS", "E-SSTHWS", "E-STHWCB", "E-STHWC", "E-SSTHWC", "E-STHWRBL", "E-STHWRL", "E-SSTHWRL", "E-STHWSBL", "E-STHWSL", "E-SSTHWSL", "E-STHWCBL", "E-STHWCL", "E-SSTHWCL"] }
+type = { choices = ["E-ATHWSB", "E-ATHWCB", "E-STHRB", "E-STHR", "E-STHSB", "E-STHS", "E-STHCB", "E-STHC", "E-SSTHC", "E-STHRBL", "E-STHRL", "E-STHSBL", "E-STHSL", "E-STHCBL", "E-STHCL", "E-STHRBN", "E-STHRN", "E-STHCBN", "E-STHCN", "E-STHRBNL", "E-STHRNL", "E-STHCBNL", "E-STHCNL", "E-STHXRB", "E-STHXR", "E-STHXCB", "E-STHXC", "E-STHMRB", "E-STHMR", "E-STHMRBL", "E-STHMRL", "E-STHWRB", "E-STHWR", "E-SSTHWR", "E-STHWSB", "E-STHWS", "E-SSTHWS", "E-STHWCB", "E-STHWC", "E-SSTHWC", "E-STHWRBL", "E-STHWRL", "E-SSTHWRL", "E-STHWSBL", "E-STHWSL", "E-SSTHWSL", "E-STHWCBL", "E-STHWCL", "E-SSTHWCL"] }
 hole_diameter_mm = { min = 6, max = 50 }
 
 [guarantee]
 not_guaranteed = [
+  "E-ATHWSB / E-ATHWCB: slit width, groove width/depth/position, clamp screw position, clearance and counterbore geometry (appearance, approximate). Supplied screw omitted. Printed perpendicularity 0.02 and post-slitting H7 stress deformation are not modelled.",
   "Corner radii of the compact flange (the figures show rounded corners without a dimension; drawn as W / 4)",
   "Rotation of the set screw holes about the shaft axis (only the 90 degree spacing and the axial position are in the figure); the long sleeve D16 and up draw both stations at the same angles",
   "The square flange cut corners: K is read as the side of the square and H as the extent across the cut corners (tip to tip along the hole axes); the size of the cut is derived from the two",

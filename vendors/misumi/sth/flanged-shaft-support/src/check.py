@@ -46,8 +46,8 @@ def check(s, sc, out):
         R.true(f"flange thickness T = {d['T']:g}", _has(zs, d["T"]), src + " T")
     # shaft hole
     R.true(f"shaft hole O{s.D} (axis along Z, on the axis)", _on_axis(_cyl(faces, s.D / 2, 2)), src + " D")
-    R.eq("D tolerance (H8) upper/lower", (d["tol_upper"], d["tol_lower"]), s.tol, src + " DH8", "echoed into the description")
-    R.true("tolerance written in the part description", f"{s.tol[0]:+.3f}" in s.description and f"{s.tol[1]:+.3f}" in s.description, src + " DH8")
+    R.eq("D tolerance class upper/lower", (d["tol_upper"], d["tol_lower"]), s.tol, src + (" DH7" if s.series == "short" else " DH8"), "echoed into the description")
+    R.true("tolerance written in the part description", f"{s.tol[0]:+.3f}" in s.description and f"{s.tol[1]:+.3f}" in s.description, src + (" DH7" if s.series == "short" else " DH8"))
     wx, wy = bb["max"][0] - bb["min"][0], bb["max"][1] - bb["min"][1]
     if s.series == "mr":
         R.num("body diameter H (bbox X)", d["H"], wx, 0.005, src + " H")
@@ -56,7 +56,7 @@ def check(s, sc, out):
         R.num("L = T + S + B (printed numbers)", d["T1"] + d["S"] + d["B"] if s.long else d["T"] + d["S"] + d["B"], s.L, 1e-9, src, "derived from the table")
     else:
         R.true(f"sleeve outside diameter D1 = {d['D1']:g}", _on_axis(_cyl(faces, d["D1"] / 2, 2)), src + " D1")
-        R.num("Thickness (N) = (D1 - D) / 2", d["N"], s.wall, 1e-9, src + " N, D1, D", "derived from the table: N is the sleeve wall")
+        if s.series != "short": R.num("Thickness (N) = (D1 - D) / 2", d["N"], s.wall, 1e-9, src + " N, D1, D", "derived from the table: N is the sleeve wall")
         # flange outline
         if s.family == "round":
             R.num("flange diameter H (bbox X)", d["H"], wx, 0.005, src + " H")
@@ -94,6 +94,8 @@ def check(s, sc, out):
         want_z = sorted(round(z, 3) for z in s.screw_z for _ in (0, 1))
         R.true(f"set screw positions from the flange back face: {sorted(set(s.screw_z))}", got_z == want_z, src + (" l1" if s.long else " l"),
                "measured: " + ", ".join(f"{z:g}" for z in got_z))
+    if s.series == "short":
+        R.eq("clamp thread designation M", [f"M{d['M']:g}"], [t["designation"] for t in th], src + " M")
     # end mounting
     if s.series == "xend":
         R.num("bore depth E = L - l1 (printed numbers)", d["E"], d["L"] - d["l1"], 1e-9, src + " E, l1, L", "derived from the table")

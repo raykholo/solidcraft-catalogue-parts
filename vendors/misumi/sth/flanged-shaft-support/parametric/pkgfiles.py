@@ -5,7 +5,7 @@ from pathlib import Path
 from runtime import registry
 from runtime.table import read_csv
 
-TABLES = {"std": "dims", "thick": "thick", "xend": "xend", "slit": "slit", "slit_long": "slit_long", "mr": "mr"}
+TABLES = {"short": "short", "std": "dims", "thick": "thick", "xend": "xend", "slit": "slit", "slit_long": "slit_long", "mr": "mr"}
 TEMPLATES = ["E-[S:stainless]STH[{series: X=xend, W=slit, M=mr}]{shape: R=round, S=square, C=compact}[B:black][N:thick][L:long]{d}",
              "E-{type}{d}"]
 

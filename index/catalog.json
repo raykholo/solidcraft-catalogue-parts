@@ -1539,8 +1539,8 @@
   },
   {
    "id": "misumi.sth.flanged-shaft-support",
-   "name": "MISUMI Economy flanged shaft supports, steel and stainless: standard and long sleeve (E-STHRB / E-STHSB / E-STHCB / E-SSTHC and ...L), thickened (E-STHRBN / E-STHCBN), end mounting (E-STHXRB / E-STHXCB), flanged with slit (E-STHWRB / E-STHWSB / E-STHWCB) and compact clamp (E-STHMRB)",
-   "version": "0.2.5",
+   "name": "MISUMI Economy flanged shaft supports, steel, stainless and aluminium: standard and long sleeve (E-STHRB / E-STHSB / E-STHCB / E-SSTHC and ...L), thickened (E-STHRBN / E-STHCBN), end mounting (E-STHXRB / E-STHXCB), flanged with slit (E-STHWRB / E-STHWSB / E-STHWCB) and compact clamp (E-STHMRB)",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "MISUMI",
@@ -1715,11 +1715,31 @@
       "E-STHMRLB12",
       "E-STHMRB8-"
      ]
+    },
+    {
+     "id": "sth-aluminium-short",
+     "generator": "flanged-shaft-support",
+     "pattern": "^E-ATHW(?:SB|CB)(?P<d>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "hole_diameter_mm": "{d}"
+     },
+     "examples": [
+      "E-ATHWSB8",
+      "E-ATHWCB30"
+     ],
+     "negative_examples": [
+      "E-ATHWSB",
+      "E-ATHWRB8",
+      "E-ATHWSBL12",
+      "E-ATHWCB8-SET"
+     ]
     }
    ],
    "path": "vendors/misumi/sth/flanged-shaft-support",
-   "level": "Reviewed",
-   "sources_hash": "sha256:fc9c94f21c5b12686d32e65fc4b2914bd9ed2918a2ea0298225e8c6dad37a3f8"
+   "level": "Checked",
+   "sources_hash": "sha256:a1c49ec8de2ce995825dcb877d6bf867b6ee7d39416ec2194e8ed191ff65ea40"
   },
   {
    "id": "misumi.sth.pilot-flanged-shaft-support",

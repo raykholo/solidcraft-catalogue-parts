@@ -27,6 +27,7 @@ fn family_name(f) {
     "compact clamp"
 }
 fn series_name(s) {
+    if s == "short" { return "aluminium short sleeve with slit"; }
     if s == "std" { return "standard sleeve"; }
     if s == "thick" { return "thickened"; }
     if s == "xend" { return "end mounting"; }
@@ -61,6 +62,7 @@ fn stations(long, D) {            // set screw stations of the standard and thic
 }
 fn body_text(series, long, D, d, nst) {
     let L = d.L; if long && d.L1 != () && (d.L1 != () && d.L1 != "") { L = d.L1; }
+    if series == "short" { return `sleeve O${g(d.D1)} x L=${g(L)}, flange T=${g(d.T)}, clamp screw M${g(d.M)}, `; }
     if series == "std" || series == "thick" {
         let sc = nst * 2;
         return `sleeve O${g(d.D1)} x L=${g(L)}, flange T=${g(d.T)}, ${sc} x M${g(d.M)} set screw holes (l from the flange back face), `;
@@ -80,7 +82,8 @@ fn describe(typ, D, d, series, family, long, nst, material, surface) {
     let tol = signed3(d.tol_upper) + "/" + signed3(d.tol_lower) + " mm";
     let kind = family_name(family) + ", " + series_name(series);
     if long { kind += ", long sleeve"; }
-    let head = `MISUMI Economy shaft support ${typ}${D} (${kind}), hole D${D} H8 (${tol}), `;
+    let cls = "H8"; if series == "short" { cls = "H7"; }
+    let head = `MISUMI Economy shaft support ${typ}${D} (${kind}), hole D${D} ${cls} (${tol}), `;
     head + body_text(series, long, D, d, nst) + `${material}, ${surface}. Generated from the published catalogue dimensions.`
 }
 
