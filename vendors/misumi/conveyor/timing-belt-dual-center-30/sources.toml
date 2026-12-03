@@ -1,0 +1,38 @@
+[meta]
+clean_room = "Only the manufacturer published catalogue drawings and ordering tables were consulted. No vendor CAD was used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page940.html (page image files/mobile/940.jpg)"
+pages = "p.940, printed 11-057"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page941.html (page image files/mobile/941.jpg)"
+pages = "p.941, printed 11-058"
+
+[[dimension]]
+id = 1
+item = "Frame cross-section envelope, pulley outside diameter and end allowance"
+value = "See data/geometry.csv"
+source = ["S1"]
+page = "p.940"
+status = "labelled"
+
+[[dimension]]
+id = 2
+item = "Ordering sizes, increments, motor powers and combinations"
+value = "See data/options.csv"
+source = ["S2"]
+page = "p.941"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "Alteration availability and drive position limits"
+value = "See data/alterations.csv"
+source = ["S2"]
+page = "p.941"
+status = "published"

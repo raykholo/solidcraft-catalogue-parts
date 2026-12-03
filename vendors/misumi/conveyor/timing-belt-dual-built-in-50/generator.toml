@@ -1,0 +1,33 @@
+id = "misumi.conveyor.timing-belt-dual-built-in-50"
+name = "MISUMI Economy timing belt conveyor dual-built-in-50 (CVGTD)"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "E-CVGTD-200-1000-25-SCM-25-H-G"
+[entry]
+build = "conveyor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Timing belt conveyor", "CVGTD"]
+keywords = ["timing belt", "conveyor", "dual-built-in-50"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "dual-built-in-50"
+generator = "timing-belt-dual-built-in-50"
+pattern = '^E-CVGTD-(?P<B>\d+)-(?P<L>\d+)-\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$'
+flags = "i"
+confidence = "exact"
+params = { width_or_spacing_mm = "{B}", length_mm = "{L}" }
+examples = ["E-CVGTD-200-1000-25-SCM-25-H-G"]
+negative_examples = ["E-CVGTD", "E-CVGTD-10"]
+[inputs]
+width_or_spacing_mm = { choices = [150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300] }
+length_mm = { min = 300, max = 3000, step = 5 }
+motor_specification = { choices = ["SCM", "INV", "NM"] }
+reduction_ratio = { choices = ["5", "7.5", "10", "12.5", "15", "18", "25", "30", "36", "50", "60", "75", "90", "100", "120", "150", "180", "NH"] }
+belt = { choices = ["H", "S", "D", "J"] }
+motor = { choices = ["G", "J", "R"] }
+alterations = { choices = ["SCB"] }
+[guarantee]
+not_guaranteed = ["Frame channels, belt paths and thickness, pulley axial widths, housings, motor and gearhead envelopes, beams, shaft and controller bracket proportions (appearance, approximate)", "Belt teeth, threads, small hardware and internal drive detail omitted (appearance, approximate)", "No load, speed, tolerance or performance guarantee"]
