@@ -1,0 +1,17 @@
+== C-SCSBNAW25-29
+PASS  1 closed body                                   spec         1  got          1           [S21]
+PASS  total width B (Z)                               spec        14  got    14.0000  +-0.005  [S21 p.546 width B]
+PASS  outer diameter D1 (X)                           spec        45  got    45.0000  +-0.01   [S21 p.546 table D1]
+PASS  outer diameter D1 (Y)                           spec     44.99  got    44.9944  +-0.005  [S21 p.546 table D1] slit chord removed
+PASS  outer cylinder face O45                         spec       yes  got        yes           [S21 p.546 table D1]
+PASS  boss cylinder face Ds 29                        spec       yes  got        yes           [S21 p.546 table Ds]
+PASS  bore cylinder face I.D. 25                      spec       yes  got        yes           [S21 p.546 table I.D. D] nominal; +0.05/+0.01 is the tolerance before cutting
+PASS  bore tolerance written in the part description  spec       yes  got        yes           [S21 p.546 note]
+PASS  shoulder face at ring width b = 12              spec       yes  got        yes           [S21 p.546 b]
+PASS  boss end face at B = 14                         spec       yes  got        yes           [S21 p.546 B]
+PASS  Ds larger than D, smaller than D1               spec       yes  got        yes           [derived]
+PASS  clamp screw thread M5 present                   spec       yes  got        yes           [S21 p.546 table M (coarse)] position and depth are appearance
+PASS  no other thread                                 spec       yes  got        yes           [S21 p.546 table M (coarse)]
+PASS  part number metadata                            spec C-SCSBNAW25-29  got C-SCSBNAW25-29           [-]
+PASS  design part number                              spec C-SCSBNAW25-29  got C-SCSBNAW25-29           [-]
+15/15 passed
