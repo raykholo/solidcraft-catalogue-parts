@@ -1,0 +1,16 @@
+format = "solidcraft-generator/2"
+id = "miniature-wide-guide"
+name = "MISUMI Economy miniature wide guide sets"
+license = "CC0-1.0"
+model = "guide.sc"
+[parameters]
+material = {type = "choice", values = ["G", "S"]}
+size = {type = "choice", values = ["7", "9", "12", "15"]}
+style = {type = "choice", values = ["S", "H"]}
+length = {type = "int", min = 0, max = 9999, unit = "mm"}
+options = {type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]"}
+raw = {type = "text", min = 1, max = 128, escape = "[ -~]"}
+[[template]]
+pattern = 'E\-{material}MLGW{size}[{style}]\-{length}[\-{options}]'
+[[template]]
+pattern = '{raw}'

@@ -1,0 +1,29 @@
+id = "misumi.lg.miniature-guide"
+name = "MISUMI Economy miniature linear guide sets"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-GMLG9-100"
+[entry]
+build = "build:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Linear guide", "Miniature guide", "Rail set"]
+keywords = ["Economy", "carriage", "miniature linear guide"]
+[[declares.matches]]
+id = "miniature-set"
+generator = "miniature-guide"
+pattern = '^E-[GS]MLG(?P<size>7|9|12|15)(?P<style>[SH]?)-(?P<length>\d+)(?:-.*)?$'
+flags = "i"
+confidence = "exact"
+params = {size = "{size}", style = "{style}", length_mm = "{length}"}
+examples = ["E-GMLG9-100", "E-SMLG12H-200"]
+negative_examples = ["E-ELGH15SA-100", "E-GMLGW9-100", "E-GMLG9B"]
+[inputs]
+size = {choices = ["7", "9", "12", "15"]}
+style = {choices = ["S", "", "H"]}
+length_mm = {min = 25, max = 900}
+[guarantee]
+not_guaranteed = ["Rectangular raceway channel and plain end caps (appearance, approximate)", "Ball circuits, seals, lubrication ports, edge breaks and finish (appearance, approximate); not modelled", "Preload and manufacturing tolerances are metadata only"]

@@ -165,10 +165,10 @@ def say(*a):
     print(*a, flush=True)
 
 # ------------------------------------------------------------------------------------------------ the run
-def main(g: Gen):
+def main(g: Gen, runner=Runner):
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="."); ap.add_argument("--only"); ap.add_argument("--rhai-only", action="store_true")
     a = ap.parse_args()
-    R = Runner(g)
+    R = runner(g)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); work = Path(tempfile.mkdtemp())
     results = {"codes": [], "refusals": [], "parametric": [], "limits": {}, "descriptions": [], "roundtrip": []}
     bad = 0
