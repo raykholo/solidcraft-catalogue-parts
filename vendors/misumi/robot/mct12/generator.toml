@@ -1,0 +1,29 @@
+id = "misumi.robot.mct12"
+name = "MISUMI E-MCT12 guide built-in single axis robot"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-MCT12-L10-100-BC-P40-C"
+[entry]
+build = "robot:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["E-MCT12", "Single axis robot, guide built-in"]
+keywords = ["actuator", "robot", "built-in guide", "ball screw"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "mct12"
+generator = "mct12"
+pattern = '^E-MCT12-L(?P<lead>5|10|20)-(?P<stroke>\d+)-(?P<position>BC|BL|BR|BM)-(?P<brand>[MPYTZH])(?P<power>10|20|40)-(?P<sensor>[CD])$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}" }
+examples = ["E-MCT12-L10-100-BC-P40-C", "E-MCT12-L5-50-BL-M40-C"]
+negative_examples = ["E-MCT12", "E-MCT12-L10-100", "E-MCB5-L10-100-BC-P10-C"]
+[inputs]
+stroke_mm = { min = 50, max = 1200, step = 50 }
+lead_mm = { choices = [5, 10, 20] }
+motor_position = { choices = ["BC", "BL", "BR", "BM"] }
+[guarantee]
+not_guaranteed = ["Internal guide, ball screw, seals, air fittings, fasteners and threads omitted", "Body internal profile and height, cover width and thickness, slider underside and motor mount subdivisions (appearance, approximate)", "Motor is purchased separately: motor mount envelope only; no motor supplied or modelled", "Nominal tapped holes represented by plain cylinders; tolerances and thread profiles omitted", "Mass, loads and dynamics omitted"]
