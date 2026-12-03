@@ -15,6 +15,7 @@ PLANS = {
                         ("blocks 1 -> 2", "HGW25CC1R640ZAP", {"blocks": "2"}, "HGW25CC2R640ZAP"),
                         ("length 640 -> 760 (rail mounted from the bottom)", "HGW25CC1T640ZAP", {"length": "760 mm"}, "HGW25CC1T760ZAP")],
                insert=("HGH-CA-20-R", "HGH20CA1R400")),
+    "QH": dict(rebuild=[("length 1000 -> 1240", "QHH20CA2R1000ZAH", {"length": "1240 mm"}, "QHH20CA2R1240ZAH"), ("blocks 1 -> 2", "QHW25CC1R640ZAP", {"blocks": "2"}, "QHW25CC2R640ZAP")], insert=("QHH-CA-20", "QHH20CA1R400")),
     "RG": dict(rebuild=[("length 1000 -> 1240", "RGH20HA2R1000ZAH", {"length": "1240 mm"}, "RGH20HA2R1240ZAH"),
                         ("blocks 1 -> 2", "RGW25CC1R640ZAP", {"blocks": "2"}, "RGW25CC2R640ZAP")],
                insert=("RGH-CA-20", "RGH20CA1R400")),

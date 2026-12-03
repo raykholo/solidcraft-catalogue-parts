@@ -52,6 +52,7 @@ SERIES = {
     "QE": Series("QE", "qe", "hiwin.qe.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "EG": Series("EG", "eg", "hiwin.eg.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "HG": Series("HG", "hg", "hiwin.hg.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R", "T"), extra_columns=("hT", "tap")),
+    "QH": Series("QH", "qh", "hiwin.qh.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R",)),
     "RG": Series("RG", "rg", "hiwin.rg.guideway", "HW", "CH", {"H": "A", "W": "C"}, ("R",), extra_columns=("C1",)),
 }
 
@@ -247,7 +248,7 @@ def commands(S: Series, rules_mode="expr"):
         if S.key in ("EG", "QE"):
             dx = "-" if tag == "col 1" else "+"
             points = [[f"{cx} {dx} C / 2", f"({sy}) * B / 2"] for sy in ("-1", "1")]
-        elif S.key == "HG":
+        elif S.key in ("HG", "QH"):
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in ("-1", "1") for sy in ("-1", "1")]
         else:       # RG: four flange holes C x B and two on the rail axis C1 apart (C1 = C for RGH)
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in ("-1", "1") for sy in ("-1", "1")]
