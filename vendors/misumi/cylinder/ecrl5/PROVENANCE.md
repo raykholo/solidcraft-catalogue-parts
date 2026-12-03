@@ -25,12 +25,13 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 Data tables (every row cites a source id and page):
 
 - `data/base.csv`: 1 rows
+- `data/details.csv`: 1 rows
 - `data/dimensions.csv`: 1 rows
 - `data/envelope.csv`: 1 rows
 - `data/mounting.csv`: 12 rows
 - `data/strokes.csv`: 12 rows
 
-Sources hash: `sha256:37a53ab086553691e99d2eaeacee7d6de8e99bb91a4a7ead1eab78230f488d77` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1bc0050578443ab9f9b47b0355e4f9417e3b87a5a9d95a655c649302ce772c52` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -76,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.cylinder.ecrl5",
   "version": "0.1.2",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:37a53ab086553691e99d2eaeacee7d6de8e99bb91a4a7ead1eab78230f488d77"
+  "sources_hash": "sha256:1bc0050578443ab9f9b47b0355e4f9417e3b87a5a9d95a655c649302ce772c52"
 }
 ```
 

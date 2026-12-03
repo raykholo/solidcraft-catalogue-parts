@@ -53,6 +53,32 @@ def guideway_model_at(commit):
 
 
 class HarnessContracts(unittest.TestCase):
+    def test_economy_cylinder_package_reconstruction(self):
+        import csv
+        import importlib.util
+        for name in ('ecrl5', 'ecrl8', 'ecrl10', 'ectlt90', 'ectlt110'):
+            folder = ROOT / 'vendors/misumi/cylinder' / name
+            generator = registry.Generator(folder)
+            path = folder / 'parametric/run_codes.py'
+            spec = importlib.util.spec_from_file_location('cylinder_proof_' + name, path)
+            proof = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(proof)
+            with (folder / 'parametric/package/tables/codes.csv').open() as source:
+                rows = {row['key']: row for row in csv.DictReader(source)}
+            runner = SimpleNamespace(gen=generator)
+            for fixture in generator.codes():
+                with self.subTest(code=fixture.code):
+                    if not fixture.valid:
+                        self.assertNotIn(fixture.code, rows)
+                        continue
+                    expected, _ = generator.build(fixture.code)
+                    row = rows[fixture.code]
+                    properties = dict(row, part_number=row['key'])
+                    with patch.object(generator.module('cylinder'), 'parse', side_effect=AssertionError('Python parser used')):
+                        actual = proof.part_from_result(runner, {'properties': properties}, fixture.code)
+                    self.assertEqual(actual, expected)
+            self.assertEqual(len(proof.GEN.rebuilds), 3)
+
     def test_lead_screw_catalogue_families_and_package(self):
         import importlib
         from runtime.package import Package, Refusal

@@ -1,0 +1,798 @@
+format = "solidcraft-generator/2"
+id = "ecrl8"
+name = "E-ECRL8"
+license = "CC0-1.0"
+model = "cylinder.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+body_length = { type = "float", unit = "mm", min = 1, max = 2000 }
+hole_z_0 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_1 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_2 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_3 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_4 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_5 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_6 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_7 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_8 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_9 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_10 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_11 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_12 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_13 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_14 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_15 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_16 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_17 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_18 = { type = "float", unit = "mm", min = -2000, max = 0 }
+hole_z_19 = { type = "float", unit = "mm", min = -2000, max = 0 }
+[[template]]
+pattern = '{raw}'
+[rows."E-ECRL8-05-S50-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S50-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S50-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S50-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S50-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S50-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S50-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S50-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S50-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S50-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S50-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S50-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S100-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S100-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S100-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S100-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S100-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S100-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S100-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S100-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S100-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S100-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S100-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S100-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S150-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S150-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S150-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S150-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S150-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S150-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S150-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S150-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S150-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S150-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S150-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S150-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S200-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S200-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S200-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S200-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S200-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S200-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S200-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S200-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S200-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S200-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S200-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S200-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S250-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S250-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S250-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S250-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S250-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S250-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S250-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S250-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S250-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S250-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S250-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S250-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S300-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S300-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S300-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S300-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S300-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S300-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S300-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S300-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S300-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S300-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S300-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S300-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S350-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S350-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S350-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S350-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S350-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S350-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S350-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S350-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S350-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S350-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S350-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S350-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S400-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S400-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S400-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S400-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S400-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S400-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S400-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S400-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S400-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S400-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S400-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S400-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S450-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S450-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S450-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S450-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S450-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S450-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S450-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S450-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S450-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S450-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S450-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S450-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S500-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S500-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S500-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S500-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S500-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S500-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S500-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S500-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S500-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S500-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S500-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S500-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S550-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S550-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S550-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S550-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S550-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S550-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S550-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S550-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S550-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S550-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S550-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S550-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S600-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S600-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S600-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S600-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S600-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S600-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S600-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S600-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S600-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S600-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S600-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S600-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S650-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S650-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S650-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S650-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S650-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S650-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S650-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S650-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S650-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S650-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S650-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S650-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S700-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S700-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S700-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S700-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S700-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S700-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S700-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S700-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S700-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S700-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S700-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S700-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S750-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S750-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S750-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S750-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S750-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S750-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S750-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S750-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S750-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S750-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S750-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S750-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S800-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S800-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S800-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-05-S800-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S800-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S800-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S800-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-10-S800-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S800-BC-P200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S800-BC-M200W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S800-BC-P400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"
+[rows."E-ECRL8-20-S800-BC-M400W-C0"]
+source = "S2"
+page = "p.98 (printed 01-061)"
+status = "published"

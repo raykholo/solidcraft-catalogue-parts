@@ -28,7 +28,7 @@ Data tables (every row cites a source id and page):
 - `data/envelope.csv`: 1 rows
 - `data/strokes.csv`: 20 rows
 
-Sources hash: `sha256:35c2185aca3ba6f903cb8c8160404171e4e1b06ce1e23cfbdc3e42b01aede6e1` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6f9d708e967002ae4ee61993639e20f9f896d0fb15434847c868883ad87acc3d` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -82,7 +82,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.cylinder.ectlt90",
   "version": "0.1.2",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:35c2185aca3ba6f903cb8c8160404171e4e1b06ce1e23cfbdc3e42b01aede6e1"
+  "sources_hash": "sha256:6f9d708e967002ae4ee61993639e20f9f896d0fb15434847c868883ad87acc3d"
 }
 ```
 
