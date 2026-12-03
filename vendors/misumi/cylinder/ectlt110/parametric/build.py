@@ -1,50 +1,63 @@
-"""Build a parameter-driven body, with a configuration for each published stroke."""
+"""Catalogue configurations, with explicit suppression for every optional feature."""
 from pathlib import Path
-import sys,argparse,csv
-from dataclasses import replace
+import sys,argparse,itertools
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[4]))
 sys.path.insert(0,str(HERE.parent/'src'))
-from cylinder import D,L,parse,commands
+from cylinder import D,L,MOTOR,parse,commands
 from runtime.parametric import kit as pk
 PKG=HERE/'package'
 def build(package_only=False):
+    radial='ECRL' in D['model']
+    directions=('BC','BL','BR','BM') if radial else ('BC','RC')
+    rows=[]; codes=[]; parts={}
+    for stroke,lead,motor,sensors,direction in itertools.product(L,D['leads'].split('|'),MOTOR,range(4),directions):
+        code=f"{D['model']}-{lead}-S{stroke}-{direction}-"+('' if radial else 'RA0-')+motor+('' if radial else '-FA')+f'-C{sensors}'
+        s=parse(code); parts[code]=s
+        codes.append([code,code,s.description,stroke,int(lead),motor,sensors,direction,'S2',f"p.{int(D['page'].split()[0][2:])+1}",'published'])
     PKG.mkdir(exist_ok=True)
-    sample=(HERE.parent/'codes.txt').read_text().splitlines()[0]
-    seed=parse(sample)
-    rows=[]; codes=[]
-    for stroke,length in L.items():
-        for lead in D['leads'].split('|'):
-            for power in D['powers'].split('|'):
-                for brand in ('P','M'):
-                    if brand=='M' and power=='2000': continue
-                    for sensors in range(4):
-                        code=D['model']+'-'+lead+'-S'+str(stroke)+'-BC-'+('RA0-' if 'ECTLT' in D['model'] else '')+brand+power+'W-FA-C0'
-                        code=code[:-1]+str(sensors)
-                        s=parse(code)
-                        rows.append((code,{'param:body_length':f"{length-float(D['nose'])} mm"}))
-                        codes.append([code,code,s.description,stroke,int(lead),brand+power+'W',sensors,'S2',f"p.{int(D['page'].split()[0][2:])+1}",'published'])
-    pk.write_csv(PKG/'tables/codes.csv',['key','configuration','description','stroke','lead','motor','sensors','source','page','status'],codes)
-    lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','body_length = { type = "float", unit = "mm", min = 1, max = 2000 }','[[template]]',"pattern = '{raw}'"]
-    for stroke,values in rows:
-        lines.extend(['[rows."'+str(stroke)+'"]','source = "S2"','page = "'+D['page']+'"','status = "verified"'])
+    pk.write_csv(PKG/'tables/codes.csv',['key','configuration','description','stroke','lead','motor','sensors','direction','source','page','status'],codes)
+    seed=next(s for s in parts.values() if s.stroke==max(L) and s.sensors==3 and s.direction==directions[1])
+    template=[c for c in commands(seed) if c['command'] not in ('component.metadata.set','document.metadata.set')]
+    existing={c['params'].get('name') for c in template}
+    for motor in MOTOR:
+        from dataclasses import replace
+        for command in commands(replace(seed,motor=motor)):
+            label=command['params'].get('name','')
+            if label.startswith('Motor interface') and label not in existing:
+                template.append(command); existing.add(label)
+    # Numeric leaves become named parameters. Configurations drive the full geometry,
+    # including fold position, bolt circle, shortened body and mounting-hole count.
+    import copy
+    parameters=[]; leaves=[]; features=[]
+    def visit(value,path,index):
+        if isinstance(value,(float,int)):
+            key='dim_'+str(len(leaves)); leaves.append((index,path,key))
+            parameters.append(dict(command='parameters.add',params=dict(name=key,expression=str(value),unit='mm')))
+            return key
+        if isinstance(value,list): return [visit(v,path+(i,),index) for i,v in enumerate(value)]
+        if isinstance(value,dict): return {k:visit(v,path+(k,),index) for k,v in value.items()}
+        return value
+    model=copy.deepcopy(template)
+    for i,command in enumerate(model):
+        if command['command']!='component.create':
+            command['params']=visit(command['params'],(),i)
+            features.append(command['params']['name'])
+    for code,s in parts.items():
+        current={c['params'].get('name'):c for c in commands(s)}
+        values={}
+        for feature in features: values['suppress:'+feature]=feature not in current
+        for index,path,key in leaves:
+            original=template[index]; selected=current.get(original['params'].get('name'),original)
+            value=selected['params']
+            for element in path: value=value[element]
+            values['param:'+key]=str(value)+' mm'
+        rows.append((code,values))
+    lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }']
+    lines.extend(p['params']['name']+' = { type = "float", unit = "mm", min = -3000, max = 3000 }' for p in parameters)
+    lines.extend(['[[template]]',"pattern = '{raw}'"])
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')
-    if package_only: return
-    c=commands(replace(seed,sensors=3))
-    c=[x for x in c if x['command'] not in ('component.metadata.set','document.metadata.set')]
-    c.insert(0,{'command':'parameters.add','params':{'name':'body_length','expression':str(seed.length-float(D['nose'])),'unit':'mm'}})
-    for x in c:
-        if x['command']=='solid.box' and x['params'].get('body_name')==seed.code:
-            x['params']['height']='body_length'; x['params']['corner'][2]='-body_length'
-    features=[f'Sensor {i} (appearance, approximate)' for i in range(1,4)]
-    for code,values in rows:
-        for i in range(1,4):
-            values[f'suppress:Sensor {i} (appearance, approximate)']=i>parse(code).sensors
-    for command in c:
-        p=command['params']
-        if command['command']=='solid.box' and p.get('body_name','').startswith('Sensor '):
-            i=int(p['body_name'].split()[-1])
-            p['corner'][2]=f'-body_length + {i} * body_length / 4'
-    pk.build_model(PKG,'cylinder.sc',c,['body_length'],features,rows,lambda ids:[],seed.code)
+    if not package_only:
+        pk.build_model(PKG,'cylinder.sc',parameters+model,[p['params']['name'] for p in parameters],features,rows,lambda ids:[],seed.code)
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--package-only',action='store_true'); args=ap.parse_args(); build(args.package_only)
