@@ -27,9 +27,12 @@ class Rows:
         return bad == 0
 
 def run_measure(sc_path, cmds, out_dir, name):
-    script = os.path.join(out_dir, name + ".measure.json")
-    res = os.path.join(out_dir, name + ".measure.res.json")
-    json.dump({"commands": cmds}, open(script, "w"), indent=1)
+    # The pid keeps names unique when a process pool shares out_dir (the faithfulness harness measures every
+    # code's parametric part as "legacy-names" in one chk-param folder; workers truncated each other's script).
+    script = os.path.join(out_dir, f"{name}.{os.getpid()}.measure.json")
+    res = os.path.join(out_dir, f"{name}.{os.getpid()}.measure.res.json")
+    with open(script, "w") as f:
+        json.dump({"commands": cmds}, f, indent=1)
     r = subprocess.run([CLI, "run", script, "--in", sc_path, "--results", "--json-out", res, "--quiet"],
                        capture_output=True, text=True)
     if r.returncode != 0:
