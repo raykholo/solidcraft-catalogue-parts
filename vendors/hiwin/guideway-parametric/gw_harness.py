@@ -23,6 +23,9 @@ PLANS = {
     "RG": dict(rebuild=[("length 1000 -> 1240", "RGH20HA2R1000ZAH", {"length": "1240 mm"}, "RGH20HA2R1240ZAH"),
                         ("blocks 1 -> 2", "RGW25CC1R640ZAP", {"blocks": "2"}, "RGW25CC2R640ZAP")],
                insert=("RGH-CA-20", "RGH20CA1R400")),
+    "CRG": dict(rebuild=[("length 1000 -> 1240", "CRGH20HA2R1000ZAH", {"length": "1240 mm"}, "CRGH20HA2R1240ZAH"),
+                        ("blocks 1 -> 2", "CRGW25CC1R640ZAP", {"blocks": "2"}, "CRGW25CC2R640ZAP")],
+               insert=("CRGH-CA-20", "CRGH20CA1R400"))
 }
 
 PLANS["QE"] = dict(rebuild=[(label, before.replace("EG", "QE"), params, after.replace("EG", "QE")) for label, before, params, after in PLANS["EG"]["rebuild"]], insert=("QEH-CA-20", "QEH20CA1R400"))

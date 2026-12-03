@@ -250,6 +250,109 @@
    "sources_hash": "sha256:e40b6936e808daf248a81d3550a852f9dba53ea73c2b5c82c1459642e9ede134"
   },
   {
+   "id": "hiwin.crg.guideway",
+   "name": "HIWIN CRG high-rigidity roller type linear guideway: rail, block or rail with blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "CRG rail",
+    "CRG block",
+    "CRGH",
+    "CRGL",
+    "CRGW",
+    "CRGR",
+    "Roller type guideway"
+   ],
+   "keywords": [
+    "roller type linear guide",
+    "high rigidity guideway",
+    "flange block",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "crg-set",
+     "generator": "guideway",
+     "pattern": "^CRG(?P<kind>[HWL])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "CRG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "CRGH20CA2R1000ZAH",
+      "CRGW25CC1R640ZAP",
+      "CRGH65HA1R1270"
+     ],
+     "negative_examples": [
+      "CRGH20CA",
+      "CRGR15R160",
+      "CRGH20CA2",
+      "CRG20"
+     ]
+    },
+    {
+     "id": "crg-block",
+     "generator": "guideway",
+     "pattern": "^CRG(?P<kind>[HWL])\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<load>[CH])\\s*(?P<mount>[AC])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[HP])?\\s*(?:\\+.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "CRG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "CRGW45CC",
+      "CRGH20CA",
+      "CRGL25HAZAP",
+      "CRGW25CCZAP",
+      "CRGW25CCZAP+ZZ+CS"
+     ],
+     "negative_examples": [
+      "CRGH20CA2R1000ZAH",
+      "CRGR15R160",
+      "CRGH20",
+      "CRGW45"
+     ]
+    },
+    {
+     "id": "crg-rail",
+     "generator": "guideway",
+     "pattern": "^CRGR\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "CRGR15R160",
+      "CRGR25R640",
+      "CRGR65R1270"
+     ],
+     "negative_examples": [
+      "CRGR15",
+      "CRGH20CA",
+      "CRGR99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/crg/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:b60e1ec1d16258736334ef0daadf757d6cb564f976b5f281dfd0390794c22765"
+  },
+  {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
    "version": "0.2.4",

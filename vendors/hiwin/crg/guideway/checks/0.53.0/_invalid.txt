@@ -1,0 +1,14 @@
+CRGL65CA	CodeError: CRGL65 is not in the catalogue table
+CRGH15HA	CodeError: CRGH15HA is not in the catalogue table (no row for it: the CRG15 tables list the heavy load C block only)
+CRGH20CC	CodeError: CRGH is mounted from the top only: CRGH20CA (the catalogue lists CRGH-CA / CRGH-HA)
+CRGH20CA+E2	NotModelled: unsupported dust or accessory option; use one of SS, ZZ, DD, KK and optional CS
+CRGR20T1240	NotModelled: CRGR rail mounted from the bottom (T) is unsupported: the CRG model number lists top mounting R only; no tapped-hole dimensions for it (the rail columns on p.183-185 are the top-mounted R rail), so it is not drawn
+CRGH20CAZB	CodeError: the interchangeable block form has preload Z0 or ZA only (model number, p.173); ZB belongs to a set (non-interchangeable)
+CRGH20CA1R99	CodeError: rail length 99 mm below the catalogue minimum 100 mm (Table 2-10-1)
+CRGH20CA1R4500	CodeError: rail length 4500 mm above the maximum 4000 mm (Table 2-10-1)
+CRGH20CAE	NotModelled: special E blocks and rails require dimensions not supplied by this generator
+CRGW35CCE2R1640EZAPII+KK+CS	NotModelled: special E blocks and rails require dimensions not supplied by this generator
+CRGR25R1240EP+CS	NotModelled: special E blocks and rails require dimensions not supplied by this generator
+CRGW25CCEZAP+KK+CS	NotModelled: special E blocks and rails require dimensions not supplied by this generator
+CRGR25R1240+ZZ	NotModelled: rail-only codes support CS only; dust codes require a block
+CRGH20CA+CS+CS	NotModelled: unsupported dust or accessory option; use one of SS, ZZ, DD, KK and optional CS

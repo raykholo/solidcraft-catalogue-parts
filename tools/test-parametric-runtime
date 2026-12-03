@@ -34,7 +34,7 @@ def build_ci_packages(generator, built):
 
 # Guideway series added after the reference models with rail or block sections of their own (WE and QW wide rails,
 # CG cover strip): an older gw_model.py cannot build them, so the old-vs-new comparisons skip them.
-OWN_GEOMETRY_SERIES = {"WE", "QW", "CG"}
+OWN_GEOMETRY_SERIES = {"WE", "QW", "CG", "CRG"}
 
 
 def guideway_model_at(commit):
