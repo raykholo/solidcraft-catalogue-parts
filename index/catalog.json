@@ -1030,6 +1030,286 @@
    "sources_hash": "sha256:294dfd67ac39bdae6257efcc8c619de9b0e5c2d4769d3dce55b757b4c991f106"
   },
   {
+   "id": "misumi.cylinder.ectl40",
+   "name": "MISUMI Economy electric cylinder E-ECTL40",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric cylinder",
+    "E-ECTL40"
+   ],
+   "keywords": [
+    "electric cylinder",
+    "linear actuator",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "ectl40",
+     "generator": "ectl40",
+     "pattern": "^E-ECTL40-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-ECTL40-10-S100-BC-P50W-NA-C0"
+     ],
+     "negative_examples": [
+      "E-ECTL40",
+      "E-ECTL40-10",
+      "E-DFAS01P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cylinder/ectl40",
+   "level": "Checked",
+   "sources_hash": "sha256:97bc31fc515706682822369157d5a6a2a7ed84b24c4e4c1835d3ec6b4a20a4eb"
+  },
+  {
+   "id": "misumi.cylinder.ectl50",
+   "name": "MISUMI Economy electric cylinder E-ECTL50",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric cylinder",
+    "E-ECTL50"
+   ],
+   "keywords": [
+    "electric cylinder",
+    "linear actuator",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "ectl50",
+     "generator": "ectl50",
+     "pattern": "^E-ECTL50-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-ECTL50-10-S100-BC-P200W-NA-C0"
+     ],
+     "negative_examples": [
+      "E-ECTL50",
+      "E-ECTL50-10",
+      "E-DFAS01P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cylinder/ectl50",
+   "level": "Checked",
+   "sources_hash": "sha256:c1a58e7535a53ce4b4aa52e0b308976a4deca9ca1c35e1e89aac09155326fe69"
+  },
+  {
+   "id": "misumi.cylinder.ectl60",
+   "name": "MISUMI Economy electric cylinder E-ECTL60",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric cylinder",
+    "E-ECTL60"
+   ],
+   "keywords": [
+    "electric cylinder",
+    "linear actuator",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "ectl60",
+     "generator": "ectl60",
+     "pattern": "^E-ECTL60-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-ECTL60-10-S100-BC-P400W-NA-C0"
+     ],
+     "negative_examples": [
+      "E-ECTL60",
+      "E-ECTL60-10",
+      "E-DFAS01P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cylinder/ectl60",
+   "level": "Checked",
+   "sources_hash": "sha256:888f02188bf5c2fe8a1efcefd85e5677cce8ecf410e1611e89ad404d56ed9581"
+  },
+  {
+   "id": "misumi.cylinder.ectl75",
+   "name": "MISUMI Economy electric cylinder E-ECTL75",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric cylinder",
+    "E-ECTL75"
+   ],
+   "keywords": [
+    "electric cylinder",
+    "linear actuator",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "ectl75",
+     "generator": "ectl75",
+     "pattern": "^E-ECTL75-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-ECTL75-10-S100-BC-P750W-NA-C0"
+     ],
+     "negative_examples": [
+      "E-ECTL75",
+      "E-ECTL75-10",
+      "E-DFAS01P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cylinder/ectl75",
+   "level": "Checked",
+   "sources_hash": "sha256:0392b898b5c57d4a6fd6f3656202a21208776806cb2401416be0889843b06abe"
+  },
+  {
+   "id": "misumi.cylinder.ectl90",
+   "name": "MISUMI Economy electric cylinder E-ECTL90",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric cylinder",
+    "E-ECTL90"
+   ],
+   "keywords": [
+    "electric cylinder",
+    "linear actuator",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "ectl90",
+     "generator": "ectl90",
+     "pattern": "^E-ECTL90-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-ECTL90-10-S100-BC-P1000W-NA-C0"
+     ],
+     "negative_examples": [
+      "E-ECTL90",
+      "E-ECTL90-10",
+      "E-DFAS01P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cylinder/ectl90",
+   "level": "Checked",
+   "sources_hash": "sha256:cf73fe115ef1bee7bc8de784f3fb097ed2a696bdb5317ca389f0587c570cf05f"
+  },
+  {
+   "id": "misumi.cylinder.ectlt60",
+   "name": "MISUMI Economy electric cylinder E-ECTLT60",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric cylinder",
+    "E-ECTLT60"
+   ],
+   "keywords": [
+    "electric cylinder",
+    "linear actuator",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "ectlt60",
+     "generator": "ectlt60",
+     "pattern": "^E-ECTLT60-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<reducer>RA0|RA3|RA5)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-ECTLT60-10-S100-BC-RA0-P400W-NA-C0"
+     ],
+     "negative_examples": [
+      "E-ECTLT60",
+      "E-ECTLT60-10",
+      "E-DFAS01P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cylinder/ectlt60",
+   "level": "Checked",
+   "sources_hash": "sha256:5becdb5741f5e3a22db1568dfb1f97477f874e64d102696552eb1c3da90df94b"
+  },
+  {
+   "id": "misumi.cylinder.ectlt75",
+   "name": "MISUMI Economy electric cylinder E-ECTLT75",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric cylinder",
+    "E-ECTLT75"
+   ],
+   "keywords": [
+    "electric cylinder",
+    "linear actuator",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "ectlt75",
+     "generator": "ectlt75",
+     "pattern": "^E-ECTLT75-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<reducer>RA0|RA3|RA5)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-ECTLT75-10-S100-BC-RA0-P750W-NA-C0"
+     ],
+     "negative_examples": [
+      "E-ECTLT75",
+      "E-ECTLT75-10",
+      "E-DFAS01P"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cylinder/ectlt75",
+   "level": "Checked",
+   "sources_hash": "sha256:b6cb09c8defd71637faf883dee785b5ba0ab5a579de0c148726037a4a267273d"
+  },
+  {
    "id": "misumi.hbl.bracket",
    "name": "MISUMI 5 series extruded brackets (HBLTS, HBLTV, HBLTSW, HBLTVW, HBLTF, HBKTS, HBKUS, HBLUS, HBLTH)",
    "version": "0.2.4",
