@@ -815,6 +815,104 @@
    "sources_hash": "sha256:0cdf2d70c40bfca7ba62f3c99e24247ee87be451449e586111192429bdcd00dc"
   },
   {
+   "id": "hiwin.we.guideway",
+   "name": "HIWIN WE heavy-load linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "WE rail",
+    "WE block",
+    "WEH",
+    "WEW",
+    "WER"
+   ],
+   "keywords": [
+    "heavy load guideway",
+    "ball type linear guide",
+    "flange block",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "we-set",
+     "generator": "guideway",
+     "pattern": "^WE(?P<kind>[HW])\\s*(?P<size>17|21|27|35|50)\\s*(?P<load>C)\\s*(?P<mount>[AC])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "WE{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "WEH27CA2R1000ZAH",
+      "WEW27CC1R640ZAP",
+      "WEH50CA1R1000"
+     ],
+     "negative_examples": [
+      "WEH21CA",
+      "WER17R190",
+      "WEH21CA2",
+      "WE20"
+     ]
+    },
+    {
+     "id": "we-block",
+     "generator": "guideway",
+     "pattern": "^WE(?P<kind>[HW])\\s*(?P<size>17|21|27|35|50)\\s*(?P<load>C)\\s*(?P<mount>[AC])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[CHP])?\\s*M?\\s*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "WE{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "WEW35CC",
+      "WEH21CA"
+     ],
+     "negative_examples": [
+      "WEH27CA2R1000ZAH",
+      "WER17R190",
+      "WEH20",
+      "WEW45"
+     ]
+    },
+    {
+     "id": "we-rail",
+     "generator": "guideway",
+     "pattern": "^WER\\s*(?P<size>17|21|27|35|50)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "WER17R190",
+      "WER27T640",
+      "WER21R230"
+     ],
+     "negative_examples": [
+      "WER15",
+      "WEH21CA",
+      "WER99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/we/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:55500816cf5fa6f9b5bf802b7872238fe61266661a12be417d673b0d6978fdae"
+  },
+  {
    "id": "misumi.actuator.ks40",
    "name": "MISUMI Economy C-KS40 single axis actuator",
    "version": "0.1.1",

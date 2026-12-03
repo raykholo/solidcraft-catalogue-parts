@@ -9,6 +9,7 @@ from runtime.parametric.guideway import main
 
 PLANS = {
     "QR": dict(rebuild=[("length 1000 -> 1240", "QRH25HA2R1000ZAH", {"length": "1240 mm"}, "QRH25HA2R1240ZAH"), ("blocks 1 -> 2", "QRL25CA1R640ZAP", {"blocks": "2"}, "QRL25CA2R640ZAP")], insert=("QRH-CA-20", "QRH20CA1R400")),
+    "WE": dict(rebuild=[("length", "WEH27CA2R1000ZAH", {"length": "1240 mm"}, "WEH27CA2R1240ZAH"), ("blocks", "WEW27CC1T640ZAP", {"blocks": "2"}, "WEW27CC2T640ZAP")], insert=("WEH-CA-27-R", "WEH27CA1R400")),
     "EG": dict(rebuild=[("length 1000 -> 1240", "EGH20CA2R1000ZAH", {"length": "1240 mm"}, "EGH20CA2R1240ZAH"),
                         ("blocks 1 -> 2", "EGW25CA1R640ZAP", {"blocks": "2"}, "EGW25CA2R640ZAP")],
                insert=("EGH-CA-20", "EGH20CA1R400")),

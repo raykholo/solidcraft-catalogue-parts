@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "we-guideway"
+name = "HIWIN WE linear guideway: rail, block or rail with blocks"
+license = "CC0-1.0"
+model = "we-guideway.sc"
+
+# WE ordering codes: HIWIN G99TE24-2410, section 2-3-3, p.62.
+# Unsupported options are refused with the Python parser message.
+[parameters]
+size = { type = "text", min = 2, max = 2, escape = "[0-9]" }
+opt = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+/]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+/_ -]" }
+length = { type = "decimal", min = 40, max = 4000, unit = "mm" }
+blocks = { type = "int", min = 1, max = 99, default = 1 }
+
+[[template]]
+pattern = "WER{size}{rm: R|T}{length: decimal 0..99999}[E:erail][{prec: SP|UP|C|H|P}][{mat: M}][+{opt}]"
+description = "WER{size}{rm} rail, {length} mm"
+
+[[template]]
+pattern = "WE{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock]{n: int 0..9999}{rm: R|T}{length: decimal 0..99999}[E:erail][{preload: Z0|ZA|ZB}][{prec: SP|UP|C|H|P}][{mat: M}][{rails: I|II|III|IIII}][+{opt}]"
+description = "WE{kind}{size}{load}{mount} with {n} block(s) on a {length} mm rail"
+
+[[template]]
+pattern = "WE{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock][{preload: Z0|ZA}][{prec: C|H|P}][{mat: M}][+{opt}]"
+description = "WE{kind}{size}{load}{mount} block"
+
+# Preserve malformed ordering codes, including decimal spelling, for the Python shape refusal.
+[[template]]
+pattern = "{raw}"
