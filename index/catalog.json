@@ -646,6 +646,366 @@
    "sources_hash": "sha256:d0c7006a98320c572f257727877cb8f7c4e723cd76c6a687c991422479fe6b48"
   },
   {
+   "id": "misumi.conveyor.timing-belt-dual-built-in-50",
+   "name": "MISUMI Economy timing belt conveyor dual-built-in-50 (CVGTD)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVGTD"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "dual-built-in-50"
+   ],
+   "matches": [
+    {
+     "id": "dual-built-in-50",
+     "generator": "timing-belt-dual-built-in-50",
+     "pattern": "^E-CVGTD-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVGTD-200-1000-25-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVGTD",
+      "E-CVGTD-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-dual-built-in-50",
+   "level": "Checked",
+   "sources_hash": "sha256:2e79b967a4b0ae413b5d6749b01eee2402fc274d4c578533e2609f803641f3d5"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-dual-built-in-70",
+   "name": "MISUMI Economy timing belt conveyor dual-built-in-70 (CVGTE)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVGTE"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "dual-built-in-70"
+   ],
+   "matches": [
+    {
+     "id": "dual-built-in-70",
+     "generator": "timing-belt-dual-built-in-70",
+     "pattern": "^E-CVGTE-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVGTE-200-2000-60-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVGTE",
+      "E-CVGTE-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-dual-built-in-70",
+   "level": "Checked",
+   "sources_hash": "sha256:8bf52fff4ddaa93df3f3cbb9279c7bfc3e7de1bfa228ccbed355c9d39511e03b"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-dual-center-30",
+   "name": "MISUMI Economy timing belt conveyor dual-center-30 (CVGTN)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVGTN"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "dual-center-30"
+   ],
+   "matches": [
+    {
+     "id": "dual-center-30",
+     "generator": "timing-belt-dual-center-30",
+     "pattern": "^E-CVGTN-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVGTN-120-1000-6-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVGTN",
+      "E-CVGTN-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-dual-center-30",
+   "level": "Checked",
+   "sources_hash": "sha256:84b1fc366bb890c9c55ce5456402f6181c910a7de88c42e0af021ae7840d4256"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-dual-center-50",
+   "name": "MISUMI Economy timing belt conveyor dual-center-50 (CVGTP)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVGTP"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "dual-center-50"
+   ],
+   "matches": [
+    {
+     "id": "dual-center-50",
+     "generator": "timing-belt-dual-center-50",
+     "pattern": "^E-CVGTP-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVGTP-100-1000-25-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVGTP",
+      "E-CVGTP-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-dual-center-50",
+   "level": "Checked",
+   "sources_hash": "sha256:8483048717e1ecb9b7870f16da75b164f39e9ad6977fe4f88195fb3deec93fea"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-dual-head-30",
+   "name": "MISUMI Economy timing belt conveyor dual-head-30 (CVGTA)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVGTA"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "dual-head-30"
+   ],
+   "matches": [
+    {
+     "id": "dual-head-30",
+     "generator": "timing-belt-dual-head-30",
+     "pattern": "^E-CVGTA-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVGTA-100-1000-6-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVGTA",
+      "E-CVGTA-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-dual-head-30",
+   "level": "Checked",
+   "sources_hash": "sha256:52cef1514e7b39dc259624ffe7637345645f0459a48c7c68f92a14c65be14881"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-dual-head-50",
+   "name": "MISUMI Economy timing belt conveyor dual-head-50 (CVGTB)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVGTB"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "dual-head-50"
+   ],
+   "matches": [
+    {
+     "id": "dual-head-50",
+     "generator": "timing-belt-dual-head-50",
+     "pattern": "^E-CVGTB-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVGTB-100-1000-25-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVGTB",
+      "E-CVGTB-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-dual-head-50",
+   "level": "Checked",
+   "sources_hash": "sha256:b352cca898fadc11e9d13234f99f7df1f134cdf8b49f30e6e6b0bcee828d527f"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-dual-head-70",
+   "name": "MISUMI Economy timing belt conveyor dual-head-70 (CVGTC)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVGTC"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "dual-head-70"
+   ],
+   "matches": [
+    {
+     "id": "dual-head-70",
+     "generator": "timing-belt-dual-head-70",
+     "pattern": "^E-CVGTC-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVGTC-200-2000-60-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVGTC",
+      "E-CVGTC-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-dual-head-70",
+   "level": "Checked",
+   "sources_hash": "sha256:ac5e13d765fb4cf69f706a1be02a2c2ad7b2dece216c077d1266228c5942f5e0"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-single-center",
+   "name": "MISUMI Economy timing belt conveyor single-center (CVSTR)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVSTR"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "single-center"
+   ],
+   "matches": [
+    {
+     "id": "single-center",
+     "generator": "timing-belt-single-center",
+     "pattern": "^E-CVSTR-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVSTR-10-1000-6-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVSTR",
+      "E-CVSTR-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-single-center",
+   "level": "Checked",
+   "sources_hash": "sha256:27d758d8e449daf8aeca262e1efb42c2049b6f542d99e1aaaf04b0d9dcae9977"
+  },
+  {
+   "id": "misumi.conveyor.timing-belt-single-head",
+   "name": "MISUMI Economy timing belt conveyor single-head (CVSTC)",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt conveyor",
+    "CVSTC"
+   ],
+   "keywords": [
+    "timing belt",
+    "conveyor",
+    "single-head"
+   ],
+   "matches": [
+    {
+     "id": "single-head",
+     "generator": "timing-belt-single-head",
+     "pattern": "^E-CVSTC-(?P<B>\\d+)-(?P<L>\\d+)-\\d+-(?:SCM|INV|NM)-(?:NH|[0-9.]+)-[HSDJ]-[GJR](?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_or_spacing_mm": "{B}",
+      "length_mm": "{L}"
+     },
+     "examples": [
+      "E-CVSTC-10-1000-6-SCM-25-H-G"
+     ],
+     "negative_examples": [
+      "E-CVSTC",
+      "E-CVSTC-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/timing-belt-single-head",
+   "level": "Checked",
+   "sources_hash": "sha256:294dfd67ac39bdae6257efcc8c619de9b0e5c2d4769d3dce55b757b4c991f106"
+  },
+  {
    "id": "misumi.hbl.bracket",
    "name": "MISUMI 5 series extruded brackets (HBLTS, HBLTV, HBLTSW, HBLTVW, HBLTF, HBKTS, HBKUS, HBLUS, HBLTH)",
    "version": "0.2.4",
