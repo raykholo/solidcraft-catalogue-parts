@@ -507,7 +507,7 @@ class HarnessContracts(unittest.TestCase):
                             p.pop("body_name_start")
                     with patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=False):
                         self.assertEqual(model.commands(series), expected_fallback)
-                        self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(reference.SERIES[series.key])))
+                        self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(series if series.key == "QR" else reference.SERIES[series.key])))
 
     def test_guideway_adoption_reports_feature_probe_and_gates_pattern_rebuilds(self):
         from runtime.parametric import adoption

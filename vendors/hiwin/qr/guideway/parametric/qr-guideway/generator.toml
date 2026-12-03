@@ -1,0 +1,389 @@
+format = "solidcraft-generator/2"
+id = "qr-guideway"
+name = "HIWIN QR roller guideway: rail, block or rail with blocks"
+license = "CC0-1.0"
+model = "qr-guideway.sc"
+
+# Ordering codes, HIWIN Linear Guideway catalogue G99TE24-2410, QR series, section 2-11-3:
+#   set    QR W 35 C C E 2 R 1640 E ZA P II + KK/E2+RC       rail with blocks
+#   rail   RGR 35 R 1640 E P + ...                           rail alone
+#   block  QR W 35 C C E ZA P + ...                          block alone (interchangeable)
+# The option text after + may hold a dust-protection code (ZZ, DD, KK): it replaces the block length L (Table 2-11-18), a parameter
+# override of the row. Size and number of blocks are plain fields and the rest is checked in generator.rhai, so that every refusal
+# carries the Python generator's wording. `length` is the free parameter of the model, `blocks` the other one.
+[parameters]
+size = { type = "text", min = 2, max = 2, escape = "[0-9]" }
+opt = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+/]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+/_ -]" }
+length = { type = "decimal", min = 100, max = 4000, unit = "mm" }
+blocks = { type = "int", min = 1, max = 99, default = 1 }
+
+[[template]]
+pattern = "RGR{size}{rm: R|T}{length: decimal 0..99999}[E:erail][{prec: SP|UP|C|H|P}][+{opt}]"
+description = "RGR{size} rail, {length} mm"
+
+[[template]]
+pattern = "QR{kind: H|W|L}{size}{load: C|H}{mount: A|C}[E:eblock]{n: int 0..9999}{rm: R|T}{length: decimal 0..99999}[E:erail][{preload: Z0|ZA|ZB}][{prec: SP|UP|C|H|P}][{rails: I|II|III|IIII}][+{opt}]"
+description = "QR{kind}{size}{load}{mount} with {n} block(s) on a {length} mm rail"
+
+[[template]]
+pattern = "QR{kind: H|W|L}{size}{load: C|H}{mount: A|C}[E:eblock][{preload: Z0|ZA|ZB}][{prec: SP|UP|C|H|P}][+{opt}]"
+description = "QR{kind}{size}{load}{mount} block"
+
+# Preserve malformed ordering codes, including decimal spelling, for the Python shape refusal.
+[[template]]
+pattern = "{raw}"
+
+[rows."RGR-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199"
+page = 199
+status = "verified"
+note = "rail alone"
+
+[rows."QRH-CA-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-CA-20-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRL-CA-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-CA-20-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRW-CC-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-CC-20-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."RGR-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199"
+page = 199
+status = "verified"
+note = "rail alone"
+
+[rows."QRH-CA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-CA-25-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRH-HA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-HA-25-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRL-CA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-CA-25-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRL-HA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-HA-25-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRW-CC-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-CC-25-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."QRW-HC-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-HC-25-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."RGR-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199"
+page = 199
+status = "verified"
+note = "rail alone"
+
+[rows."QRH-CA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-CA-30-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRH-HA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-HA-30-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRL-CA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-CA-30-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRL-HA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-HA-30-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRW-CC-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-CC-30-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."QRW-HC-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-HC-30-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."RGR-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199"
+page = 199
+status = "verified"
+note = "rail alone"
+
+[rows."QRH-CA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-CA-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRH-HA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-HA-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRL-CA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-CA-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRL-HA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-HA-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRW-CC-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-CC-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."QRW-HC-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-HC-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."RGR-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199"
+page = 199
+status = "verified"
+note = "rail alone"
+
+[rows."QRH-CA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-CA-45-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRH-HA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRH-HA-45-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.199; S1 p.199"
+page = 199
+status = "verified"
+note = "block alone"
+
+[rows."QRL-CA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-CA-45-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRL-HA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRL-HA-45-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.200; S1 p.199"
+page = 200
+status = "verified"
+note = "block alone"
+
+[rows."QRW-CC-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-CC-45-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"
+
+[rows."QRW-HC-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "rail and blocks"
+
+[rows."QRW-HC-45-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 p.201; S1 p.199"
+page = 201
+status = "verified"
+note = "block alone"

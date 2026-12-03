@@ -1,0 +1,14 @@
+QRH20HA	CodeError: QRH20HA is not in the catalogue table (no row for it: the QR20 tables list the heavy load C block only)
+QRL25CC	CodeError: QRH is mounted from the top only: QRH25CA (the catalogue lists QRH-CA / QRH-HA)
+QRW25CA	CodeError: QRW has mounting code C (top or bottom): QRW25CC (the catalogue lists QRW-CC / QRW-HC)
+QRH15CA	CodeError: QR size 15: catalogue sizes are 20, 25, 30, 35, 45
+QRH55CA	CodeError: QR size 55: catalogue sizes are 20, 25, 30, 35, 45
+QRH25CAZBP	CodeError: the interchangeable block form has preload Z0 or ZA only (model number, p.189); ZB belongs to a set (non-interchangeable)
+QRH25CA0R640	CodeError: a set has at least one block (the digit before R is the number of blocks per rail)
+QRH25CA99R640	CodeError: 99 blocks of 97.9 mm with 10 mm gaps do not fit on a 640 mm rail
+RGR25T640	NotModelled: RGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalogue prints no tapped-hole dimensions for it (the rail columns on p.199-201 are the top-mounted R rail), so it is not drawn
+RGR25R4001	CodeError: rail length 4001 mm above the maximum 4000 mm (Table 2-11-3)
+QRH25CAM	CodeError: 'QRH25CAM': expected a set QR<H|W|L><size><C|H><A|C><n>R<length>[Z0|ZA|ZB][H|P|SP|UP], e.g. QRH20CA2R1000ZAH, a rail RGR<size>R<length>, e.g. RGR25R1240, or a block QRW25CC
+QRH25CA2R1000.0C	CodeError: accuracy class C is not offered for a rail with blocks (non-interchangeable set): the QR series has H, P, SP, UP there (model number, p.189)
+QRH25CA+UNKNOWN	NotModelled: unsupported accessory option; supported options are ZZ, DD, KK, E2, RC
+QRH25CA+ZZ/DD	CodeError: choose only one dust protection option

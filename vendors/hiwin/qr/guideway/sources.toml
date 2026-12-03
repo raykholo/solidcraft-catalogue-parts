@@ -1,0 +1,38 @@
+[meta]
+clean_room = "Only the manufacturer catalogue supplied for this generator; no vendor CAD or third-party geometry."
+
+[[source]]
+id = "S1"
+catalogue = "HIWIN Linear Guideways G99TE24-2410 (2024), QR series, section 2-11; printed pages (PDF page = printed + 3)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "189-201"
+
+[[dimension]]
+id = 1
+item = "QRH, QRL and QRW envelopes, six mounting holes and rail dimensions"
+value = "See data CSV rows"
+source = ["S1"]
+source_text = "Dimension tables and drawings, printed pp.199-201"
+page = "p.199-201"
+status = "published"
+note = "QR20 has heavy load C only. QR and RG use identical rails (p.189). Flange thread depth T is an interpretation; the central pair uses the same depth."
+
+[[dimension]]
+id = 2
+item = "Ordering grammar, rail range and dust lengths"
+value = "See data CSV rows"
+source = ["S1"]
+source_text = "Model number p.189; types p.190; dust table 2-11-18 p.195"
+page = "p.189-195"
+status = "published"
+note = "QR25C standard SS length is 97.7 in the dust table but 97.9 in dimension tables; default uses 97.9, explicit dust options use their own columns. Parenthesised maxima with screws and seal lips are not modelled."
+
+[[dimension]]
+id = 3
+item = "Envelope simplification, finishes, end seal split and block gap"
+value = ""
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "Appearance only: tracks, flange outline, chamfers, grease nipple, materials and 10 mm block gap. End distance selection follows the RG family convention; no QR nonstandard E rule is printed."

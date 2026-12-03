@@ -21,7 +21,7 @@ def main(key, n=3000, seed=7):
     sizes = list(cat.SIZES) + ["10", "99"]
     lens = ["100", "160", "220", "280", "340", "500", "640", "995", "1000", "1010", "1020", "1240", "2000", "2001", "4000", "4500", "60", "10", "40", "35", "850.5", "1000.0"]
     pre = ["", "Z0", "ZA", "ZB"]; prec = ["", "C", "H", "P", "SP", "UP"]; opts = ["", "+ZZ", "+DD", "+KK/E2+RC", "+E2", "+SS", "+ZZ+DD", "+XZZ", "+Z"]
-    kinds = "HW" + ("L" if key == "HG" else "LSF" if key == "RG" else "")
+    kinds = "HW" + ("L" if key in ("HG", "QR") else "LSF" if key == "RG" else "")
     for _ in range(n):
         t = rnd.choice("srb")
         size = rnd.choice(sizes); kind = rnd.choice(kinds); load = rnd.choice("CHS"); mount = rnd.choice("ABC")
@@ -29,7 +29,7 @@ def main(key, n=3000, seed=7):
         o = rnd.choice(opts); L = rnd.choice(lens); nb = rnd.choice(["0", "1", "1", "2", "3", "9"])
         a, p, q = rnd.choice(pre), rnd.choice(prec), rnd.choice(opts)
         if t == "s": c = f"{S.key}{kind}{size}{load}{mount}{e1}{nb}{rm}{L}{e2}{a}{p}{mat}{rails}{o}"
-        elif t == "r": c = f"{S.key}R{size}{rm}{L}{e2}{p}{mat}{q}"
+        elif t == "r": c = f"{'RGR' if key == 'QR' else S.key + 'R'}{size}{rm}{L}{e2}{p}{mat}{q}"
         else: c = f"{S.key}{kind}{size}{load}{mount}{e1}{a}{p}{mat}{q}"
         codes.append(("fuzz", c))
     bad = 0; stats = dict(valid=0, refused=0, notemplate=0)
@@ -64,13 +64,13 @@ def main(key, n=3000, seed=7):
             tr = tb.get(want)
             L = float(tr["L"]) if tr else None
             Lpy = s.block["L"]
-            if key == "RG" and s.dust:   # the dust block length is a parameter override
+            if key in ("RG", "QR") and s.dust:   # the dust block length is a parameter override
                 if "L" not in ps or abs(float(ps["L"].split()[0]) - Lpy) > 1e-9: bad += 1; print("DUST L", code, ps, Lpy)
             elif L is None or abs(L - Lpy) > 1e-9: bad += 1; print("BLOCK L", code, L, Lpy)
         if s.kind == "rail" or s.kind == "set":
             if S.rm_in_name and not name.endswith("-" + s.rail_mount): bad += 1; print("RAIL MOUNT", code, name, s.rail_mount)
         if s.kind == "block" and not name.endswith("-block"): bad += 1; print("KIND", code, name)
-        if s.kind == "rail" and not name.startswith(f"{S.key}R-"): bad += 1; print("KIND", code, name)
+        if s.kind == "rail" and name != m.row_name(S, "rail", None, s.size, s.rail_mount): bad += 1; print("KIND", code, name)
     print(f"{key}: {len(codes)} codes, {stats}, {bad} differences")
     return bad
 
