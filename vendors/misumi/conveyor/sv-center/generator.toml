@@ -1,0 +1,28 @@
+id = "misumi.conveyor.sv-center"
+name = "MISUMI Economy flat belt conveyor: sv-center"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-SVKR-150-1000-25-SCM-25-H9-G"
+[entry]
+build = "conveyor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Flat belt conveyor", "sv-center"]
+keywords = ["conveyor", "flat belt", "MISUMI Economy", "center drive"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "sv-center"
+generator = "sv-center"
+pattern = '^E-(?:SVKN|SVKR)-\d+(?:-[A-Z0-9.]+){6,12}$'
+flags = "i"
+confidence = "exact"
+examples = ["E-SVKR-150-1000-25-SCM-25-H9-G", "E-SVKR-150-1000-25-INV-25-J-G", "E-SVKR-150-1000-25-NM-NH-H9-R", "E-SVKN-150-1000-25-SCM-25-H9-G-MP200"]
+negative_examples = ["E-UNKNOWN-100-1000", "E-SVKN"]
+[inputs]
+code = { choices = ["E-SVKR-150-1000-25-SCM-25-H9-G", "E-SVKR-150-1000-25-INV-25-J-G", "E-SVKR-150-1000-25-NM-NH-H9-R", "E-SVKN-150-1000-25-SCM-25-H9-G-MP200"] }
+belt_width_mm = { choices = [50, 100, 150, 200, 250] }
+pulley_center_distance_mm = { min = 300, max = 3000, step = 5 }
+[guarantee]
+not_guaranteed = ["Catalogue B/L ranges are supported with motor, belt and alteration combinations from the ordering examples; other options are rejected with a message", "Frame represented by two plain rails (appearance, approximate); slots, fasteners, mounting holes, housings and extrusion internal detail omitted", "Motor envelope and placement (appearance, approximate); internals, controller and brackets omitted", "Belt represented by separate upper and return runs (appearance, approximate); wraps, crowns, guide crosspieces and welds omitted", "Rib distribution and lighting panel thickness (appearance, approximate); performance, electrical properties and tolerances are not modelled"]

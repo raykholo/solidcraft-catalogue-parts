@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "motor-built-in"
+name = "MISUMI Economy conveyor"
+license = "CC0-1.0"
+model = "conveyor.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 160, escape = "[ -~]" }
+[[template]]
+pattern = '{raw}'
+[rows."E-CVSMA-100-1000-6-SCM-25-H9-G"]
+source = "S1"
+page = "11-049 / 11-050"
+status = "verified"
+[rows."E-CVSMA-100-1000-6-SCM-30-J-G"]
+source = "S1"
+page = "11-049 / 11-050"
+status = "verified"
+[rows."E-CVSMA-100-1000-6-NM-NH-H9-R"]
+source = "S1"
+page = "11-049 / 11-050"
+status = "verified"
+[rows."E-CVSMA-100-1000-6-SCM-25-H9-G-SCB"]
+source = "S1"
+page = "11-049 / 11-050"
+status = "verified"

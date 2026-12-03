@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "backlit-center"
+name = "MISUMI Economy conveyor"
+license = "CC0-1.0"
+model = "conveyor.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 160, escape = "[ -~]" }
+[[template]]
+pattern = '{raw}'
+[rows."E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H"]
+source = "S1"
+page = "11-047 / 11-048"
+status = "verified"
+[rows."E-CVBTN-100-1000-90-100-25-INV-25-J-G-H"]
+source = "S1"
+page = "11-047 / 11-048"
+status = "verified"
+[rows."E-CVBTN-100-1000-90-100-25-NM-NH-K9-R-H"]
+source = "S1"
+page = "11-047 / 11-048"
+status = "verified"
+[rows."E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H-MP240"]
+source = "S1"
+page = "11-047 / 11-048"
+status = "verified"
