@@ -4,7 +4,7 @@ import sys,argparse,csv
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[4]))
 sys.path.insert(0,str(HERE.parent/'src'))
-from cylinder import D,E,B,L,parse,commands,base_holes
+from cylinder import D,E,B,T,L,parse,commands,base_holes
 from runtime.parametric import kit as pk
 PKG=HERE/'package'
 def build(package_only=False):
@@ -26,8 +26,8 @@ def build(package_only=False):
                     code=D['model']+'-'+lead+'-S'+str(stroke)+'-BC-'+('RA0-' if 'ECTLT' in D['model'] else '')+brand+power+'W-C0'
                     s=parse(code)
                     rows.append((code,{'param:body_length':f"{length-float(D['nose'])} mm"}))
-                    codes.append([code,code,s.description,'S2',f"p.{int(D['page'].split()[0][2:])+1}",'published'])
-    pk.write_csv(PKG/'tables/codes.csv',['key','configuration','description','source','page','status'],codes)
+                    codes.append([code,code,s.description,stroke,int(lead),brand+power+'W','S2',f"p.{int(D['page'].split()[0][2:])+1}",'published'])
+    pk.write_csv(PKG/'tables/codes.csv',['key','configuration','description','stroke','lead','motor','source','page','status'],codes)
     lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','body_length = { type = "float", unit = "mm", min = 1, max = 2000 }','[[template]]',"pattern = '{raw}'"]
     for stroke,values in rows:
         lines.extend(['[rows."'+str(stroke)+'"]','source = "S2"','page = "'+D['page']+'"','status = "verified"'])
@@ -52,6 +52,10 @@ def build(package_only=False):
         if x['command']=='solid.box' and p.get('body_name') in ('Base','Channel wall -1','Channel wall 1'):
             p['height']='body_length - '+str(float(D['mount_depth'])+float(D['pilot_length']))+' mm'
             p['corner'][2]='-body_length'
+        if x['command']=='solid.box' and p.get('body_name')=='Rear bracket':
+            p['corner'][2]='-body_length'
+        if x['command']=='solid.box' and p.get('body_name')=='Slide block':
+            p['corner'][2]='-body_length + '+str(T['slide_length'])+' mm'
         if x['command']=='solid.hole' and p.get('name','').startswith('Base through hole '):
             i=int(p['name'].split()[-1])-1
             p['position'][2]='hole_z_'+str(i)

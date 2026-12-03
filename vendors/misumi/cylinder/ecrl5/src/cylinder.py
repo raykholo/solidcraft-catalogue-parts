@@ -11,6 +11,7 @@ E={k:float(v) if k not in ('source','page','status') else v for k,v in rows('env
 L={int(r['stroke']):float(r['length']) for r in rows('strokes.csv')}
 B={k:float(v) if k not in ('source','page','status') else v for k,v in rows('base.csv')[0].items()}
 M={int(r['stroke']):r for r in rows('mounting.csv')}
+T={k:float(v) if k not in ('source','page','status') else v for k,v in rows('details.csv')[0].items()}
 
 def base_holes(s):
     row=M[s.stroke]
@@ -68,6 +69,12 @@ def commands(s):
         add('solid.box',length=wall,width=h-B['height'],height=body-cap,corner=[x,bottom+B['height'],-body],name='Channel wall (appearance, approximate)',body_name=f'Channel wall {sign}')
     for i,(x,z) in enumerate(base_holes(s)):
         add('solid.hole',position=[x,bottom+B['height'],z],direction=[0,-1,0],diameter=B['hole_diameter'],depth=B['height'],targets=['Base'],name=f'Base through hole {i+1}')
+    # Rear bracket and moving slide are distinct from the open base channel.
+    add('solid.box',length=E['front_width'],width=E['front_height'],height=T['slide_length'],corner=[-E['front_width']/2,bottom,-body],name='Rear bracket (appearance, approximate)',body_name='Rear bracket')
+    add('solid.box',length=T['slide_width'],width=h-B['height'],height=T['slide_length'],corner=[-T['slide_width']/2,bottom+B['height'],-body+T['slide_length']],name='Slide block (appearance, approximate)',body_name='Slide block')
+    # The two locating holes are on the base centreline, 100 mm apart.
+    for i in range(2):
+        add('solid.hole',position=[0,bottom,-B['front_datum']-T['dowel_offset']-i*T['dowel_pitch']],direction=[0,1,0],diameter=T['dowel_diameter'],depth=T['dowel_depth'],targets=['Base'],name=f'Dowel H7 {i+1}')
     add('solid.cylinder',diameter=d['pilot'],height=d['pilot_length'],base=[0,0,0],axis='Z',name='Pilot',body_name='Pilot')
     add('solid.cylinder',diameter=d['rod'],height=nose-d['tip']-d['pilot_length'],base=[0,0,d['pilot_length']],axis='Z',name='Push rod',body_name='Push rod')
     add('solid.cylinder',diameter=d['tip_diameter'],height=d['tip'],base=[0,0,nose-d['tip']],axis='Z',name='Rod end (thread helix omitted)',body_name='Rod end')
