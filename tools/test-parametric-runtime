@@ -351,7 +351,8 @@ class HarnessContracts(unittest.TestCase):
                         recorded.append(mod.commands())
                     elif path.name == "gw_model.py":
                         for series in mod.SERIES.values():
-                            recorded.append(mod.commands(series))
+                            if series.key != "WE":  # historical snapshot predates WE
+                                recorded.append(mod.commands(series))
                     elif path == root / "vendors/hiwin/ag/guideway/parametric/build.py":
                         recorded.append(mod.model_commands())
                     elif "/sth/" in str(path):
@@ -370,7 +371,7 @@ class HarnessContracts(unittest.TestCase):
                         for commands in recorded:
                             capture_plan(None, commands, [(c["params"]["name"], c["params"]["values"])
                                 for c in commands if c["command"] == "config.row" and "values" in c["params"]])
-                        folders = [root / f"vendors/hiwin/{series.dirname}/guideway" for series in mod.SERIES.values()]
+                        folders = [root / f"vendors/hiwin/{series.dirname}/guideway" for series in mod.SERIES.values() if series.key != "WE"]
                     else:
                         folders = [path.parent.parent]
                     self.assertEqual(len(captured_plans), len(folders))
@@ -507,7 +508,15 @@ class HarnessContracts(unittest.TestCase):
                             p.pop("body_name_start")
                     with patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=False):
                         self.assertEqual(model.commands(series), expected_fallback)
-                        self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(series if series.key == "QR" else reference.SERIES[series.key])))
+                        if series.key == "QR":
+                            self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(series)))
+                        elif series.key in reference.SERIES:
+                            self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(reference.SERIES[series.key])))
+                        else:
+                            self.assertEqual(series.key, "WE")
+                            points = [c["params"]["point"] for c in commands if c["command"] == "sketch.point"]
+                            self.assertIn(["E", "-WB / 2"], points)
+                            self.assertIn(["E", "WB / 2"], points)
 
     def test_guideway_adoption_reports_feature_probe_and_gates_pattern_rebuilds(self):
         from runtime.parametric import adoption

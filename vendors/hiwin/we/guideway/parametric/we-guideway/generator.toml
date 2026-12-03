@@ -1,0 +1,270 @@
+format = "solidcraft-generator/2"
+id = "we-guideway"
+name = "HIWIN WE linear guideway: rail, block or rail with blocks"
+license = "CC0-1.0"
+model = "we-guideway.sc"
+
+# WE ordering codes: HIWIN G99TE24-2410, section 2-3-3, p.62.
+# Unsupported options are refused with the Python parser message.
+[parameters]
+size = { type = "text", min = 2, max = 2, escape = "[0-9]" }
+opt = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+/]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+/_ -]" }
+length = { type = "decimal", min = 40, max = 4000, unit = "mm" }
+blocks = { type = "int", min = 1, max = 99, default = 1 }
+
+[[template]]
+pattern = "WER{size}{rm: R|T}{length: decimal 0..99999}[E:erail][{prec: SP|UP|C|H|P}][{mat: M}][+{opt}]"
+description = "WER{size}{rm} rail, {length} mm"
+
+[[template]]
+pattern = "WE{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock]{n: int 0..9999}{rm: R|T}{length: decimal 0..99999}[E:erail][{preload: Z0|ZA|ZB}][{prec: SP|UP|C|H|P}][{mat: M}][{rails: I|II|III|IIII}][+{opt}]"
+description = "WE{kind}{size}{load}{mount} with {n} block(s) on a {length} mm rail"
+
+[[template]]
+pattern = "WE{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock][{preload: Z0|ZA}][{prec: C|H|P}][{mat: M}][+{opt}]"
+description = "WE{kind}{size}{load}{mount} block"
+
+# Preserve malformed ordering codes, including decimal spelling, for the Python shape refusal.
+[[template]]
+pattern = "{raw}"
+
+[rows."WER-17-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WER-17-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WEH-CA-17-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-17-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-17-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "block alone"
+
+[rows."WEW-CC-17-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-17-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-17-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "block alone"
+
+[rows."WER-21-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WER-21-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WEH-CA-21-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-21-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-21-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "block alone"
+
+[rows."WEW-CC-21-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-21-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-21-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "block alone"
+
+[rows."WER-27-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WER-27-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WEH-CA-27-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-27-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-27-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "block alone"
+
+[rows."WEW-CC-27-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-27-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-27-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "block alone"
+
+[rows."WER-35-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WER-35-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WEH-CA-35-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-35-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "block alone"
+
+[rows."WEW-CC-35-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-35-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-35-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "block alone"
+
+[rows."WER-50-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WER-50-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.72-75"
+page = 72
+status = "verified"
+note = "rail alone"
+
+[rows."WEH-CA-50-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-50-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEH-CA-50-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.73; S100 p.72-75"
+page = 73
+status = "verified"
+note = "block alone"
+
+[rows."WEW-CC-50-R"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-50-T"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "rail and blocks"
+
+[rows."WEW-CC-50-block"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S100 p.74; S100 p.72-75"
+page = 74
+status = "verified"
+note = "block alone"

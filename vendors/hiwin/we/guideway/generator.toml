@@ -1,0 +1,56 @@
+id = "hiwin.we.guideway"
+name = "HIWIN WE heavy-load linear guideway: rail, block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "WEH27CA2R1000ZAH"
+
+[entry]
+build  = "build:parse_build"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guideway", "Linear rail", "WE rail", "WE block", "WEH", "WEW", "WER"]
+keywords = ["heavy load guideway", "ball type linear guide", "flange block", "carriage"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "we-set"
+generator  = "guideway"
+pattern    = '^WE(?P<kind>[HW])\s*(?P<size>17|21|27|35|50)\s*(?P<load>C)\s*(?P<mount>[AC])\s*E?\s*(?P<blocks>\d+)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { series = "WE{kind}", size = "{size}", load = "{load}", mount = "{mount}", blocks = "{blocks}", length_mm = "{length}" }
+examples          = ["WEH27CA2R1000ZAH", "WEW27CC1R640ZAP", "WEH50CA1R1000"]
+negative_examples = ["WEH21CA", "WER17R190", "WEH21CA2", "WE20"]
+
+[[declares.matches]]
+id         = "we-block"
+generator  = "guideway"
+pattern    = '^WE(?P<kind>[HW])\s*(?P<size>17|21|27|35|50)\s*(?P<load>C)\s*(?P<mount>[AC])\s*E?\s*(?:Z0|ZA)?\s*(?:[CHP])?\s*M?\s*$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "WE{kind}", size = "{size}", load = "{load}", mount = "{mount}" }
+examples          = ["WEW35CC", "WEH21CA"]
+negative_examples = ["WEH27CA2R1000ZAH", "WER17R190", "WEH20", "WEW45"]
+
+[[declares.matches]]
+id         = "we-rail"
+generator  = "guideway"
+pattern    = '^WER\s*(?P<size>17|21|27|35|50)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", length_mm = "{length}" }
+examples          = ["WER17R190", "WER27T640", "WER21R230"]
+negative_examples = ["WER15", "WEH21CA", "WER99R100"]
+
+[inputs]
+series = { choices = ["WEH", "WEW", "WER"] }
+size = { choices = ["17", "21", "27", "35", "50"] }
+load = { choices = ["C"] }
+mount = { choices = ["A", "C"] }
+length_mm = { min = 100, max = 4000 }
+
+[guarantee]
+not_guaranteed = ["Ball raceways and flange profile: catalogue envelopes only", "Chamfers, grooves, cap and seal split, grease nipples and finishes (appearance, approximate)", "10 mm block spacing (appearance, approximate)", "Preload and accuracy affect metadata only; nominal geometry", "Special E parts, dust options, reinforced caps and stainless material are refused"]
