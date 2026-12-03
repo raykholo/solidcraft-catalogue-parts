@@ -1,0 +1,24 @@
+[meta]
+clean_room = "Only the manufacturer published catalogue text and drawings; no vendor CAD or other model data."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page906.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/906.jpg); ordering https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page907.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/907.jpg)"
+pages = "11-023, 11-024"
+[[dimension]]
+id = 1
+item = "Ordering examples, pulley diameter, frame height and width, pulley centre distance, overall length and reference belt thickness"
+value = "data/configurations.csv"
+source = ["S1"]
+page = "11-023, 11-024"
+status = "published"
+note = "The high-power-80 drawing labels diameter 80 although its title says 50; the drawing is followed. Simplified motor, belt, frame profile and ribs are appearance only."
+
+[[dimension]]
+id = 2
+item = "Permitted B/L combinations and five millimetre length increments"
+value = "data/ranges.csv"
+source = ["S1"]
+page = "Width versus pulley centre distance correspondence table and ordering table"
+status = "published"
+note = "Width ranges are expanded into individual rows; no interpolation beyond the printed selection increments."

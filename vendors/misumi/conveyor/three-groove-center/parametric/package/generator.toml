@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "three-groove-center"
+name = "MISUMI Economy conveyor"
+license = "CC0-1.0"
+model = "conveyor.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 160, escape = "[ -~]" }
+[[template]]
+pattern = '{raw}'
+[rows."E-CVGR-150-1000-25-SCM-25-H9-G"]
+source = "S1"
+page = "11-031 / 11-032"
+status = "verified"
+[rows."E-CVGR-150-1000-25-INV-25-J-G"]
+source = "S1"
+page = "11-031 / 11-032"
+status = "verified"
+[rows."E-CVGR-150-1000-25-NM-NH-H9-R"]
+source = "S1"
+page = "11-031 / 11-032"
+status = "verified"
+[rows."E-CVGR-150-1000-25-SCM-25-H9-G-MP200"]
+source = "S1"
+page = "11-031 / 11-032"
+status = "verified"

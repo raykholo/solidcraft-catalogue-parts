@@ -1,0 +1,28 @@
+id = "misumi.conveyor.two-groove-center"
+name = "MISUMI Economy flat belt conveyor: two-groove-center"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-CVGN-200-1000-25-SCM-25-H9-G"
+[entry]
+build = "conveyor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Flat belt conveyor", "two-groove-center"]
+keywords = ["conveyor", "flat belt", "MISUMI Economy", "center drive"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "two-groove-center"
+generator = "two-groove-center"
+pattern = '^E-(?:CVGN|CVGP)-\d+(?:-[A-Z0-9.]+){6,12}$'
+flags = "i"
+confidence = "exact"
+examples = ["E-CVGN-200-1000-25-SCM-25-H9-G", "E-CVGN-200-1000-25-INV-25-J-G", "E-CVGN-200-1000-25-NM-NH-H9-R", "E-CVGN-200-1000-25-SCM-25-H9-G-MP200"]
+negative_examples = ["E-UNKNOWN-100-1000", "E-CVGN"]
+[inputs]
+code = { choices = ["E-CVGN-200-1000-25-SCM-25-H9-G", "E-CVGN-200-1000-25-INV-25-J-G", "E-CVGN-200-1000-25-NM-NH-H9-R", "E-CVGN-200-1000-25-SCM-25-H9-G-MP200"] }
+belt_width_mm = { choices = [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300] }
+pulley_center_distance_mm = { min = 355, max = 2000, step = 5 }
+[guarantee]
+not_guaranteed = ["Catalogue B/L ranges are supported with motor, belt and alteration combinations from the ordering examples; other options are rejected with a message", "Frame represented by two plain rails (appearance, approximate); slots, fasteners, mounting holes, housings and extrusion internal detail omitted", "Motor envelope and placement (appearance, approximate); internals, controller and brackets omitted", "Belt represented by separate upper and return runs (appearance, approximate); wraps, crowns, guide crosspieces and welds omitted", "Rib distribution and lighting panel thickness (appearance, approximate); performance, electrical properties and tolerances are not modelled"]

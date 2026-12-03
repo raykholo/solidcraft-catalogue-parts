@@ -1,0 +1,28 @@
+id = "misumi.conveyor.backlit-center"
+name = "MISUMI Economy flat belt conveyor: backlit-center"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H"
+[entry]
+build = "conveyor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Flat belt conveyor", "backlit-center"]
+keywords = ["conveyor", "flat belt", "MISUMI Economy", "center drive"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "backlit-center"
+generator = "backlit-center"
+pattern = '^E-(?:CVBTN)-\d+(?:-[A-Z0-9.]+){6,12}$'
+flags = "i"
+confidence = "exact"
+examples = ["E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H", "E-CVBTN-100-1000-90-100-25-INV-25-J-G-H", "E-CVBTN-100-1000-90-100-25-NM-NH-K9-R-H", "E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H-MP240"]
+negative_examples = ["E-UNKNOWN-100-1000", "E-CVBTN"]
+[inputs]
+code = { choices = ["E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H", "E-CVBTN-100-1000-90-100-25-INV-25-J-G-H", "E-CVBTN-100-1000-90-100-25-NM-NH-K9-R-H", "E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H-MP240"] }
+belt_width_mm = { choices = [50, 100, 150, 200, 250, 300] }
+pulley_center_distance_mm = { min = 540, max = 3000, step = 5 }
+[guarantee]
+not_guaranteed = ["Catalogue B/L ranges are supported with motor, belt and alteration combinations from the ordering examples; other options are rejected with a message", "Frame represented by two plain rails (appearance, approximate); slots, fasteners, mounting holes, housings and extrusion internal detail omitted", "Motor envelope and placement (appearance, approximate); internals, controller and brackets omitted", "Belt represented by separate upper and return runs (appearance, approximate); wraps, crowns, guide crosspieces and welds omitted", "Rib distribution and lighting panel thickness (appearance, approximate); performance, electrical properties and tolerances are not modelled"]

@@ -1,0 +1,28 @@
+id = "misumi.conveyor.high-power-60"
+name = "MISUMI Economy flat belt conveyor: high-power-60"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-CVSE-300-1500-60-SCM-25-H20-G"
+[entry]
+build = "conveyor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Flat belt conveyor", "high-power-60"]
+keywords = ["conveyor", "flat belt", "MISUMI Economy", "head drive"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "high-power-60"
+generator = "high-power-60"
+pattern = '^E-(?:CVSE)-\d+(?:-[A-Z0-9.]+){6,12}$'
+flags = "i"
+confidence = "exact"
+examples = ["E-CVSE-300-1500-60-SCM-25-H20-G", "E-CVSE-300-1500-60-INV-25-J-G", "E-CVSE-300-1500-60-NM-NH-H20-R", "E-CVSE-300-1500-60-SCM-25-H20-G-MK"]
+negative_examples = ["E-UNKNOWN-100-1000", "E-CVSE"]
+[inputs]
+code = { choices = ["E-CVSE-300-1500-60-SCM-25-H20-G", "E-CVSE-300-1500-60-INV-25-J-G", "E-CVSE-300-1500-60-NM-NH-H20-R", "E-CVSE-300-1500-60-SCM-25-H20-G-MK"] }
+belt_width_mm = { choices = [80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600] }
+pulley_center_distance_mm = { min = 550, max = 3000, step = 5 }
+[guarantee]
+not_guaranteed = ["Catalogue B/L ranges are supported with motor, belt and alteration combinations from the ordering examples; other options are rejected with a message", "Frame represented by two plain rails (appearance, approximate); slots, fasteners, mounting holes, housings and extrusion internal detail omitted", "Motor envelope and placement (appearance, approximate); internals, controller and brackets omitted", "Belt represented by separate upper and return runs (appearance, approximate); wraps, crowns, guide crosspieces and welds omitted", "Rib distribution and lighting panel thickness (appearance, approximate); performance, electrical properties and tolerances are not modelled"]

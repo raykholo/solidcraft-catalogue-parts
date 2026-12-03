@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "high-power-60"
+name = "MISUMI Economy conveyor"
+license = "CC0-1.0"
+model = "conveyor.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 160, escape = "[ -~]" }
+[[template]]
+pattern = '{raw}'
+[rows."E-CVSE-300-1500-60-SCM-25-H20-G"]
+source = "S1"
+page = "11-033 / 11-034"
+status = "verified"
+[rows."E-CVSE-300-1500-60-INV-25-J-G"]
+source = "S1"
+page = "11-033 / 11-034"
+status = "verified"
+[rows."E-CVSE-300-1500-60-NM-NH-H20-R"]
+source = "S1"
+page = "11-033 / 11-034"
+status = "verified"
+[rows."E-CVSE-300-1500-60-SCM-25-H20-G-MK"]
+source = "S1"
+page = "11-033 / 11-034"
+status = "verified"

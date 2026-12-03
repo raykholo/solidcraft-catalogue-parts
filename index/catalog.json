@@ -1112,6 +1112,565 @@
    "sources_hash": "sha256:d0c7006a98320c572f257727877cb8f7c4e723cd76c6a687c991422479fe6b48"
   },
   {
+   "id": "misumi.conveyor.backlit-center",
+   "name": "MISUMI Economy flat belt conveyor: backlit-center",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "backlit-center"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "center drive"
+   ],
+   "matches": [
+    {
+     "id": "backlit-center",
+     "generator": "backlit-center",
+     "pattern": "^E-(?:CVBTN)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H",
+      "E-CVBTN-100-1000-90-100-25-INV-25-J-G-H",
+      "E-CVBTN-100-1000-90-100-25-NM-NH-K9-R-H",
+      "E-CVBTN-100-1000-90-100-25-SCM-25-K9-G-H-MP240"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVBTN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/backlit-center",
+   "level": "Checked",
+   "sources_hash": "sha256:f645e44b37a16224c798e3c153d04ad23629d66a9956159ac0ac242a808bde36"
+  },
+  {
+   "id": "misumi.conveyor.backlit-head",
+   "name": "MISUMI Economy flat belt conveyor: backlit-head",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "backlit-head"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "backlit-head",
+     "generator": "backlit-head",
+     "pattern": "^E-(?:CVBTA)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVBTA-100-1000-90-100-25-SCM-25-K9-G-H",
+      "E-CVBTA-100-1000-90-100-25-INV-25-J-G-H",
+      "E-CVBTA-100-1000-90-100-25-NM-NH-K9-R-H",
+      "E-CVBTA-100-1000-90-100-25-SCM-25-K9-G-H-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVBTA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/backlit-head",
+   "level": "Checked",
+   "sources_hash": "sha256:cc06bd16a29f7cd0ca84614c80337720919a915033fd761cc993eb54d99abed7"
+  },
+  {
+   "id": "misumi.conveyor.full-belt-center",
+   "name": "MISUMI Economy flat belt conveyor: full-belt-center",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "full-belt-center"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "center drive"
+   ],
+   "matches": [
+    {
+     "id": "full-belt-center",
+     "generator": "full-belt-center",
+     "pattern": "^E-(?:GVFN|GVFP)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-GVFN-200-1000-25-SCM-25-H9-G",
+      "E-GVFN-200-1000-25-INV-25-J-G",
+      "E-GVFN-200-1000-25-NM-NH-H9-R",
+      "E-GVFN-200-1000-25-SCM-25-H9-G-MP200"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-GVFN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/full-belt-center",
+   "level": "Checked",
+   "sources_hash": "sha256:2daf10bde1900a3a93e326fc1300138a232cbbd09abdee42cc89c58b54d85cec"
+  },
+  {
+   "id": "misumi.conveyor.full-belt-head",
+   "name": "MISUMI Economy flat belt conveyor: full-belt-head",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "full-belt-head"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "full-belt-head",
+     "generator": "full-belt-head",
+     "pattern": "^E-(?:CVSFA|CVSFC)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVSFA-200-1000-25-SCM-25-H9-G",
+      "E-CVSFA-200-1000-25-INV-25-J-G",
+      "E-CVSFA-200-1000-25-NM-NH-H9-R"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVSFA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/full-belt-head",
+   "level": "Checked",
+   "sources_hash": "sha256:137dc061191e0ea515c9ee2f979351e068ae61c1a8bd104cdf2f40d4e6e6b76a"
+  },
+  {
+   "id": "misumi.conveyor.full-belt-three-groove",
+   "name": "MISUMI Economy flat belt conveyor: full-belt-three-groove",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "full-belt-three-groove"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "full-belt-three-groove",
+     "generator": "full-belt-three-groove",
+     "pattern": "^E-(?:CVSFB|CVSFD)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVSFB-150-1000-25-SCM-25-H9-G",
+      "E-CVSFB-150-1000-25-INV-25-J-G",
+      "E-CVSFB-150-1000-25-NM-NH-H9-R",
+      "E-CVSFB-150-1000-25-SCM-25-H9-G-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVSFB"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/full-belt-three-groove",
+   "level": "Checked",
+   "sources_hash": "sha256:d7f2eb5de23f8cf7b43dabf27e8cf448618d4ecc67cffa6ccf88e5ad968968a5"
+  },
+  {
+   "id": "misumi.conveyor.high-power-60",
+   "name": "MISUMI Economy flat belt conveyor: high-power-60",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "high-power-60"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "high-power-60",
+     "generator": "high-power-60",
+     "pattern": "^E-(?:CVSE)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVSE-300-1500-60-SCM-25-H20-G",
+      "E-CVSE-300-1500-60-INV-25-J-G",
+      "E-CVSE-300-1500-60-NM-NH-H20-R",
+      "E-CVSE-300-1500-60-SCM-25-H20-G-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVSE"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/high-power-60",
+   "level": "Checked",
+   "sources_hash": "sha256:9b84b51a2b1eb4a199e75b82225cc482bd438c88c4d14bfdb2078e78102dc135"
+  },
+  {
+   "id": "misumi.conveyor.high-power-80",
+   "name": "MISUMI Economy flat belt conveyor: high-power-80",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "high-power-80"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "high-power-80",
+     "generator": "high-power-80",
+     "pattern": "^E-(?:CVSG)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVSG-300-2000-120-SCM-25-H20-G",
+      "E-CVSG-300-2000-120-INV-25-J-G",
+      "E-CVSG-300-2000-120-NM-NH-H20-R",
+      "E-CVSG-300-2000-120-SCM-25-H20-G-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVSG"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/high-power-80",
+   "level": "Checked",
+   "sources_hash": "sha256:978e34aa3cbd9fe5dfc46d93e349a1cf70ac80759495f178aa8f6e460e3e3c87"
+  },
+  {
+   "id": "misumi.conveyor.motor-built-in",
+   "name": "MISUMI Economy flat belt conveyor: motor-built-in",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "motor-built-in"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "internal drive"
+   ],
+   "matches": [
+    {
+     "id": "motor-built-in",
+     "generator": "motor-built-in",
+     "pattern": "^E-(?:CVSMA)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVSMA-100-1000-6-SCM-25-H9-G",
+      "E-CVSMA-100-1000-6-SCM-30-J-G",
+      "E-CVSMA-100-1000-6-NM-NH-H9-R",
+      "E-CVSMA-100-1000-6-SCM-25-H9-G-SCB"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVSMA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/motor-built-in",
+   "level": "Checked",
+   "sources_hash": "sha256:bb6972c4440602c830500dbcf075468f3496218e952d3bcc4925a47843e0f808"
+  },
+  {
+   "id": "misumi.conveyor.ribbed-head",
+   "name": "MISUMI Economy flat belt conveyor: ribbed-head",
+   "version": "0.1.2",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "ribbed-head"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "ribbed-head",
+     "generator": "ribbed-head",
+     "pattern": "^E-(?:CVDSA)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVDSA-200-1000-40-20-25-SCM-25-H20-G",
+      "E-CVDSA-200-1000-40-20-25-INV-25-J-G",
+      "E-CVDSA-200-1000-40-20-25-NM-NH-H20-R",
+      "E-CVDSA-200-1000-40-20-25-SCM-25-H20-G-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVDSA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/ribbed-head",
+   "level": "Checked",
+   "sources_hash": "sha256:cc115d3d55ff5d4b50da0c71ec38f2c938322caccbb5286d8e15ebd820832c05"
+  },
+  {
+   "id": "misumi.conveyor.short-center",
+   "name": "MISUMI Economy flat belt conveyor: short-center",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "short-center"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "center drive"
+   ],
+   "matches": [
+    {
+     "id": "short-center",
+     "generator": "short-center",
+     "pattern": "^E-(?:CVSJA)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVSJA-100-500-25-SCM-25-H9-G",
+      "E-CVSJA-100-500-25-INV-25-J-G",
+      "E-CVSJA-100-500-25-NM-NH-H9-R",
+      "E-CVSJA-100-500-25-SCM-25-H9-G-MP170"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVSJA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/short-center",
+   "level": "Checked",
+   "sources_hash": "sha256:5623525e6d1ac45f0ded8d12d9ec9b5e7b8cdcc6d491cabbf89be6675f7a054f"
+  },
+  {
+   "id": "misumi.conveyor.sv-center",
+   "name": "MISUMI Economy flat belt conveyor: sv-center",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "sv-center"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "center drive"
+   ],
+   "matches": [
+    {
+     "id": "sv-center",
+     "generator": "sv-center",
+     "pattern": "^E-(?:SVKN|SVKR)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-SVKR-150-1000-25-SCM-25-H9-G",
+      "E-SVKR-150-1000-25-INV-25-J-G",
+      "E-SVKR-150-1000-25-NM-NH-H9-R",
+      "E-SVKN-150-1000-25-SCM-25-H9-G-MP200"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-SVKN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/sv-center",
+   "level": "Checked",
+   "sources_hash": "sha256:9e77a69caa982402a1333acead3f92a30fd5bee54d8415c13cb2c3abbb88bab2"
+  },
+  {
+   "id": "misumi.conveyor.sv-head",
+   "name": "MISUMI Economy flat belt conveyor: sv-head",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "sv-head"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "sv-head",
+     "generator": "sv-head",
+     "pattern": "^E-(?:SVKA|SVKB)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-SVKA-150-1000-25-SCM-25-H9-G",
+      "E-SVKA-150-1000-25-INV-25-J-G",
+      "E-SVKA-150-1000-25-NM-NH-H9-R",
+      "E-SVKA-150-1000-25-SCM-25-H9-G-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-SVKA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/sv-head",
+   "level": "Checked",
+   "sources_hash": "sha256:074d592a22a89011690d07029e7512e79e6daee275ac17b09e682fed10e11be3"
+  },
+  {
+   "id": "misumi.conveyor.three-groove-center",
+   "name": "MISUMI Economy flat belt conveyor: three-groove-center",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "three-groove-center"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "center drive"
+   ],
+   "matches": [
+    {
+     "id": "three-groove-center",
+     "generator": "three-groove-center",
+     "pattern": "^E-(?:CVGR|CVGW)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVGR-150-1000-25-SCM-25-H9-G",
+      "E-CVGR-150-1000-25-INV-25-J-G",
+      "E-CVGR-150-1000-25-NM-NH-H9-R",
+      "E-CVGR-150-1000-25-SCM-25-H9-G-MP200"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVGR"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/three-groove-center",
+   "level": "Checked",
+   "sources_hash": "sha256:6b7e70020c6c8dbea9f15e8b10a3dec259482ae94039756db7a323bae297ffa3"
+  },
+  {
+   "id": "misumi.conveyor.three-groove-head",
+   "name": "MISUMI Economy flat belt conveyor: three-groove-head",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "three-groove-head"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "three-groove-head",
+     "generator": "three-groove-head",
+     "pattern": "^E-(?:CVGC|CVGD)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVGC-150-1000-25-SCM-25-H9-G",
+      "E-CVGC-150-1000-25-INV-25-J-G",
+      "E-CVGC-150-1000-25-NM-NH-H9-R",
+      "E-CVGC-150-1000-25-SCM-25-H9-G-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVGC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/three-groove-head",
+   "level": "Checked",
+   "sources_hash": "sha256:ac7ac631c1506e93194bf5dd652c379534a3cfcde7dff00208654731429133e2"
+  },
+  {
    "id": "misumi.conveyor.timing-belt-dual-built-in-50",
    "name": "MISUMI Economy timing belt conveyor dual-built-in-50 (CVGTD)",
    "version": "0.2.0",
@@ -1470,6 +2029,86 @@
    "path": "vendors/misumi/conveyor/timing-belt-single-head",
    "level": "Checked",
    "sources_hash": "sha256:294dfd67ac39bdae6257efcc8c619de9b0e5c2d4769d3dce55b757b4c991f106"
+  },
+  {
+   "id": "misumi.conveyor.two-groove-center",
+   "name": "MISUMI Economy flat belt conveyor: two-groove-center",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "two-groove-center"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "center drive"
+   ],
+   "matches": [
+    {
+     "id": "two-groove-center",
+     "generator": "two-groove-center",
+     "pattern": "^E-(?:CVGN|CVGP)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVGN-200-1000-25-SCM-25-H9-G",
+      "E-CVGN-200-1000-25-INV-25-J-G",
+      "E-CVGN-200-1000-25-NM-NH-H9-R",
+      "E-CVGN-200-1000-25-SCM-25-H9-G-MP200"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVGN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/two-groove-center",
+   "level": "Checked",
+   "sources_hash": "sha256:c4488733c13352b091d640ec362445a1df839133c108a8e8b17988d947f1260e"
+  },
+  {
+   "id": "misumi.conveyor.two-groove-head",
+   "name": "MISUMI Economy flat belt conveyor: two-groove-head",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt conveyor",
+    "two-groove-head"
+   ],
+   "keywords": [
+    "conveyor",
+    "flat belt",
+    "MISUMI Economy",
+    "head drive"
+   ],
+   "matches": [
+    {
+     "id": "two-groove-head",
+     "generator": "two-groove-head",
+     "pattern": "^E-(?:CVGA|CVGB)-\\d+(?:-[A-Z0-9.]+){6,12}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CVGA-200-1000-25-SCM-25-H9-G",
+      "E-CVGA-200-1000-25-INV-25-J-G",
+      "E-CVGA-200-1000-25-NM-NH-H9-R",
+      "E-CVGA-200-1000-25-SCM-25-H9-G-MK"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN-100-1000",
+      "E-CVGA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/two-groove-head",
+   "level": "Checked",
+   "sources_hash": "sha256:5c507556aed733fc644b60dc2cb361ffff5c8395bb3309e0b3c1cea90a4528dc"
   },
   {
    "id": "misumi.cylinder.ectl40",
