@@ -1,0 +1,30 @@
+id = "misumi.sprocket.sprocket"
+name = "MISUMI Economy sprockets"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-SPA25B17-S-9"
+[entry]
+build = "sprocket:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Sprocket", "C-SPA", "C-SPB"]
+keywords = ["chain drive", "roller chain sprocket"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "economy-sprocket"
+generator = "sprocket"
+pattern = '^C-SP[AB](?P<nominal>25|35|40|80|06|08|10|16|20)B(?P<teeth>\d{1,2})-(?P<bore_spec>S|N)-(?P<bore>\d{1,2}K?)$'
+flags = "i"
+confidence = "exact"
+params = { nominal = "{nominal}", teeth = "{teeth}", bore_spec = "{bore_spec}", bore = "{bore}" }
+examples = ["C-SPA25B17-S-9", "C-SPA35B9-S-8", "C-SPA40B9-S-9", "C-SPA80B12-S-15", "C-SPB06B10-S-8", "C-SPB08B10-S-10", "C-SPB10B10-S-10", "C-SPB16B12-S-16", "C-SPB20B12-S-20"]
+negative_examples = ["C-CHE25-240", "C-SPA25A16-S-9", "C-SPA25B17", "C-SPB12B12-S-12"]
+[inputs]
+nominal = { choices = ["25", "35", "40", "80", "06", "08", "10", "16", "20"] }
+teeth = { min = 9, max = 35 }
+bore_spec = { choices = ["S", "N"] }
+bore = { choices = ["8", "9", "10", "10K", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "22", "24", "25", "28", "30", "32", "35", "38", "40", "42", "45", "48", "50"] }
+[guarantee]
+not_guaranteed = ["Tooth flanks and tips (appearance, approximate): pitch-circle and roller-seat construction with tangent openings; flank continuation is not dimensioned in the catalogue", "Screw depth, screw solids, chamfers, edge breaks and surface finish (appearance, approximate)", "Nominal bore only; H7/H8 tolerances are not modelled", "Omitted keyway/tap sizes for catalogue bore choices without a machining-table entry (appearance, approximate)", "Tap axial position where ell is not printed (appearance, approximate)"]

@@ -1,0 +1,11 @@
+format = "solidcraft-generator/2"
+id = "sprocket"
+name = "MISUMI Economy sprockets"
+license = "CC0-1.0"
+model = "sprocket.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9-]" }
+[[template]]
+pattern = 'C-SP{series: A|B}{nominal: 25|35|40|80|06|08|10|16|20}B{teeth: int 9..35}\-{spec: S|N}\-{bore: int 8..50}[{key: K}]'
+[[template]]
+pattern = '{raw}'

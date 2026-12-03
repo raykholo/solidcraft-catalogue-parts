@@ -5199,6 +5199,58 @@
    "sources_hash": "sha256:7f4994bd9d6bd80bc207802b28974af4153346a7ec6c4fae44d77a5a295bc32d"
   },
   {
+   "id": "misumi.sprocket.sprocket",
+   "name": "MISUMI Economy sprockets",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Sprocket",
+    "C-SPA",
+    "C-SPB"
+   ],
+   "keywords": [
+    "chain drive",
+    "roller chain sprocket"
+   ],
+   "matches": [
+    {
+     "id": "economy-sprocket",
+     "generator": "sprocket",
+     "pattern": "^C-SP[AB](?P<nominal>25|35|40|80|06|08|10|16|20)B(?P<teeth>\\d{1,2})-(?P<bore_spec>S|N)-(?P<bore>\\d{1,2}K?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "nominal": "{nominal}",
+      "teeth": "{teeth}",
+      "bore_spec": "{bore_spec}",
+      "bore": "{bore}"
+     },
+     "examples": [
+      "C-SPA25B17-S-9",
+      "C-SPA35B9-S-8",
+      "C-SPA40B9-S-9",
+      "C-SPA80B12-S-15",
+      "C-SPB06B10-S-8",
+      "C-SPB08B10-S-10",
+      "C-SPB10B10-S-10",
+      "C-SPB16B12-S-16",
+      "C-SPB20B12-S-20"
+     ],
+     "negative_examples": [
+      "C-CHE25-240",
+      "C-SPA25A16-S-9",
+      "C-SPA25B17",
+      "C-SPB12B12-S-12"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sprocket/sprocket",
+   "level": "Checked",
+   "sources_hash": "sha256:9b0d83bfdb4f1edf0591264b248ff55bdf38a938af634ba84cad0252c2d74e41"
+  },
+  {
    "id": "misumi.sth.dowel-flanged-shaft-support",
    "name": "MISUMI Economy flanged shaft supports with slit and positioning holes, steel: round (E-STHWRBK, E-STHWRK, E-SSTHWRK) and compact (E-STHWCBK, E-SSTHWCK), with 2 dowel holes and clamp screw",
    "version": "0.1.5",
