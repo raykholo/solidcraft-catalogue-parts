@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Only the supplied manufacturer catalogue, text layer and drawings. No vendor CAD, distributor data, logos or photos."
+
+[[source]]
+id = "S210"
+catalogue = "HIWIN Linear Guideways G99TE24-2410 (2024), CRG Series: High Rigidity Roller Type with Cover Strip"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "p.172-186; PDF page = printed page + 3"
+
+[[dimension]]
+id = 1
+item = "CRGH square block H, H1, N, W, B, B1, C, L1, L, six mounting holes and M x l"
+value = "data/crgh.csv"
+source = ["S210"]
+page = "p.183 table (1) CRGH-CA/HA"
+status = "published"
+note = "Heavy load C at size 15; heavy C and super heavy H at sizes 20-65."
+
+[[dimension]]
+id = 2
+item = "CRGL low square block H, H1, N, W, B, B1, C, L1, L, six mounting holes and M x l"
+value = "data/crgl.csv"
+source = ["S210"]
+page = "p.184 table (2) CRGL-CA/HA"
+status = "published"
+note = "Heavy load C at size 15; heavy C and super heavy H at sizes 20-55. No size 65 row."
+
+[[dimension]]
+id = 3
+item = "CRGW flange block H, H1, N, W, B, B1, C, C1, L1, L, six mounting holes, M, T and T1"
+value = "data/crgw.csv"
+source = ["S210"]
+page = "p.185 table (3) CRGW-CC/HC"
+status = "published"
+note = "Depth T is used as in the RG envelope model; the flange outline and whether the real holes continue through are not guaranteed."
+
+[[dimension]]
+id = 4
+item = "Rail WR, HR, mounting-hole D, h and d, pitch P, end distance E and mounting bolt"
+value = "data/rails.csv"
+source = ["S210"]
+page = "p.183-185 rail columns and drawings"
+status = "published"
+note = "CSV calls the printed E column Es. Symmetric nonstandard drilling uses the inherited envelope convention; no CRG maximum end-distance rule is claimed."
+
+[[dimension]]
+id = 5
+item = "Overall block lengths for SS, ZZ, DD and KK dust protection"
+value = "data/dust.csv"
+source = ["S210"]
+page = "p.179 Table 2-10-17"
+status = "published"
+note = "Unparenthesised L values; parenthesised maximum lengths including screws and seal lips are not modelled."
+
+[[dimension]]
+id = 6
+item = "Rail length range and ordering-code forms, block types, preload and accuracy classes"
+value = "data/params.csv and parser"
+source = ["S210"]
+page = "p.173 model number; p.174 Table 2-10-1; p.175-177 accuracy and preload"
+status = "published"
+note = "Special E parts are refused. Only dimensioned top-mounted R rail is supported. Accuracy and preload do not alter geometry."
+
+[[dimension]]
+id = 7
+item = "Rail height HC with cover strip"
+value = "data/cover.csv"
+source = ["S210"]
+page = "p.183-186 HC column and notes"
+status = "published"
+note = "CS is a separate rail cover strip (p.173 ordering code and p.178 dust accessory combinations), counted once per rail rather than per block. The cover strip is an appearance body because its outline and width are not independently specified by this model. The approximate block and seal channels clear HC when CS is present. End jigs are omitted."
+
+[[dimension]]
+id = 8
+item = "Raceways, flange outline, chamfers, cap/seal split, grease nipple, cover-strip outline, finishes and block gap"
+source = []
+page = "-"
+status = "approximate"
+note = "Appearance only, approximate; not dimension-checked. The guarantee list documents the modelling choices."

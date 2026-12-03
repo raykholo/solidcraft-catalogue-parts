@@ -21,7 +21,9 @@ def main(key, n=3000, seed=7):
     sizes = list(cat.SIZES) + ["10", "99"]
     lens = ["100", "160", "220", "280", "340", "500", "640", "995", "1000", "1010", "1020", "1240", "2000", "2001", "4000", "4500", "60", "10", "40", "35", "850.5", "1000.0"]
     pre = ["", "Z0", "ZA", "ZB"]; prec = ["", "C", "H", "P", "SP", "UP"]; opts = ["", "+ZZ", "+DD", "+KK/E2+RC", "+E2", "+SS", "+ZZ+DD", "+XZZ", "+Z"]
-    kinds = "HW" + ("L" if key in ("HG", "QR", "CG") else "LSF" if key == "RG" else "")
+    if key == "CRG":
+        opts += ["+CS", "+ZZ+CS", "+DD+CS", "+KK+CS"]
+    kinds = "HW" + ("L" if key in ("HG", "QR", "CG", "CRG") else "LSF" if key == "RG" else "")
     for _ in range(n):
         t = rnd.choice("srb")
         size = rnd.choice(sizes); kind = rnd.choice(kinds); load = rnd.choice("CHS"); mount = rnd.choice("ABC")
@@ -64,7 +66,7 @@ def main(key, n=3000, seed=7):
             tr = tb.get(want)
             L = float(tr["L"]) if tr else None
             Lpy = s.block["L"]
-            if (key in ("RG", "QR") and s.dust) or (key == "CG" and s.options and "DD" in s.options.upper()):   # the dust block length is a parameter override
+            if (key in ("RG", "QR", "CRG") and s.dust) or (key == "CG" and s.options and "DD" in s.options.upper()):   # the dust block length is a parameter override
                 if "L" not in ps or abs(float(ps["L"].split()[0]) - Lpy) > 1e-9: bad += 1; print("DUST L", code, ps, Lpy)
             elif L is None or abs(L - Lpy) > 1e-9: bad += 1; print("BLOCK L", code, L, Lpy)
         if s.kind == "rail" or s.kind == "set":

@@ -1,0 +1,44 @@
+== CRGH45CA1R1200ZAP+CS
+PASS  bodies                                                                spec         2  got          2           [S210 code]
+PASS  rail length                                                           spec      1200  got  1200.0000  +-0.005  [S210 p.183-185]
+PASS  rail width WR                                                         spec        45  got    45.0000  +-0.005  [S210 p.183-185]
+PASS  rail height HR                                                        spec        38  got    38.0000  +-0.005  [S210 p.183-185]
+PASS  rail through-hole diameter d                                          spec        14  got    14.0000  +-0.001  [S210 p.183-185]
+PASS  rail counterbore diameter D                                           spec        20  got    20.0000  +-0.001  [S210 p.183-185]
+PASS  rail hole count                                                       spec        23  got         23           [S210 p.183-185 L=(n-1)P+2E]
+PASS  counterbore depth h (floors at HR-h)                                  spec        23  got         23           [S210 p.183-185] h=17
+PASS  rail hole 1 position                                                  spec      22.5  got    22.5000  +-0.005  [S210 p.183-185 E, P]
+PASS  rail hole 2 position                                                  spec        75  got    75.0000  +-0.005  [S210 p.183-185 E, P]
+PASS  rail hole 23 position                                                 spec      1178  got  1177.5000  +-0.005  [S210 p.183-185 E, P]
+PASS  rail hole pitch P                                                     spec      52.5  got    52.5000  +-0.005  [S210 p.183-185]
+PASS  end distance E (first hole)                                           spec      22.5  got    22.5000  +-0.005  [S210 p.183-185 Es / P/2 rule]
+PASS  Block 1 length L                                                      spec     153.2  got   153.2000  +-0.005  [S210 p.183-185]
+PASS  Block 1 width W                                                       spec        86  got    86.0000  +-0.005  [S210 p.183-185]
+PASS  Block 1 top height H                                                  spec        70  got    70.0000  +-0.005  [S210 p.183-185]
+PASS  Block 1 bottom H1                                                     spec         8  got     8.0000  +-0.005  [S210 p.183-185]
+PASS  Block 1 mounting threads (legend 6-Mxl / 6-M)                         spec         6  got          6           [S210 p.183 table (1)]
+PASS  Block 1 hole spacing B                                                spec        60  got    60.0000  +-0.005  [S210 p.183 table (1)]
+PASS  Block 1 hole spacing C                                                spec        60  got    60.0000  +-0.005  [S210 p.183 table (1)]
+PASS  Block 1 holes on the rail axis                                        spec         2  got          2           [S210 p.183 table (1)]
+PASS  Block 1 thread M10                                                    spec       M10  got        M10           [S210 p.183 table (1)]
+PASS  Block 1 thread depth                                                  spec        17  got    17.0000  +-0.01   [S210 p.183 table (1)] l (CRGH, Mxl) / T (CRGW)
+PASS  rail/block interference count (all bodies)                            spec         0  got          0           [-]
+PASS  appearance bodies all named '(appearance, approximate)'               spec       yes  got        yes           [-]
+PASS  appearance bodies per block (2 end caps, 2 end seals, grease nipple)  spec         5  got          5           [-] appearance, approximate
+PASS  rail cover strip appearance bodies                                    spec         1  got          1           [S210 p.173,178,186] appearance, approximate
+PASS  rail screws (one per rail hole)                                       spec        23  got         23           [S210 p.183-185 bolt M12x35]
+PASS  Block 1 steel body length L1                                          spec       106  got   106.0000  +-0.005  [S210 p.183-185]
+PASS  Block 1 end cap material                                              spec ABS Plastic  got ABS Plastic           [-] appearance, approximate
+PASS  appearance: rail top face finish (1 face(s))                          spec Metal - Polished Carbon Steel, roughness 0.16  got Metal - Polished Carbon Steel, roughness 0.16           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: rail side faces finish (4 face(s))                        spec Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16  got Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: rail roller-track faces finish (3 face(s))                spec Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12  got Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: rail bottom face finish (1 face(s))                       spec Steel - Satin PBR, roughness 0.4  got Steel - Satin PBR, roughness 0.4           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: Block 1 top faces finish (1 face(s))                      spec Metal - Polished Carbon Steel, roughness 0.16  got Metal - Polished Carbon Steel, roughness 0.16           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: Block 1 side faces finish (2 face(s))                     spec Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16  got Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: Block 1 end faces (steel body) finish (2 face(s))         spec Steel - Satin PBR, roughness 0.4 | Steel - Satin PBR, roughness 0.4  got Steel - Satin PBR, roughness 0.4 | Steel - Satin PBR, roughness 0.4           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: Block 1 rail-channel top face finish (1 face(s))          spec Metal - Cool Reflective Silver, roughness 0.12  got Metal - Cool Reflective Silver, roughness 0.12           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: Block 1 rail-channel side faces finish (2 face(s))        spec Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12  got Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12           [-] appearance, approximate; appearance.chain read-back per face
+PASS  description has DIMENSIONED and APPEARANCE sections                   spec       yes  got        yes           [-]
+PASS  part number metadata                                                  spec CRGH45CA1R1200ZAP+CS  got CRGH45CA1R1200ZAP+CS           [-]
+PASS  design part number                                                    spec CRGH45CA1R1200ZAP+CS  got CRGH45CA1R1200ZAP+CS           [-]
+42/42 passed

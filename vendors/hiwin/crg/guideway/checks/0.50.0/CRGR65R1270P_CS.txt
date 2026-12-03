@@ -1,0 +1,26 @@
+== CRGR65R1270P+CS
+PASS  bodies                                                                spec         1  got          1           [S210 code]
+PASS  rail length                                                           spec      1270  got  1270.0000  +-0.005  [S210 p.183-185]
+PASS  rail width WR                                                         spec        63  got    63.0000  +-0.005  [S210 p.183-185]
+PASS  rail height HR                                                        spec        53  got    53.0000  +-0.005  [S210 p.183-185]
+PASS  rail through-hole diameter d                                          spec        18  got    18.0000  +-0.001  [S210 p.183-185]
+PASS  rail counterbore diameter D                                           spec        26  got    26.0000  +-0.001  [S210 p.183-185]
+PASS  rail hole count                                                       spec        17  got         17           [S210 p.183-185 L=(n-1)P+2E]
+PASS  counterbore depth h (floors at HR-h)                                  spec        17  got         17           [S210 p.183-185] h=22
+PASS  rail hole 1 position                                                  spec        35  got    35.0000  +-0.005  [S210 p.183-185 E, P]
+PASS  rail hole 2 position                                                  spec       110  got   110.0000  +-0.005  [S210 p.183-185 E, P]
+PASS  rail hole 17 position                                                 spec      1235  got  1235.0000  +-0.005  [S210 p.183-185 E, P]
+PASS  rail hole pitch P                                                     spec        75  got    75.0000  +-0.005  [S210 p.183-185]
+PASS  end distance E (first hole)                                           spec        35  got    35.0000  +-0.005  [S210 p.183-185 Es / P/2 rule]
+PASS  appearance bodies all named '(appearance, approximate)'               spec       yes  got        yes           [-]
+PASS  appearance bodies per block (2 end caps, 2 end seals, grease nipple)  spec         0  got          0           [-] appearance, approximate
+PASS  rail cover strip appearance bodies                                    spec         1  got          1           [S210 p.173,178,186] appearance, approximate
+PASS  rail screws (one per rail hole)                                       spec        17  got         17           [S210 p.183-185 bolt M16x50]
+PASS  appearance: rail top face finish (1 face(s))                          spec Metal - Polished Carbon Steel, roughness 0.16  got Metal - Polished Carbon Steel, roughness 0.16           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: rail side faces finish (4 face(s))                        spec Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16  got Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16 | Metal - Polished Carbon Steel, roughness 0.16           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: rail roller-track faces finish (3 face(s))                spec Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12  got Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12 | Metal - Cool Reflective Silver, roughness 0.12           [-] appearance, approximate; appearance.chain read-back per face
+PASS  appearance: rail bottom face finish (1 face(s))                       spec Steel - Satin PBR, roughness 0.4  got Steel - Satin PBR, roughness 0.4           [-] appearance, approximate; appearance.chain read-back per face
+PASS  description has DIMENSIONED and APPEARANCE sections                   spec       yes  got        yes           [-]
+PASS  part number metadata                                                  spec CRGR65R1270P+CS  got CRGR65R1270P+CS           [-]
+PASS  design part number                                                    spec CRGR65R1270P+CS  got CRGR65R1270P+CS           [-]
+24/24 passed
