@@ -1,0 +1,1577 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.50.0",
+ "id": "hiwin-bs-ballscrew",
+ "name": "HIWIN FSW flanged single-nut ballscrews, ground or rolled, unmachined shaft",
+ "description": "HIWIN FSW flanged single-nut ballscrews, ground or rolled, unmachined shaft. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator hiwin.bs.ballscrew 0.1.0 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Nut position and nominal bore (appearance, approximate): centered on the shaft, no interference or motion simulation; Shaft raceways, balls, return tubes, wipers, chamfers and lubrication port are omitted (appearance, approximate); Nominal shaft and pilot diameters only; manufacturing tolerances, load ratings, stiffness and lead accuracy are not simulated; Barrel uses the upper diameter limit D minus 0.1 mm; the printed tolerance range is metadata; Only equal thread and total lengths are supported: no end machining, stock machined assemblies or accessory modules; Ground is the default; rolled must be explicitly selected, never inferred from lead deviation",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "HIWIN Ballscrews, S99TE22-2009",
+   "url": "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Catalog-1.pdf",
+   "pages": "39 (nomenclature; PDF 43), 58-60 (ground FSW; PDF 62-64), 152-153 (rolled introduction and C7 length limits; PDF 156-157), 158 (rolled FSW; PDF 162)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Ballscrew",
+   "Ball screw",
+   "FSW",
+   "Flanged ball nut"
+  ],
+  "keywords": [
+   "HIWIN",
+   "single nut",
+   "rolled ballscrew",
+   "ground ballscrew",
+   "screw shaft"
+  ],
+  "vendor": "HIWIN",
+  "matches": [
+   {
+    "id": "fsw-ballscrew",
+    "generator": "ballscrew",
+    "pattern": "^1R(?P<diameter>\\d+)-(?P<lead>\\d+(?:\\.\\d+)?)[ABC]\\d+-FSW-(?P<thread_length>\\d+(?:\\.\\d+)?)-(?P<total_length>\\d+(?:\\.\\d+)?)-(?P<deviation>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "diameter_mm": "{diameter}",
+     "lead_mm": "{lead}",
+     "length_mm": "{total_length}"
+    },
+    "examples": [
+     "1R16-5B1-FSW-300-300-0.018",
+     "1R25-10B2-FSW-500-500-0.05"
+    ],
+    "negative": [
+     "FSW16",
+     "2R16-5B1-FSW-300-300-0.018",
+     "1L16-5B1-FSW-300-300-0.018",
+     "1R16-5B1-FDW-300-300-0.018",
+     "1R16-5B1-FSWE2-300-300-0.018"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "1R"
+    },
+    {
+     "field": "model",
+     "enum": [
+      "10-2.5B1",
+      "10-4B1",
+      "100-12B2",
+      "100-12B3",
+      "100-16B2",
+      "100-16B3",
+      "100-20B2",
+      "100-20B3",
+      "12-4B1",
+      "12-4C1",
+      "12-5B1",
+      "14-5B1",
+      "15-10A1",
+      "15-20A1",
+      "16-10B1",
+      "16-4B1",
+      "16-5B1",
+      "16-5B2",
+      "16-5C1",
+      "20-10B1",
+      "20-5B1",
+      "20-5B2",
+      "20-5C1",
+      "20-6B1",
+      "20-6C1",
+      "25-10B1",
+      "25-10B2",
+      "25-12B1",
+      "25-4B2",
+      "25-5B2",
+      "25-5C1",
+      "25-6B1",
+      "25-6B2",
+      "25-6C1",
+      "28-12B2",
+      "28-16B1",
+      "28-5B1",
+      "28-5B2",
+      "28-6A2",
+      "32-10B1",
+      "32-10B2",
+      "32-10C1",
+      "32-12A2",
+      "32-12B2",
+      "32-16A2",
+      "32-16B1",
+      "32-16B2",
+      "32-20A2",
+      "32-20B1",
+      "32-5B2",
+      "32-5C1",
+      "32-6B2",
+      "32-6C1",
+      "32-8B2",
+      "32-8C1",
+      "36-10B2",
+      "36-12B2",
+      "36-16C1",
+      "36-6B1",
+      "36-6B2",
+      "40-10B2",
+      "40-10C1",
+      "40-12B1",
+      "40-12B2",
+      "40-16A2",
+      "40-16B1",
+      "40-5B2",
+      "40-6B2",
+      "40-8B2",
+      "40-8C1",
+      "45-10B1",
+      "45-10B2",
+      "45-12B2",
+      "50-10B2",
+      "50-10B3",
+      "50-10C1",
+      "50-12B1",
+      "50-12B2",
+      "50-12C1",
+      "50-20A2",
+      "50-30A2",
+      "50-5A2",
+      "50-5A3",
+      "50-6B2",
+      "50-6B3",
+      "50-6C2",
+      "50-8B2",
+      "50-8B3",
+      "55-10B2",
+      "55-10C1",
+      "55-12B2",
+      "60-12B2",
+      "63-10B2",
+      "63-10B3",
+      "63-10C2",
+      "63-12B2",
+      "63-16B2",
+      "63-20B2",
+      "63-8A2",
+      "63-8A3",
+      "70-10B2",
+      "70-10B3",
+      "70-12B2",
+      "70-12B3",
+      "8-2.5B1",
+      "80-10B2",
+      "80-10B3",
+      "80-10B4",
+      "80-12B2",
+      "80-12B3",
+      "80-16B2",
+      "80-16B3",
+      "80-20B2",
+      "80-20B3"
+     ]
+    },
+    {
+     "lit": "-FSW-"
+    },
+    {
+     "field": "thread_length",
+     "decimal": {
+      "min": 0,
+      "max": 1000000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "deviation",
+     "decimal": {
+      "min": 0,
+      "max": 1000000,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      },
+      {
+       "field": "rolled",
+       "enum": [
+        "rolled"
+       ]
+      }
+     ],
+     "default": {
+      "rolled": ""
+     }
+    }
+   ]
+  ],
+  "refuse": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+ },
+ "tables": {
+  "nuts": {
+   "columns": {
+    "key": "text",
+    "manufacturing": "text",
+    "model": "text",
+    "d": "number",
+    "D": "number",
+    "L": "number",
+    "F": "number",
+    "T": "number",
+    "E": "number",
+    "X": "number",
+    "Y": "number",
+    "Z": "number",
+    "S": "number",
+    "body_reduction_min": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,manufacturing,model,d,D,L,F,T,E,X,Y,Z,S,body_reduction_min,source,page,status\nground-12-4B1,ground,12-4B1,12,30,38,50,10,40,4.5,8,4,12,0.1,S1,58,published\nground-12-4C1,ground,12-4C1,12,30,44,50,10,40,4.5,8,4,12,0.1,S1,58,published\nground-12-5B1,ground,12-5B1,12,30,40,50,10,40,4.5,8,4,12,0.1,S1,58,published\nground-14-5B1,ground,14-5B1,14,34,40,57,11,45,5.5,9.5,5.5,12,0.1,S1,58,published\nground-15-10A1,ground,15-10A1,15,34,48,57,11,45,5.5,9.5,5.5,12,0.1,S1,58,published\nground-15-20A1,ground,15-20A1,15,34,62,58,12,45,5.5,9.5,5.5,12,0.1,S1,58,published\nground-16-4B1,ground,16-4B1,16,34,38,57,11,45,5.5,9.5,5.5,12,0.1,S1,58,published\nground-16-5B1,ground,16-5B1,16,40,45,64,12,51,5.5,9.5,5.5,12,0.1,S1,58,published\nground-16-5B2,ground,16-5B2,16,40,60,64,12,51,5.5,9.5,5.5,12,0.1,S1,58,published\nground-16-5C1,ground,16-5C1,16,40,50,64,12,51,5.5,9.5,5.5,12,0.1,S1,58,published\nground-20-5B1,ground,20-5B1,20,44,45,68,12,55,5.5,9.5,5.5,12,0.1,S1,58,published\nground-20-5B2,ground,20-5B2,20,44,60,68,12,55,5.5,9.5,5.5,12,0.1,S1,58,published\nground-20-6B1,ground,20-6B1,20,48,48,72,12,59,5.5,9.5,5.5,12,0.1,S1,58,published\nground-20-6C1,ground,20-6C1,20,48,66,72,12,59,5.5,9.5,5.5,12,0.1,S1,58,published\nground-25-4B2,ground,25-4B2,25,46,48,69,11,57,5.5,9.5,5.5,12,0.1,S1,58,published\nground-25-5B2,ground,25-5B2,25,50,60,74,12,62,5.5,9.5,5.5,12,0.1,S1,58,published\nground-25-5C1,ground,25-5C1,25,50,50,74,12,62,5.5,9.5,5.5,12,0.1,S1,58,published\nground-25-6B1,ground,25-6B1,25,53,44,76,11,64,5.5,9.5,5.5,12,0.1,S1,58,published\nground-25-6B2,ground,25-6B2,25,56,68,82,12,69,6.6,11,6.5,12,0.1,S1,58,published\nground-25-6C1,ground,25-6C1,25,56,55,82,12,69,6.6,11,6.5,12,0.1,S1,58,published\nground-25-10B1,ground,25-10B1,25,60,65,86,16,73,6.6,11,6.5,12,0.1,S1,58,published\nground-25-10B2,ground,25-10B2,25,58,97,85,15,71,6.6,11,6.5,12,0.1,S1,58,published\nground-25-12B1,ground,25-12B1,25,53,60,78,11,64,6.6,11,6.5,12,0.1,S1,58,published\nground-28-5B1,ground,28-5B1,28,55,45,85,12,69,6.6,11,6.5,12,0.1,S1,58,published\nground-28-5B2,ground,28-5B2,28,55,60,85,12,69,6.6,11,6.5,12,0.1,S1,58,published\nground-28-6A2,ground,28-6A2,28,55,55,85,12,69,6.6,11,6.5,12,0.1,S1,58,published\nground-28-12B2,ground,28-12B2,28,60,110,86,12,73,6.6,11,6.5,12,0.1,S1,58,published\nground-28-16B1,ground,28-16B1,28,62,84,89,12,75,6.6,11,6.5,12,0.1,S1,58,published\nground-32-5B2,ground,32-5B2,32,58,60,84,12,71,6.6,11,6.5,12,0.1,S1,58,published\nground-32-5C1,ground,32-5C1,32,58,50,84,12,71,6.6,11,6.5,12,0.1,S1,58,published\nground-32-6B2,ground,32-6B2,32,62,68,88,12,75,6.6,11,6.5,12,0.1,S1,58,published\nground-32-6C1,ground,32-6C1,32,62,55,88,12,75,6.6,11,6.5,12,0.1,S1,58,published\nground-32-8B2,ground,32-8B2,32,66,86,100,16,82,9,14,8.5,15,0.1,S1,58,published\nground-32-8C1,ground,32-8C1,32,66,70,100,16,82,9,14,8.5,15,0.1,S1,58,published\nground-32-10B2,ground,32-10B2,32,74,98,108,16,90,9,14,8.5,15,0.1,S1,58,published\nground-32-10C1,ground,32-10C1,32,74,78,108,16,90,9,14,8.5,15,0.1,S1,58,published\nground-32-12A2,ground,32-12A2,32,74,97,108,18,90,9,14,8.5,15,0.1,S1,58,published\nground-32-12B2,ground,32-12B2,32,74,110,108,18,90,9,14,8.5,15,0.1,S1,58,published\nground-32-16A2,ground,32-16A2,32,74,99,108,16,90,9,14,8.5,15,0.1,S1,59,published\nground-32-16B1,ground,32-16B1,32,74,94,108,16,90,9,14,8.5,15,0.1,S1,59,published\nground-32-16B2,ground,32-16B2,32,74,130,108,16,90,9,14,8.5,15,0.1,S1,59,published\nground-32-20A2,ground,32-20A2,32,74,120,108,16,90,9,14,8.5,15,0.1,S1,59,published\nground-32-20B1,ground,32-20B1,32,74,98,108,16,90,9,14,8.5,15,0.1,S1,59,published\nground-36-6B1,ground,36-6B1,36,65,50,100,12,82,6.6,11,6.5,12,0.1,S1,59,published\nground-36-6B2,ground,36-6B2,36,65,68,100,12,82,6.6,11,6.5,12,0.1,S1,59,published\nground-36-10B2,ground,36-10B2,36,75,102,125,18,98,11,17.5,11,15,0.1,S1,59,published\nground-36-12B2,ground,36-12B2,36,75,110,125,18,98,11,17.5,11,15,0.1,S1,59,published\nground-36-16C1,ground,36-16C1,36,80,105,120,18,100,11,17.5,11,15,0.1,S1,59,published\nground-40-5B2,ground,40-5B2,40,68,65,102,16,84,9,14,8.5,15,0.1,S1,59,published\nground-40-6B2,ground,40-6B2,40,70,72,104,16,86,9,14,8.5,15,0.1,S1,59,published\nground-40-8B2,ground,40-8B2,40,74,86,108,16,90,9,14,8.5,15,0.1,S1,59,published\nground-40-8C1,ground,40-8C1,40,74,70,108,16,90,9,14,8.5,15,0.1,S1,59,published\nground-40-10B2,ground,40-10B2,40,84,102,125,18,104,11,17.5,11,15,0.1,S1,59,published\nground-40-10C1,ground,40-10C1,40,84,82,125,18,104,11,17.5,11,15,0.1,S1,59,published\nground-40-12B1,ground,40-12B1,40,86,81,128,18,106,11,17.5,11,20,0.1,S1,59,published\nground-40-12B2,ground,40-12B2,40,86,117,128,18,106,11,17.5,11,20,0.1,S1,59,published\nground-40-16A2,ground,40-16A2,40,86,118,128,18,106,11,17.5,11,20,0.1,S1,59,published\nground-40-16B1,ground,40-16B1,40,86,102,128,18,106,11,17.5,11,20,0.1,S1,59,published\nground-45-10B1,ground,45-10B1,45,88,74,132,18,110,11,17.5,11,15,0.1,S1,59,published\nground-45-10B2,ground,45-10B2,45,88,104,132,18,110,11,17.5,11,15,0.1,S1,59,published\nground-45-12B2,ground,45-12B2,45,96,123,142,22,117,13,20,13,20,0.1,S1,59,published\nground-50-5A2,ground,50-5A2,50,80,63,114,16,96,9,14,8.5,15,0.1,S1,59,published\nground-50-5A3,ground,50-5A3,50,80,73,114,16,96,9,14,8.5,15,0.1,S1,59,published\nground-50-6B2,ground,50-6B2,50,84,75,118,16,100,9,14,8.5,15,0.1,S1,59,published\nground-50-6C2,ground,50-6C2,50,84,80,118,15,100,9,14,8.5,15,0.1,S1,59,published\nground-50-6B3,ground,50-6B3,50,84,93,118,16,100,9,14,8.5,15,0.1,S1,59,published\nground-50-8B2,ground,50-8B2,50,87,88,128,18,107,11,17.5,11,15,0.1,S1,59,published\nground-50-8B3,ground,50-8B3,50,87,112,128,18,107,11,17.5,11,15,0.1,S1,59,published\nground-50-10B2,ground,50-10B2,50,94,104,135,18,114,11,17.5,11,15,0.1,S1,59,published\nground-50-10B3,ground,50-10B3,50,94,134,135,18,114,11,17.5,11,15,0.1,S1,59,published\nground-50-10C1,ground,50-10C1,50,94,84,135,18,114,11,17.5,11,15,0.1,S1,59,published\nground-50-12B1,ground,50-12B1,50,102,87,150,22,125,13,20,13,20,0.1,S1,59,published\nground-50-12B2,ground,50-12B2,50,102,123,150,22,125,13,20,13,20,0.1,S1,59,published\nground-50-12C1,ground,50-12C1,50,102,99,150,22,125,13,20,13,20,0.1,S1,59,published\nground-50-30A2,ground,50-30A2,50,94,160,135,18,114,11,17.5,11,15,0.1,S1,59,published\nground-55-10B2,ground,55-10B2,55,102,103,144,18,122,11,17.5,11,20,0.1,S1,60,published\nground-55-10C1,ground,55-10C1,55,100,84,140,18,118,11,17.5,11,20,0.1,S1,60,published\nground-55-12B2,ground,55-12B2,55,105,123,154,22,127,13,20,13,20,0.1,S1,60,published\nground-60-12B2,ground,60-12B2,60,112,135,154,18,132,11,17.5,11,20,0.1,S1,60,published\nground-63-8A2,ground,63-8A2,63,104,76,146,18,124,11,17.5,11,20,0.1,S1,60,published\nground-63-8A3,ground,63-8A3,63,104,92,146,18,124,11,17.5,11,20,0.1,S1,60,published\nground-63-10B2,ground,63-10B2,63,110,107,152,20,130,11,17.5,11,20,0.1,S1,60,published\nground-63-10B3,ground,63-10B3,63,110,137,152,20,130,11,17.5,11,20,0.1,S1,60,published\nground-63-12B2,ground,63-12B2,63,118,124,166,22,141,13,20,13,20,0.1,S1,60,published\nground-63-16B2,ground,63-16B2,63,124,153,172,22,147,13,20,13,20,0.1,S1,60,published\nground-63-20B2,ground,63-20B2,63,124,176,172,22,147,13,20,13,20,0.1,S1,60,published\nground-70-10B2,ground,70-10B2,70,124,109,170,20,145,13,20,13,20,0.1,S1,60,published\nground-70-10B3,ground,70-10B3,70,124,139,170,20,145,13,20,13,20,0.1,S1,60,published\nground-70-12B2,ground,70-12B2,70,130,125,178,22,152,13,20,13,20,0.1,S1,60,published\nground-70-12B3,ground,70-12B3,70,130,159,178,22,152,13,20,13,20,0.1,S1,60,published\nground-80-10B2,ground,80-10B2,80,130,109,178,22,152,13,20,13,20,0.1,S1,60,published\nground-80-10B3,ground,80-10B3,80,130,139,178,22,152,13,20,13,20,0.1,S1,60,published\nground-80-12B2,ground,80-12B2,80,136,125,185,22,159,13,20,13,20,0.1,S1,60,published\nground-80-12B3,ground,80-12B3,80,136,159,185,22,159,13,20,13,20,0.1,S1,60,published\nground-80-16B2,ground,80-16B2,80,145,156,210,28,174,18,26,17.5,25,0.1,S1,60,published\nground-80-16B3,ground,80-16B3,80,145,204,210,28,174,18,26,17.5,25,0.1,S1,60,published\nground-80-20B2,ground,80-20B2,80,145,185,210,28,174,18,26,17.5,25,0.1,S1,60,published\nground-80-20B3,ground,80-20B3,80,145,245,210,28,174,18,26,17.5,25,0.1,S1,60,published\nground-100-12B2,ground,100-12B2,100,160,132,224,24,188,18,26,17.5,25,0.1,S1,60,published\nground-100-12B3,ground,100-12B3,100,160,168,224,24,188,18,26,17.5,25,0.1,S1,60,published\nground-100-16B2,ground,100-16B2,100,170,162,248,32,205,22,32,21.5,30,0.1,S1,60,published\nground-100-16B3,ground,100-16B3,100,170,212,248,32,205,22,32,21.5,30,0.1,S1,60,published\nground-100-20B2,ground,100-20B2,100,170,190,248,32,205,22,32,21.5,30,0.1,S1,60,published\nground-100-20B3,ground,100-20B3,100,170,250,248,32,205,22,32,21.5,30,0.1,S1,60,published\nrolled-8-2.5B1,rolled,8-2.5B1,8,26,34,47,8,35,5.5,9.5,5.5,8,0.1,S1,158,published\nrolled-10-2.5B1,rolled,10-2.5B1,10,28,34,52,8,38,5.5,9.5,5.5,8,0.1,S1,158,published\nrolled-10-4B1,rolled,10-4B1,10,30,41,53,10,41,5.5,9.5,5.5,10,0.1,S1,158,published\nrolled-12-4B1,rolled,12-4B1,12,30,41,50,10,40,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-16-4B1,rolled,16-4B1,16,36,39,59,10,48,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-16-5B1,rolled,16-5B1,16,40,45,64,12,51,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-16-10B1,rolled,16-10B1,16,42,60,66,10,54,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-20-5B1,rolled,20-5B1,20,44,45,68,12,55,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-20-5B2,rolled,20-5B2,20,44,60,68,12,55,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-20-5C1,rolled,20-5C1,20,44,50,68,12,55,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-20-10B1,rolled,20-10B1,20,46,54,74,13,59,6.6,11,6.5,12,0.1,S1,158,published\nrolled-25-5B2,rolled,25-5B2,25,50,60,74,12,62,5.5,9.5,5.5,12,0.1,S1,158,published\nrolled-25-10B1,rolled,25-10B1,25,60,65,86,16,73,6.6,11,6.5,12,0.1,S1,158,published\nrolled-25-10B2,rolled,25-10B2,25,58,97,85,15,71,6.6,11,6.5,12,0.1,S1,158,published\nrolled-28-5B1,rolled,28-5B1,28,54,43,76,12,64,6.6,11,6.5,12,0.1,S1,158,published\nrolled-28-5B2,rolled,28-5B2,28,54,58,76,12,64,6.6,11,6.5,12,0.1,S1,158,published\nrolled-28-6A2,rolled,28-6A2,28,55,55,85,12,65,6.6,11,6.5,12,0.1,S1,158,published\nrolled-32-5B2,rolled,32-5B2,32,58,60,84,12,71,6.6,11,6.5,12,0.1,S1,158,published\nrolled-32-5C1,rolled,32-5C1,32,58,50,84,12,71,6.6,11,6.5,12,0.1,S1,158,published\nrolled-32-6B2,rolled,32-6B2,32,62,63,89,12,75,6.6,11,6.5,12,0.1,S1,158,published\nrolled-32-10B1,rolled,32-10B1,32,74,68,108,16,90,9,14,8.5,15,0.1,S1,158,published\nrolled-32-10B2,rolled,32-10B2,32,74,98,108,16,90,9,14,8.5,15,0.1,S1,158,published\nrolled-40-5B2,rolled,40-5B2,40,68,65,102,16,84,9,14,8.5,15,0.1,S1,158,published\nrolled-40-6B2,rolled,40-6B2,40,70,72,104,16,86,9,14,8.5,15,0.1,S1,158,published\nrolled-40-10B2,rolled,40-10B2,40,84,102,125,18,104,11,17.5,11,15,0.1,S1,158,published\nrolled-40-12B2,rolled,40-12B2,40,90,117,130,18,110,11,17.5,11,15,0.1,S1,158,published\nrolled-40-16A2,rolled,40-16A2,40,86,118,128,15,106,11,17.5,11,15,0.1,S1,158,published\nrolled-40-16B1,rolled,40-16B1,40,86,102,128,15,106,11,17.5,11,15,0.1,S1,158,published\nrolled-50-6B3,rolled,50-6B3,50,84,93,118,16,100,9,14,8.5,15,0.1,S1,158,published\nrolled-50-6C2,rolled,50-6C2,50,84,80,118,18,100,9,14,8.5,15,0.1,S1,158,published\nrolled-50-12B2,rolled,50-12B2,50,100,123,152,22,125,13,20,13,20,0.1,S1,158,published\nrolled-50-20A2,rolled,50-20A2,50,94,114,135,18,114,11,17.5,11,15,0.1,S1,158,published\nrolled-63-10B2,rolled,63-10B2,63,110,130,154,22,130,11,17.5,11,15,0.1,S1,158,published\nrolled-63-10B3,rolled,63-10B3,63,110,137,152,20,130,11,17.5,11,15,0.1,S1,158,published\nrolled-63-10C2,rolled,63-10C2,63,110,128,152,20,130,11,17.5,11,15,0.1,S1,158,published\nrolled-63-20B2,rolled,63-20B2,63,124,176,172,22,147,13,20,13,20,0.1,S1,158,published\nrolled-80-10B3,rolled,80-10B3,80,130,137,176,22,152,13,20,13,20,0.1,S1,158,published\nrolled-80-10B4,rolled,80-10B4,80,130,169,178,22,152,13,20,13,20,0.1,S1,158,published\nrolled-80-12B3,rolled,80-12B3,80,136,159,185,22,159,13,20,13,20,0.1,S1,158,published\nrolled-80-16B3,rolled,80-16B3,80,145,204,192,28,166,13,20,13,25,0.1,S1,158,published\nrolled-80-20B2,rolled,80-20B2,80,144,185,210,28,174,18,26,17.5,25,0.1,S1,158,published\n"
+  }
+ },
+ "defaults": {
+  "mode": "rolled == \"rolled\" ? \"rolled\" : \"ground\"",
+  "row_key": "concat(mode, \"-\", model)"
+ },
+ "lookups": [
+  {
+   "table": "nuts",
+   "as": "s",
+   "key": {
+    "key": "row_key"
+   },
+   "missing": "FSW model is not tabulated for the selected manufacturing process"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "concat(\"1R\", model, \"-FSW-\", thread_length, \"-\", length, \"-\", deviation)"
+  },
+  {
+   "name": "nut_z",
+   "expr": "(length - s.L) / 2"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"HIWIN FSW \", mode, \" ballscrew \", code, \"; nominal unmachined shaft and single flanged nut. Nut position and bore (appearance, approximate). Ball circuits, grooves, tubes, wipers and oil hole omitted. Lead deviation is ordering metadata, not simulated.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "thread_length != length",
+   "refuse": "Unequal thread and total lengths require end machining; not supported",
+   "kind": "not_modelled"
+  },
+  {
+   "when": "length <= 0 || length < s.L",
+   "refuse": "Shaft length must be positive and contain the complete nut"
+  }
+ ],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.d}",
+    "height": "${length}",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "Z",
+    "name": "Screw shaft",
+    "body_name": "Screw shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.F}",
+    "height": "${s.T}",
+    "base": [
+     0,
+     0,
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "name": "Nut flange",
+    "body_name": "Ball nut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.S}",
+    "base": [
+     0,
+     0,
+     "${nut_z + s.T}"
+    ],
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Nut pilot"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D - s.body_reduction_min}",
+    "height": "${s.L - s.T - s.S}",
+    "base": [
+     0,
+     0,
+     "${nut_z + s.T + s.S}"
+    ],
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Nut barrel"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.d}",
+    "height": "${s.L}",
+    "base": [
+     0,
+     0,
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Nut bore (appearance, approximate)"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.X}",
+    "height": "${s.T}",
+    "base": [
+     "${s.E / 2 * 0.86602540378443871}",
+     "${s.E / 2 * 0.49999999999999994}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Mounting hole 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.Y}",
+    "height": "${s.Z}",
+    "base": [
+     "${s.E / 2 * 0.86602540378443871}",
+     "${s.E / 2 * 0.49999999999999994}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Counterbore 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.X}",
+    "height": "${s.T}",
+    "base": [
+     "${s.E / 2 * 6.123233995736766e-17}",
+     "${s.E / 2 * 1}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Mounting hole 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.Y}",
+    "height": "${s.Z}",
+    "base": [
+     "${s.E / 2 * 6.123233995736766e-17}",
+     "${s.E / 2 * 1}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Counterbore 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.X}",
+    "height": "${s.T}",
+    "base": [
+     "${s.E / 2 * -0.86602540378443871}",
+     "${s.E / 2 * 0.49999999999999994}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Mounting hole 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.Y}",
+    "height": "${s.Z}",
+    "base": [
+     "${s.E / 2 * -0.86602540378443871}",
+     "${s.E / 2 * 0.49999999999999994}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Counterbore 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.X}",
+    "height": "${s.T}",
+    "base": [
+     "${s.E / 2 * -0.8660254037844386}",
+     "${s.E / 2 * -0.50000000000000011}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Mounting hole 4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.Y}",
+    "height": "${s.Z}",
+    "base": [
+     "${s.E / 2 * -0.8660254037844386}",
+     "${s.E / 2 * -0.50000000000000011}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Counterbore 4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.X}",
+    "height": "${s.T}",
+    "base": [
+     "${s.E / 2 * -1.8369701987210297e-16}",
+     "${s.E / 2 * -1}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Mounting hole 5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.Y}",
+    "height": "${s.Z}",
+    "base": [
+     "${s.E / 2 * -1.8369701987210297e-16}",
+     "${s.E / 2 * -1}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Counterbore 5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.X}",
+    "height": "${s.T}",
+    "base": [
+     "${s.E / 2 * 0.86602540378443837}",
+     "${s.E / 2 * -0.50000000000000044}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Mounting hole 6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.Y}",
+    "height": "${s.Z}",
+    "base": [
+     "${s.E / 2 * 0.86602540378443837}",
+     "${s.E / 2 * -0.50000000000000044}",
+     "${nut_z}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Ball nut"
+    ],
+    "name": "Counterbore 6"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "1R12-4B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R12-4C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R12-5B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R14-5B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R15-10A1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R15-20A1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-4B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-5B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-5B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-5C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-5B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-5B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-6B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-6C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-4B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-5B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-5C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-6B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-6B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-6C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-10B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-12B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-5B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-5B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-6A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-16B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-5B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-5C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-6B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-6C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-8B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-8C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-10C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-12A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-16A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-16B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-16B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-20A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-20B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R36-6B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R36-6B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R36-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R36-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R36-16C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-5B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-6B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-8B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-8C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-10C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-12B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-16A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-16B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R45-10B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R45-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R45-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-5A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-5A3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-6B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-6C2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-6B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-8B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-8B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-10B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-10C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-12B1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-12C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-30A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R55-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R55-10C1-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R55-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R60-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-8A2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-8A3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-10B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-16B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-20B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R70-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R70-10B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R70-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R70-12B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-10B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-10B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-12B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-16B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-16B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-20B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-20B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R100-12B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R100-12B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R100-16B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R100-16B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R100-20B2-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R100-20B3-FSW-500-500-0.018",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R8-2.5B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R10-2.5B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R10-4B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R12-4B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-4B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-5B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-10B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-5B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-5B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-5C1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R20-10B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-5B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-10B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R25-10B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-5B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-5B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R28-6A2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-5B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-5C1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-6B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-10B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R32-10B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-5B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-6B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-10B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-12B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-16A2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R40-16B1-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-6B3-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-6C2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-12B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R50-20A2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-10B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-10B3-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-10C2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R63-20B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-10B3-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-10B4-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-12B3-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-16B3-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R80-20B2-FSW-500-500-0.018 rolled",
+   "dimensions": {
+    "length": 500.0
+   }
+  },
+  {
+   "code": "1R16-5B1-FSW-300-300-0.018",
+   "dimensions": {
+    "length": 300.0
+   }
+  },
+  {
+   "code": "1R16-5B1-FSW-700.5-700.5-0.05 rolled",
+   "dimensions": {
+    "length": 700.5
+   }
+  },
+  {
+   "code": "2R16-5B1-FSW-300-300-0.018",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  },
+  {
+   "code": "1L16-5B1-FSW-300-300-0.018",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  },
+  {
+   "code": "1R16-5B1-FDW-300-300-0.018",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  },
+  {
+   "code": "1R16-5B1-FSWE2-300-300-0.018",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  },
+  {
+   "code": "1R16-5B1-FSW-300-400-0.018",
+   "invalid": true,
+   "message_contains": "Unequal thread and total lengths require end machining; not supported"
+  },
+  {
+   "code": "1R16-5B1-FSW-10-10-0.018",
+   "invalid": true,
+   "message_contains": "Shaft length must be positive and contain the complete nut"
+  },
+  {
+   "code": "1R16-5B1-FSW-0-0-0.018",
+   "invalid": true,
+   "message_contains": "Shaft length must be positive and contain the complete nut"
+  },
+  {
+   "code": "1R17-5B1-FSW-300-300-0.018",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  },
+  {
+   "code": "1R16-5B1-FSW-300-300-0.018-M",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  },
+  {
+   "code": "R16-5B1-FSW-189-271-0.018",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  },
+  {
+   "code": "1R12-5B1-FSW-300-300-0.018 rolled",
+   "invalid": true,
+   "message_contains": "FSW model is not tabulated for the selected manufacturing process"
+  },
+  {
+   "code": "1R16-5B1-FSW-NaN-NaN-0.018",
+   "invalid": true,
+   "message_contains": "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"
+  }
+ ],
+ "x-generator": {
+  "id": "hiwin.bs.ballscrew",
+  "version": "0.1.0",
+  "sources_hash": "sha256:18ef253c2fa2e8f5d0a82506696dff4fcee92a570d9c631a4c989731ce9b4cfd",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

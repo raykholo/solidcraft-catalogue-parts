@@ -1,0 +1,32 @@
+[meta]
+clean_room = "Only the manufacturer catalogue supplied for this generator was consulted. No vendor CAD, logos or photos. PDF page numbers are one-based; PDF page = printed page + 4 for all cited pages."
+
+[[source]]
+id = "S1"
+catalogue = "HIWIN Ballscrews, S99TE22-2009"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Catalog-1.pdf"
+pages = "39 (nomenclature; PDF 43), 58-60 (ground FSW; PDF 62-64), 152-153 (rolled introduction and C7 length limits; PDF 156-157), 158 (rolled FSW; PDF 162)"
+
+[[dimension]]
+id = 1
+item = "FSW nut D,L; flange F,T,BCD E; six holes X at 30,90,150,210,270,330 degrees; counterbores Y by Z deep; pilot extension S; barrel reduction 0.1 to 0.3"
+source = ["S1"]
+page = "58-60,158"
+status = "published"
+note = "data/nuts.csv. Full circular flange; counterbores open at the flange end. Pilot extends S after flange T; nut L includes flange. D is nominal g6 on pilot. Barrel uses D-0.1, the upper printed limit."
+
+[[dimension]]
+id = 2
+item = "Nominal shaft diameter, lead, ball size, circuit designation and published load/stiffness data"
+source = ["S1"]
+page = "58-60,158"
+status = "published"
+note = "data/nuts.csv. Shaft diameter drawn nominally; lead and performance are catalogue metadata, not a simulated raceway or a load guarantee."
+
+[[dimension]]
+id = 3
+item = "Single-start right-hand FSW ordering code, thread length, total length, deviation and unsupported options"
+source = ["S1"]
+page = "39"
+status = "published"
+note = "Equal thread and total lengths only; end journals are not inferred. Manufacturing process is a separate build choice."

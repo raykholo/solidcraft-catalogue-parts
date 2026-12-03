@@ -52,6 +52,55 @@
    "sources_hash": "sha256:996249aaf564d27a075c2ea974a358d29d04645bff42be5e01b5dd8955410847"
   },
   {
+   "id": "hiwin.bs.ballscrew",
+   "name": "HIWIN FSW flanged single-nut ballscrews, ground or rolled, unmachined shaft",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew",
+    "Ball screw",
+    "FSW",
+    "Flanged ball nut"
+   ],
+   "keywords": [
+    "HIWIN",
+    "single nut",
+    "rolled ballscrew",
+    "ground ballscrew",
+    "screw shaft"
+   ],
+   "matches": [
+    {
+     "id": "fsw-ballscrew",
+     "generator": "ballscrew",
+     "pattern": "^1R(?P<diameter>\\d+)-(?P<lead>\\d+(?:\\.\\d+)?)[ABC]\\d+-FSW-(?P<thread_length>\\d+(?:\\.\\d+)?)-(?P<total_length>\\d+(?:\\.\\d+)?)-(?P<deviation>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}",
+      "lead_mm": "{lead}",
+      "length_mm": "{total_length}"
+     },
+     "examples": [
+      "1R16-5B1-FSW-300-300-0.018",
+      "1R25-10B2-FSW-500-500-0.05"
+     ],
+     "negative_examples": [
+      "FSW16",
+      "2R16-5B1-FSW-300-300-0.018",
+      "1L16-5B1-FSW-300-300-0.018",
+      "1R16-5B1-FDW-300-300-0.018",
+      "1R16-5B1-FSWE2-300-300-0.018"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/bs/ballscrew",
+   "level": "Checked",
+   "sources_hash": "sha256:18ef253c2fa2e8f5d0a82506696dff4fcee92a570d9c631a4c989731ce9b4cfd"
+  },
+  {
    "id": "hiwin.bspline.ball-spline",
    "name": "HIWIN linear ball splines with RS cylindrical and FS flanged nuts",
    "version": "0.1.0",
