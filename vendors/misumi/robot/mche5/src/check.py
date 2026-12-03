@@ -7,7 +7,7 @@ def check(s, sc, out):
     result=run_measure(sc,[{"command":"inspect.measure","params":{}}]+[
         {"command":"model.faces","params":{"body":n}} for n in names],out,slug(s.code))
     bodies={b["name"]:b for b in result[0]["bodies"]}
-    R=Rows();d=s.d;citation="S1 p."+str(d["page"])
+    R=Rows();d=s.d;citation=d["source"]+" p."+str(d["page"])
     body=bodies[names[0]]["bbox"];slider=bodies[names[1]]["bbox"]
     for key,got in [("length",body["max"][0]-body["min"][0]),("width",body["max"][1]-body["min"][1]),("table_length",slider["max"][0]-slider["min"][0]),("table_width",slider["max"][1]-slider["min"][1]),("origin",(slider["max"][0]+slider["min"][0])/2),("height",slider["max"][2]-body["min"][2])]:
         R.num(key,d[key],got,0.005,citation)
@@ -49,12 +49,21 @@ def check(s, sc, out):
     motor=faces(3)
     citation="S3 p."+d["motor_page"]
     cylinders=[c for c in hole_cylinders(motor) if abs(abs(c["axis"][0])-1)<1e-6]
-    pilot=[c for c in cylinders if abs(c["origin"][1])<0.005 and abs(c["origin"][2]-d["height"]/2)<0.005]
+    pilot=[c for c in cylinders if abs(c["origin"][1]-d["motor_y"])<0.005 and abs(c["origin"][2]-d["motor_z"])<0.005]
     R.eq("motor pilot count",1,len(pilot),citation)
     R.num("motor pilot diameter",d["motor_pilot"],2*pilot[0]["radius"] if len(pilot)==1 else -1,0.005,citation)
     bolts=[c for c in cylinders if c not in pilot]
     R.eq("motor tapped count",4,len(bolts),citation)
     for i,c in enumerate(bolts):
         R.num(f"motor tapped diameter {i}",d["motor_thread"],2*c["radius"],0.005,citation)
-        R.num(f"motor bolt circle {i}",d["motor_pcd"],2*(c["origin"][1]**2+(c["origin"][2]-d["height"]/2)**2)**0.5,0.005,citation)
+        R.num(f"motor bolt circle {i}",d["motor_pcd"],2*((c["origin"][1]-d["motor_y"])**2+(c["origin"][2]-d["motor_z"])**2)**0.5,0.005,citation)
+    if d["mount"]!="BC":
+        citation="S4 p."+str(d["page"])
+        cover=bodies["Folded cover (appearance, approximate)"]["bbox"]
+        for label,expected,got in [
+            ("folded width",d["fold_width"],cover["max"][1]-cover["min"][1]),
+            ("folded height",d["fold_height"],cover["max"][2]-cover["min"][2]),
+            ("folded lateral placement",d["fold_y"],cover["min"][1]),
+            ("folded vertical placement",d["fold_z"],cover["min"][2])]:
+            R.num(label,expected,got,0.005,citation)
     return R
