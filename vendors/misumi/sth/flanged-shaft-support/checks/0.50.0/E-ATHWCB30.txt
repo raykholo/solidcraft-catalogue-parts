@@ -1,0 +1,16 @@
+== E-ATHWCB30
+PASS  one closed body                             spec         1  got          1           [S53 p.536 (printed 04-151)]
+PASS  overall length (bbox Z)                     spec        40  got    40.0000  +-0.005  [S53 p.536 (printed 04-151) L]
+PASS  flange thickness T = 10                     spec       yes  got        yes           [S53 p.536 (printed 04-151) T]
+PASS  shaft hole O30 (axis along Z, on the axis)  spec       yes  got        yes           [S53 p.536 (printed 04-151) D]
+PASS  D tolerance class upper/lower               spec (0.021, 0)  got (0.021, 0)           [S53 p.536 (printed 04-151) DH7] echoed into the description
+PASS  tolerance written in the part description   spec       yes  got        yes           [S53 p.536 (printed 04-151) DH7]
+PASS  sleeve outside diameter D1 = 55             spec       yes  got        yes           [S53 p.536 (printed 04-151) D1]
+PASS  compact flange width W (bbox X)             spec        57  got    57.0000  +-0.005  [S53 p.536 (printed 04-151) W]
+PASS  compact flange height H (bbox Y)            spec        79  got    79.0000  +-0.005  [S53 p.536 (printed 04-151) H]
+PASS  mounting holes O6.6: count                  spec         4  got          4           [S53 p.536 (printed 04-151) 4-d / 2-d / 2-Hole / 4-Hole]
+PASS  mounting hole positions (P1, F)             spec       yes  got        yes           [S53 p.536 (printed 04-151) P1, F]
+PASS  clamp thread designation M                  spec    ['M6']  got     ['M6']           [S53 p.536 (printed 04-151) M]
+PASS  part number metadata                        spec E-ATHWCB30  got E-ATHWCB30           [-]
+PASS  design part number                          spec E-ATHWCB30  got E-ATHWCB30           [-]
+14/14 passed

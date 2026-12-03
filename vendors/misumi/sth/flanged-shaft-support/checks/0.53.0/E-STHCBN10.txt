@@ -3,7 +3,7 @@ PASS  one closed body                                                         sp
 PASS  overall length (bbox Z)                                                 spec        20  got    20.0000  +-0.005  [S52 p.536 table L]
 PASS  flange thickness T = 5                                                  spec       yes  got        yes           [S52 p.536 table T]
 PASS  shaft hole O10 (axis along Z, on the axis)                              spec       yes  got        yes           [S52 p.536 table D]
-PASS  D tolerance (H8) upper/lower                                            spec (0.022, 0)  got (0.022, 0)           [S52 p.536 table DH8] echoed into the description
+PASS  D tolerance class upper/lower                                           spec (0.022, 0)  got (0.022, 0)           [S52 p.536 table DH8] echoed into the description
 PASS  tolerance written in the part description                               spec       yes  got        yes           [S52 p.536 table DH8]
 PASS  sleeve outside diameter D1 = 20                                         spec       yes  got        yes           [S52 p.536 table D1]
 PASS  Thickness (N) = (D1 - D) / 2                                            spec         5  got     5.0000  +-1e-09  [S52 p.536 table N, D1, D] derived from the table: N is the sleeve wall

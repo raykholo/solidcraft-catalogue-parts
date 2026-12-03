@@ -26,7 +26,7 @@ DATA = HERE.parent / "data"
 CLI = os.environ.get("SC_CLI", "solidcraft-cli")
 SS_SIZES = [3, 4, 5, 6, 8]                 # set screw sizes (standard and thickened): one thread feature per size, station and screw
 CL_SIZES = [4, 5, 6, 8, 10]                # clamp screw sizes (slit and collar types): one thread feature per size and screw
-TABLES = {"std": "dims", "thick": "thick", "xend": "xend", "slit": "slit", "slit_long": "slit_long", "mr": "mr"}
+TABLES = {"short": "short", "std": "dims", "thick": "thick", "xend": "xend", "slit": "slit", "slit_long": "slit_long", "mr": "mr"}
 
 # name, default (a valid value for every feature, so that all of them can be drawn once), unit, comment
 PARAMS = [("bore", "12", "mm", "shaft hole diameter D (H8)"), ("body_d", "32", "mm", "sleeve outside diameter D1 (collar: body diameter H)"),
@@ -89,6 +89,18 @@ def units():
         for m in CL_SIZES:
             one([c("solid.hole", position=["cl_xo", "cl_x", f"cl_z{n}"], direction=[-1, 0, 0], thread=f"M{m}", depth="cl_xo - cl_slit / 2", name=f"Clamp screw {n} thread M{m}")],
                 f"Clamp screw {n} thread M{m}", temp=True)
+    # Separate appearance names for the undimensioned aluminium clamp details.
+    from copy import deepcopy
+    extra = []
+    for u in U:
+        if any(n in ("Groove", "Slit") or n.startswith("Clamp screw 1") for n in u.names):
+            v = deepcopy(u)
+            v.names = [n + " (appearance, approximate)" for n in v.names]
+            for cmd in v.cmds:
+                if "name" in cmd["params"]:
+                    cmd["params"]["name"] += " (appearance, approximate)"
+            extra.append(v)
+    U.extend(extra)
     return U
 
 def tables():
@@ -123,7 +135,7 @@ def rows():
                 z.update(body_d=d["H"], fl_d=d["H"], fl_t=d["T1"] if long else d["T"], mh_d=d["d1"], mh_h="len + 2", pcd=d["P"], mr_cb=d["d2"])
                 on |= {"Sleeve", "Shaft hole", "Mounting hole Round 1", "Mounting hole Round 3", "Collar counterbore 1", "Collar counterbore 2"}
             else:
-                z.update(body_d=d["D1"], fl_d=d["H"], fl_t=d["T"], mh_d=d["d"] if series in ("xend", "slit") else d["d1"], mh_h="fl_t + 2")
+                z.update(body_d=d["D1"], fl_d=d["H"], fl_t=d["T"], mh_d=d["d"] if series in ("xend", "slit", "short") else d["d1"], mh_h="fl_t + 2")
                 on |= {"Sleeve", {"round": "Flange round", "square": "Flange square", "compact": "Flange compact"}[family]}
                 on |= {{"round": "Flange round sketch", "square": "Flange square sketch", "compact": "Flange compact sketch"}[family]}
                 if family in ("round", "square"):
@@ -152,6 +164,12 @@ def rows():
                 on |= {"Groove", "Slit", "Clamp screw 1 clearance hole", "Clamp screw 1 counterbore", f"Clamp screw 1 thread M{d['M']:g}"}
                 if series == "slit" and long:
                     on |= {"Clamp screw 2 clearance hole", "Clamp screw 2 counterbore", f"Clamp screw 2 thread M{d['M']:g}"}
+            if series == "short":
+                z.update(cl_b=(L-d["T"])*0.6, cl_x=(d["D1"]+D)/4, cl_y=1.5,
+                         cl_z1="len - cl_b / 2", cl_g0="len - cl_b - cl_s1",
+                         cl_s1=1.0, cl_slit=1.0, cl_clear=d["M"], cl_cb=d["M"]*1.6)
+                on |= {n + " (appearance, approximate)" for n in
+                       ("Groove", "Slit", "Clamp screw 1 clearance hole", "Clamp screw 1 counterbore", f"Clamp screw 1 thread M{d['M']:g}")}
             out[row_key(series, family, long, D)] = Row(z, {n for n in names if n not in on})
     return out
 

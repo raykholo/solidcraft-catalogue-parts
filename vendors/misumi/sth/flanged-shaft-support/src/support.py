@@ -33,14 +33,15 @@ def _table(name, keep_m_text=False):
         out[int(r["D"])] = row
     return out
 
-TABLES = {"std": _table("dims.csv"), "thick": _table("thick.csv"), "xend": _table("xend.csv"),
+TABLES = {"short": _table("short.csv"), "std": _table("dims.csv"), "thick": _table("thick.csv"), "xend": _table("xend.csv"),
           "slit": _table("slit.csv"), "slit_long": _table("slit_long.csv"), "mr": _table("mr.csv")}
 TYPES = {r["type"]: r for r in read_csv(DATA / "types.csv")}
 CORNER_R_FACTOR = 0.25      # compact flange corner radius = W / 4 (appearance, approximate)
 FAMILY_NAME = {"round": "round flanged", "square": "square flanged", "compact": "compact flanged", "collar": "compact clamp"}
-SERIES_NAME = {"std": "standard sleeve", "thick": "thickened", "xend": "end mounting", "slit": "flanged with slit", "mr": "compact"}
-PAGES = {"std": "p.534-535", "thick": "p.536", "xend": "p.533", "slit": "p.538-539", "mr": "p.532"}
-FAMILIES_TEXT = ("E-STHRB E-STHR E-STHSB E-STHS E-STHCB E-STHC E-SSTHC (standard), E-STHRBL .. E-STHCL (long sleeve), E-STHRBN .. E-STHCNL (thickened), "
+SERIES_NAME = {"short": "aluminium short sleeve with slit", "std": "standard sleeve", "thick": "thickened", "xend": "end mounting", "slit": "flanged with slit", "mr": "compact"}
+PAGES = {"short": "p.536", "std": "p.534-535", "thick": "p.536", "xend": "p.533", "slit": "p.538-539", "mr": "p.532"}
+FAMILIES_TEXT = ("E-ATHWSB E-ATHWCB (aluminium short sleeve), "
+                 "E-STHRB E-STHR E-STHSB E-STHS E-STHCB E-STHC E-SSTHC (standard), E-STHRBL .. E-STHCL (long sleeve), E-STHRBN .. E-STHCNL (thickened), "
                  "E-STHXRB E-STHXR E-STHXCB E-STHXC (end mounting), E-STHMRB E-STHMR E-STHMRBL E-STHMRL (compact), "
                  "E-STHWRB .. E-SSTHWC and ...L (slit)")
 
@@ -73,7 +74,7 @@ class Support:
     @property
     def hole_d(self):
         """diameter of the flange mounting holes"""
-        return self.dims["d"] if self.series in ("xend", "slit") else self.dims["d1"]
+        return self.dims["d"] if self.series in ("xend", "slit", "short") else self.dims["d1"]
 
     @property
     def screw_z(self):
@@ -88,8 +89,10 @@ class Support:
         d = self.dims
         tol = f"{self.tol[0]:+.3f}/{self.tol[1]:+.3f} mm"
         kind = f"{FAMILY_NAME[self.family]}, {SERIES_NAME[self.series]}{', long sleeve' if self.long else ''}"
-        head = f"MISUMI Economy shaft support {self.type}{self.D} ({kind}), hole D{self.D} H8 ({tol}), "
+        head = f"MISUMI Economy shaft support {self.type}{self.D} ({kind}), hole D{self.D} {'H7' if self.series == 'short' else 'H8'} ({tol}), "
         tail = f"{self.material}, {self.surface}. Generated from the published catalogue dimensions."
+        if self.series == "short":
+            return head + f"sleeve O{d['D1']:g} x L={self.L:g}, flange T={d['T']:g}, clamp screw M{d['M']:g}, " + tail
         if self.series in ("std", "thick"):
             sc = len(self.screw_z) * 2
             return head + (f"sleeve O{d['D1']:g} x L={self.L:g}, flange T={d['T']:g}, {sc} x M{d['M']:g} set screw holes (l from the flange back face), " + tail)
@@ -197,6 +200,8 @@ def commands(s: Support) -> list[dict]:
         set_screws(add, s)
     if s.series in ("slit", "mr"):
         clamp(add, s)
+    if s.series == "short":
+        short_clamp(add, s)
     if s.series != "mr":
         add("browser.visibility", items=["Flange"], visible=False)
     add("component.metadata.set", component=s.code, part_number=s.code, description=s.description, material=f"{s.material}; {s.surface}")
@@ -245,3 +250,18 @@ def clamp(add, s: Support):
 def parse_build(code: str):
     s = parse(code)
     return s, commands(s)
+
+
+def short_dims(s):
+    """Undimensioned clamp details (appearance, approximate), shared with the parametric builder."""
+    d = dict(s.dims)
+    d.update(B=(s.L-d["T"])*0.6, S1=1.0, S=1.0, X=(d["D1"]+s.D)/4, Y=1.5, d2=d["M"], d1=d["M"]*1.6)
+    return d
+
+def short_clamp(add, s):
+    from dataclasses import replace
+    # Printed M is retained; all undimensioned clamp geometry is appearance only.
+    def appearance(command, **kw):
+        kw["name"] += " (appearance, approximate)"
+        add(command, **kw)
+    clamp(appearance, replace(s, dims=short_dims(s)))

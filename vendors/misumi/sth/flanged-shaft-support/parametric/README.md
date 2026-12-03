@@ -553,3 +553,10 @@ parametric instance and the Python code, and checks that the thread records
 actually changed and match Python. Host measurements remain CI results, not a
 claim made by the offline tests. The missing-thread dependency is emitted only
 when the probe fails, with needs `SolidCraft #23604`.
+
+The short-square and short-compact configurations add all eight aluminium
+short-sleeve sizes on page 536. The generic E-{type}{d} template resolves
+E-ATHWSB and E-ATHWCB. The build script supplies matching appearance clamp
+features and H7 descriptions; CI must rebuild the committed model and confirm
+identical geometry with the Python implementation. No equivalence result is
+claimed for these additions yet.

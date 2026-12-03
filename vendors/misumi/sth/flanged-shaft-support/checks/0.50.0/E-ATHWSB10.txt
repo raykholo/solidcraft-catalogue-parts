@@ -1,0 +1,16 @@
+== E-ATHWSB10
+PASS  one closed body                                       spec         1  got          1           [S53 p.536 (printed 04-151)]
+PASS  overall length (bbox Z)                               spec        20  got    20.0000  +-0.005  [S53 p.536 (printed 04-151) L]
+PASS  flange thickness T = 5                                spec       yes  got        yes           [S53 p.536 (printed 04-151) T]
+PASS  shaft hole O10 (axis along Z, on the axis)            spec       yes  got        yes           [S53 p.536 (printed 04-151) D]
+PASS  D tolerance class upper/lower                         spec (0.015, 0)  got (0.015, 0)           [S53 p.536 (printed 04-151) DH7] echoed into the description
+PASS  tolerance written in the part description             spec       yes  got        yes           [S53 p.536 (printed 04-151) DH7]
+PASS  sleeve outside diameter D1 = 30                       spec       yes  got        yes           [S53 p.536 (printed 04-151) D1]
+PASS  square flange extent across the cut corners (bbox X)  spec        49  got    49.0000  +-0.005  [S53 p.536 (printed 04-151) H, K] labelled: H is the extent across the cut corners
+PASS  square flange extent across the cut corners (bbox Y)  spec        49  got    49.0000  +-0.005  [S53 p.536 (printed 04-151) H, K] labelled: H is the extent across the cut corners
+PASS  mounting holes O4.5: count                            spec         4  got          4           [S53 p.536 (printed 04-151) 4-d / 2-d / 2-Hole / 4-Hole]
+PASS  mounting hole positions (P)                           spec       yes  got        yes           [S53 p.536 (printed 04-151) P]
+PASS  clamp thread designation M                            spec    ['M4']  got     ['M4']           [S53 p.536 (printed 04-151) M]
+PASS  part number metadata                                  spec E-ATHWSB10  got E-ATHWSB10           [-]
+PASS  design part number                                    spec E-ATHWSB10  got E-ATHWSB10           [-]
+14/14 passed

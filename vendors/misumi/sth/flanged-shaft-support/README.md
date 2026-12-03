@@ -50,3 +50,16 @@ tools/provenance vendors/misumi/sth/flanged-shaft-support   # re-write PROVENANC
 
 Invalid codes stop with a message (`CodeError: ...`). See `PROVENANCE.md` (generated) and `sources.toml` for every citation (S51, catalogue
 pages 534-535; S52, pages 532, 533, 536, 538, 539). Not covered: the aluminium types and the positioning hole (p.536 lower half, p.537).
+
+## Aluminium short sleeves
+
+E-ATHWSB (square flange) and E-ATHWCB (compact flange) cover D8, 10, 12,
+15, 16, 20, 25 and 30 from the lower table on catalogue page 536 (printed
+04-151). Both use aluminium alloy with clear anodizing and H7 shaft holes.
+There are no listed long-sleeve or accessory ordering options for these types.
+The existing icon also represents these flanged supports.
+
+Only the printed clamp thread designation is checked. Slit and groove dimensions,
+clamp screw position, clearance and counterbore details are appearance,
+approximate; the supplied screw, perpendicularity tolerance and deformation
+following slitting are not modelled. All printed table rows have codes in codes.txt.
