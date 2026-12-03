@@ -1,0 +1,14 @@
+== E-MJFZ-3034-26
+PASS  one closed body                                spec         1  got          1           [S18]
+PASS  overall length L (X)                           spec        28  got    28.0000  +-0.005  [S18 p.521 L]
+PASS  flange extent H (bbox Y)                       spec        42  got    42.0000  +-0.005  [S18 p.521 H]
+PASS  flange extent H (bbox Z)                       spec        42  got    42.0000  +-0.005  [S18 p.521 H]
+PASS  outside cylinder D 34                          spec       yes  got        yes           [S18 p.521 D]
+PASS  bore cylinder d 30                             spec       yes  got        yes           [S18 p.521 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S18 p.521] echoed, not drawn
+PASS  flange cylinder H 42                           spec       yes  got        yes           [S18 p.521 H]
+PASS  flange thickness t = 2                         spec       yes  got        yes           [S18 p.521 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec      6585  got  6584.7782  +-3.87924 [derived]
+PASS  part number metadata                           spec E-MJFZ-3034-26  got E-MJFZ-3034-26           [-]
+PASS  design part number                             spec E-MJFZ-3034-26  got E-MJFZ-3034-26           [-]
+12/12 passed

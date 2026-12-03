@@ -1,0 +1,12 @@
+== E-MXBZ-0203-3
+PASS  one closed body                             spec         1  got          1           [S17]
+PASS  overall length L (X)                        spec         3  got     3.0000  +-0.005  [S17 p.523 L]
+PASS  outer extent (bbox Y)                       spec       3.5  got     3.5000  +-0.005  [S17 p.523 D]
+PASS  outer extent (bbox Z)                       spec       3.5  got     3.5000  +-0.005  [S17 p.523 D]
+PASS  outside cylinder D 3.5                      spec       yes  got        yes           [S17 p.523 D]
+PASS  bore cylinder d 2                           spec       yes  got        yes           [S17 p.523 d]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S17 p.523] echoed, not drawn
+PASS  volume = pi/4 (D^2 - d^2) L                 spec     19.44  got    19.4386  +-0.00288634 [derived]
+PASS  part number metadata                        spec E-MXBZ-0203-3  got E-MXBZ-0203-3           [-]
+PASS  design part number                          spec E-MXBZ-0203-3  got E-MXBZ-0203-3           [-]
+10/10 passed

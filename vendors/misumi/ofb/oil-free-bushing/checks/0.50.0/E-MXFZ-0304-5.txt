@@ -1,0 +1,14 @@
+== E-MXFZ-0304-5
+PASS  one closed body                                spec         1  got          1           [S17]
+PASS  overall length L (X)                           spec      5.75  got     5.7500  +-0.005  [S17 p.523 L]
+PASS  flange extent H (bbox Y)                       spec       7.5  got     7.5000  +-0.005  [S17 p.523 H]
+PASS  flange extent H (bbox Z)                       spec       7.5  got     7.5000  +-0.005  [S17 p.523 H]
+PASS  outside cylinder D 4.5                         spec       yes  got        yes           [S17 p.523 D]
+PASS  bore cylinder d 3                              spec       yes  got        yes           [S17 p.523 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S17 p.523] echoed, not drawn
+PASS  flange cylinder H 7.5                          spec       yes  got        yes           [S17 p.523 H]
+PASS  flange thickness t = 0.75                      spec       yes  got        yes           [S17 p.523 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec     72.01  got    72.0112  +-0.0254027 [derived]
+PASS  part number metadata                           spec E-MXFZ-0304-5  got E-MXFZ-0304-5           [-]
+PASS  design part number                             spec E-MXFZ-0304-5  got E-MXFZ-0304-5           [-]
+12/12 passed

@@ -25,7 +25,7 @@ def check(b, sc, out):
     r = run_measure(sc, cmds, out, slug(b.code))
     m = r[0]; body = m["bodies"][0]; bb = body["bbox"]
     faces = r[1]["faces"] if isinstance(r[1], dict) else r[1][0]["faces"]
-    S, pg = "S16", b.page
+    S, pg = (ob.TYPES[b.type]["source"] if b.resin_length is not None else "S16"), b.page
     R = Rows()
     R.eq("one closed body", 1, m["body_count"] if body["closed"] else 0, S)
     R.num("overall length L (X)", L, bb["max"][0] - bb["min"][0], 0.005, f"{S} {pg} L")

@@ -1607,8 +1607,8 @@
   },
   {
    "id": "misumi.ofb.oil-free-bushing",
-   "name": "MISUMI Economy oil free bushings: copper alloy straight, shouldered, flanged (round, square, compact) and thrust type, and special brass straight, shouldered, round and compact flanged",
-   "version": "0.2.3",
+   "name": "MISUMI Economy oil free bushings: copper alloy straight, shouldered, flanged (round, square, compact) and thrust type, and special brass straight, shouldered, round and compact flanged; POM, PA66 and high temperature PEEK resin straight and shouldered",
+   "version": "0.4.0",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "MISUMI",
@@ -1673,11 +1673,35 @@
       "C-SHA10",
       "E-MUGZ10-15-X"
      ]
+    },
+    {
+     "id": "resin-oil-free-bushing",
+     "generator": "oil-free-bushing",
+     "pattern": "^E-M[XJG][BF]Z-(?P<number>\\d{4}(?:\\d{2})?)-(?P<length>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "catalogue_number": "{number}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-MXBZ-0810-10",
+      "E-MXFZ-1214-5.5",
+      "E-MJBZ-0810-8",
+      "E-MJFZ-2026-20",
+      "E-MGBZ-0810-10",
+      "E-MGFZ-081012-12.5"
+     ],
+     "negative_examples": [
+      "E-MXBZ0810-10",
+      "E-MXFZ-1214-5.5-X",
+      "E-MXBZ-810-10"
+     ]
     }
    ],
    "path": "vendors/misumi/ofb/oil-free-bushing",
-   "level": "Reviewed",
-   "sources_hash": "sha256:1f3e2269bf6fb2c4bb58af3664060d4bece229ac0e28f57548276c1bf779a5c8"
+   "level": "Checked",
+   "sources_hash": "sha256:49d9f0dc0b0ced4c374d963ec51ecf2a793700856d41eddbd8a213195cad4940"
   },
   {
    "id": "misumi.robot.mct12",

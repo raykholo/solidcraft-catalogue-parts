@@ -1,0 +1,12 @@
+== E-MGBZ-2023-30
+PASS  one closed body                             spec         1  got          1           [S19]
+PASS  overall length L (X)                        spec        30  got    30.0000  +-0.005  [S19 p.522 L]
+PASS  outer extent (bbox Y)                       spec        23  got    23.0000  +-0.005  [S19 p.522 D]
+PASS  outer extent (bbox Z)                       spec        23  got    23.0000  +-0.005  [S19 p.522 D]
+PASS  outside cylinder D 23                       spec       yes  got        yes           [S19 p.522 D]
+PASS  bore cylinder d 20                          spec       yes  got        yes           [S19 p.522 d]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S19 p.522] echoed, not drawn
+PASS  volume = pi/4 (D^2 - d^2) L                 spec      3039  got  3039.4909  +-1.24643 [derived]
+PASS  part number metadata                        spec E-MGBZ-2023-30  got E-MGBZ-2023-30           [-]
+PASS  design part number                          spec E-MGBZ-2023-30  got E-MGBZ-2023-30           [-]
+10/10 passed

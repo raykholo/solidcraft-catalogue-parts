@@ -33,7 +33,7 @@ def offered(tokens, thin=False, square=False):
             if thin or square: continue
         elif t.endswith("*"):
             if not thin: continue
-        out.append(int(t.strip("()*")))
+        out.append(float(t.strip("()*")))
     return out
 
 def params():
@@ -49,13 +49,16 @@ def make_rows():
             r = {k: (v if k in ("source", "page", "status", "lengths") else num(v)) for k, v in raw.items()}
             if thin and not r.get("D_thin"): continue
             d = int(r["dr"])
-            lens = offered(r["lengths"], thin=thin, square=fam == "square")
+            resin = ty['table'].startswith('resin_')
+            lens = offered(r["lengths"], thin=(fam == 'shouldered') if resin else thin, square=fam == "square")
+            if resin and fam == 'shouldered':
+                lens = [v + r['t'] for v in lens] if r['H'] else []
             name = f"{ty['type']}-{d}"
             if not lens:
                 skipped.append(name); continue
             n += 1
             p = dict(REF)
-            p.update(rowno=n, od=r["D_thin"] if thin else r["D"], blen=lens[0], bore=d)
+            p.update(rowno=n, od=r["D_thin"] if thin else r["D"], blen=lens[0], bore=r["d"] if resin else d)
             if fam in ("shouldered", "thrust"):
                 p.update(fl_h=r["H_thin"] if thin else r["H"], fl_t=r["t_thin"] if thin else r["t"])
             if fam in ("round", "square", "compact"):

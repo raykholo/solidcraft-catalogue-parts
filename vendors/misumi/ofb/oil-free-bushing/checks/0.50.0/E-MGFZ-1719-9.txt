@@ -1,0 +1,14 @@
+== E-MGFZ-1719-9
+PASS  one closed body                                spec         1  got          1           [S19]
+PASS  overall length L (X)                           spec        10  got    10.0000  +-0.005  [S19 p.522 L]
+PASS  flange extent H (bbox Y)                       spec        25  got    25.0000  +-0.005  [S19 p.522 H]
+PASS  flange extent H (bbox Z)                       spec        25  got    25.0000  +-0.005  [S19 p.522 H]
+PASS  outside cylinder D 19                          spec       yes  got        yes           [S19 p.522 D]
+PASS  bore cylinder d 17                             spec       yes  got        yes           [S19 p.522 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S19 p.522] echoed, not drawn
+PASS  flange cylinder H 25                           spec       yes  got        yes           [S19 p.522 H]
+PASS  flange thickness t = 1                         spec       yes  got        yes           [S19 p.522 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec     772.8  got   772.8318  +-0.490874 [derived]
+PASS  part number metadata                           spec E-MGFZ-1719-9  got E-MGFZ-1719-9           [-]
+PASS  design part number                             spec E-MGFZ-1719-9  got E-MGFZ-1719-9           [-]
+12/12 passed

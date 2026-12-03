@@ -1,0 +1,12 @@
+== E-MXBZ-2528-12
+PASS  one closed body                             spec         1  got          1           [S17]
+PASS  overall length L (X)                        spec        12  got    12.0000  +-0.005  [S17 p.523 L]
+PASS  outer extent (bbox Y)                       spec        28  got    28.0000  +-0.005  [S17 p.523 D]
+PASS  outer extent (bbox Z)                       spec        28  got    28.0000  +-0.005  [S17 p.523 D]
+PASS  outside cylinder D 28                       spec       yes  got        yes           [S17 p.523 D]
+PASS  bore cylinder d 25                          spec       yes  got        yes           [S17 p.523 d]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S17 p.523] echoed, not drawn
+PASS  volume = pi/4 (D^2 - d^2) L                 spec      1499  got  1498.5397  +-0.738903 [derived]
+PASS  part number metadata                        spec E-MXBZ-2528-12  got E-MXBZ-2528-12           [-]
+PASS  design part number                          spec E-MXBZ-2528-12  got E-MXBZ-2528-12           [-]
+10/10 passed

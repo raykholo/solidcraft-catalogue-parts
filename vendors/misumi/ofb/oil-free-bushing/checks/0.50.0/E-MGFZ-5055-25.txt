@@ -1,0 +1,14 @@
+== E-MGFZ-5055-25
+PASS  one closed body                                spec         1  got          1           [S19]
+PASS  overall length L (X)                           spec        27  got    27.0000  +-0.005  [S19 p.522 L]
+PASS  flange extent H (bbox Y)                       spec        63  got    63.0000  +-0.005  [S19 p.522 H]
+PASS  flange extent H (bbox Z)                       spec        63  got    63.0000  +-0.005  [S19 p.522 H]
+PASS  outside cylinder D 55                          spec       yes  got        yes           [S19 p.522 D]
+PASS  bore cylinder d 50                             spec       yes  got        yes           [S19 p.522 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S19 p.522] echoed, not drawn
+PASS  flange cylinder H 63                           spec       yes  got        yes           [S19 p.522 H]
+PASS  flange thickness t = 2                         spec       yes  got        yes           [S19 p.522 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec 1.262e+04  got 12615.8507  +-8.41656 [derived]
+PASS  part number metadata                           spec E-MGFZ-5055-25  got E-MGFZ-5055-25           [-]
+PASS  design part number                             spec E-MGFZ-5055-25  got E-MGFZ-5055-25           [-]
+12/12 passed

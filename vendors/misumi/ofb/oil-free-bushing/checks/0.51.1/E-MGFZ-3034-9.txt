@@ -1,0 +1,14 @@
+== E-MGFZ-3034-9
+PASS  one closed body                                spec         1  got          1           [S19]
+PASS  overall length L (X)                           spec        11  got    11.0000  +-0.005  [S19 p.522 L]
+PASS  flange extent H (bbox Y)                       spec        42  got    42.0000  +-0.005  [S19 p.522 H]
+PASS  flange extent H (bbox Z)                       spec        42  got    42.0000  +-0.005  [S19 p.522 H]
+PASS  outside cylinder D 34                          spec       yes  got        yes           [S19 p.522 D]
+PASS  bore cylinder d 30                             spec       yes  got        yes           [S19 p.522 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S19 p.522] echoed, not drawn
+PASS  flange cylinder H 42                           spec       yes  got        yes           [S19 p.522 H]
+PASS  flange thickness t = 2                         spec       yes  got        yes           [S19 p.522 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec      3167  got  3166.7254  +-1.52399 [derived]
+PASS  part number metadata                           spec E-MGFZ-3034-9  got E-MGFZ-3034-9           [-]
+PASS  design part number                             spec E-MGFZ-3034-9  got E-MGFZ-3034-9           [-]
+12/12 passed

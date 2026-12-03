@@ -1,0 +1,12 @@
+== E-MGBZ-0304-3
+PASS  one closed body                             spec         1  got          1           [S19]
+PASS  overall length L (X)                        spec         3  got     3.0000  +-0.005  [S19 p.522 L]
+PASS  outer extent (bbox Y)                       spec       4.5  got     4.5000  +-0.005  [S19 p.522 D]
+PASS  outer extent (bbox Z)                       spec       4.5  got     4.5000  +-0.005  [S19 p.522 D]
+PASS  outside cylinder D 4.5                      spec       yes  got        yes           [S19 p.522 D]
+PASS  bore cylinder d 3                           spec       yes  got        yes           [S19 p.522 d]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S19 p.522] echoed, not drawn
+PASS  volume = pi/4 (D^2 - d^2) L                 spec     26.51  got    26.5072  +-0.00477129 [derived]
+PASS  part number metadata                        spec E-MGBZ-0304-3  got E-MGBZ-0304-3           [-]
+PASS  design part number                          spec E-MGBZ-0304-3  got E-MGBZ-0304-3           [-]
+10/10 passed

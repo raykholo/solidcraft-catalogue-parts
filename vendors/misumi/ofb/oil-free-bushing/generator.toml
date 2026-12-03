@@ -1,6 +1,6 @@
 id = "misumi.ofb.oil-free-bushing"
-name = "MISUMI Economy oil free bushings: copper alloy straight, shouldered, flanged (round, square, compact) and thrust type, and special brass straight, shouldered, round and compact flanged"
-version = "0.2.3"
+name = "MISUMI Economy oil free bushings: copper alloy straight, shouldered, flanged (round, square, compact) and thrust type, and special brass straight, shouldered, round and compact flanged; POM, PA66 and high temperature PEEK resin straight and shouldered"
+version = "0.4.0"
 kind = "generator"
 min_host_version = "0.49.1"
 preview_code = "C-MUTNZ16-30"
@@ -26,7 +26,8 @@ examples          = ["C-MUFZ5-10", "C-MUBZ20-30", "C-MUBZU35-15", "C-MUFZU12-20"
 negative_examples = ["C-MUFZ5", "C-MUFZ-10", "C-MUFZ5-", "C-MUTXZ10-20", "E-SHBZU10-12", "E-SHSTM8-25", "E-LBF20LUU", "C-SHA10", "E-MUGZ10-15-X"]
 
 [inputs]
-type = { choices = ["C-MUBZ", "C-MUBZU", "C-MUFZ", "C-MUFZU", "C-MUTZ", "C-MUTSZ", "C-MUTNZ", "E-MUGZ", "E-SHBZ", "E-SHFZ", "E-SHTZ", "E-SHTNZ"] }
+catalogue_number = { choices = ["0203", "0304", "0405", "0506", "0507", "0607", "0608", "0708", "0809", "0810", "081012", "081013", "081014", "0812", "1011", "1012", "1014", "1214", "121418", "1216", "1315", "1416", "1517", "1618", "1620", "1719", "1820", "2022", "2023", "2026", "2528", "3034", "3236", "3539", "4044", "5055"] }
+type = { choices = ["E-MJBZ", "E-MJFZ", "E-MGBZ", "E-MGFZ", "E-MXBZ", "E-MXFZ", "C-MUBZ", "C-MUBZU", "C-MUFZ", "C-MUFZU", "C-MUTZ", "C-MUTSZ", "C-MUTNZ", "E-MUGZ", "E-SHBZ", "E-SHFZ", "E-SHTZ", "E-SHTNZ"] }
 inner_diameter_mm = { choices = [5, 6, 8, 10, 12, 13, 15, 16, 18, 20, 25, 30, 32, 35, 38, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100] }
 length_mm = { min = 3, max = 100 }
 
@@ -39,5 +40,15 @@ not_guaranteed = [
   "Which flange face carries the counterbores of the flanged types: the outer face away from the barrel (screw heads outside), read from the p.515 figure",
   "Flanged types: round flange on the P.C.D. with 2 holes (d 6-13) or 4 holes (d 16 and up) on the axes; square flange standing on its corner (W across flats, clipped by the circle H, holes on the axes); compact flange as the circle H clipped by two flats D + 6 apart, A apart along H and F across (figure reading)",
   "Length ranges and hole counts follow the printed tables; a bracketed L belongs to the standard wall type (straight, shouldered) or to the round and compact flanges (flanged); an L with * belongs to the thin wall type",
-  "Not generated: the countersunk and low-head-screw thrust types E-MUSZ and E-MUKZ (p.516), the centre and pilot flanged types (p.517), the resin bushings E-MJ.., E-MG.., E-MX.. (p.521-523), the thrust washers, bushing housing units (p.524 onward) and the load / speed data"
+  "Not generated: the countersunk and low-head-screw thrust types E-MUSZ and E-MUKZ (p.516), the centre and pilot flanged types (p.517), the thrust washers, bushing housing units (p.524 onward) and the load / speed data"
 ]
+
+[[declares.matches]]
+id = "resin-oil-free-bushing"
+generator = "oil-free-bushing"
+pattern = '^E-M[XJG][BF]Z-(?P<number>\d{4}(?:\d{2})?)-(?P<length>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { catalogue_number = "{number}", length_mm = "{length}" }
+examples = ["E-MXBZ-0810-10", "E-MXFZ-1214-5.5", "E-MJBZ-0810-8", "E-MJFZ-2026-20", "E-MGBZ-0810-10", "E-MGFZ-081012-12.5"]
+negative_examples = ["E-MXBZ0810-10", "E-MXFZ-1214-5.5-X", "E-MXBZ-810-10"]
