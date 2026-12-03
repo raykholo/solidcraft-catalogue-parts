@@ -1,0 +1,32 @@
+id = "misumi.bearing.ball-bearing"
+name = "MISUMI Economy radial ball bearing envelopes: plain and flanged, steel, stainless and POM"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-E6000ZZ"
+
+[entry]
+build = "bearing:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Ball bearing", "Deep groove ball bearing", "Flanged bearing", "C-E", "C-SE", "C-EFL", "C-SEFL", "E-POM"]
+keywords = ["radial bearing", "double shielded", "rubber sealed", "open bearing", "C3 clearance", "stainless bearing", "plastic bearing"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "ball-bearing"
+generator = "ball-bearing"
+pattern = '^(?:C-(?:SEFL|EFL|SE|E)6\d{2,3}A?(?:ZZC3|ZZ|DDU)?|E-POM6\d{2,3}(?:AS)?)$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["C-E674ZZ", "C-E6000ZZ", "C-EFL684ZZ", "C-EFL6700ZZ", "C-E698DDU", "C-E6000DDU", "C-E6000", "C-E6000ZZC3", "C-SE685ZZ", "C-SE6000ZZ", "C-SEFL685ZZ", "C-SEFL6900ZZ", "E-POM6000"]
+negative_examples = ["6000ZZ", "C-E", "E-POM", "C-E6000-XYZ"]
+
+[inputs]
+code = { description = "Exact catalogue ordering code; only available table rows and printed option combinations are accepted" }
+
+[guarantee]
+not_guaranteed = ["Balls, cage, raceways, shields and rubber seals are omitted (appearance, approximate); the envelope is a solid annulus, not a mass model", "Chamfers, minimum corner radii, tolerances and internal clearance including C3 are not modelled", "Colours, markings and surface finish (appearance, approximate) are not modelled", "Loads, speeds, installation shoulders, service life and material performance are not checked", "POM catalogue values are reference only and are not guaranteed by the vendor; geometry follows nominal d, D and B"]

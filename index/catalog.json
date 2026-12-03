@@ -815,6 +815,67 @@
    "sources_hash": "sha256:0cdf2d70c40bfca7ba62f3c99e24247ee87be451449e586111192429bdcd00dc"
   },
   {
+   "id": "misumi.bearing.ball-bearing",
+   "name": "MISUMI Economy radial ball bearing envelopes: plain and flanged, steel, stainless and POM",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball bearing",
+    "Deep groove ball bearing",
+    "Flanged bearing",
+    "C-E",
+    "C-SE",
+    "C-EFL",
+    "C-SEFL",
+    "E-POM"
+   ],
+   "keywords": [
+    "radial bearing",
+    "double shielded",
+    "rubber sealed",
+    "open bearing",
+    "C3 clearance",
+    "stainless bearing",
+    "plastic bearing"
+   ],
+   "matches": [
+    {
+     "id": "ball-bearing",
+     "generator": "ball-bearing",
+     "pattern": "^(?:C-(?:SEFL|EFL|SE|E)6\\d{2,3}A?(?:ZZC3|ZZ|DDU)?|E-POM6\\d{2,3}(?:AS)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "C-E674ZZ",
+      "C-E6000ZZ",
+      "C-EFL684ZZ",
+      "C-EFL6700ZZ",
+      "C-E698DDU",
+      "C-E6000DDU",
+      "C-E6000",
+      "C-E6000ZZC3",
+      "C-SE685ZZ",
+      "C-SE6000ZZ",
+      "C-SEFL685ZZ",
+      "C-SEFL6900ZZ",
+      "E-POM6000"
+     ],
+     "negative_examples": [
+      "6000ZZ",
+      "C-E",
+      "E-POM",
+      "C-E6000-XYZ"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/ball-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:02a6dbfe277be5eaec4aa672bdf60401d782b6568a733b8bd39b18aedf4ac47b"
+  },
+  {
    "id": "misumi.belt.timing",
    "name": "MISUMI Economy timing belts",
    "version": "0.2.0",
