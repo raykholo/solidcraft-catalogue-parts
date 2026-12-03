@@ -1,0 +1,28 @@
+id = "misumi.cylinder.ectlt60"
+name = "MISUMI Economy electric cylinder E-ECTLT60"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-ECTLT60-10-S100-BC-RA0-P400W-NA-C0"
+[entry]
+build = "cylinder:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Electric cylinder", "E-ECTLT60"]
+keywords = ["electric cylinder", "linear actuator", "ball screw"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "ectlt60"
+generator = "ectlt60"
+pattern = '^E-ECTLT60-(?P<lead>\d{2})-S(?P<stroke>\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<reducer>RA0|RA3|RA5)-(?P<motor>[PM]\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}" }
+examples = ["E-ECTLT60-10-S100-BC-RA0-P400W-NA-C0"]
+negative_examples = ["E-ECTLT60", "E-ECTLT60-10", "E-DFAS01P"]
+[inputs]
+stroke_mm = { min = 50, max = 600, step = 50 }
+lead_mm = { choices = [5, 10] }
+[guarantee]
+not_guaranteed = ["Body envelope (appearance, approximate): extrusion grooves, end-cap transitions and edge rounds omitted", "Internals, seals and fasteners omitted (appearance, approximate)", "Thread helices omitted; mounting threads use nominal cylinders", "Motor sold separately: no motor envelope dimensions published on these pages", "Folded connections, accessory mountings, sensors and reducers are not implemented"]

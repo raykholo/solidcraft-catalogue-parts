@@ -1,0 +1,62 @@
+"""Catalogue-driven retracted electric-cylinder envelope; axis Z, front face Z=0."""
+from dataclasses import dataclass
+from pathlib import Path
+import csv,re
+
+DATA=Path(__file__).resolve().parents[1]/'data'
+def rows(name):
+    with (DATA/name).open() as f: return list(csv.DictReader(f))
+D=rows('dimensions.csv')[0]
+L={int(r['stroke']):float(r['length']) for r in rows('strokes.csv')}
+class CodeError(ValueError): pass
+@dataclass
+class Cylinder:
+    code:str
+    stroke:int
+    lead:int
+    motor:str
+    d:dict
+    @property
+    def length(self): return L[self.stroke]
+    @property
+    def description(self):
+        return self.code+'; retracted electric cylinder; motor sold separately. Body envelope (appearance, approximate); internals and thread helices omitted.'
+
+def parse(code):
+    code=code.strip().upper()
+    gear='ECTLT' in D['model']; radial='ECRL' in D['model']
+    pat=re.escape(D['model'])+r'-(\d{2})-S(\d+)-(BC|RC|BL|BR|BM)-'+(r'(RA[035])-' if gear else '')+r'([PM]\d+W|Z)-'+('' if radial else r'(NA|FA|HA|GD)-')+r'C([0-3])'
+    m=re.fullmatch(pat,code)
+    if not m: raise CodeError('Expected catalogue ordering fields: model-lead-Sstroke-direction-'+('reducer-' if gear else '')+'motor-'+('' if radial else 'mount-')+'Csensors')
+    g=list(m.groups()); lead,stroke,direction=g[:3]; tail=g[3:]
+    if gear and tail.pop(0)!='RA0': raise CodeError('Reducer geometry is unsupported; select RA0 (no reducer)')
+    motor=tail.pop(0); mount=tail.pop(0) if not radial else 'NA'; sensors=tail.pop(0)
+    if lead not in D['leads'].split('|'): raise CodeError('Lead is not offered for this model')
+    if int(stroke) not in L: raise CodeError('Stroke must be a listed 50 mm increment')
+    if direction!='BC': raise CodeError('Folded motor mounting is unsupported')
+    if motor=='Z': raise CodeError('Customized motor requires unpublished installation dimensions')
+    if motor[1:-1] not in D['powers'].split('|') or (motor=='M2000W'): raise CodeError('Motor power/brand combination is not offered')
+    if sensors!='0': raise CodeError('Sensor geometry is unsupported; select C0')
+    integral=float(D['mount_thread'])==0
+    if mount!=('FA' if integral else 'NA'): raise CodeError('Accessory mounting geometry is unsupported')
+    return Cylinder(code,int(stroke),int(lead),motor,{k:float(v) if k not in ('model','leads','powers','source','page','status') else v for k,v in D.items()})
+
+def commands(s):
+    d=s.d; c=[]
+    def add(cmd,**p): c.append({'command':cmd,'params':p})
+    w=d['width']; nose=d['nose']; body=s.length-nose
+    add('component.create',name=s.code)
+    add('solid.box',length=w,width=w,height=body,corner=[-w/2,-w/2,-body],name='Body envelope (appearance, approximate)',body_name=s.code)
+    add('solid.cylinder',diameter=d['pilot'],height=d['pilot_length'],base=[0,0,0],axis='Z',name='Pilot',body_name='Pilot')
+    add('solid.cylinder',diameter=d['rod'],height=nose-d['tip']-d['pilot_length'],base=[0,0,d['pilot_length']],axis='Z',name='Push rod',body_name='Push rod')
+    add('solid.cylinder',diameter=d['tip_diameter'],height=d['tip'],base=[0,0,nose-d['tip']],axis='Z',name='Rod end (thread helix omitted)',body_name='Rod end')
+    if d['mount_thread'] and d['mount_pitch']:
+        for x in (-d['mount_pitch']/2,d['mount_pitch']/2):
+            for y in (-d['mount_pitch']/2,d['mount_pitch']/2):
+                add('solid.hole',position=[x,y,0],direction=[0,0,-1],thread=f"M{d['mount_thread']:g}",depth=d['mount_depth'],targets=[s.code],name=f'Mount {x:g} {y:g}')
+    add('component.metadata.set',component=s.code,part_number=s.code,description=s.description,material='Aluminum alloy; chrome plated S45C rod')
+    add('document.metadata.set',values={'part_number':s.code,'description':s.description})
+    return c
+
+def parse_build(code):
+    s=parse(code); return s,commands(s)
