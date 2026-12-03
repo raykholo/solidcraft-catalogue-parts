@@ -44,7 +44,7 @@ fn numeric_arg(name, arg) {
     arg.split(".")[1].len() == 1
 }
 fn option_pair(token) {
-    let names = ["WSC", "WFC", "LFC", "LKC", "MD", "SC", "SX", "FC", "M", "N", "F", "P", "T", "X", "A", "E"];
+    let names = ["MSC", "WRC", "RC", "Y", "J", "B", "WSC", "WFC", "LFC", "LKC", "MD", "SC", "SX", "FC", "M", "N", "F", "P", "T", "X", "A", "E"];
     for name in names {
         if !token.starts_with(name) { continue; }
         let arg = token.sub_string(name.len());
@@ -84,6 +84,7 @@ fn usage(shown) {
 }
 fn alt_union() { ["LKC", "SC", "WSC", "FC", "WFC", "SX", "LFC"] }
 fn alts_of(fam) {                 // the alterations offered per family (the pages' alteration tables)
+    if fam == "AT" { return ["LKC"]; }
     if fam == "C" { return ["LKC", "SC", "FC", "WFC", "SX"]; }
     if fam == "PG" { return ["LKC", "SC", "FC", "WFC", "SX", "LFC"]; }
     if fam == "PH" { return ["SC"]; }
@@ -110,7 +111,7 @@ fn new_state(name, typ, tflag, fields) {
     let f8 = dr.f8_upper != () && dr.f8_upper != "";
     let s = #{ name: name, typ: typ, tt: if tflag { "T" } else { "" }, D: D, L: fields.length.to_float(), fam: fam, base: row.base, page: page_of(fam),
                cls: row.tolerance_class, material: row.material, hardness: row.hardness, surface: row.surface,
-               tapped: false, M: 0.0, lkc: false, length_tol: 0.0, F: 0, P: 0, T: 0, ymax: 0, md: false, taps: [], flats: [], notes: [], toks: [], sc: (), sx: (), wsc: (),
+               external: #{}, tapped: false, M: 0.0, lkc: false, length_tol: 0.0, F: 0, P: 0, T: 0, ymax: 0, md: false, taps: [], flats: [], notes: [], toks: [], sc: (), sx: (), wsc: (),
                fc: (), wfc: (), lfc: (), ext: #{}, lrange: [0, 0] };
     let sfx = if fam == "straight" || fam == "PG" || fam == "PH" { "" } else { fam };
     s.sfx = sfx;
@@ -139,7 +140,9 @@ fn peek_tok(s, name) { s.toks.len() > 0 && s.toks[0][0] == name && s.toks[0][1] 
 fn tuple_to_tok(t) { #{ n: t[0], a: t[1] } }
 fn tap_hint(fam, typ, D, L, ms) {
     let m = g(ms[ms.len() - 1]); let li = L.to_int();
+    if fam == "AT" { return `${typ}${D}-${li}-M${m}`; }
     if fam == "T" { return `${typ}T${D}-${li}-M${m}`; }
+    if fam == "AT" { return ["LKC"]; }
     if fam == "C" { return `${typ}${D}-${li}-M${m}-SC0`; }
     if fam == "Z" { return `${typ}${D}-${li}-M${m}-N${m}-SC0`; }
     `${typ}${D}-${li}-M${m}-N${m}`
@@ -157,7 +160,7 @@ fn second_tap(s, ms, tail, M) {   // Z, W: the thread N of the right end
 }
 fn tap_family(s) {                // T, C, Z, W: M (and N) after the length
     let fam = s.fam; let typ = s.typ; let D = s.D; let page = s.page; let L = s.L;
-    let tname = if fam == "T" { "tap" } else { "tap_j" + fam.to_lower() };
+    let tname = if fam == "AT" { "tap_short" } else if fam == "T" { "tap" } else { "tap_j" + fam.to_lower() };
     let keys = []; for x in split_bar(table("params", "keys_" + tname, "value")) { keys.push(to_i(x)); }
     if !has(keys, D) {
         let extra = if fam == "C" || fam == "Z" { "; D3 and D4/D5 are only on p.432-433/436" } else { "" };
@@ -169,6 +172,14 @@ fn tap_family(s) {                // T, C, Z, W: M (and N) after the length
     s.lrange = [row.lmin, row.lmax];
     let ms = nums(row.m_options);
     let tail = tap_hint(fam, typ, D, L, ms);
+    if fam=="AT" && peek_tok(s,"MSC") {
+        let a=tok_arg(s,"MSC");s.toks=tok_rest(s,"MSC");
+        let fine=table("short_fine",D+"_"+a);
+        if fine==() {refuse("invalid","MSC thread not offered for this short shaft diameter (p.460)");}
+        let mm=parse_float(a);s.tapped=true;s.M=mm;
+        s.taps.push(#{M:mm,face:0.0,dir:1,depth:2.0*mm,label:"left",designation:"M"+g(mm)+"x"+g(fine.pitch)});
+        return s;
+    }
     let ma = tok_arg(s, "M"); s.toks = tok_rest(s, "M");
     if ma == () { let l = mlist(ms, "M"); refuse("invalid", `a tapped shaft needs its thread after the length, e.g. ${tail} (choices for D${D}: ${l})`); }
     let M = parse_float(ma);
@@ -239,7 +250,9 @@ fn check_token(s, rt, key, allowed, union, seen, al) {
     if has(seen, key) { refuse("invalid", `alteration ${key} given twice`); }
 }
 fn alterations(s) {
-    let allowed = alts_of(s.fam); let union = alt_union();
+    let allowed = alts_of(s.fam);
+    if has(["AS","AFS","AD","AZ","AFZ"],s.thread_family) {allowed.push("SX");}
+    let union = alt_union();
     let al = join(sorted_list(allowed), ", ");
     let seen = [];
     let toks = s.toks; let i = 0;
@@ -329,7 +342,7 @@ fn fc_len_ok(s, n, doubled) {
     if D <= 30 && n > 5 * D { let t = 5 * D; refuse("invalid", `FC / WFC = ${n} exceeds 5 x D = ${t} (D <= 30, p.${page})`); }
     if D >= 35 && n < 3 * D { let t = 3 * D; refuse("invalid", `FC / WFC = ${n} below 3 x D = ${t} (D >= 35, as printed on p.${page})`); }
     let nn = if doubled { 2 * n } else { n };
-    if 1.5 * D < n && nn.to_float() > L / 2.0 { refuse("invalid", `FC / WFC = ${n}: when 1.5 x D < FC, FC <= L/2 (WFC: 2 x WFC <= L/2) (p.${page})`); }
+    if s.thread_family!="AQ" && 1.5 * D < n && nn.to_float() > L / 2.0 { refuse("invalid", `FC / WFC = ${n}: when 1.5 x D < FC, FC <= L/2 (WFC: 2 x WFC <= L/2) (p.${page})`); }
 }
 fn flat_surfaces(s) {
     let D = s.D; let L = s.L; let H = flat_depth(D); let r = D.to_float() / 2.0;
@@ -410,6 +423,7 @@ fn required_flat(s) {             // the wrench flat the ordering code of C, Z, 
 }
 fn lkc_check(s) {                 // -> s with the length tolerance of LKC, or the 1 mm step check
     let D = s.D; let L = s.L; let gl = g(L);
+    if s.lkc && s.fam == "AT" && L >= 150.0 { refuse("invalid", "LKC requires L < 150 mm (p.460)"); }
     if !s.lkc {
         if (L - L.round()).abs() > 0.000000001 { refuse("invalid", `length ${gl} mm: lengths are in 1 mm steps; 0.1 mm steps need the LKC alteration`); }
         return s;
@@ -424,7 +438,7 @@ fn length_checks(s) {             // -> s (the length tolerance of LKC)
     s = lkc_check(s);
     let D = s.D; let L = s.L; let fam = s.fam; let page = s.page; let gl = g(L);
     if !(s.lrange[0] <= L && L <= s.lrange[1]) { let a = s.lrange[0]; let b = s.lrange[1]; refuse("invalid", `length ${gl} mm outside ${a}-${b} mm for ${s.typ}${s.tt}${D} (p.${page} table)`); }
-    if (fam == "T" || fam == "C") && 2.0 * s.M > L { refuse("invalid", "thread depth exceeds the length"); }
+    if (fam == "AT" || fam == "T" || fam == "C") && 2.0 * s.M > L { refuse("invalid", "thread depth exceeds the length"); }
     if has(s.seen, "SC") && has(s.seen, "WSC") { refuse("invalid", `SC cannot be combined with WSC (p.${page})`); }
     if has(s.seen, "FC") && has(s.seen, "WFC") { refuse("invalid", `FC cannot be combined with WFC (p.${page})`); }
     if (has(s.seen, "SC") || has(s.seen, "WSC")) && D < 6 { refuse("invalid", "SC / WSC apply to D = 6 or more (p.432)"); }
@@ -434,7 +448,8 @@ fn parse_code(fields) {
     let name = "E-" + fields.type;
     let r = resolve_type(name);
     let s = new_state(name, r.typ, r.tflag, fields);
-    if s.fam == "T" || s.fam == "C" || s.fam == "Z" || s.fam == "W" { s = tap_family(s); }
+    if has(["AN","AS","AFS","AD","AZ","AFD","AFZ","AQ","TN"],s.fam) { return threaded_family(s); }
+    if s.fam == "AT" || s.fam == "T" || s.fam == "C" || s.fam == "Z" || s.fam == "W" { s = tap_family(s); }
     else if s.fam == "PG" || s.fam == "PH" { s = stepped_family(s); }
     else if peek_tok(s, "M") { let t = s.typ; refuse("invalid", `${t} is the plain shaft; a thread needs the tapped type ${t}T (or C, Z, W)`); }
     s = alterations(s);
@@ -454,6 +469,17 @@ fn make_parameters(s) {
                sc: "-1 mm", sx: "-1 mm", wsc: "-1 mm", xw: "0 mm", fc: "-1 mm", fa: "-1 mm", fe: "-1 mm", wfc: "-1 mm", wa: "-1 mm", we: "-1 mm",
                lfc: "-1 mm", la: "-1 mm", lfd: "1 mm" };
     for t in s.taps { if t.label == "left" { p.m_left = mm(t.M); } else { p.m_right = mm(t.M); } }
+    p.taper_angle=g(trule("taper_angle"))+" deg";
+    p.fine_m="0 mm";
+    for t in s.taps {if t.designation!=() {p.fine_m=mm(t.M);p.m_left="0 mm";}}
+    p.ext_m="0 mm";p.B="0 mm";p.ug="0 mm";p.mc="1 mm";p.J="0 mm";
+    p.rc="-1 mm";p.ry="-1 mm";p.rb="1 mm";p.rh="1 mm";
+    if s.external.len()>0 {
+        let x=s.external;p.ext_m=mm(if x.B>0.0 {x.M}else{0});p.B=mm(x.B);p.ug=mm(x.g);p.mc=mm(x.MC);p.J=mm(x.J);
+        let rc=[];for f in s.flats {if f.kind=="rc" && f.axis=="Y" {rc.push(f);}}
+        if rc.len()>0 {p.rc=mm(rc[0].x0);p.rb=mm(rc[0].x1-rc[0].x0);p.rh=mm(rc[0].depth);}
+        if rc.len()>1 {p.ry=mm(rc[1].x0);}
+    }
     flat_parameters(s, p)
 }
 fn flat_parameters(s, p) {
@@ -481,10 +507,14 @@ fn describe_state(s) {
     d += s.material + ", " + s.hardness;
     if s.surface != "-" { d += ", " + s.surface; }
     let gp = g(s.P);
-    if s.F > 0 { d += `, left end stepped F=${g(s.F)} mm to P${gp} g7`; }
-    if s.T > 0 { d += `, right end stepped T=${g(s.T)} mm to P${gp} g7`; }
-    for t in s.taps { d += `, ${t.label} end tapped M${g(t.M)} depth ${g(t.depth)}`; }
+    if s.F > 0 && s.external.len()==0 { d += `, left end stepped F=${g(s.F)} mm to P${gp} g7`; }
+    if s.T > 0 && s.external.len()==0 { d += `, right end stepped T=${g(s.T)} mm to P${gp} g7`; }
+    for t in s.taps { let designation=if t.designation!=() {t.designation}else{"M"+g(t.M)}; d += `, ${t.label} end tapped ${designation} depth ${g(t.depth)}`; }
     if s.length_tol > 0.0 { d += `, length tolerance L+-${g(s.length_tol)} (LKC)`; }
+    if s.external.len()>0 {
+        let x=s.external;
+        d += `, external M${g(x.M)}, end length F=${g(s.F)}, effective length ${g(x.B)}, undercut diameter ${g(x.MC)} length ${g(x.g)}, taper length ${g(x.J)}`;
+    }
     d + ". Generated from the published catalogue dimensions; no end chamfer (not given in the catalogue)."
 }
 // This structured fallback is used only when the declared catalogue types do not fit.
@@ -514,7 +544,7 @@ fn resolve(fields) {
     #{ configuration: s.D.to_string(), parameters: make_parameters(s), description: desc,
        properties: #{ part_number: pnum, description: desc, material: material, type: s.typ, type_name: s.name, family: s.fam, tolerance_class: s.cls, tol: s.tol,
                       hardness: s.hardness, surface: s.surface, base_material: s.material, tapped: s.tapped, M: s.M, lkc: s.lkc, length_tol: s.length_tol,
-                      F: s.F, P: s.P, T: s.T, ymax: s.ymax, md: s.md, taps: s.taps, flats: s.flats, notes: s.notes } }
+                      F: s.F, P: s.P, T: s.T, ymax: s.ymax, md: s.md, external: s.external, taps: s.taps, flats: s.flats, notes: s.notes } }
 }
 
 // parameters -> fields (generator.code, bill of materials): canonical order of the options
@@ -525,7 +555,9 @@ fn positional_opts(p, fam) {      // F P M|MD [N] [T]
     let o = [];
     if fam == "PG" || fam == "PH" { o.push(["F", ival(p.F)]); o.push(["P", ival(p.P)]); }
     if fam == "straight" { return o; }
-    let mname = "M"; if p.md == "1" { mname = "MD"; }
+    let mname = "M";
+    if fam=="AT" && val(p.fine_m)>0.0 {o.push(["MSC",gv(p.fine_m)]);return o;}
+    if p.md == "1" { mname = "MD"; }
     o.push([mname, gv(p.m_left)]);
     if fam == "Z" || fam == "W" { o.push(["N", gv(p.m_right)]); }
     if fam == "PH" { o.push(["T", ival(p.T)]); }
@@ -555,6 +587,137 @@ fn fields(configuration, parameters) {
     let row = table("types", name);
     let fam = "T"; if row != () { fam = row.family; }
     let o = positional_opts(p, fam);
+    if has(["AN","AS","AFS","AD","AZ","AFD","AFZ","AQ","TN"],fam) {
+        o=[];
+        if fam=="AQ" {o.push(["B",ival(p.F)]);}
+        else {
+            o.push(["F",ival(p.F)]);
+            if has(["AFS","AFD","AFZ"],fam) {o.push(["M",ival(p.P)]);}
+            else {o.push(["B",if fam=="TN" && val(p.P)==to_i(configuration).to_float() && val(p.B)>0.0 {ival(p.F)} else {ival(p.B)}]);o.push(["P",ival(p.P)]);}
+        }
+        if has(["AD","AZ","AFD","AFZ"],fam) {o.push(["N",gv(p.m_right)]);}
+        if fam=="TN" {o.push(["J",ival(p.J)]);}
+    }
     for x in flat_opts(p) { o.push(x); }
+    if val(p.rc)>=0.0 {
+        if val(p.ry)>=0.0 {o.push(["WRC",ival(p.rc)]);o.push(["Y",g(val(p.L)-val(p.ry)-val(p.rb))]);}
+        else {o.push(["RC",ival(p.rc)]);}
+    }
     #{ type: name.sub_string(2), d: to_i(configuration), length: val(p.L), opts: option_text(o) }
+}
+
+// Threaded families: tables are transcribed solely from the supplied catalogue drawings.
+fn trule(k) { table("thread_rules",k,"value").to_float() }
+fn thread_take(s, key) {
+    let a=tok_arg(s,key);
+    if a == () { refuse("invalid", `${s.typ}: expected ${key}<integer> in catalogue ordering sequence`); }
+    #{ value: to_i(a), toks: tok_rest(s,key) }
+}
+fn threaded_family(s) {
+    let D=s.D; let fam=s.fam; let L=s.L;
+    let row=table("threaded",fam+"_"+D);
+    if row==() || (s.cls=="f8" && D<6) { refuse("invalid", `${s.typ}${D}: diameter not offered in the threaded-family table`); }
+    if fam=="TN" && D==6 && s.typ!="E-SSFTN" && s.typ!="E-PSSFTN" { refuse("invalid", "D6 tapered threaded shafts are only E-SSFTN and E-PSSFTN (p.457)"); }
+    for t in s.toks {
+        let rt=raw(#{n:t[0],a:t[1]});
+        if rt.starts_with("PMC") || rt.starts_with("PMS") || rt.starts_with("MMC") || rt.starts_with("MMS") || rt.starts_with("NSC") {refuse("not_modelled","fine-thread alteration requires the pitch selection table referenced at printed page 04-046, absent from the supplied pages");}
+    }
+    let F=0; let B=0.0; let P=D; let J=0;
+    if fam=="AQ" { let a=thread_take(s,"B");B=a.value.to_float();s.toks=a.toks; }
+    else {
+        let a=thread_take(s,"F");F=a.value;s.toks=a.toks;
+        if row.undercut==1 { a=thread_take(s,"M");P=a.value;s.toks=a.toks; }
+        else { a=thread_take(s,"B");B=a.value.to_float();s.toks=a.toks;a=thread_take(s,"P");P=a.value;s.toks=a.toks; }
+    }
+    if !has(nums(row.p_options),P.to_float()) { refuse("invalid", `${s.typ}${D}: P/M${P} not offered; choices ${row.p_options}`); }
+    let pitch=table("thread_pitch",P);
+    let gg=0.0; let mc=P.to_float();
+    if row.undercut==1 {
+        gg=pitch.g.to_float();mc=pitch.MC.to_float();B=F-gg;
+        if F<trule("under_fmin") || F>trule("under_fmax_factor")*P || (fam!="AFD" && B<trule("pitch_min_factor")*pitch.pitch) { refuse("invalid", "undercut requires 5 <= F <= M x 3 and F - g >= pitch x 3"); }
+    } else if fam=="AQ" {
+        if B<row.bmin || B>row.bmax { refuse("invalid", "B outside equal-diameter thread length range"); }
+        F=B.to_int();B-=2.0*pitch.pitch;
+    } else {
+        if F<trule("fmin") || F>trule("fmax_factor")*P { refuse("invalid", "F outside 2 <= F <= P x 5"); }
+        let gap=if P<=6 {trule("b_gap_small")} else if P<=10 {trule("b_gap_medium")} else {trule("b_gap_large")};
+        if B!=0.0 && (B<trule("pitch_min_factor")*pitch.pitch || B>F-gap) {
+            if !(fam=="TN" && D==P && B==F.to_float()) { refuse("invalid", "B requires pitch x 3 <= B <= F minus the catalogue thread relief allowance, or B0"); }
+        }
+        if fam=="TN" && D==P && B==F.to_float() {B=F-2.0*pitch.pitch;}
+    }
+    let N=0;
+    if row.tapped==1 {
+        if peek_tok(s,"N") && tok_arg(s,"N")=="2.6" { refuse("not_modelled","N2.6: pitch not printed in the supplied catalogue pages"); }
+        let a=thread_take(s,"N");N=a.value;s.toks=a.toks;
+        if !has(nums(row.n_options),N.to_float()) {refuse("invalid",`N${N} not offered for D${D}`);}
+        if trule("tap_l_factor")*N>L {refuse("invalid","tapped threaded shaft requires N x 3 <= L");}
+    }
+    if fam=="TN" {
+        let a=thread_take(s,"J");J=a.value;s.toks=a.toks;
+        if J<row.jmin || J>row.jmax || L-J<trule("taper_remaining") {refuse("invalid","J outside catalogue range or L - J < 20");}
+    }
+    if L<row.lmin || L>row.lmax {refuse("invalid",`L outside ${row.lmin}..${row.lmax} for ${s.typ}${D}`);}
+    if row.ymax>0 && L+F>row.ymax {refuse("invalid","overall length F + L exceeds (Y) maximum");}
+    s.lrange=[row.lmin,row.lmax];s.F=F;s.P=P;s.ymax=row.ymax;
+    s.external=#{M:P,B:B,g:gg,MC:mc,J:J,pitch:pitch.pitch};
+    if N>0 {s.tapped=true;s.M=N;s.taps.push(#{M:N,face:L,dir:-1,depth:trule("tap_factor")*N,label:"right"});}
+    s=thread_alterations(s,row);
+    s
+}
+fn thread_alterations(s,row) {
+    let plain=[];let rc=[];let rcseen=false;let toks=s.toks;let i=0;
+    while i<toks.len() {
+        let t=toks[i];i+=1;let rt=raw(#{n:t[0],a:t[1]});
+        if rt.starts_with("PMC") || rt.starts_with("PMS") || rt.starts_with("MMC") || rt.starts_with("MMS") || rt.starts_with("NSC") {refuse("not_modelled","fine-thread alteration requires the pitch selection table referenced at printed page 04-046, absent from the supplied pages");}
+        if rt.starts_with("KC") {refuse("not_modelled","KC keyway section dimensions are not printed on these pages; no inferred keyway geometry");}
+        if t[0]=="RC" || t[0]=="WRC" {
+            if rcseen {refuse("invalid","RC and WRC cannot be combined or repeated");}rcseen=true;
+            if s.D<10 || s.D>30 {refuse("invalid","RC/WRC applies only to D10-30");}
+            let both=t[0]=="WRC";let pos=to_i(t[1]);let positions=[pos.to_float()];
+            if both {
+                if i>=toks.len() || toks[i][0]!="Y" {refuse("invalid","WRC needs Y<position>");}
+                positions.push(s.L-to_i(toks[i][1]));i+=1;
+            }
+            let b1=if s.D<=20 {trule("rc_b1_small")} else if s.D==25 {trule("rc_b1_25")} else {trule("rc_b1_30")};
+            let h=if s.D==10 {trule("rc_h_small")} else {trule("rc_h_large")};
+            for k in 0..positions.len() {
+                let p=positions[k];let xx=if k==0 {p}else{p-b1};
+                if xx<0.0 || xx+b1>s.L || ((row.flat==1 || both) && (if k==0 {pos.to_float()} else{s.L-p})<2.0) {refuse("invalid","RC/WRC position does not fit in L or violates minimum position 2");}
+                for axis in ["Y","Z"] {rc.push(#{kind:"rc",x0:xx,x1:xx+b1,axis:axis,depth:h,r:s.D.to_float()/2.0});}
+            }
+        } else {plain.push(t);}
+    }
+    s.toks=plain;
+    let names=[];for t in plain {names.push(t[0]);}
+    let fam=s.fam;let D=s.D;
+    if fam=="TN" {for n in names {if n!="LKC" {refuse("invalid","tapered threaded type offers only LKC");}}}
+    if fam=="AQ" {
+        for t in plain {if has(["SC","WSC","X"],t[0]) && t[1]=="1" {refuse("invalid","SC/WSC/X positions are zero or at least 2 on equal-diameter threaded shafts");}}
+    }
+    if fam=="AQ" && has(names,"LKC") {refuse("invalid","LKC is not offered for equal-diameter threaded shafts");}
+    if row.flat==1 && !has(names,"SC") {refuse("invalid","this threaded family requires SC<position>");}
+    if has(["AN","AD","AZ","AFD","AFZ","AQ"],fam) {
+        for t in plain {if fam!="AQ" && (t[0]=="FC" || t[0]=="WFC") && to_i(t[1])>3*D {refuse("invalid","FC/WFC must not exceed 3 x D for this family");}}
+        if has(names,"A") && !has(names,"WFC") {refuse("invalid","FC is positioned from the right end with E");}
+    }
+    if has(["AS","AFS","AZ","AFZ","AD"],fam) && has(names,"WSC") {refuse("invalid","WSC is not offered for this threaded family");}
+    if has(["AN","AQ","AFD"],fam) && has(names,"SX") {refuse("invalid","SX is not offered for this threaded family");}
+    if has(names,"LKC") && has(["AN","AD","AZ","AFD","AFZ"],fam) {
+        if D-s.P<=trule("lkc_gap") {refuse("invalid","LKC is not applicable when D - P/M <= 2");}
+        if row.tapped==1 && s.L>trule("lkc_max") {refuse("invalid","LKC maximum L is 200 for threaded and tapped shafts");}
+    }
+    if fam=="TN" && has(names,"LKC") && D==s.P {refuse("invalid","LKC is not applicable when D = P");}
+    // Reuse flat construction with the straight-family alteration vocabulary.
+    s.thread_family=fam;s.fam="straight";s=alterations(s);s=lkc_check(s);s=wrench_checks(s);s=flat_surfaces(s);s.fam=fam;
+    for f in rc {s.flats.push(f);}
+    let spans=[];
+    for f in s.flats {
+        let exists=false;for pair in spans {if pair[0]==f.x0.to_float() && pair[1]==f.x1.to_float() {exists=true;}}
+        if !exists {spans.push([f.x0.to_float(),f.x1.to_float(),"flat"]);}
+    }
+    for t in s.taps {spans.push([s.L-t.depth,s.L,"tap"]);}
+    spans.sort(|a,b| cmp_span(a,b));
+    for i in 0..(spans.len()-1) {if spans[i+1][0]-spans[i][1]<=2.0 {refuse("invalid","machined parts require more than 2 mm spacing");}}
+    s
 }

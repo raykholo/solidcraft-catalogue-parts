@@ -688,7 +688,7 @@ class HarnessContracts(unittest.TestCase):
             "sth.flanged-shaft-support": ["E-STHRB12"],
             "sth.pilot-flanged-shaft-support": ["E-STHWIRB8"],
             "lb.linear-bushing": ["E-LB20TUU", "E-LB12DUU"],
-            "sfj.shaft": ["E-PSFJ6-20", "E-PSFJT6-30-M3", "E-PSFG16-250-FC20-A10", "E-PSSFJ30-500-WFC40-A10-E20-LKC"],
+            "sfj.shaft": ["E-PSFAN4-200-F7-B5-P3", "E-PSAFZ8-200-F5-M6-N3-SC0", "E-SFAT12-60-MSC8", "E-PSFAQ3-100-B5", "E-PSFJ6-20", "E-PSFJT6-30-M3", "E-PSFG16-250-FC20-A10", "E-PSSFJ30-500-WFC40-A10-E20-LKC"],
         }
         self.assertEqual(sum(map(len, must_miss.values())), 17)
         self.assertEqual(sum(map(len, must_parse.values())), 20)

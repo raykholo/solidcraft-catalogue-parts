@@ -303,3 +303,22 @@ parts for geometry, threads and spec checks.
 
 `solid.thread` face points remain literal numeric coordinates. Only the supported
 SFJ `solid.hole` thread argument accepts a computed designation expression.
+
+## Threaded-end and short-type extension
+
+The resolver and builder now include the AN/AS/AFS/AD/AZ/AFD/AFZ, AQ and TN
+families, plus short AT coarse and MSC female threads. External threads, undercut
+profiles, right-end taper and perpendicular RC/WRC flats are optional native
+features, driven by the same cited CSV rows as Python. `run_codes.py` reconstructs
+the checker state from the resolver result, including the external-end fields.
+
+`build.py --metadata-only` refreshes the package tables and field-template manifest
+without building geometry. A full build also exports `sfj-shaft.files.json` through
+the shared package-file exporter, including the native model, resolver, manifest
+and tables. `ci.sh` already builds this package and runs every fixture through
+Python, Rhai, insertion, spec checking and the shared faithfulness verdict.
+
+The expanded fixtures also participate in `tools/test-parametric-runtime` and
+`tools/test-parametric-resolve`. Geometry, thread-origin rebuild behavior and
+faithfulness of this extension await SolidCraft execution. The previously recorded
+results above describe the earlier families only.
