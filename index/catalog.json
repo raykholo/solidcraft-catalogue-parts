@@ -52,6 +52,51 @@
    "sources_hash": "sha256:996249aaf564d27a075c2ea974a358d29d04645bff42be5e01b5dd8955410847"
   },
   {
+   "id": "hiwin.bspline.ball-spline",
+   "name": "HIWIN linear ball splines with RS cylindrical and FS flanged nuts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball spline",
+    "Spline shaft",
+    "Linear ball spline"
+   ],
+   "keywords": [
+    "cylindrical spline nut",
+    "flanged spline nut",
+    "torque transmitting shaft"
+   ],
+   "matches": [
+    {
+     "id": "linear-ball-spline",
+     "generator": "spline",
+     "pattern": "^SP-(?P<size>\\d{1,2})-(?P<count>\\d*)(?P<nut>FS|RS)-(?P<groove>\\d+)-(?P<length>\\d+)-(?P<accuracy>C|H|P)(?P<shaft>-S)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "SP-20-2FS-400-500-C-S",
+      "SP-13-RS-200-200-H-S",
+      "SP-32-FS-300-500-P-S"
+     ],
+     "negative_examples": [
+      "SP20FS500",
+      "SP-20-FSR-400-500-C-S",
+      "SP-20-FBR-400-500-S",
+      "SP-20-FS-400-500-X-S"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/bspline/ball-spline",
+   "level": "Checked",
+   "sources_hash": "sha256:9cecb532497dc2e936e0fdc526f232eaa3dee178035883c2b4fc62957b25dab4"
+  },
+  {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
    "version": "0.2.4",

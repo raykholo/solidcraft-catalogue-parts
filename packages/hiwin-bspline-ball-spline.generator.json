@@ -1,0 +1,1384 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "hiwin-bspline-ball-spline",
+ "name": "HIWIN linear ball splines with RS cylindrical and FS flanged nuts",
+ "description": "HIWIN linear ball splines with RS cylindrical and FS flanged nuts. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator hiwin.bspline.ball-spline 0.1.0 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Initial parametric lengths (appearance, approximate): illustrative defaults from params.csv, not catalogue limits; Shaft ball tracks and nut internal ball circuits (appearance, approximate): omitted; nominal cylinders represent their envelopes; Nut bore (appearance, approximate): nominal shaft diameter, not the ball-track cross-section; Nut positions and flange orientation on the shaft (appearance, approximate): evenly packed and centered in the straight-groove region; Straight groove location and unmachined shaft ends (appearance, approximate): centered groove region, nominal shaft diameter throughout; no end machin; RS keyway axial location (appearance, approximate): centered; width, depth and length are published; Lubrication hole positions and depth (appearance, approximate): omitted; published diameter retained in the source table; Retainers, dust rings, balls, retaining grooves, chamfers, material and surface treatment (appearance, approximate): omitted or unspecified; Accuracy is ordering metadata, not simulated geometric tolerances; hollow shafts, custom machining and special options are rejected; at most four nuts",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "HIWIN Ball Spline Technical Information, P99TE01-2204, April 2022 first edition",
+   "url": "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ball-Spline-Catalog-1.pdf",
+   "pages": "p.5, p.25, p.28-p.29, p.32"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Ball spline",
+   "Spline shaft",
+   "Linear ball spline"
+  ],
+  "keywords": [
+   "cylindrical spline nut",
+   "flanged spline nut",
+   "torque transmitting shaft"
+  ],
+  "vendor": "HIWIN",
+  "matches": [
+   {
+    "id": "linear-ball-spline",
+    "generator": "spline",
+    "pattern": "^SP-(?P<size>\\d{1,2})-(?P<count>\\d*)(?P<nut>FS|RS)-(?P<groove>\\d+)-(?P<length>\\d+)-(?P<accuracy>C|H|P)(?P<shaft>-S)?$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "size": "{size}",
+     "length_mm": "{length}"
+    },
+    "examples": [
+     "SP-20-2FS-400-500-C-S",
+     "SP-13-RS-200-200-H-S",
+     "SP-32-FS-300-500-P-S"
+    ],
+    "negative": [
+     "SP20FS500",
+     "SP-20-FSR-400-500-C-S",
+     "SP-20-FBR-400-500-S",
+     "SP-20-FS-400-500-X-S"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "SP-"
+    },
+    {
+     "field": "size",
+     "chars": "digits",
+     "min_len": 1,
+     "max_len": 2
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "count",
+     "chars": "digits",
+     "min_len": 0,
+     "max_len": 8
+    },
+    {
+     "field": "kind",
+     "enum": [
+      "RS",
+      "FS"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "groove",
+     "int": {
+      "min": 0,
+      "max": 999999999999
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "length",
+     "int": {
+      "min": 0,
+      "max": 999999999999
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "accuracy",
+     "enum": [
+      "C",
+      "H",
+      "P"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "solid",
+       "enum": [
+        "S"
+       ]
+      }
+     ],
+     "default": {
+      "solid": ""
+     }
+    }
+   ]
+  ],
+  "refuse": "Expected SP-<size>-[<count>]RS|FS-<groove>-<length>-C|H|P-S; hollow shafts and special options are not modelled"
+ },
+ "tables": {
+  "nuts": {
+   "columns": {
+    "size": "text",
+    "D": "number",
+    "L": "number",
+    "b": "number",
+    "t": "number",
+    "l0": "number",
+    "d0": "number",
+    "F": "number",
+    "Z1": "number",
+    "W": "number",
+    "m1": "number",
+    "m2": "number",
+    "t1": "number",
+    "hole_count": "number",
+    "hole_phase_deg": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "shaft_d": "number"
+   },
+   "key": [
+    "size"
+   ],
+   "csv": "size,D,L,b,t,l0,d0,F,Z1,W,m1,m2,t1,hole_count,hole_phase_deg,source,page,status,shaft_d\n13,24,36,3,1.5,15,1.5,44,7,33,4.5,8,4.4,4,45,S1,p.25,published,13\n16,31,50,3.5,2,17.5,2,51,7,40,4.5,8,4.4,4,45,S1,p.25,published,16\n20,35,63,4,2.5,29,2,58,9,45,5.5,9.5,5.4,4,45,S1,p.25,published,20\n25,42,71,4,2.5,36,3,65,9,52,5.5,9.5,5.4,4,45,S1,p.25,published,25\n32,49,80,4,2.5,42,3,77,10,62,6.6,11,6.5,4,45,S1,p.25,published,32\n"
+  },
+  "counts": {
+   "columns": {
+    "key": "text",
+    "n": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,n\n,1\n1,1\n2,2\n3,3\n4,4\n"
+  }
+ },
+ "x-early-rules": [
+  {
+   "when": "solid == \"\"",
+   "refuse": "Hollow shaft bore dimensions are not published; select the solid shaft suffix -S"
+  }
+ ],
+ "lookups": [
+  {
+   "table": "nuts",
+   "as": "n",
+   "key": {
+    "size": "size"
+   },
+   "missing": "Catalogue sizes are 13, 16, 20, 25 and 32"
+  },
+  {
+   "table": "counts",
+   "as": "cnt",
+   "key": {
+    "key": "count"
+   },
+   "missing": "This generator supports one to four nuts (implementation limit)"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"HIWIN linear ball spline \", code, \"; \", kind, \", solid shaft, accuracy \", accuracy, \". \", \"Nominal shaft and nut envelopes; ball tracks, bore detail, nut placement and shaft ends (appearance, approximate). \", \"Lubrication holes, seals, balls and chamfers omitted. Source S1 p.5, p.25.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "groove <= 0 || groove > length",
+   "refuse": "Straight groove length must be positive and no greater than total shaft length"
+  },
+  {
+   "when": "groove < cnt.n*n.L",
+   "refuse": "Straight groove region must fit the selected nuts without overlap"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile RS 1"
+   },
+   "when": "kind == \"RS\" && cnt.n > 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}",
+      "${n.D}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"RS\" && cnt.n > 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"RS\" && cnt.n > 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut RS 1",
+    "body_name": "RS Nut 1"
+   },
+   "when": "kind == \"RS\" && cnt.n > 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${n.l0}",
+    "width": "${n.b}",
+    "height": "${n.t}+1",
+    "corner": [
+     "${length/2-cnt.n*n.L/2+0*n.L}+(${n.L}-${n.l0})/2",
+     "-${n.b}/2",
+     "${n.D}/2-${n.t}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "RS Nut 1"
+    ],
+    "name": "Keyway RS 1 position (appearance, approximate)"
+   },
+   "when": "kind == \"RS\" && cnt.n > 0"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile RS 1"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"RS\" && cnt.n > 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile RS 2"
+   },
+   "when": "kind == \"RS\" && cnt.n > 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}",
+      "${n.D}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"RS\" && cnt.n > 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"RS\" && cnt.n > 1"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut RS 2",
+    "body_name": "RS Nut 2"
+   },
+   "when": "kind == \"RS\" && cnt.n > 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${n.l0}",
+    "width": "${n.b}",
+    "height": "${n.t}+1",
+    "corner": [
+     "${length/2-cnt.n*n.L/2+1*n.L}+(${n.L}-${n.l0})/2",
+     "-${n.b}/2",
+     "${n.D}/2-${n.t}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "RS Nut 2"
+    ],
+    "name": "Keyway RS 2 position (appearance, approximate)"
+   },
+   "when": "kind == \"RS\" && cnt.n > 1"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile RS 2"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"RS\" && cnt.n > 1"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile RS 3"
+   },
+   "when": "kind == \"RS\" && cnt.n > 2"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}",
+      "${n.D}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"RS\" && cnt.n > 2"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"RS\" && cnt.n > 2"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut RS 3",
+    "body_name": "RS Nut 3"
+   },
+   "when": "kind == \"RS\" && cnt.n > 2"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${n.l0}",
+    "width": "${n.b}",
+    "height": "${n.t}+1",
+    "corner": [
+     "${length/2-cnt.n*n.L/2+2*n.L}+(${n.L}-${n.l0})/2",
+     "-${n.b}/2",
+     "${n.D}/2-${n.t}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "RS Nut 3"
+    ],
+    "name": "Keyway RS 3 position (appearance, approximate)"
+   },
+   "when": "kind == \"RS\" && cnt.n > 2"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile RS 3"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"RS\" && cnt.n > 2"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile RS 4"
+   },
+   "when": "kind == \"RS\" && cnt.n > 3"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}",
+      "${n.D}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"RS\" && cnt.n > 3"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"RS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut RS 4",
+    "body_name": "RS Nut 4"
+   },
+   "when": "kind == \"RS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${n.l0}",
+    "width": "${n.b}",
+    "height": "${n.t}+1",
+    "corner": [
+     "${length/2-cnt.n*n.L/2+3*n.L}+(${n.L}-${n.l0})/2",
+     "-${n.b}/2",
+     "${n.D}/2-${n.t}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "RS Nut 4"
+    ],
+    "name": "Keyway RS 4 position (appearance, approximate)"
+   },
+   "when": "kind == \"RS\" && cnt.n > 3"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile RS 4"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"RS\" && cnt.n > 3"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile FS 1"
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}+${n.Z1}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}+${n.Z1}",
+      "${n.F}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+0*n.L}",
+      "${n.F}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut FS 1",
+    "body_name": "FS Nut 1"
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+0*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 1"
+    ],
+    "name": "Mount FS 1 1"
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+0*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 1"
+    ],
+    "name": "Mount FS 1 2"
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+0*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 1"
+    ],
+    "name": "Mount FS 1 3"
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+0*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 1"
+    ],
+    "name": "Mount FS 1 4"
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile FS 1"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"FS\" && cnt.n > 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile FS 2"
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}+${n.Z1}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}+${n.Z1}",
+      "${n.F}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+1*n.L}",
+      "${n.F}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut FS 2",
+    "body_name": "FS Nut 2"
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+1*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 2"
+    ],
+    "name": "Mount FS 2 1"
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+1*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 2"
+    ],
+    "name": "Mount FS 2 2"
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+1*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 2"
+    ],
+    "name": "Mount FS 2 3"
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+1*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 2"
+    ],
+    "name": "Mount FS 2 4"
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile FS 2"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"FS\" && cnt.n > 1"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile FS 3"
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}+${n.Z1}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}+${n.Z1}",
+      "${n.F}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+2*n.L}",
+      "${n.F}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut FS 3",
+    "body_name": "FS Nut 3"
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+2*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 3"
+    ],
+    "name": "Mount FS 3 1"
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+2*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 3"
+    ],
+    "name": "Mount FS 3 2"
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+2*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 3"
+    ],
+    "name": "Mount FS 3 3"
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+2*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 3"
+    ],
+    "name": "Mount FS 3 4"
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile FS 3"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"FS\" && cnt.n > 2"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile FS 4"
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}+${n.L}",
+      "${n.shaft_d}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}+${n.L}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}+${n.Z1}",
+      "${n.D}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}+${n.Z1}",
+      "${n.F}/2"
+     ],
+     [
+      "${length/2-cnt.n*n.L/2+3*n.L}",
+      "${n.F}/2"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut FS 4",
+    "body_name": "FS Nut 4"
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+3*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 4"
+    ],
+    "name": "Mount FS 4 1"
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+3*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 4"
+    ],
+    "name": "Mount FS 4 2"
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+3*n.L}",
+     "-1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 4"
+    ],
+    "name": "Mount FS 4 3"
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${length/2-cnt.n*n.L/2+3*n.L}",
+     "1*${n.W}/2*cos(${n.hole_phase_deg} deg)",
+     "-1*${n.W}/2*sin(${n.hole_phase_deg} deg)"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "diameter": "${n.m1}",
+    "depth": "${n.Z1}",
+    "type": "counterbore",
+    "cb_diameter": "${n.m2}",
+    "cb_depth": "${n.t1}",
+    "targets": [
+     "FS Nut 4"
+    ],
+    "name": "Mount FS 4 4"
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Profile FS 4"
+    ],
+    "visible": false
+   },
+   "when": "kind == \"FS\" && cnt.n > 3"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${n.shaft_d}",
+    "height": "${length}",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Shaft envelope; tracks (appearance, approximate)",
+    "body_name": "Shaft"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "Unspecified"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "SP-13-RS-200-200-C-S",
+   "dimensions": {
+    "length": 200.0,
+    "groove": 200.0
+   }
+  },
+  {
+   "code": "SP-16-RS-200-250-H-S",
+   "dimensions": {
+    "length": 250.0,
+    "groove": 200.0
+   }
+  },
+  {
+   "code": "SP-20-RS-250-300-P-S",
+   "dimensions": {
+    "length": 300.0,
+    "groove": 250.0
+   }
+  },
+  {
+   "code": "SP-25-RS-300-400-C-S",
+   "dimensions": {
+    "length": 400.0,
+    "groove": 300.0
+   }
+  },
+  {
+   "code": "SP-32-RS-400-500-H-S",
+   "dimensions": {
+    "length": 500.0,
+    "groove": 400.0
+   }
+  },
+  {
+   "code": "SP-13-FS-200-200-P-S",
+   "dimensions": {
+    "length": 200.0,
+    "groove": 200.0
+   }
+  },
+  {
+   "code": "SP-16-FS-200-250-C-S",
+   "dimensions": {
+    "length": 250.0,
+    "groove": 200.0
+   }
+  },
+  {
+   "code": "SP-20-2FS-400-500-C-S",
+   "dimensions": {
+    "length": 500.0,
+    "groove": 400.0
+   }
+  },
+  {
+   "code": "SP-25-3FS-400-500-H-S",
+   "dimensions": {
+    "length": 500.0,
+    "groove": 400.0
+   }
+  },
+  {
+   "code": "SP-32-4FS-500-630-P-S",
+   "dimensions": {
+    "length": 630.0,
+    "groove": 500.0
+   }
+  },
+  {
+   "code": "SP-16-2RS-200-250-C-S",
+   "dimensions": {
+    "length": 250.0,
+    "groove": 200.0
+   }
+  },
+  {
+   "code": "SP-20-1FS-250-300-H-S",
+   "dimensions": {
+    "length": 300.0,
+    "groove": 250.0
+   }
+  },
+  {
+   "code": "SP-20-FS-400-500-C",
+   "invalid": true,
+   "message_contains": "Hollow shaft bore dimensions are not published; select the solid shaft suffix -S"
+  },
+  {
+   "code": "SP-12-FS-200-300-C-S",
+   "invalid": true,
+   "message_contains": "Catalogue sizes are 13, 16, 20, 25 and 32"
+  },
+  {
+   "code": "SP-20-0RS-200-300-C-S",
+   "invalid": true,
+   "message_contains": "This generator supports one to four nuts (implementation limit)"
+  },
+  {
+   "code": "SP-20-5FS-500-630-C-S",
+   "invalid": true,
+   "message_contains": "This generator supports one to four nuts (implementation limit)"
+  },
+  {
+   "code": "SP-20-FS-400-300-C-S",
+   "invalid": true,
+   "message_contains": "Straight groove length must be positive and no greater than total shaft length"
+  },
+  {
+   "code": "SP-20-2FS-100-300-C-S",
+   "invalid": true,
+   "message_contains": "Straight groove region must fit the selected nuts without overlap"
+  },
+  {
+   "code": "SP-20-FS-0-300-C-S",
+   "invalid": true,
+   "message_contains": "Straight groove length must be positive and no greater than total shaft length"
+  },
+  {
+   "code": "SP-20-FS-200-0-C-S",
+   "invalid": true,
+   "message_contains": "Straight groove length must be positive and no greater than total shaft length"
+  },
+  {
+   "code": "SP-20-FSR-400-500-C-S",
+   "invalid": true,
+   "message_contains": "Expected SP-<size>-[<count>]RS|FS-<groove>-<length>-C|H|P-S; hollow shafts and special options are not modelled"
+  },
+  {
+   "code": "SP-20-FBR-400-500-S",
+   "invalid": true,
+   "message_contains": "Expected SP-<size>-[<count>]RS|FS-<groove>-<length>-C|H|P-S; hollow shafts and special options are not modelled"
+  },
+  {
+   "code": "SP-20-FS-400-500-Z-S",
+   "invalid": true,
+   "message_contains": "Expected SP-<size>-[<count>]RS|FS-<groove>-<length>-C|H|P-S; hollow shafts and special options are not modelled"
+  },
+  {
+   "code": "SP-20-FS-400-500-C-S-Z1",
+   "invalid": true,
+   "message_contains": "Expected SP-<size>-[<count>]RS|FS-<groove>-<length>-C|H|P-S; hollow shafts and special options are not modelled"
+  },
+  {
+   "code": "SP-020-FS-400-500-C-S",
+   "invalid": true,
+   "message_contains": "Expected SP-<size>-[<count>]RS|FS-<groove>-<length>-C|H|P-S; hollow shafts and special options are not modelled"
+  },
+  {
+   "code": "SP-20-01FS-400-500-C-S",
+   "invalid": true,
+   "message_contains": "This generator supports one to four nuts (implementation limit)"
+  }
+ ],
+ "x-generator": {
+  "id": "hiwin.bspline.ball-spline",
+  "version": "0.1.0",
+  "sources_hash": "sha256:9cecb532497dc2e936e0fdc526f232eaa3dee178035883c2b4fc62957b25dab4",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
