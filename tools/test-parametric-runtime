@@ -20,6 +20,74 @@ M = {"volume": 42, "area": 20, "bbox": [3, 4, 5], "faces": 6, "bodies": 1}
 
 
 class HarnessContracts(unittest.TestCase):
+    def test_lead_screw_catalogue_families_and_package(self):
+        import importlib
+        from runtime.package import Package, Refusal
+        from runtime.package_export.misumi_ls_lead_screw import describe
+        folder = ROOT / 'vendors/misumi/ls/lead-screw'
+        generator = registry.Generator(folder)
+        sh = generator.module('lead_screw')
+        body = describe(generator)['package']
+        package = Package(dict(format='solidcraft-generator/1', id='misumi-ls-lead-screw', **body))
+        self.assertEqual(package.validate(), [])
+        kinds = set()
+        for fixture in generator.codes():
+            with self.subTest(code=fixture.code):
+                if fixture.valid:
+                    part, commands = generator.build(fixture.code)
+                    _, exported = package.run(fixture.code)
+                    from runtime.package import diff
+                    self.assertEqual(diff(commands, exported), [])
+                    kinds.add('support' if part.support else 'keyway' if part.keyway else 'nut' if part.shape else 'shaft')
+                else:
+                    with self.assertRaises(ValueError): generator.build(fixture.code)
+                    with self.assertRaises(Refusal): package.run(fixture.code)
+        self.assertEqual(kinds, {'support', 'keyway', 'nut', 'shaft'})
+        support = sh.parse('C-MTWK20-400-S50')
+        self.assertEqual(support.segments[-1], (support.support['E'], 50))
+        self.assertEqual(sh.parameters(support)['collar_d'], support.support['collar_d'])
+
+    @unittest.skipUnless(__import__('os').environ.get('RHAI_RUN'), 'requires the real Rhai host')
+    def test_lead_screw_real_rhai_resolution(self):
+        import importlib.util
+        import shutil
+        from runtime.parametric import rhai
+        folder = ROOT / 'vendors/misumi/ls/lead-screw'
+        path = folder / 'parametric/build.py'
+        spec = importlib.util.spec_from_file_location('lead_screw_package_build', path)
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        generator = registry.Generator(folder)
+        sh = generator.module('lead_screw')
+        with tempfile.TemporaryDirectory() as temp:
+            builder.PKG = Path(temp) / 'ls-lead-screw'
+            builder.write_package()
+            shutil.copy(folder / 'parametric/ls-lead-screw/generator.rhai', builder.PKG / 'generator.rhai')
+            templates = fieldtemplate.load(builder.PKG)
+            for fixture in generator.codes():
+                with self.subTest(code=fixture.code):
+                    matched = templates.match(fixture.code)
+                    self.assertIsNotNone(matched)
+                    reply = rhai(builder.PKG, 'resolve', matched[1])
+                    self.assertEqual(reply['ok'], fixture.valid, reply)
+                    if not fixture.valid:
+                        self.assertEqual(reply['message'], sh.MESSAGE)
+                        continue
+                    part = sh.parse(fixture.code)
+                    result = reply['value']
+                    self.assertEqual(result['properties']['description'], part.description)
+                    self.assertEqual(result['properties']['material'], part.material)
+                    printed = rhai(builder.PKG, 'fields', result['configuration'], result['parameters'])
+                    self.assertTrue(printed['ok'], printed)
+                    code = templates.print(printed['value'])
+                    again = rhai(builder.PKG, 'resolve', templates.match(code)[1])
+                    self.assertTrue(again['ok'], again)
+                    self.assertEqual(again['value']['parameters'], result['parameters'])
+                    for name, value in sh.parameters(part).items():
+                        if name in builder.DERIVED: continue
+                        actual = float(result['parameters'][name].split()[0])
+                        self.assertAlmostEqual(actual, value, places=8, msg=name)
+
     def tearDown(self):
         supports_link_parameters.cache_clear()
         from runtime.parametric import native_parse
@@ -1067,7 +1135,7 @@ class HarnessContracts(unittest.TestCase):
 
     def test_all_link_fixture_codes_build_without_cli(self):
         fixtures = list((ROOT / "vendors").glob("*/*/*/parametric/link_checks.json"))
-        self.assertEqual(len(fixtures), 14)
+        self.assertEqual(len(fixtures), 15)
         for path in fixtures:
             data = json.loads(path.read_text())
             gen = registry.Generator(path.parents[1])

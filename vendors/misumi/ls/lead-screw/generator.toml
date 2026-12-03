@@ -1,0 +1,32 @@
+id = "misumi.ls.lead-screw"
+name = "MISUMI Economy lead screws and flanged nuts"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-MTSFRC12"
+
+[entry]
+build = "lead_screw:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Lead screw", "Lead screw nut"]
+keywords = ["trapezoidal screw", "flanged nut", "machined ends", "Economy"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "ls-lead-screw"
+generator = "lead-screw"
+pattern = '^C-MT(?:S?WL?K\d+-\d+-S\d+|ST?[RL][AWKCXVBD]?\d+-\d+(?:-[A-Z]+\d+)*|SP?[FNGC][RL]C\d+)$'
+flags = "i"
+confidence = "exact"
+examples = ["C-MTSR12-400", "C-MTSRW10-300-F20-V7-S20-Q7", "C-MTSRK12-500-F10-R8-T20-Q8-S20-E5", "C-MTSRX16-400-F20-V8-T40-G40-Q12-S30-E8", "C-MTSFRC12", "C-MTSPNRC14", "C-MTWK12-300-S50", "C-MTSWLK20-400-S50", "C-MTSRD16-400-T20-Q12-S20-E8-C10-J5-B10"]
+negative_examples = ["C-MTS", "C-MTSR12", "C-MDWZ12", "C-MTSBHRC12"]
+
+[inputs]
+diameter_mm = { min = 8, max = 25 }
+length_mm = { min = 50, max = 1200 }
+
+[guarantee]
+not_guaranteed = ["Thread form (appearance, approximate): plain nominal cylindrical shaft envelope and nominal nut bore; lead screw and bearing nut helices and A/B thread extents are omitted", "End chamfers, shoulder reliefs and keyway bottom corner radii (appearance, approximate), omitted", "Construction cut clearance (appearance, approximate), not dimension-checked", "Manufacturing tolerances, roughness, pitch accuracy and mechanical performance are not simulated", "Optional alterations including end tapping, NAR, RC, flats and extra keyways are rejected with a message"]
