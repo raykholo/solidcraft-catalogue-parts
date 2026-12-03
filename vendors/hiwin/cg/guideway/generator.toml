@@ -1,0 +1,56 @@
+id = "hiwin.cg.guideway"
+name = "HIWIN CG heavy-load linear guideway: rail, block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "CGH20CA2R1000ZAH"
+
+[entry]
+build  = "build:parse_build"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guideway", "Linear rail", "CG rail", "CG block", "CGH", "CGL", "CGW", "CGR"]
+keywords = ["heavy load guideway", "ball type linear guide", "flange block", "carriage"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "cg-set"
+generator  = "guideway"
+pattern    = '^CG(?P<kind>[HWL])\s*(?P<size>15|20|25|30|35|45)\s*(?P<load>[CH])\s*(?P<mount>[AC])\s*E?\s*(?P<blocks>\d+)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { series = "CG{kind}", size = "{size}", load = "{load}", mount = "{mount}", blocks = "{blocks}", length_mm = "{length}" }
+examples          = ["CGH20CA2R1000ZAH", "CGW25CC1R640ZAP", "CGL45HA1R885"]
+negative_examples = ["CGH20CA", "CGR15R160", "CGH20CA2", "CG20"]
+
+[[declares.matches]]
+id         = "cg-block"
+generator  = "guideway"
+pattern    = '^CG\s*(?P<kind>[HWL])\s*(?P<size>15|20|25|30|35|45)\s*(?P<load>[CH])\s*(?P<mount>[AC])\s*E?\s*(?:Z0|ZA)?\s*(?:[CHP])?\s*M?\s*(?:\+\s*DD\s*)?$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "CG{kind}", size = "{size}", load = "{load}", mount = "{mount}" }
+examples          = ["CGW45CC", "CGH20CA", "CGH15CA+DD", "CG H 25 C A ZA P + DD"]
+negative_examples = ["CGH20CA2R1000ZAH", "CGR15R160", "CGH20", "CGW45", "CGH15CA+CS", "CGH15CA+DD/CS", "CGH15CA+XYZ"]
+
+[[declares.matches]]
+id         = "cg-rail"
+generator  = "guideway"
+pattern    = '^CGR\s*(?P<size>15|20|25|30|35|45)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", length_mm = "{length}" }
+examples          = ["CGR15R160", "CGR25T640", "CGR20R1000+CS"]
+negative_examples = ["CGR15", "CGH20CA", "CGR99R100"]
+
+[inputs]
+series = { choices = ["CGH", "CGL", "CGW", "CGR"] }
+size = { choices = ["15", "20", "25", "30", "35", "45"] }
+load = { choices = ["C", "H"] }
+mount = { choices = ["A", "C"] }
+length_mm = { min = 40, max = 4000 }
+
+[guarantee]
+not_guaranteed = ["Cover strip width, thickness, folded edges and end retainers (appearance, approximate); RC and special E parts are refused", "The whole body shape: rails and blocks are the catalogue envelopes (WR x HR rail; W x L1 x (H - H1) steel block body with the rail channel cut out, end caps and seals to the length L); the ball grooves and the flange outline are not published as dimensions", "The 10 mm gap between neighbouring blocks (illustration)", "Rail top chamfers and the two side ball grooves (circular approximations), block top chamfers, the end cap / end seal split of (L - L1) / 2 with its 0.5 mm inset and black plastic, and the brass grease nipple (appearance bodies and features named (appearance, approximate))", "Rail screws (CGR-R): SolidCraft's ISO 4762 standard part of the catalogue bolt size", "Materials and PBR looks of every body (ground top and raceway faces, satin body, plastics, brass, black oxide): SolidCraft appearance-library entries, black oxide with its own pbr"]

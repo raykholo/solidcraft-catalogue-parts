@@ -1,0 +1,18 @@
+[meta]
+clean_room = "Only HIWIN published catalogue pages; no vendor CAD or images used."
+
+[[source]]
+id = "S24"
+catalogue = "HIWIN Linear Guideways G99TE24-2410 (2024), CG series"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "133, 141, 144-149 (PDF pages 136, 147-152)"
+
+[[dimension]]
+id = 1
+item = "CG block assembly envelopes, mounting dimensions and rail mounting geometry"
+value = "data/*.csv"
+source = ["S24"]
+source_text = "CG dimension tables"
+page = "p.141,145-149"
+status = "labelled"
+note = "Rail pitch, end distance and maximum length from p.144; ordering codes p.133. Retainer dimensions transcribed for both plastic and metal; their detailed shape is not guaranteed."

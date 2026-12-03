@@ -1,0 +1,35 @@
+format = "solidcraft-generator/2"
+id = "cg-guideway"
+name = "HIWIN CG linear guideway: rail, block or rail with blocks"
+license = "CC0-1.0"
+model = "cg-guideway.sc"
+
+# Ordering codes, HIWIN Linear Guideway catalogue G99TE24-2410, CG series, section 2-8-3:
+#   set    CG W 25 C A 2 R 1600 ZA P II + DD/CS
+#   rail   CGR 25 R 1600 P + CS
+#   block  CG W 25 C A ZA P + DD
+# Special E parts and the unsupported M material suffix are explicitly refused.
+# Size and number of blocks are plain fields and the rest is checked in generator.rhai, so that every refusal carries the Python
+# generator's wording. `length` is the free parameter of the model, `blocks` the other one.
+[parameters]
+size = { type = "text", min = 2, max = 2, escape = "[0-9]" }
+opt = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+/]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+/_ -]" }
+length = { type = "decimal", min = 40, max = 4000, unit = "mm" }
+blocks = { type = "int", min = 1, max = 99, default = 1 }
+
+[[template]]
+pattern = "CGR{size}{rm: R|T}{length: decimal 0..99999}[E:erail][{prec: C|H|P}][{mat: M}][+{opt}]"
+description = "CGR{size}{rm} rail, {length} mm"
+
+[[template]]
+pattern = "CG{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock]{n: int 0..9999}{rm: R|T}{length: decimal 0..99999}[E:erail][{preload: Z0|ZA|ZB}][{prec: SP|UP|C|H|P}][{mat: M}][{rails: I|II|III|IIII}][+{opt}]"
+description = "CG{kind}{size}{load}{mount} with {n} block(s) on a {length} mm rail"
+
+[[template]]
+pattern = "CG{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock][{preload: Z0|ZA}][{prec: C|H|P}][{mat: M}][+{opt}]"
+description = "CG{kind}{size}{load}{mount} block"
+
+# Preserve malformed ordering codes, including decimal spelling, for the Python shape refusal.
+[[template]]
+pattern = "{raw}"
