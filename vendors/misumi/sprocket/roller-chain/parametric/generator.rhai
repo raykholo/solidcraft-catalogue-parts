@@ -23,14 +23,20 @@ fn resolve(fields) {
 fn no_match(raw) {
     let code = raw.trim().to_upper();
     let pieces = code.split("-");
-    if pieces.len() == 4 && pieces[0] == "E" && pieces[1] == "JNT" {
+    let joint_shape = pieces.len() == 4;
+    if joint_shape { joint_shape = pieces[0] == "E" && pieces[1] == "JNT"; }
+    if joint_shape {
         let tail = pieces[2];
-        if tail.len() >= 3 && (tail.starts_with("L") || tail.starts_with("T")) {
+        let joint_kind = tail.starts_with("L") || tail.starts_with("T");
+        if tail.len() >= 3 && joint_kind {
             let number = tail.sub_string(1);
             let known = ["25", "35", "40", "50", "60", "80", "06B", "08B", "10B", "16B", "20B"];
             let digits = pieces[3];
             let numeric = digits.len() > 0;
-            for c in digits.chars() { if c < '0' || c > '9' { numeric = false; } }
+            for c in digits.chars() {
+                let outside_digits = c < '0' || c > '9';
+                if outside_digits { numeric = false; }
+            }
             if known.contains(number) && numeric {
                 if table("sizes", number) == () { return "Chain number is not listed for this type"; }
                 return "Joint links do not take a link count";
