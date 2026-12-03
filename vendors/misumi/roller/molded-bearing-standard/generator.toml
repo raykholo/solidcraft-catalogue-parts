@@ -1,0 +1,28 @@
+id = "misumi.roller.molded-bearing-standard"
+name = "MISUMI Economy molded-bearing-standard"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-TMBB3-12"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Roller", "MISUMI Economy molded-bearing-standard"]
+keywords = ["roller", "conveyor", "catalogue dimensions"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "roller-molded-bearing-standard"
+generator = "molded-bearing-standard"
+pattern = '^(?:C-TMBB)[0-9]+[A-Z]?(?:-(?:[A-Z]{0,2})?[0-9]+(?:\.[0-9]+)?[A-Z]?)*$'
+flags = "i"
+confidence = "exact"
+examples = ["C-TMBB3-12", "C-TMBB6-20"]
+negative_examples = ["C-TMBB3-12-UNSUPPORTED", "INVALID"]
+[inputs]
+outer_diameter_mm = { min = 12.0, max = 40.0 }
+bore_mm = { min = 3.0, max = 15.0 }
+length_mm = { min = 3.0, max = 9.0 }
+[guarantee]
+not_guaranteed = ["Bearing internals, seals, cages, balls and retaining ring cross sections (appearance, approximate)", "Chamfers, edge breaks, knurl texture, surface finish and colors (appearance, approximate)", "Crown curves between the printed endpoint and maximum radii use straight segments (appearance, approximate)", "Fits and tolerance extremes are recorded nominally; hardness, loads, runout and service life are not simulated", "The pipe d1 and C-series dh reference diameters are nominal drawing representations (appearance, approximate)", "Unprinted screw rod head contour, hex socket depth, thread runout and edge breaks (appearance, approximate)"]

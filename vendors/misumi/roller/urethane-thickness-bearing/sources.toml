@@ -1,0 +1,22 @@
+[meta]
+clean_room = "Only the supplied MISUMI published catalogue; no vendor CAD or third-party models."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy Series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page973.html (page image files/mobile/973.jpg)"
+pages = "p.973 (11-090)"
+
+[[dimension]]
+id = 1
+item = "All ordering combinations and nominal dimensions on the cited table; profiles and native recipes are derived from those dimensions in data/sizes.csv"
+source = ["S1"]
+page = "p.973 (11-090)"
+status = "published"
+
+[[dimension]]
+id = 100
+item = "Bearing internals, edge breaks, colors, finish, crown interpolation and hex socket depth (appearance, approximate)"
+source = []
+page = "-"
+status = "approximate"
