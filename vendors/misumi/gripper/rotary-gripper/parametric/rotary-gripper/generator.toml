@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "rotary-gripper"
+name = "MISUMI Economy electric gripper"
+license = "CC0-1.0"
+model = "rotary-gripper.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+opening = { type = "int", min = 0, max = 1 }
+[[template]]
+pattern = "{raw}"
+[rows."m8-023"]
+source = "S1"
+page = "p.292"
+status = "verified"
+[rows."m32-100"]
+source = "S1"
+page = "p.293"
+status = "verified"
