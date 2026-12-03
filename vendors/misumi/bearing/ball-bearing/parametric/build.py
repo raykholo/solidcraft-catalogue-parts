@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Build a single parameter-driven envelope and its catalogue configurations."""
+import csv
+import sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[4]))
+from runtime.parametric.kit import build_model
+from runtime.table import read_csv
+
+PKG = HERE / 'ball-bearing'
+DATA = HERE.parent / 'data' / 'sizes.csv'
+
+
+def build():
+    PKG.mkdir(parents=True, exist_ok=True)
+    (PKG / 'tables').mkdir(exist_ok=True)
+    rows = read_csv(DATA)
+    with (PKG / 'tables/sizes.csv').open('w') as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
+    seed = next(r for r in rows if r['C'])
+    params = {'bore': seed['d'], 'od': seed['D'], 'width': seed['B'], 'flange_d': seed['D1'], 'flange_c': seed['C'], 'flanged': '1'}
+    cmds = [dict(command='parameters.add', params=dict(name=k, expression=v, unit='' if k=='flanged' else 'mm')) for k,v in params.items()]
+    cmds += [dict(command='component.create', params=dict(name='Bearing envelope')),
+             dict(command='solid.cylinder', params=dict(diameter='od', height='width', base=[0,0,0], axis='Z', operation='new', name='Envelope', body_name='Bearing')),
+             dict(command='solid.cylinder', params=dict(diameter='flange_d', height='flange_c', base=[0,0,'width - flange_c'], axis='Z', operation='join', targets=['Bearing'], name='Flange')),
+             dict(command='solid.cylinder', params=dict(diameter='bore', height='width', base=[0,0,0], axis='Z', operation='cut', targets=['Bearing'], name='Bore'))]
+    configs = []
+    for r in rows:
+        if r['available'] != '1': continue
+        v = {'bore':r['d'], 'od':r['D'], 'width':r['B'], 'flange_d':r['D1'] or r['D'], 'flange_c':r['C'] or r['B'], 'flanged':'1' if r['C'] else '0'}
+        configs.append((r['code'], {**{'param:'+k:x for k,x in v.items()}, 'suppress:Flange':not bool(r['C'])}))
+    def rules(ids):
+        return [dict(id='flange', name='Flange follows shape', condition=dict(type='parameter', parameter='flanged', operator='eq', expression='0'), effect=dict(type='drive_suppression', feature=ids['Flange'], value=True)),
+                dict(id='flange-on', name='Flange enabled', condition=dict(type='parameter', parameter='flanged', operator='eq', expression='1'), effect=dict(type='drive_suppression', feature=ids['Flange'], value=False))]
+    build_model(PKG, 'ball-bearing.sc', cmds, list(params), ['Flange'], configs, rules, configs[0][0])
+
+if __name__ == '__main__':
+    build()
