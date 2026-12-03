@@ -34,7 +34,9 @@ def build(package_only=False):
         if isinstance(value,(float,int)):
             key='dim_'+str(len(leaves)); leaves.append((index,path,key))
             parameters.append(dict(command='parameters.add',params=dict(name=key,expression=str(value),unit='mm')))
-            return key
+            # Direction vectors are unit-less; configuration leaves use mm.
+            # Divide out that unit without changing the numeric component.
+            return key+' / (1 mm)' if path[0]=='direction' else key
         if isinstance(value,list): return [visit(v,path+(i,),index) for i,v in enumerate(value)]
         if isinstance(value,dict): return {k:visit(v,path+(k,),index) for k,v in value.items()}
         return value

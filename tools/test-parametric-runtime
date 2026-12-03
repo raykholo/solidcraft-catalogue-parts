@@ -93,6 +93,40 @@ class HarnessContracts(unittest.TestCase):
                 wrong = face(length/2, 19)
                 self.assertEqual(checker.groove_bottom_faces(seats+[wrong], radius, length), [wrong])
 
+    def test_economy_cylinder_hole_direction_units(self):
+        import importlib.util
+        import re
+        from runtime.parametric import kit
+        for name in ('ecrl5', 'ecrl8', 'ecrl10', 'ectlt90', 'ectlt110'):
+            folder = ROOT / 'vendors/misumi/cylinder' / name
+            # Each builder imports its family-specific helper by the same name.
+            with patch.dict(sys.modules):
+                sys.modules.pop('cylinder', None)
+                with patch.object(sys, 'path', [str(folder / 'src')] + sys.path):
+                    spec = importlib.util.spec_from_file_location('direction_' + name, folder / 'parametric/build.py')
+                    builder = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(builder)
+                captured = []
+                with tempfile.TemporaryDirectory() as temporary, \
+                     patch.object(builder, 'PKG', Path(temporary)), \
+                     patch.object(kit, 'build_model', side_effect=lambda *args: captured.append(args)):
+                    builder.build()
+                model = captured[0][2]
+                holes = [c['params'] for c in model if c['command'] == 'solid.hole']
+                self.assertTrue(holes)
+                for code, values in captured[0][5]:
+                    expected = {c['params']['name']: c['params']['direction']
+                                for c in builder.commands(builder.parse(code)) if c['command'] == 'solid.hole'}
+                    for hole in holes:
+                        if values['suppress:' + hole['name']]:
+                            continue
+                        actual = []
+                        for component in hole['direction']:
+                            match = re.fullmatch(r'(dim_\d+) / \(1 mm\)', component)
+                            self.assertIsNotNone(match, (name, code, component))
+                            actual.append(float(values['param:' + match[1]].removesuffix(' mm')))
+                        self.assertEqual(actual, expected[hole['name']], (name, code, hole['name']))
+
     def test_economy_cylinder_package_reconstruction(self):
         import csv
         import importlib.util
