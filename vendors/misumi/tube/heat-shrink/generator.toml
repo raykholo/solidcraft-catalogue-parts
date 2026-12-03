@@ -1,0 +1,50 @@
+id = "misumi.tube.heat-shrink"
+name = "MISUMI Economy heat shrink tubes"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "MTUBE-GAP-10.85"
+
+[entry]
+build = "tube:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Heat shrink tube", "MTUBE-GAP"]
+keywords = ["heat shrink", "capped tube", "3:1", "thick wall"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "heat-shrink-capped"
+generator = "heat-shrink"
+pattern = '^MTUBE-GAP-(?P<size>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["MTUBE-GAP-5.72", "MTUBE-GAP-7.44", "MTUBE-GAP-10.85"]
+negative_examples = ["MTUBE-GAP", "MTUBE-GAP-10.85-L50"]
+
+[inputs]
+size = { note = "Select a listed size for the family in data/open.csv or data/capped.csv" }
+length_mm = { min = 0, note = "Positive cut length in mm for open tubes; default 100. Capped types retain fixed catalogue lengths." }
+
+[guarantee]
+not_guaranteed = [
+  "Cap contour and transition (appearance, approximate): represented as a flat-ended blind cylindrical tube; no contour dimensions are printed",
+  "Adhesive layer and colour (appearance, approximate): not drawn separately",
+  "Dimensions are modelled at nominal values; tolerances and recovered maximum ID / wall are metadata, not a recovered-state model",
+  "Cut length is user supplied for open tubes (default 100 mm); it is not an ordering suffix or a catalogue dimension",
+  "Fluororubber ID is modelled at its published minimum; no nominal ID is specified",
+  "Colour, stripes and adhesive layer (appearance, approximate): not drawn separately"
+]
+
+[[declares.matches]]
+id = "heat-shrink-open"
+generator = "heat-shrink"
+pattern = '^MTUBE-(?P<family>B|T|CB|DW|DB|YZ|YG|DBG|TFE|VT)-(?P<size>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { family = "{family}", size = "{size}" }
+examples = ["MTUBE-B-1", "MTUBE-T-1", "MTUBE-CB-2", "MTUBE-DW-4", "MTUBE-DB-3.2", "MTUBE-DB-4", "MTUBE-YZ-6.4", "MTUBE-YG-8", "MTUBE-DBG-2.4", "MTUBE-TFE-5", "MTUBE-VT-6.4"]
+negative_examples = ["MTUBE-R-1", "MTUBE-CB-2-L50", "MTUBE-GAP-10.85"]
