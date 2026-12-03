@@ -1,0 +1,1 @@
+One model with dimensions driven by catalogue configurations. Rhai resolves only table-backed codes and refuses unsupported options. Run ci.sh with an output directory to build and compare every code, refusal and a configuration switch. No faithfulness result is claimed until CI runs.
