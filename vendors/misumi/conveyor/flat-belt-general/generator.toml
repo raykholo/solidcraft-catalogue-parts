@@ -1,0 +1,29 @@
+id = "misumi.conveyor.flat-belt-general"
+name = "MISUMI Economy flat belt general"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "CFBUG-20-0.8"
+[entry]
+build = "belt:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Flat belt", "CFBUG", "CFBUM", "CFBUW", "CFBUWH", "CFBUGD", "CFBUBD", "CFBVG", "CFBVW", "CFBVGD", "CFBVWD"]
+keywords = ["conveyor", "endless belt"]
+[[declares.matches]]
+id = "flat-belt-general"
+generator = "belt"
+pattern = '^(?:CFBUG|CFBUM|CFBUW|CFBUWH|CFBUGD|CFBUBD|CFBVG|CFBVW|CFBVGD|CFBVWD)-(?P<w>\d+)-(?P<l>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = {width_mm = "{w}", length_m = "{l}"}
+examples = ["CFBUG-20-0.8"]
+negative_examples = ["CFBUG-20", "CFBUG-20-0.8-X", "UNKNOWN-20-0.8"]
+[inputs]
+type = {choices = ["CFBUG", "CFBUM", "CFBUW", "CFBUWH", "CFBUGD", "CFBUBD", "CFBVG", "CFBVW", "CFBVGD", "CFBVWD"]}
+width_mm = {min = 10, max = 500}
+length_m = {min = 0.7, max = 20}
+[guarantee]
+not_guaranteed = ["Circular storage layout (appearance, approximate); installed pulley spacing and bend radius", "Surface texture, colour, weld seam and laminate detail (appearance, approximate); mechanical and electrical performance"]
