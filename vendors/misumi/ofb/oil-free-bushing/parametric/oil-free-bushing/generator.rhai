@@ -222,7 +222,8 @@ fn resin_resolve(fields) {
     let name = cat([typ, "-", no, "-", g(L)]);
     if fields.ending != () { refuse("invalid", "expected resin type-No.-L, e.g. E-MXBZ-0810-10; options are unsupported"); }
     let t = table("types", typ);
-    let r = table(t.table, parse_int(no));
+    // Catalogue No. keys retain leading zeroes (for example 0304).
+    let r = table(t.table, no);
     if r == () { refuse("invalid", cat([name, ": No. ", no, " is not in the catalogue table"])); }
     let shoulder = t.family == "shouldered";
     let ok = [];
