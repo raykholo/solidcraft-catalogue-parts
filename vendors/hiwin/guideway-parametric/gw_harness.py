@@ -11,6 +11,7 @@ PLANS = {
     "QR": dict(rebuild=[("length 1000 -> 1240", "QRH25HA2R1000ZAH", {"length": "1240 mm"}, "QRH25HA2R1240ZAH"), ("blocks 1 -> 2", "QRL25CA1R640ZAP", {"blocks": "2"}, "QRL25CA2R640ZAP")], insert=("QRH-CA-20", "QRH20CA1R400")),
     "WE": dict(rebuild=[("length", "WEH27CA2R1000ZAH", {"length": "1240 mm"}, "WEH27CA2R1240ZAH"), ("blocks", "WEW27CC1T640ZAP", {"blocks": "2"}, "WEW27CC2T640ZAP")], insert=("WEH-CA-27-R", "WEH27CA1R400")),
     "QW": dict(rebuild=[("length 380 -> 480", "QWH21CA2R380ZAP", {"length":"480 mm"}, "QWH21CA2R480ZAP")], insert=("QWH-CA-21", "QWH21CA1R380")),
+    "CG": dict(rebuild=[("blocks 1 -> 2", "CGW25CC1R640", {"blocks": "2"}, "CGW25CC2R640")], insert=("CGH-CA-20-R", "CGH20CA1R400")),
     "EG": dict(rebuild=[("length 1000 -> 1240", "EGH20CA2R1000ZAH", {"length": "1240 mm"}, "EGH20CA2R1240ZAH"),
                         ("blocks 1 -> 2", "EGW25CA1R640ZAP", {"blocks": "2"}, "EGW25CA2R640ZAP")],
                insert=("EGH-CA-20", "EGH20CA1R400")),

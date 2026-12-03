@@ -53,6 +53,7 @@ SERIES = {
     "QR": Series("QR", "qr", "hiwin.qr.guideway", "HLW", "CH", {"H": "A", "L": "A", "W": "C"}, ("R",), extra_columns=("C1",)),
     "WE": Series("WE", "we", "hiwin.we.guideway", "HW", "C", {"H": "A", "W": "C"}, ("R", "T"), extra_columns=("hT", "tap", "WB")),
     "QW": Series("QW", "qw", "hiwin.qw.guideway", "HW", "C", {"H": "A", "W": "C"}, ("R",), extra_columns=("WB", "six")),
+    "CG": Series("CG", "cg", "hiwin.cg.guideway", "HLW", "CH", {"H": "A", "L": "A", "W": "AC"}, ("R", "T"), extra_columns=("hT", "tap", "C1")),
     "EG": Series("EG", "eg", "hiwin.eg.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "HG": Series("HG", "hg", "hiwin.hg.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R", "T"), extra_columns=("hT", "tap")),
     "QH": Series("QH", "qh", "hiwin.qh.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R",)),
@@ -94,6 +95,8 @@ def blocks_of(S: Series):
     return out
 
 def source_of(S: Series, kind, size):
+    if S.key == "CG":
+        return {"source": "S24", "page": "p.145-148", "status": "labelled"}
     f = HERE.parents[0] / S.dirname / "guideway" / "data" / f"{S.key.lower()}{kind.lower()}.csv"
     for r in csv.DictReader(f.open()):
         if r["size"] == size:
@@ -125,7 +128,7 @@ def rail_threads(S: Series):
 
 # ----------------------------------------------------------------------------------------------------------------------- features
 def layout_tags(S: Series):
-    return ("outer", "middle") if S.key in ("WE", "QW") else (("col 1", "col 2") if S.key in ("EG", "QE") else ("",))
+    return ("four", "six") if S.key == "CG" else ("outer", "middle") if S.key in ("WE", "QW") else (("col 1", "col 2") if S.key in ("EG", "QE") else ("",))
 
 def feature_names(S: Series, blocks):
     ms, through = thread_set(S, blocks)
@@ -194,7 +197,7 @@ def suppressed(S: Series, blocks, product, b, size, rm):
             is_through = h.startswith("Block through")
             m = None if is_through else h.split()[2]
             if (want == "through") != is_through or (not is_through and m != want): sup.add(h)
-            if (S.key == "WE" and tag == "middle" and not b.d["extra"]) or (S.key == "QW" and tag == "middle" and not b.d["six"]): sup.add(h)
+            if (S.key == "WE" and tag == "middle" and not b.d["extra"]) or (S.key == "QW" and tag == "middle" and not b.d["six"]) or (S.key == "CG" and tag == "six" and b.d["n_holes"] != 6): sup.add(h)
             if tag == "col 2" and not b.d["C"]: sup.add(h)       # the short S block has one column of holes
     return sup
 
@@ -258,7 +261,9 @@ def commands(S: Series, rules_mode="expr"):
             points = [[f"{cx} + ({sx}) * C / 2", y] for sx in ("-1", "1") for y in ([0] if tag == "middle" else ["-B / 2", "B / 2"])]
         elif S.key == "QW":
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in (("0",) if tag == "middle" else ("-1", "1")) for sy in ("-1", "1")]
-        elif S.key in ("HG", "QH"):
+        elif S.key == "CG" and tag == "six":
+            points = [[f"{cx} + ({sx}) * C1 / 2", 0] for sx in ("-1", "1")]
+        elif S.key in ("HG", "QH") or (S.key == "CG" and tag == "four"):
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in ("-1", "1") for sy in ("-1", "1")]
         else:       # RG: four flange holes C x B and two on the rail axis C1 apart (C1 = C for RGH)
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in ("-1", "1") for sy in ("-1", "1")]
