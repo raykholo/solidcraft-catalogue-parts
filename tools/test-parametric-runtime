@@ -71,14 +71,58 @@ class HarnessContracts(unittest.TestCase):
                      patch.object(builder, 'PKG', Path(temporary)), \
                      patch.object(kit, 'build_model', side_effect=lambda *args: captured.append(args)):
                     builder.build()
+                    import csv
+                    package = Path(temporary)
+                    with (package / 'tables/values.csv').open() as source:
+                        factored = {r['key']: r['value'] for r in csv.DictReader(source)}
+                    with (package / 'tables/orders.csv').open() as source:
+                        orders = list(csv.DictReader(source))
+                    resolver = (package / 'generator.rhai').read_text()
+                self.assertEqual(len(captured[0][5]), len(builder.L))
+                self.assertEqual(captured[0][4], [])
+                assignments = re.findall(r'params\.(\w+) = table\("values", (.*?), "value"\)', resolver)
+                expanded = []
+                for order in orders:
+                    values = {}
+                    for key, expression in assignments:
+                        axes = re.findall(r'row\.(\w+)\.to_string\(\)', expression)
+                        lookup = '|'.join([key] + [order[axis] for axis in axes])
+                        values['param:' + key] = factored[lookup]
+                    expanded.append((order['key'], values))
                 model = captured[0][2]
                 holes = [c['params'] for c in model if c['command'] == 'solid.hole']
                 self.assertTrue(holes)
-                for code, values in captured[0][5]:
+                feature_commands = [c for c in model if c['command'] not in ('parameters.add', 'component.create')]
+                ids = {c['params']['name']: str(i) for i, c in enumerate(feature_commands)}
+                rules = captured[0][6](ids)
+                self.assertEqual(len(rules), 2 * len(ids))
+                for code, values in expanded:
+                    def render(value):
+                        if isinstance(value, str) and value.startswith('dim_'):
+                            return float(values['param:' + value.split(' / ')[0]].removesuffix(' mm'))
+                        if isinstance(value, list):
+                            return [render(v) for v in value]
+                        if isinstance(value, dict):
+                            return {k: render(v) for k, v in value.items()}
+                        return value
+                    active = [dict(command=c['command'], params=render(c['params']))
+                              for i, c in enumerate(feature_commands)
+                              if values['param:off_' + str(i)] == '0']
+                    reference = [c for c in builder.commands(builder.parse(code))
+                                 if c['command'] not in ('component.create', 'component.metadata.set', 'document.metadata.set')]
+                    # Alternative motor-thread features can occupy different timeline
+                    # positions; their commands and active feature names must be exact.
+                    by_name = lambda commands: {c['params']['name']: c for c in commands}
+                    import json
+                    # Body references retain the seed's internal name in the model.
+                    seed_name = next(c['params']['name'] for c in model if c['command'] == 'component.create')
+                    reference = json.loads(json.dumps(reference).replace(code, seed_name))
+                    self.assertEqual(by_name(active), by_name(reference), (name, code))
                     expected = {c['params']['name']: c['params']['direction']
                                 for c in builder.commands(builder.parse(code)) if c['command'] == 'solid.hole'}
                     for hole in holes:
-                        if values['suppress:' + hole['name']]:
+                        feature_names = [c['params']['name'] for c in model if c['command'] not in ('parameters.add', 'component.create')]
+                        if values['param:off_' + str(feature_names.index(hole['name']))] == '1':
                             continue
                         actual = []
                         for component in hole['direction']:
@@ -97,7 +141,7 @@ class HarnessContracts(unittest.TestCase):
             spec = importlib.util.spec_from_file_location('cylinder_proof_' + name, path)
             proof = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(proof)
-            with (folder / 'parametric/package/tables/codes.csv').open() as source:
+            with (folder / 'parametric/package/tables/orders.csv').open() as source:
                 rows = {row['key']: row for row in csv.DictReader(source)}
             runner = SimpleNamespace(gen=generator)
             for fixture in generator.codes():
