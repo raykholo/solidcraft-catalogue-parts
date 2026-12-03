@@ -829,6 +829,38 @@ class HarnessContracts(unittest.TestCase):
                 with patch.object(package, "rhai", return_value={"ok": False, "reason": "invalid", "message": "Please check the catalog code."}):
                     self.assertEqual(package.parse(code)["message"], "Please check the catalog code.")
 
+    def test_sprocket_catalogue_and_parametric_package(self):
+        import csv
+        from runtime.package import Package, Refusal, diff
+        from runtime.package_export.misumi_sprocket_sprocket import describe
+        g = registry.find("C-SPA25B17-S-9")
+        sp = g.module("sprocket")
+        package = Package(dict(format="solidcraft-generator/1", id="misumi-sprocket-sprocket", name="Sprockets", **describe(g)["package"]))
+        schema = json.loads((ROOT / "schema/generator-package.schema.json").read_text())
+        self.assertEqual(package.validate(schema), [])
+        manifest = g.dir / "parametric/sprocket/generator.toml"
+        templates = fieldtemplate.load(manifest.parent)
+        structured = fieldtemplate.TemplateSet([t for t in templates.templates if t.pattern != "{raw}"])
+        self.assertEqual({r['family'] for r in sp.SIZES.values()}, {"25","35","40","80","06","08","10","16","20"})
+        for line in g.codes():
+            with self.subTest(code=line.code):
+                if line.valid:
+                    self.assertIsNotNone(structured.match(line.code))
+                    part, direct = g.build(line.code)
+                    _, exported = package.run(line.code)
+                    self.assertEqual(diff(direct, exported), [])
+                else:
+                    with self.assertRaises(ValueError): sp.parse(line.code)
+                    with self.assertRaises(Refusal): package.run(line.code)
+        for source in (g.dir / "data").glob("*.csv"):
+            self.assertEqual(source.read_bytes(), (manifest.parent / "tables" / source.name).read_bytes())
+        used = {(r['family'], r['D']) for r in sp.SIZES.values() if r['spec'] == 'N'}
+        self.assertTrue(set(sp.KEYS) <= used)
+        self.assertEqual(sp.parse("C-SPA25B16-N-10K").values['b2'], 4)
+        self.assertNotEqual(sp.parse("C-SPB06B10-N-12").values['H'], sp.parse("C-SPB06B10-N-14").values['H'])
+        for code in ("C-SPA25B16-N-10", "C-SPA25B16-N-10K-", "C-SPB20B9-S-20"):
+            with self.assertRaises(ValueError): sp.parse(code)
+
     def test_required_separator_code_matrix_on_structured_templates(self):
         must_miss = {
             "hbl.bracket": ["HBLTS5-", "HBLTS5--C"],
