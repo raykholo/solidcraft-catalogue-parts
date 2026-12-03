@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import fieldtemplate, registry
-from runtime.parametric import rhai
+from runtime.parametric import ci_packages, rhai
+from runtime.parametric.native_parse import package_for
 
 NULL_TABLES = '''
 fn offline_table(name, key) {
@@ -33,8 +34,9 @@ fn offline_table(name, key, column) {
 '''
 
 
-def sweep(generator, package):
-    templates = fieldtemplate.load(package)
+def sweep(generator, packages):
+    """`packages`: the generator's package folders; a code goes to the package that takes it (native_parse.package_for)."""
+    loaded = {package: fieldtemplate.load(package) for package in packages}
     rows = []
     lines = generator.codes()
     seen = {line.code for line in lines}
@@ -62,7 +64,8 @@ def sweep(generator, package):
                 python = None
             except ValueError as error:
                 python = str(error)
-            matched = templates.match(line.code.strip().upper())
+            package = package_for(packages, line.code)
+            matched = loaded[package].match(line.code.strip().upper())
             if matched is None:
                 # Legacy harnesses use the script's no_match text as a refusal.
                 response = rhai(package, 'no_match', line.code)
@@ -103,16 +106,19 @@ def main():
         ap.error('set RHAI_RUN to the real Rhai host binary')
     results = []
     for generator in registry.generators():
-        manifest, = (generator.dir / 'parametric').glob('*/generator.toml')
         with tempfile.TemporaryDirectory() as temporary:
-            package = manifest.parent
+            # the committed package, or the packages ci.sh builds at CI time (built here without SolidCraft)
+            packages = ci_packages.packages(generator, Path(temporary) / 'built')
             if args.native_tables:
-                target = Path(temporary) / package.name
-                shutil.copytree(package, target, ignore=shutil.ignore_patterns('*.sc'))
-                script = target / 'generator.rhai'
-                script.write_text(script.read_text().replace('table(', 'offline_table(') + NULL_TABLES)
-                package = target
-            rows = sweep(generator, package)
+                wrapped = []
+                for package in packages:
+                    target = Path(temporary) / 'native-tables' / package.name
+                    shutil.copytree(package, target, ignore=shutil.ignore_patterns('*.sc'))
+                    script = target / 'generator.rhai'
+                    script.write_text(script.read_text().replace('table(', 'offline_table(') + NULL_TABLES)
+                    wrapped.append(target)
+                packages = wrapped
+            rows = sweep(generator, packages)
         bad = [r for r in rows if not r['ok']]
         print(f'{generator.id}: {len(rows)} lines, {len(bad)} differences', flush=True)
         for row in bad:

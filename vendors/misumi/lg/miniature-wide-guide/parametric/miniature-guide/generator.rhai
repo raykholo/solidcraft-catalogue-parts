@@ -14,7 +14,10 @@ fn resolve(f) {
     let tail = if opt == "" { "" } else { "-" + opt };
     let code = "E-" + f.material + "MLGW" + key + "-" + length.to_string() + tail;
     let material = "Stainless steel block; " + if f.material == "S" { "stainless steel rail" } else { "carbon steel rail, vacuum chromium plated" };
-    #{configuration: key, parameters: #{length: length.to_string() + " mm", material_code: if f.material == "S" { "1" } else { "0" }, preload_code: if opt == "ZF" { "1" } else if opt == "Z1" { "2" } else if opt == "Z2" { "3" } else { "0" }},
+    // computed before the map: the generator profile allows 16 levels of expression nesting inside a function
+    let material_code = if f.material == "S" { "1" } else { "0" };
+    let preload_code = switch opt { "ZF" => "1", "Z1" => "2", "Z2" => "3", _ => "0" };
+    #{configuration: key, parameters: #{length: length.to_string() + " mm", material_code: material_code, preload_code: preload_code},
       properties: #{part_number: code, description: "MISUMI Economy miniature guide; "+code+"; plain caps and channel (appearance, approximate)",
                     material: material, key: key, length: length}}
 }

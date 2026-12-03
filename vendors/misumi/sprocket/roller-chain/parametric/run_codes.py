@@ -99,10 +99,8 @@ def main():
         for key in combined:
             combined[key].extend(result[key])
     (args.out / 'results.json').write_text(json.dumps(combined, indent=1))
-    faithfulness(combined, 'misumi.sprocket.roller-chain', [
-        {'what': 'native generator.parse over the five topology packages',
-         'needs': 'a native parse sweep; this harness exercises field templates and Rhai directly'},
-    ], args.out / 'faithfulness.json')
+    # ci.sh then sweeps every code through generator.parse on the five packages (runtime.parametric.native_parse).
+    faithfulness(combined, 'misumi.sprocket.roller-chain', [], args.out / 'faithfulness.json')
 
 
 if __name__ == '__main__':

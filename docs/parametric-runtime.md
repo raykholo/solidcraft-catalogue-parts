@@ -175,7 +175,9 @@ The following list includes the retained orchestration adapters, so existing cal
 
 ## Local verification
 
-`python tools/test-parametric-runtime` exercises capability gating and caching, byte preservation on unsupported builds, returned component ids, merge maps, refusal validation, existing verdict comparisons, fixture code validity and HIWIN absolute bounds. It never invokes SolidCraft or Rhai. All six committed results files also convert and pass the verdict tool with their numeric rows unchanged. SolidCraft execution, real link measurements, draft refusal text and CI artifact download remain for CI.
+`python tools/test-parametric-runtime` exercises capability gating and caching, byte preservation on unsupported builds, returned component ids, merge maps, refusal validation, existing verdict comparisons, fixture code validity and HIWIN absolute bounds. It never invokes SolidCraft. Tests that need the real Rhai host run when `RHAI_RUN` is set (or `rhai-run` is on PATH) and are skipped otherwise; the adoption-builder test checks every command stream offline and skips only its Rhai thread fixtures. All six committed results files also convert and pass the verdict tool with their numeric rows unchanged. SolidCraft execution, real link measurements, draft refusal text and CI artifact download remain for CI.
+
+Some generators commit no package manifest: their `build.py` writes it at CI time (`misumi.ls.lead-screw`, `misumi.cylinder.*`), or `ci.sh` builds one package per topology under `OUTDIR/packages` and passes that folder to `runtime.parametric.native_parse` (`misumi.sprocket.roller-chain`, codes routed to the package whose folder name is their longest prefix). `runtime.parametric.ci_packages` builds those manifests offline, without SolidCraft, for `tools/test-parametric-runtime` and `tools/test-parametric-resolve`.
 
 ## Guideway verification
 

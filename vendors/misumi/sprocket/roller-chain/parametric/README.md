@@ -36,7 +36,9 @@ diagnostics. Each topology also switches size on an existing model; the plain
 chain changes link count as well. Results and the common `faithfulness.json`
 are written under OUTDIR for `tools/parametric-verdict`.
 
-Native `generator.parse` coverage is explicitly recorded as pending. No
-geometric equality or direct-edit range enforcement is claimed before the
+Last, `runtime.parametric.native_parse` sends every codes.txt entry through
+the host's own `generator.parse` on the package of its family (the longest
+package folder name that prefixes the code); a host without `generator.parse`
+records the sweep as blocked. No geometric equality or direct-edit range enforcement is claimed before the
 host checks run. The workflow skips draft pull requests; use its manual entry
 point or mark the pull request ready when host validation is wanted.

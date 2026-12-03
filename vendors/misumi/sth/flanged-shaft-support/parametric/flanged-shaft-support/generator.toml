@@ -13,6 +13,9 @@ type = { type = "text", min = 1, max = 12, escape = "[A-Za-z]" }
 pattern = 'E-[S:stainless]STH[{series: X=xend, W=slit, M=mr}]{shape: R=round, S=square, C=compact}[B:black][N:thick][L:long]{d}'
 
 [[template]]
+pattern = 'E-{type: ATHWSB|ATHWCB}{d}'
+
+[[template]]
 pattern = 'E-{type}{d}'
 
 [[template]]

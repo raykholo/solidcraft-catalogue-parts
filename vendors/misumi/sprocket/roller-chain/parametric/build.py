@@ -50,7 +50,7 @@ links = {{ type = "text", min = 1, max = 5, escape = "[0-9]" }}
 pattern = '{pattern}'
 '''
         for e in parts:
-            manifest+=f'\n[rows."{e.number}"]\nsource = "{e.spec["source"]}"\npage = "{e.spec["page"]}"\nstatus = "labelled"\n'
+            manifest+=f'\n[rows."{e.number}"]\nsource = "{e.spec["source"]}"\npage = "{e.spec["page"]}"\nstatus = "verified"\n'
         (pkg/'generator.toml').write_text(manifest)
         with (pkg/'tables'/'sizes.csv').open('w') as f:
             w=csv.writer(f);w.writerow(['number','minimum','maximum','step','joint','attached'])

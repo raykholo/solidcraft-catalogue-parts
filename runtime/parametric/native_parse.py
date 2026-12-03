@@ -94,7 +94,27 @@ def parse_row(package, line, refusals):
     return row
 
 
-def check_parse(generator_dir, outdir):
+def packages_of(generator_dir, packages=None):
+    """The generator's packages: the one committed under parametric/, or every package in `packages`, a folder of
+    packages built at CI time (one per topology, e.g. misumi.sprocket.roller-chain)."""
+    found = sorted(p.parent for p in (Path(packages) if packages else generator_dir / 'parametric').glob('*/generator.toml'))
+    if not found or (packages is None and len(found) != 1):
+        raise ValueError(f"{generator_dir}: expected one committed package or a folder of built packages, found {found}")
+    return found
+
+
+def package_for(found, code):
+    """One package takes every code; several packages are named after their code prefix (c-chel for C-CHEL...), and a
+    code goes to the longest such prefix, valid or not, so a refusal comes from the package of its family."""
+    if len(found) == 1:
+        return found[0]
+    named = [p for p in found if code.lower().startswith(p.name.lower())]
+    if not named:
+        raise ValueError(f"{code}: no package folder is a prefix of the code ({[p.name for p in found]})")
+    return max(named, key=lambda p: len(p.name))
+
+
+def check_parse(generator_dir, outdir, packages=None):
     generator_dir, outdir = Path(generator_dir).resolve(), Path(outdir)
     path = outdir / 'faithfulness.json'
     result = json.loads(path.read_text())
@@ -103,22 +123,22 @@ def check_parse(generator_dir, outdir):
         # Remove stale entries too: offline-only hosts now use the corrected matcher.
         result['blocked'] = [row for row in result['blocked'] if row.get('what') != dependency['what']]
     native = supports_parse()
-    package, = (generator_dir / 'parametric').glob('*/generator.toml')
+    found = packages_of(generator_dir, packages)
     if native and dependency is not None:
         valid = next(line.code for line in registry.Generator(generator_dir).codes() if line.valid)
         dangling = SEPARATOR_EXAMPLES[registry.Generator(generator_dir).id]
-        if not supports_separator_rule(str(package.parent), valid, dangling):
+        if not supports_separator_rule(str(package_for(found, valid)), valid, dangling):
             result['blocked'].append(dependency)
     if not native:
         if BLOCKED not in result['blocked']:
             result['blocked'].append(dict(BLOCKED))
     else:
         refusals = {r['code'].lstrip('!'): r['python'] for r in result['rejects']}
-        rows = [parse_row(package.parent, line, refusals) for line in registry.Generator(generator_dir).codes()]
+        rows = [parse_row(package_for(found, line.code), line, refusals) for line in registry.Generator(generator_dir).codes()]
         result.setdefault('parse', []).extend(rows)
     path.write_text(json.dumps(result, indent=1))
 
 
 if __name__ == '__main__':
     import sys
-    check_parse(sys.argv[1], sys.argv[2])
+    check_parse(*sys.argv[1:4])   # GENERATOR_DIR OUTDIR [BUILT_PACKAGES_DIR]

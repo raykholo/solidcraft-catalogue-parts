@@ -41,8 +41,8 @@ model = "ball-spline.sc"
 [parameters]
 shaft_length = { type = "int", min = 1, unit = "mm" }
 groove_length = { type = "int", min = 1, unit = "mm" }
-kind = { choices = ["RS", "FS"] }
-accuracy = { choices = ["C", "H", "P"] }
+kind = { type = "choice", values = ["RS", "FS"] }
+accuracy = { type = "choice", values = ["C", "H", "P"] }
 [[template]]
 pattern = 'SP\\-{size}\\-{count}{kind: RS|FS}\\-{groove}\\-{length}\\-{accuracy: C|H|P}[\\-S:solid]'
 [[template]]
@@ -54,7 +54,7 @@ pattern = '{raw}'
         for kind in ("RS", "FS"):
             for count in range(1, 5):
                 for grade in ("C", "H", "P"):
-                    text += f'\n[rows."{kind}-{size}-{count}-{grade}"]\nsource = "S1"\npage = "p.25"\nstatus = "published"\n'
+                    text += f'\n[rows."{kind}-{size}-{count}-{grade}"]\nsource = "S1"\npage = "p.25"\nstatus = "verified"\n'
     digits = lambda maximum: dict(type="text", min=1, max=maximum, escape="[0-9]")
     write_manifest(PKG / "generator.toml", text, dict(size=digits(2), count=digits(8), groove=digits(12), length=digits(12),
         raw=dict(type="text", min=1, max=128, escape="[ -~]")))
