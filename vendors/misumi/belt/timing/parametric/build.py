@@ -49,6 +49,10 @@ def build():
         values.update({'suppress:'+f: f not in (f'Section {b.teeth}', f'Belt {b.teeth}') for f in features})
         rows.append((b.code, values))
     build_model(PKG, 'timing-belt.sc', cmds, NAMES, features, rows, lambda ids: [], seed.code)
+    write_tables()
+
+def write_tables():
+    parts = list(catalogue())
     write_csv(PKG/'tables'/'lengths.csv', ['key','teeth','source','page','status'],
               [[profile+':'+number,r['teeth'],r['source'],r['page'],r['status']] for (profile,number),r in belt.LENGTHS.items()])
     # Tables are produced from the same cited catalogue data, with unique keys.

@@ -24,11 +24,13 @@ fn resolve(fields) {
     if "family" in fields {
         let code = "MTUBE-" + fields.family.to_string() + "-" + fields.size.to_string();
         let r = table("open", code);
+        if r == () { return no_match(code); }
         return #{configuration: code, parameters: #{}, properties: #{part_number: code,
             description: description(code, r), material: r.material, surface: "", facts: r}};
     }
     let key = fields.size.to_string();
     let r = table("capped", key);
+    if r == () { return no_match(key); }
     let code = "MTUBE-GAP-" + key;
     #{configuration: key, parameters: #{},
       properties: #{part_number: code, description: description(code, r),

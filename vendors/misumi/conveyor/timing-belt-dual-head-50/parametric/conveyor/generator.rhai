@@ -40,7 +40,13 @@ fn resolve(fields) {
     }
     let g=table("geometry",cfg);
     let dx=if position>0 { position.to_float() } else { g.end*2.0 };
-    #{configuration:cfg,parameters:#{length:`${l} mm`,spacing:`${b} mm`,drive_x:`${dx} mm`,side:if reverse==1 { "-1" } else { "1" },motor_on:if a[5]=="NM" { "0" } else { "1" },belt_on:if a[7]=="J" { "0" } else { "1" },bracket_on:bracket.to_string(),ordering:"\""+code+"\""},properties:#{part_number:code,B:b,L:l,belt:a[7],geometry:cfg,description:code+"; catalogue frame and pulley envelopes; belt, drive, housings, grooves, beams, supports and hardware (appearance, approximate)."}}
+    let side = if reverse==1 { "-1" } else { "1" };
+    let motor_on = if a[5]=="NM" { "0" } else { "1" };
+    let belt_on = if a[7]=="J" { "0" } else { "1" };
+    let ordering = "\""+code+"\"";
+    let parameters = #{length:`${l} mm`,spacing:`${b} mm`,drive_x:`${dx} mm`,side:side,motor_on:motor_on,belt_on:belt_on,bracket_on:bracket.to_string(),ordering:ordering};
+    let properties = #{part_number:code,B:b,L:l,belt:a[7],geometry:cfg,description:code+"; catalogue frame and pulley envelopes; belt, drive, housings, grooves, beams, supports and hardware (appearance, approximate)."};
+    #{configuration:cfg, parameters:parameters, properties:properties}
 }
 
 fn fields(configuration, parameters) { #{raw:parameters.ordering.to_string().replace("\"", "")} }
