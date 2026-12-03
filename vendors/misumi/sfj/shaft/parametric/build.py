@@ -16,6 +16,8 @@ ROOT = HERE.parents[4]
 sys.path.insert(0, str(ROOT))
 from runtime.table import read_csv
 from runtime.parametric import cli
+from runtime.parametric.kit import package_files_json
+from vendors.misumi.sfj.shaft.src.threaded import RULES as THREAD_RULES
 
 sh = importlib.import_module("vendors.misumi.sfj.shaft.src.shaft")
 PKG = "sfj-shaft"
@@ -61,9 +63,15 @@ PARAMS = [("D", "50", "mm", "shaft diameter (row of data/diameters.csv)"), ("W",
           ("wfc", "10", "mm", "WFC: length of the two flat surfaces (-1 = none)"), ("wa", "10", "mm", "WFC: A from the left end"), ("we", "10", "mm", "WFC: E from the right end"),
           ("lfc", "2", "mm", "LFC: length of the set screw flat on the left step (-1 = none)"), ("la", "0", "mm", "LFC: A from the step end"),
           ("lfd", "1", "mm", "LFC flat depth (p.437: 1 for P up to 16, else 2)")]
+PARAMS += [("taper_angle", str(THREAD_RULES["taper_angle"]), "deg", "S32 p.456 taper angle"), ("fine_m", "14", "mm", "short shaft MSC thread size, zero for coarse"), ("ext_m", "0", "mm", "external coarse thread selection"), ("B", "2", "mm", "effective external thread length"),
+           ("ug", "1", "mm", "catalogue undercut length g"), ("mc", "30", "mm", "catalogue undercut diameter MC"),
+           ("J", "1", "mm", "right taper length, catalogue angle 15 degrees"),
+           ("rc", "-1", "mm", "first perpendicular-flat position"), ("ry", "-1", "mm", "second perpendicular-flat position"),
+           ("rb", "6", "mm", "perpendicular-flat length b1"), ("rh", "1", "mm", "perpendicular-flat depth h")]
 COLUMNS = [n for n, *_ in PARAMS]
 DEFAULT = {n: ("0" if n in ("F", "T", "m_left", "m_right", "md", "lkc") else "-1" if n in ("sc", "sx", "wsc", "fc", "fa", "fe", "wfc", "wa", "we", "lfc", "la") else v)
            for n, v, *_ in PARAMS}
+DEFAULT["fine_m"] = "0"; DEFAULT["ug"] = "0"; DEFAULT["J"] = "0"; DEFAULT["ext_m"] = "0"
 DEFAULT["part_type"] = "E-PSFJ"; DEFAULT["xw"] = "0"; DEFAULT["lfd"] = "1"
 
 def build(out: Path):
@@ -92,12 +100,38 @@ def build(out: Path):
             add("solid.hole", position=pos, thread=thread, depth=depth, targets=["Shaft"], name=nm)
             add("timeline.suppress", feature=nm, suppressed=True)
             holes.append((nm, tag, m))
+    fine_holes=[]
+    steps(False,False)
+    for m,pitch in [(8,1),(10,1.25),(12,1.5),(14,1.5)]:
+        nm=f"Short MSC{m}"
+        add("solid.hole", position=[0,0,0], thread=f"M{m}x{pitch:g}", depth="fine_m * 2", targets=["Shaft"], name=nm)
+        add("timeline.suppress",feature=nm,suppressed=True)
+        fine_holes.append((nm,m))
     group("L shaft", [0, 0, 0], "tl_depth", L_SHAFT, False, False)
     group("R shaft", ["L", 0, 0], "tr_depth", R_SHAFT, False, False)
     group("L step", ["-F", 0, 0], "tl_depth", L_STEP, True, False)
     group("R step", ["L + T", 0, 0], "tr_depth", R_STEP, False, True)
     steps(True, True)
-    for h, *_ in holes: pass
+    add("sketch.create",plane="XY",name="Undercut profile")
+    add("sketch.line",points=[["-ug","mc / 2"],["0 mm","mc / 2"],["0 mm","P / 2 + 1 mm"],["-ug","P / 2 + 1 mm"]],closed=True)
+    add("sketch.finish")
+    add("solid.revolve",axis="x",operation="cut",targets=["Shaft"],name="Thread undercut")
+    add("browser.visibility",items=["Undercut profile"],visible=False)
+    external_threads=[]
+    from vendors.misumi.sfj.shaft.src.threaded import PITCH
+    for m in sorted(PITCH):
+        nm=f"External M{g(m)}"
+        add("parameters.change", changes={"P": f"{g(m)} mm", "mc": f"{g(m / 2)} mm"})
+        add("solid.thread", face=[-2.5, m / 2, 0], designation=f"M{g(m)}", extent="length", length="B", **{"from": [-4,m / 2,0]}, name=nm)
+        add("timeline.suppress",feature=nm,suppressed=True)
+        external_threads.append((nm,m))
+    add("parameters.change", changes={"P": "40 mm", "mc": "30 mm"})
+    add("sketch.create",plane="XY",name="Taper profile")
+    add("sketch.line",points=[["L - J","D / 2"],["L","D / 2"],["L","D / 2 - J * tan(taper_angle)"]],closed=True)
+    add("sketch.finish")
+    add("solid.revolve",axis="x",operation="cut",targets=["Shaft"],name="End taper")
+    add("browser.visibility",items=["Taper profile"],visible=False)
+
     # flats: Python's solid.box cuts, with the options' parameters as expressions
     boxes = []                                  # (name, condition parameter)
     big = "(D + 2 mm)"
@@ -114,14 +148,17 @@ def build(out: Path):
     ybox("WFC Y", "wa", "wfc", half, fc_w, "wfc"); zbox("WFC Z", "L - we - wfc", "wfc", half, fc_w, "wfc")
     lbig = "(P + 2 mm)"
     ybox("LFC", "-F + la", "lfc", "P / 2 - lfd", "(lfd + 1 mm)", "lfc", lbig)
-    add("browser.visibility", items=[], visible=True) if False else None
+    for parameter in ("rc", "ry"):
+        ybox(parameter + " Y", parameter, "rb", "D / 2 - rh", "rh + 1 mm", parameter)
+        zbox(parameter + " Z", parameter, "rb", "D / 2 - rh", "rh + 1 mm", parameter)
+
     res = run(cmds, save=wd / "stage1.sc")
     ids = {}
     for c, r in zip(cmds, res):
         nm = c["params"].get("name")
         if isinstance(r, dict) and r.get("feature") is not None and nm and c["command"].startswith("solid."): ids[nm] = r["feature"]
     # ---- configuration table: columns, one row per diameter, rules --------------------------------------------------------
-    feats = ["Left step", "Right step"] + [h[0] for h in holes] + [b[0] for b in boxes]
+    feats = [n for n,_ in fine_holes] + ["Thread undercut", "End taper"] + [n for n,_ in external_threads] + ["Left step", "Right step"] + [h[0] for h in holes] + [b[0] for b in boxes]
     cfg = [{"command": "config.configure", "params": {"params": COLUMNS, "features": feats}}]
     wr = {r["D"]: r for r in read_csv(DATA / "wrench.csv")}
     for D in Dlist:
@@ -143,6 +180,10 @@ def build(out: Path):
         rule(nm + "-on", nm + " on", cond, {"type": "drive_suppression", "feature": ids[nm], "value": False})
         rule(nm + "-off", nm + " off", {"type": "not", "condition": cond}, {"type": "drive_suppression", "feature": ids[nm], "value": True})
     onoff("Left step", pc("F", "gt", "0 mm")); onoff("Right step", pc("T", "gt", "0 mm"))
+    onoff("Thread undercut", pc("ug", "gt", "0 mm"))
+    onoff("End taper", pc("J", "gt", "0 mm"))
+    for nm,m in fine_holes: onoff(nm, pc("fine_m", "eq", f"{g(m)} mm"))
+    for nm,m in external_threads: onoff(nm, pc("ext_m", "eq", f"{g(m)} mm"))
     for nm, tag, m in holes:
         parameter = "m_left" if tag.startswith("L") else "m_right"
         end = pc(parameter, "gt", "0 mm") if expression_threads else pc(parameter, "eq", f"{g(m)} mm")
@@ -155,18 +196,19 @@ def build(out: Path):
     run(cfg, src=wd / "stage1.sc", save=pkg / f"{PKG}.sc")
     write_tables(pkg); write_toml(pkg)
     shutil.rmtree(wd, ignore_errors=True)
+    package_files_json(pkg, out / "sfj-shaft.files.json")
     return ids
 
 def write_tables(pkg: Path):
     t = pkg / "tables"
-    for f in ("params", "types", "diameters", "tap", "tap_jc", "tap_jz", "tap_jw", "stepped_pg", "stepped_ph", "wrench"):
+    for f in ("short_fine", "threaded", "thread_pitch", "thread_rules", "tap_short", "params", "types", "diameters", "tap", "tap_jc", "tap_jz", "tap_jw", "stepped_pg", "stepped_ph", "wrench"):
         shutil.copy(DATA / f"{f}.csv", t / f"{f}.csv")
     # derived rows the script reads (the lists of sizes and the catalogue page of each family), generated from the tables above
     rows = [["d_list", "|".join(str(d) for d in Dlist), "", "S8", "p.432 spec table", "labelled"]]
-    for f in ("tap", "tap_jc", "tap_jz", "tap_jw", "stepped_pg", "stepped_ph"):
-        rows.append([f"keys_{f}", "|".join(r["D"] for r in read_csv(DATA / f"{f}.csv")), "", "S8;S30", f"p.433-438 {f}", "labelled"])
-    for fam, page in sh.FAM_PAGE.items():
-        rows.append([f"page_{fam}", str(page), "", "S8;S30", f"p.{page}", "labelled"])
+    for f in ("tap_short", "tap", "tap_jc", "tap_jz", "tap_jw", "stepped_pg", "stepped_ph"):
+        rows.append([f"keys_{f}", "|".join(r["D"] for r in read_csv(DATA / f"{f}.csv")), "", "S31" if f == "tap_short" else "S8;S30", "p.460" if f == "tap_short" else f"p.433-438 {f}", "labelled"])
+    for fam, page in {**sh.FAM_PAGE, "AN":449,"AS":450,"AFS":451,"AD":452,"AZ":453,"AFD":454,"AFZ":455,"AQ":458,"TN":457}.items():
+        rows.append([f"page_{fam}", str(page), "", "S31" if fam == "AT" else "S32" if fam in ("AN","AS","AFS","AD","AZ","AFD","AFZ","AQ","TN") else "S8;S30", f"p.{page}", "labelled"])
     with open(t / "params.csv", "a", newline="") as fh:
         csv.writer(fh, lineterminator="\n").writerows(rows)
 
@@ -190,5 +232,8 @@ def write_toml(pkg: Path):
     write_manifest((pkg / "generator.toml"), "\n".join(lines), {'unknown_type': {'type': 'text', 'min': 1, 'max': 128, 'escape': '[A-Z]'}, 'type': {'type': 'choice', 'values': type_names}, 'raw': {'type': 'text', 'min': 1, 'max': 128, 'escape': '[A-Za-z0-9._ /-]'}})
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(HERE)); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(HERE)); ap.add_argument("--metadata-only", action="store_true"); a = ap.parse_args()
+    if a.metadata_only:
+        pkg = Path(a.out) / PKG; (pkg / "tables").mkdir(parents=True, exist_ok=True)
+        write_tables(pkg); write_toml(pkg); sys.exit(0)
     ids = build(Path(a.out)); print(f"built {PKG}.sc with {len(ids)} named features")

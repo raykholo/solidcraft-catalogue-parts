@@ -50,7 +50,8 @@ def _steptable(name):
     return {int(_r["D"]): dict(L=(num(_r["lmin"]), num(_r["lmax"])), P=(num(_r["pmin"]), num(_r["pmax"])),
                                M=tuple(num(m) for m in _r["m_options"].split("|")), Y=num(_r["ymax"])) for _r in read_csv(DATA / name)}
 FAM_STEP = {"PG": _steptable("stepped_pg.csv"), "PH": _steptable("stepped_ph.csv")}
-FAM_PAGE = {"straight": 432, "T": 433, "C": 434, "Z": 435, "W": 436, "PG": 437, "PH": 438}
+FAM_TAP["AT"] = _taptable("tap_short.csv")
+FAM_PAGE = {"AT": 460, "straight": 432, "T": 433, "C": 434, "Z": 435, "W": 436, "PG": 437, "PH": 438}
 # Wrench flat SC / WSC / SX: D -> (W across flats, l1 flat length); p.432 tables "Applicable to D=6 or more" (the same table repeats on p.434-438).
 WRENCH = {int(_r["D"]): (num(_r["W"]), num(_r["l1"])) for _r in read_csv(DATA / "wrench.csv")}
 _P = {_r["name"]: num(_r["value"]) for _r in read_csv(DATA / "params.csv")}
@@ -67,7 +68,7 @@ LKC_TOL = ((200, _P["lkc_tol_lt_200"]), (500, _P["lkc_tol_lt_500"]), (float("inf
 CODE = re.compile(r"^(E-[A-Z]+)(\d{1,2})-(\d+(?:\.\d+)?)((?:-[A-Z0-9.]+)*)$")
 
 # Alterations offered per family (the pages' alteration tables), and the wrench flat the ordering code requires.
-ALTS = {"straight": {"LKC", "SC", "WSC", "FC", "WFC"}, "T": {"LKC", "SC", "WSC", "FC", "WFC"},
+ALTS = {"AT": {"LKC"}, "straight": {"LKC", "SC", "WSC", "FC", "WFC"}, "T": {"LKC", "SC", "WSC", "FC", "WFC"},
         "C": {"LKC", "SC", "FC", "WFC", "SX"}, "Z": {"LKC", "SC", "WSC", "FC", "WFC"}, "W": {"LKC", "SC", "WSC", "FC", "WFC"},
         "PG": {"LKC", "SC", "FC", "WFC", "SX", "LFC"}, "PH": {"SC"}}
 
@@ -94,6 +95,7 @@ class Shaft:
     md: bool = False              # MD: effective tap length M x 3 (p.437)
     taps: list = field(default_factory=list)      # dicts: M, face (x of the end face), dir (+1 into the body from the left), depth, label
     flats: list = field(default_factory=list)     # dicts: kind sc/fc/lfc, x0, x1, axis, depth / across, r
+    external: dict = field(default_factory=dict)
     notes: list = field(default_factory=list)
 
     @property
@@ -110,19 +112,23 @@ class Shaft:
              f"({self.tol[0]:+.3f}/{self.tol[1]:+.3f} mm, drawn at the nominal diameter), {self.material}, {self.hardness}")
         if self.surface != "-":
             d += f", {self.surface}"
-        if self.F:
+        if self.F and not self.external:
             d += f", left end stepped F={self.F:g} mm to P{self.P:g} g7"
-        if self.T:
+        if self.T and not self.external:
             d += f", right end stepped T={self.T:g} mm to P{self.P:g} g7"
         for t in self.taps:
-            d += f", {t['label']} end tapped M{t['M']:g} depth {t['depth']:g}"
+            designation = t.get("designation", f"M{t['M']:g}")
+            d += f", {t['label']} end tapped {designation} depth {t['depth']:g}"
         if self.length_tol:
             d += f", length tolerance L+-{self.length_tol:g} (LKC)"
+        if self.external:
+            x = self.external
+            d += f", external M{x['M']:g}, end length F={self.F:g}, effective length {x['B']:g}, undercut diameter {x['MC']:g} length {x['g']:g}, taper length {x['J']:g}"
         return d + ". Generated from the published catalogue dimensions; no end chamfer (not given in the catalogue)."
 
 _MRX = r"\d+(?:\.\d)?"
 
-def parse(code: str) -> Shaft:
+def parse(code: str, *, _thread_family=None) -> Shaft:
     raw = code
     c = code.strip().upper()
     m = CODE.match(c)
@@ -138,6 +144,20 @@ def parse(code: str) -> Shaft:
     else:
         raise CodeError(f"{name!r} is not a type of the catalogue: E-SFJ, E-SSFJ, E-PSFJ, E-PSSFJ, E-PSFG (+ T, C, Z, W) and the stepped "
                         "E-SFPG, E-SSFPG, E-PSFPG, E-PSSFPG, E-SFPH, E-SSFPH, E-PSFPH, E-PSSFPH, E-PFPGH")
+    if TYPES[typ]["family"] in ("AN", "AS", "AFS", "AD", "AZ", "AFD", "AFZ", "AQ", "TN"):
+        from . import threaded
+        return threaded.parse(c)
+    if TYPES[typ]["family"] == "AT" and re.match(r"^-MSC\d+", alts_s):
+        fm = re.match(r"^-MSC(\d+)(.*)$", alts_s)
+        fine = {row["key"]: row for row in read_csv(DATA / "short_fine.csv")}
+        row = fine.get(f"{int(ds)}_{int(fm[1])}")
+        if row is None:
+            raise CodeError("MSC thread not offered for this short shaft diameter (p.460)")
+        part = parse(f"{typ}{ds}-{ls}-M4{fm[2]}")
+        part.code = c; part.M = int(fm[1]); part.taps[0].update(M=part.M, depth=2*part.M, designation=f"M{part.M:g}x{num(row['pitch']):g}")
+        if part.taps[0]["depth"] > part.L:
+            raise CodeError("thread depth exceeds the length")
+        return part
     D = int(ds)
     trow = TYPES[typ]
     fam = "T" if tflag else trow["family"]
@@ -166,7 +186,7 @@ def parse(code: str) -> Shaft:
             return float(toks.pop(0)[len(prefix):])
         return None
 
-    if fam in ("T", "C", "Z", "W"):
+    if fam in FAM_TAP:
         table = FAM_TAP[fam]
         if D not in table:
             raise CodeError(f"{typ}{'T' if fam == 'T' else ''}{D}: no such version of D{D} in the p.{page} table "
@@ -174,7 +194,7 @@ def parse(code: str) -> Shaft:
         if cls == "f8" and D in (4, 5):
             raise CodeError(f"{typ}{'T' if fam == 'T' else ''}{D}: no tapped version of D{D} in the p.{page} table")
         lrange, Ms = table[D]
-        tail = {"T": f"{typ}T{D}-{int(L)}-M{Ms[-1]:g}", "C": f"{typ}{D}-{int(L)}-M{Ms[-1]:g}-SC0",
+        tail = {"AT": f"{typ}{D}-{int(L)}-M{Ms[-1]:g}", "T": f"{typ}T{D}-{int(L)}-M{Ms[-1]:g}", "C": f"{typ}{D}-{int(L)}-M{Ms[-1]:g}-SC0",
                "Z": f"{typ}{D}-{int(L)}-M{Ms[-1]:g}-N{Ms[-1]:g}-SC0", "W": f"{typ}{D}-{int(L)}-M{Ms[-1]:g}-N{Ms[-1]:g}"}[fam]
         M = thread_tok("M", "M")
         if M is None:
@@ -249,7 +269,7 @@ def parse(code: str) -> Shaft:
     elif toks and re.fullmatch(r"M" + _MRX, toks[0]):
         raise CodeError(f"{typ} is the plain shaft; a thread needs the tapped type {typ}T (or C, Z, W)")
     # ---- alterations
-    allowed = ALTS[fam]
+    allowed = ALTS[fam] | ({"SX"} if _thread_family in ("AS", "AFS", "AD", "AZ", "AFZ") else set())
     seen = set()
     i = 0
     sc = wsc = fc = wfc = sx = lfc = None
@@ -305,6 +325,8 @@ def parse(code: str) -> Shaft:
         raise CodeError(f"{typ}{D} needs its wrench flat after N: SC<n> (one set) or WSC<n>-X<m> (two sets) (p.{page})")
     # ---- length checks
     if s.lkc:
+        if fam == "AT" and L >= 150:
+            raise CodeError("LKC requires L < 150 mm (p.460)")
         if fam == "PG" and D - s.P <= _P["lkc_min_d_minus_p"]:
             raise CodeError(f"LKC is not applicable when D - P <= 2 (D{D}, P{s.P:g}; p.437)")
         if abs(L * 10 - round(L * 10)) > 1e-9:
@@ -314,7 +336,7 @@ def parse(code: str) -> Shaft:
         raise CodeError(f"length {L:g} mm: lengths are in 1 mm steps; 0.1 mm steps need the LKC alteration")
     if not (lrange[0] <= L <= lrange[1]):
         raise CodeError(f"length {L:g} mm outside {lrange[0]}-{lrange[1]} mm for {typ}{'T' if fam == 'T' else ''}{D} (p.{page} table)")
-    if fam in ("T", "C") and 2 * s.M > L:
+    if fam in ("T", "C", "AT") and 2 * s.M > L:
         raise CodeError("thread depth exceeds the length")
     if "SC" in seen and "WSC" in seen:
         raise CodeError(f"SC cannot be combined with WSC (p.{page})")
@@ -352,7 +374,7 @@ def parse(code: str) -> Shaft:
             raise CodeError(f"FC / WFC = {n} exceeds 5 x D = {5 * D} (D <= 30, p.{page})")
         if D >= 35 and n < 3 * D:
             raise CodeError(f"FC / WFC = {n} below 3 x D = {3 * D} (D >= 35, as printed on p.{page})")
-        if 1.5 * D < n and (2 * n if doubled else n) > L / 2:
+        if _thread_family != "AQ" and 1.5 * D < n and (2 * n if doubled else n) > L / 2:
             raise CodeError(f"FC / WFC = {n}: when 1.5 x D < FC, FC <= L/2 (WFC: 2 x WFC <= L/2) (p.{page})")
     if fc is not None:
         fc_len_ok(fc, False)
@@ -407,6 +429,9 @@ def parse(code: str) -> Shaft:
     return s
 
 def commands(s: Shaft) -> list[dict]:
+    if s.external:
+        from . import threaded
+        return threaded.commands(s)
     cmds: list[dict] = []
     def add(c, **p): cmds.append({"command": c, "params": p})
     D, L = s.D, s.L
@@ -417,7 +442,7 @@ def commands(s: Shaft) -> list[dict]:
     if s.T:
         add("solid.cylinder", diameter=s.P, height=s.T, base=[L, 0, 0], axis="X", operation="join", targets=[s.code], name="Right step")
     for t in s.taps:
-        add("solid.hole", position=[t["face"], 0, 0], thread=f"M{t['M']:g}", depth=t["depth"], targets=[s.code], name=f"Tapped end ({t['label']})")
+        add("solid.hole", position=[t["face"], 0, 0], thread=t.get("designation", f"M{t['M']:g}"), depth=t["depth"], targets=[s.code], name=f"Tapped end ({t['label']})")
     for i, f in enumerate(s.flats):
         x0, x1 = f["x0"], f["x1"]
         r = f["r"]
