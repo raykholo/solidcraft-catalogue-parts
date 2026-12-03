@@ -3519,6 +3519,293 @@
    "sources_hash": "sha256:49d9f0dc0b0ced4c374d963ec51ecf2a793700856d41eddbd8a213195cad4940"
   },
   {
+   "id": "misumi.robot.mche10",
+   "name": "MISUMI Economy E-MCHE10 screw drive robot",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MCHE10"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mche10",
+     "generator": "mche10",
+     "pattern": "^E-MCHE10-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MCHE10-L10-100-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MCHE10",
+      "E-MCHE10-L10-100-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mche10",
+   "level": "Checked",
+   "sources_hash": "sha256:27ed213eeb8d21c0ee977dcdb96fb45a6dcc1bae3cc35f1d5b6c5aac640f5dd2"
+  },
+  {
+   "id": "misumi.robot.mche12",
+   "name": "MISUMI Economy E-MCHE12 screw drive robot",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MCHE12"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mche12",
+     "generator": "mche12",
+     "pattern": "^E-MCHE12-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MCHE12-L10-100-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MCHE12",
+      "E-MCHE12-L10-100-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mche12",
+   "level": "Checked",
+   "sources_hash": "sha256:aa339033c126b93a7acac45a87c3acf2decb4755e890132390ef0b171e9689f4"
+  },
+  {
+   "id": "misumi.robot.mche14",
+   "name": "MISUMI Economy E-MCHE14 screw drive robot",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MCHE14"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mche14",
+     "generator": "mche14",
+     "pattern": "^E-MCHE14-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MCHE14-L10-100-BC-P20-C"
+     ],
+     "negative_examples": [
+      "E-MCHE14",
+      "E-MCHE14-L10-100-BC-P20-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mche14",
+   "level": "Checked",
+   "sources_hash": "sha256:e29e4f434ea91831ef5817c4ccdcdee95614eb39590fc2ed92013a49e0973984"
+  },
+  {
+   "id": "misumi.robot.mche17",
+   "name": "MISUMI Economy E-MCHE17 screw drive robot",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MCHE17"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mche17",
+     "generator": "mche17",
+     "pattern": "^E-MCHE17-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MCHE17-L10-100-BC-P40-C"
+     ],
+     "negative_examples": [
+      "E-MCHE17",
+      "E-MCHE17-L10-100-BC-P40-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mche17",
+   "level": "Checked",
+   "sources_hash": "sha256:4c0264857f27b351f8c2eda29187d94f9e456b893e92c0661213e81f447f1795"
+  },
+  {
+   "id": "misumi.robot.mche22",
+   "name": "MISUMI Economy E-MCHE22 screw drive robot",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MCHE22"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mche22",
+     "generator": "mche22",
+     "pattern": "^E-MCHE22-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MCHE22-L10-100-BC-P75-C"
+     ],
+     "negative_examples": [
+      "E-MCHE22",
+      "E-MCHE22-L10-100-BC-P75-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mche22",
+   "level": "Checked",
+   "sources_hash": "sha256:1001a03c778d3b0cb40b99a659c46ca5b54f499c266fc6f09ecc6b5673b7211a"
+  },
+  {
+   "id": "misumi.robot.mche5",
+   "name": "MISUMI Economy E-MCHE5 screw drive robot",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MCHE5"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mche5",
+     "generator": "mche5",
+     "pattern": "^E-MCHE5-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MCHE5-L10-50-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MCHE5",
+      "E-MCHE5-L10-50-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mche5",
+   "level": "Checked",
+   "sources_hash": "sha256:4d1bf851927d6516dcbc20ddb2808439377aa4530858d40faf0eeec19b4eabfa"
+  },
+  {
+   "id": "misumi.robot.mche6",
+   "name": "MISUMI Economy E-MCHE6 screw drive robot",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MCHE6"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mche6",
+     "generator": "mche6",
+     "pattern": "^E-MCHE6-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MCHE6-L10-100-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MCHE6",
+      "E-MCHE6-L10-100-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mche6",
+   "level": "Checked",
+   "sources_hash": "sha256:8e66aa0b5dd76db0370db99d3de2aaea110789e59d46616922a4cfa65a89d9e0"
+  },
+  {
    "id": "misumi.robot.mct12",
    "name": "MISUMI E-MCT12 guide built-in single axis robot",
    "version": "0.1.1",
@@ -3769,6 +4056,334 @@
    "path": "vendors/misumi/robot/mgt8",
    "level": "Checked",
    "sources_hash": "sha256:6cbfc97ef693102a15f05cc03a68b8b16425134adb965868e6783547dbcf574d"
+  },
+  {
+   "id": "misumi.robot.mthe10",
+   "name": "MISUMI Economy E-MTHE10 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE10"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe10",
+     "generator": "mthe10",
+     "pattern": "^E-MTHE10-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE10-L10-100-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MTHE10",
+      "E-MTHE10-L10-100-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe10",
+   "level": "Checked",
+   "sources_hash": "sha256:a1777a36f5657aa176f87f08519fa35b3518eb3e31f43e2a2a5f3758b74101ff"
+  },
+  {
+   "id": "misumi.robot.mthe12",
+   "name": "MISUMI Economy E-MTHE12 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE12"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe12",
+     "generator": "mthe12",
+     "pattern": "^E-MTHE12-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE12-L10-100-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MTHE12",
+      "E-MTHE12-L10-100-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe12",
+   "level": "Checked",
+   "sources_hash": "sha256:bc96a35750c68910fde49b38d765aa4a1d9da1d2dcadb373e67eb9d861650106"
+  },
+  {
+   "id": "misumi.robot.mthe13",
+   "name": "MISUMI Economy E-MTHE13 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE13"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe13",
+     "generator": "mthe13",
+     "pattern": "^E-MTHE13-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE13-L10-100-BC-P20-C"
+     ],
+     "negative_examples": [
+      "E-MTHE13",
+      "E-MTHE13-L10-100-BC-P20-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe13",
+   "level": "Checked",
+   "sources_hash": "sha256:209abe8e240b98c5b1873b8abc111882f31820702e08349c6474baaf6fedf91c"
+  },
+  {
+   "id": "misumi.robot.mthe14",
+   "name": "MISUMI Economy E-MTHE14 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE14"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe14",
+     "generator": "mthe14",
+     "pattern": "^E-MTHE14-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE14-L10-100-BC-P20-C"
+     ],
+     "negative_examples": [
+      "E-MTHE14",
+      "E-MTHE14-L10-100-BC-P20-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe14",
+   "level": "Checked",
+   "sources_hash": "sha256:f4a6a4b6a1cb4b31044986010bfa235fd5492b5c1bbcd3497ef1095391b350c0"
+  },
+  {
+   "id": "misumi.robot.mthe17",
+   "name": "MISUMI Economy E-MTHE17 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE17"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe17",
+     "generator": "mthe17",
+     "pattern": "^E-MTHE17-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE17-L10-100-BC-P40-C"
+     ],
+     "negative_examples": [
+      "E-MTHE17",
+      "E-MTHE17-L10-100-BC-P40-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe17",
+   "level": "Checked",
+   "sources_hash": "sha256:b8251c52fc260ef0923537cbb2dd3c4f585c193f7bc92d5391f129538aa70a97"
+  },
+  {
+   "id": "misumi.robot.mthe22",
+   "name": "MISUMI Economy E-MTHE22 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE22"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe22",
+     "generator": "mthe22",
+     "pattern": "^E-MTHE22-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE22-L10-100-BC-P75-C"
+     ],
+     "negative_examples": [
+      "E-MTHE22",
+      "E-MTHE22-L10-100-BC-P75-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe22",
+   "level": "Checked",
+   "sources_hash": "sha256:ac007fb310e0fa486fa4e3383bba5c1bfee8689dfd3b091b10aa9f5218ccf91b"
+  },
+  {
+   "id": "misumi.robot.mthe5",
+   "name": "MISUMI Economy E-MTHE5 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE5"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe5",
+     "generator": "mthe5",
+     "pattern": "^E-MTHE5-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE5-L10-50-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MTHE5",
+      "E-MTHE5-L10-50-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe5",
+   "level": "Checked",
+   "sources_hash": "sha256:2dd7d21d211cce6127d9c93a8a99869f7b072c77df30617d672ac95f8811a902"
+  },
+  {
+   "id": "misumi.robot.mthe6",
+   "name": "MISUMI Economy E-MTHE6 screw drive robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Screw drive",
+    "E-MTHE6"
+   ],
+   "keywords": [
+    "ball screw actuator",
+    "single axis robot"
+   ],
+   "matches": [
+    {
+     "id": "mthe6",
+     "generator": "mthe6",
+     "pattern": "^E-MTHE6-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\\d+)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "lead_mm": "{lead}"
+     },
+     "examples": [
+      "E-MTHE6-L10-100-BC-P10-C"
+     ],
+     "negative_examples": [
+      "E-MTHE6",
+      "E-MTHE6-L10-100-BC-P10-C-X",
+      "E-MTB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mthe6",
+   "level": "Checked",
+   "sources_hash": "sha256:760f58bead4c092a73d8952775004d94dded49c0bcb9c81f7c222e89d50075dd"
   },
   {
    "id": "misumi.scs.collar",

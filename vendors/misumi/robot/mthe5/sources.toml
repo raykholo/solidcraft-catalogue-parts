@@ -1,0 +1,24 @@
+[meta]
+clean_room = "Only the manufacturer catalogue supplied for this task; no vendor CAD used."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page159.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/159.jpg)"
+pages = "159, printed 01-122"
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, ordering table"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page158.html (page image files/mobile/158.jpg)"
+pages = "158, printed 01-121"
+[[dimension]]
+id = 1
+item = "BC body and table envelope, mounting pitches and nominal tapped diameters/depths; stroke rows in dimensions.csv"
+source = ["S1"]
+page = "159, printed 01-122"
+status = "published"
+[[dimension]]
+id = 2
+item = "Lead, stroke, motor selection and sensor options"
+source = ["S2"]
+page = "158"
+status = "published"

@@ -1,0 +1,32 @@
+id = "misumi.robot.mche5"
+name = "MISUMI Economy E-MCHE5 screw drive robot"
+version = "0.1.3"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-MCHE5-L10-50-BC-P10-C"
+[entry]
+build = "robot:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Single axis robot", "Screw drive", "E-MCHE5"]
+keywords = ["ball screw actuator", "single axis robot"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "mche5"
+generator = "mche5"
+pattern = '^E-MCHE5-L(?P<lead>\d+)-(?P<stroke>\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\d+)-(?P<sensor>[CD])$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}", lead_mm = "{lead}" }
+examples = ["E-MCHE5-L10-50-BC-P10-C"]
+negative_examples = ["E-MCHE5", "E-MCHE5-L10-50-BC-P10-C-X", "E-MTB5-L10-100-BC-P10-C"]
+[inputs]
+stroke_mm = { choices = [50, 100] }
+lead_mm = { choices = [5, 10] }
+motor_position = { choices = ["BC"] }
+motor_brand = { choices = ["P", "M", "Y", "T"] }
+power = { choices = [10] }
+sensor_position = { choices = ["C", "D"] }
+[guarantee]
+not_guaranteed = ["Body extrusion interior, cover thickness, slider thickness and edge profiles (appearance, approximate)", "Motor envelope (appearance, approximate): motor is sold separately; no dimensioned motor drawing on these pages", "Nominal tapped bores omit thread helices (appearance, approximate)", "Sensors, vacuum fittings, internal screw, guideways, seals and fasteners are omitted", "Folded mountings remain unsupported; this draft is incomplete", "Hole tolerances and tapped thread helices are not modelled", "Motor interface plate thickness and placement (appearance, approximate)"]

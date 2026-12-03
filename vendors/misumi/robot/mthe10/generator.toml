@@ -1,0 +1,32 @@
+id = "misumi.robot.mthe10"
+name = "MISUMI Economy E-MTHE10 screw drive robot"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-MTHE10-L10-100-BC-P10-C"
+[entry]
+build = "robot:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Single axis robot", "Screw drive", "E-MTHE10"]
+keywords = ["ball screw actuator", "single axis robot"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "mthe10"
+generator = "mthe10"
+pattern = '^E-MTHE10-L(?P<lead>\d+)-(?P<stroke>\d+)-(?P<mount>B[CLRM])-(?P<brand>[MPYTZ])(?P<power>\d+)-(?P<sensor>[CD])$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}", lead_mm = "{lead}" }
+examples = ["E-MTHE10-L10-100-BC-P10-C"]
+negative_examples = ["E-MTHE10", "E-MTHE10-L10-100-BC-P10-C-X", "E-MTB5-L10-100-BC-P10-C"]
+[inputs]
+stroke_mm = { choices = [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050] }
+lead_mm = { choices = [5, 10, 20] }
+motor_position = { choices = ["BC"] }
+motor_brand = { choices = ["P"] }
+power = { choices = [10] }
+sensor_position = { choices = ["C", "D"] }
+[guarantee]
+not_guaranteed = ["Body extrusion interior, cover thickness, slider thickness and edge profiles (appearance, approximate)", "Motor envelope (appearance, approximate): motor is sold separately; no dimensioned motor drawing on these pages", "Nominal tapped bores omit thread helices (appearance, approximate)", "Sensors, vacuum fittings, internal screw, guideways, seals and fasteners are omitted", "Base mounting holes and dowel holes are not yet modelled; this draft is incomplete", "Table length interpretation and transverse hole layout await independent drawing review"]
