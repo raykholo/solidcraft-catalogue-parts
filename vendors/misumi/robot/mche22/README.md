@@ -1,9 +1,9 @@
 # E-MCHE22 screw drive robot
 
-Catalogue BC direct mounting, Panasonic P75, sensor C/D. Stroke selects an explicit catalogue row; no extrapolation. Other mountings and motor interfaces are rejected with a message. Motor is not included in the supplied product.
+BC direct, BL left folded, BR right folded and BM down folded mounting are ordering options of this generator. Catalogue-listed motor interfaces and powers are selected by the ordering code. The motor is sold separately.
 
-X is travel, Y is width, Z is height; slider is at its origin. Body, cover and slider use simplified rectangular envelopes. Tapped holes are nominal plain cylinders. Appearance dimensions are explicitly labelled and are not checked.
+Folded dimensions are transcribed from the supplied catalogue drawings into data/folded.csv with citations. Stroke selects a table row. Ordering limits take precedence over drawing tables; size 5's existing ambiguous BC lengths remain rejected.
 
-Not guaranteed: Body extrusion interior, cover thickness, slider thickness and edge profiles (appearance, approximate); Motor envelope (appearance, approximate): motor is sold separately; no dimensioned motor drawing on these pages; Nominal tapped bores omit thread helices (appearance, approximate); Sensors, vacuum fittings, internal screw, guideways, seals and fasteners are omitted.
+Python and parametric forms share the geometry builder. Spec checks measure folded length, slider origin, base mounting locations, folded cover transverse and vertical extents, and motor pilot and bolt bores.
 
-Open questions: size 5 BC length jumps at stroke 150 (444 rather than the drawing allowance sum 316); those strokes are rejected. Ordering tables take precedence over drawing tables for maximum stroke. Folded mounting and alternate motor interfaces still need implementation. SolidCraft verification and previews remain pending.
+Not guaranteed: extrusion interiors, cover longitudinal thickness, motor envelope and placement, transmission internals, thread helices, tolerances, sensors and fittings (appearance, approximate). SolidCraft checks, previews and parametric faithfulness for the new configurations remain pending.

@@ -10,7 +10,8 @@ ROWS = {int(r["stroke"]): {k: num(v) if k not in ("source", "page", "status", "l
 APP = {r["key"]: float(r["value"]) for r in read_csv(DATA / "appearance.csv")}
 LAYOUT = {r["key"]: int(r["value"]) for r in read_csv(DATA / "layout.csv")}
 INTERFACES = {r["key"]: r for r in read_csv(DATA / "interfaces.csv")}
-ERROR = "Unsupported code: use an unambiguous catalogue stroke and lead, BC direct mounting, listed motor power and sensor C or D; custom motors and folded mounting are unsupported"
+FOLDED = {(r["mount"],int(r["stroke"])): {k: num(v) if k not in ("source","page","status","lead_choices","mount") else v for k,v in r.items()} for r in read_csv(DATA / "folded.csv")}
+ERROR = "Unsupported code: use an unambiguous catalogue stroke and lead, BC/BL/BR/BM mounting, listed motor power and sensor C or D; custom motor interfaces are unsupported"
 @dataclass
 class Robot:
     code: str
@@ -19,13 +20,18 @@ class Robot:
     def description(self): return self.code + "; screw drive robot; simplified enclosure, cover and motor envelope (appearance, approximate); motor sold separately"
 def parse(code):
     code = code.strip().upper()
-    m = re.fullmatch(re.escape(TYPE) + r"-L(\d+)-(\d+)-BC-([PMYT])(\d+)-[CD]", code)
+    m = re.fullmatch(re.escape(TYPE) + r"-L(\d+)-(\d+)-(B[CLRM])-([PMYT])(\d+)-[CD]", code)
     if not m: raise ValueError(ERROR)
     lead,stroke = map(int,m.groups()[:2])
-    brand=m.group(3); power=int(m.group(4))
-    d = ROWS.get(stroke)
-    if not d or lead not in [int(x) for x in d["lead_choices"].split("|")] or power != d["power"]: raise ValueError(ERROR)
+    mount=m.group(3); brand=m.group(4); power=int(m.group(5))
+    d = ROWS.get(stroke) if mount=="BC" else FOLDED.get((mount,stroke))
+    if not d or lead not in [int(x) for x in d["lead_choices"].split("|")] or f"{brand}{power}" not in INTERFACES: raise ValueError(ERROR)
     d=dict(d)
+    if mount=="BC": d.update(mount=mount,fold_width=d["width"],fold_height=d["height"],fold_y=-d["width"]/2,fold_z=0)
+    d["motor_x"]=-APP["cover_thickness"] if mount=="BC" else APP["cover_thickness"]
+    d["envelope_x"]=-APP["motor_length"] if mount=="BC" else APP["cover_thickness"]
+    d["motor_y"]=0 if mount=="BC" else d["fold_y"]+d["fold_width"]/2
+    d["motor_z"]=d["height"]/2 if mount=="BC" else d["fold_z"]+d["fold_height"]/2
     interface=INTERFACES[f"{brand}{power}"]
     d.update({"motor_"+k:float(interface[k]) for k in ("pcd","pilot","thread")})
     d["motor_page"]=interface["page"]
@@ -45,19 +51,20 @@ def commands(s):
     box("Body (appearance, approximate)",0,-d["width"]/2,0,d["length"],d["width"],z)
     box("Cover (appearance, approximate)",0,-d["width"]/2,z,d["length"],d["width"],a["cover_thickness"])
     box("Slider (appearance, approximate)",d["origin"]-d["table_length"]/2,-d["table_width"]/2,z+a["cover_thickness"],d["table_length"],d["table_width"],d["height"]-z-a["cover_thickness"])
-    box("Motor envelope (appearance, approximate)",-a["motor_length"],-a["motor_width"]/2,0,a["motor_length"],a["motor_width"],a["motor_width"])
+    box("Folded cover (appearance, approximate)",0,d["fold_y"],d["fold_z"],a["cover_thickness"],d["fold_width"],d["fold_height"])
+    box("Motor envelope (appearance, approximate)",d["envelope_x"],d["motor_y"]-a["motor_width"]/2,d["motor_z"]-a["motor_width"]/2,a["motor_length"],a["motor_width"],a["motor_width"])
     def bore(name, target, diameter, depth, base, axis="Z"):
         add("solid.cylinder", diameter=diameter, height=depth, base=base, axis=axis,
             operation="cut", targets=[target], name=name)
     plate="Motor interface (appearance, approximate)"
     thickness=a["cover_thickness"]
     span=d["motor_pcd"]+2*thickness
-    box(plate,-thickness,-span/2,d["height"]/2-span/2,thickness,span,span)
-    bore("Motor pilot",plate,d["motor_pilot"],thickness,[-thickness,0,d["height"]/2],"X")
+    box(plate,d["motor_x"],d["motor_y"]-span/2,d["motor_z"]-span/2,thickness,span,span)
+    bore("Motor pilot",plate,d["motor_pilot"],thickness,[d["motor_x"],d["motor_y"],d["motor_z"]],"X")
     for i,(sy,sz) in enumerate(((-1,-1),(-1,1),(1,-1),(1,1))):
         offset=d["motor_pcd"]/(2*math.sqrt(2))
         bore(f"Motor tapped bore {i}",plate,d["motor_thread"],thickness,
-             [-thickness,offset*sy,d["height"]/2+offset*sz],"X")
+             [d["motor_x"],d["motor_y"]+offset*sy,d["motor_z"]+offset*sz],"X")
     slider="Slider (appearance, approximate)"
     for i,x in enumerate(table_x(d)):
         for j,y in enumerate((-d["hy"]/2,d["hy"]/2)):
@@ -83,6 +90,8 @@ def commands(s):
                  [d[key],0 if LAYOUT["centre_base_dowels"] else -d["base_y"]/2 if i==0 else d["base_y"]/2,0])
     add("component.metadata.set",component=s.code,part_number=s.code,description=s.description,material="Aluminum alloy")
     add("document.metadata.set",values={"part_number":s.code,"description":s.description})
+    if d["mount"]=="BC" and isinstance(d["fold_width"],(int,float)):
+        c=[cmd for cmd in c if cmd["params"].get("name")!="Folded cover (appearance, approximate)"]
     return c
 def parse_build(code):
     s=parse(code); return s,commands(s)
