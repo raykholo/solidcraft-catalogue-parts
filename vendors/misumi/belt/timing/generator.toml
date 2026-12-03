@@ -1,0 +1,34 @@
+id = "misumi.belt.timing"
+name = "MISUMI Economy timing belts"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-HTBN400S2M-60"
+[entry]
+build = "belt:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Timing belt", "Endless belt"]
+keywords = ["MISUMI", "Economy", "timing", "belt"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "metric"
+generator = "timing"
+pattern = '^C-(?:HTBN|TTBN)\d+(?:S2M|S3M|S5M|S8M|H3M|H5M|H8M|T5|T10)-\d+$'
+confidence = "exact"
+examples = ["C-HTBN400S2M-60", "C-TTBN630T5-100"]
+negative_examples = ["C-HTBN400S2M", "C-TBN60MXL019"]
+[[declares.matches]]
+id = "inch"
+generator = "timing"
+pattern = '^C-TBN\d+(?:MXL|XL|L|H)\d{3}$'
+confidence = "exact"
+examples = ["C-TBN154L050", "C-TBN60MXL019"]
+negative_examples = ["C-TBN154L-050", "C-TBN60MXL"]
+[inputs]
+profile = { choices = ["S2M", "S3M", "S5M", "S8M", "H3M", "H5M", "H8M", "MXL", "XL", "L", "H", "T5", "T10"] }
+number = { min = 1 }
+nominal_width = { description = "Catalogue nominal width code, validated per profile" }
+[guarantee]
+not_guaranteed = ["Rectangular tooth contour including Lr/L, Ra, Rr and flank angles (appearance, approximate)", "Circular relaxed layout, backing i and core-wire PLD (appearance, approximate)", "Fabric, core wires, surface markings and material performance"]

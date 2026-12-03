@@ -595,6 +595,57 @@
    "sources_hash": "sha256:0cdf2d70c40bfca7ba62f3c99e24247ee87be451449e586111192429bdcd00dc"
   },
   {
+   "id": "misumi.belt.timing",
+   "name": "MISUMI Economy timing belts",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt",
+    "Endless belt"
+   ],
+   "keywords": [
+    "MISUMI",
+    "Economy",
+    "timing",
+    "belt"
+   ],
+   "matches": [
+    {
+     "id": "metric",
+     "generator": "timing",
+     "pattern": "^C-(?:HTBN|TTBN)\\d+(?:S2M|S3M|S5M|S8M|H3M|H5M|H8M|T5|T10)-\\d+$",
+     "confidence": "exact",
+     "examples": [
+      "C-HTBN400S2M-60",
+      "C-TTBN630T5-100"
+     ],
+     "negative_examples": [
+      "C-HTBN400S2M",
+      "C-TBN60MXL019"
+     ]
+    },
+    {
+     "id": "inch",
+     "generator": "timing",
+     "pattern": "^C-TBN\\d+(?:MXL|XL|L|H)\\d{3}$",
+     "confidence": "exact",
+     "examples": [
+      "C-TBN154L050",
+      "C-TBN60MXL019"
+     ],
+     "negative_examples": [
+      "C-TBN154L-050",
+      "C-TBN60MXL"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/belt/timing",
+   "level": "Checked",
+   "sources_hash": "sha256:d0c7006a98320c572f257727877cb8f7c4e723cd76c6a687c991422479fe6b48"
+  },
+  {
    "id": "misumi.hbl.bracket",
    "name": "MISUMI 5 series extruded brackets (HBLTS, HBLTV, HBLTSW, HBLTVW, HBLTF, HBKTS, HBKUS, HBLUS, HBLTH)",
    "version": "0.2.4",
