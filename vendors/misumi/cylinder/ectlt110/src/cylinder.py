@@ -9,6 +9,9 @@ def rows(name):
 D=rows('dimensions.csv')[0]
 E={k:float(v) if k not in ('source','page','status') else v for k,v in rows('envelope.csv')[0].items()}
 L={int(r['stroke']):float(r['length']) for r in rows('strokes.csv')}
+FOLD={k:float(v) for table in ('folded.csv','motor-appearance.csv') for k,v in rows(table)[0].items() if k not in ('source','page','status')}
+MOTOR={r['motor']:dict(r,plate_width=next(p['plate_width'] for p in rows('motor-plate.csv') if p['motor']==r['motor'])) for r in rows('motor.csv')}
+FL={int(r['stroke']):float(r['length']) for r in rows('folded-strokes.csv')}
 SENSOR=rows('sensor.csv')[0]
 class CodeError(ValueError): pass
 @dataclass
@@ -19,8 +22,9 @@ class Cylinder:
     motor:str
     d:dict
     sensors:int=0
+    direction:str="BC"
     @property
-    def length(self): return L[self.stroke]
+    def length(self): return (L if self.direction=='BC' else FL)[self.stroke]
     @property
     def description(self):
         return self.code+'; retracted electric cylinder; motor sold separately. Body envelope (appearance, approximate); internals and thread helices omitted.'
@@ -36,12 +40,12 @@ def parse(code):
     motor=tail.pop(0); mount=tail.pop(0) if not radial else 'NA'; sensors=tail.pop(0)
     if lead not in D['leads'].split('|'): raise CodeError('Lead is not offered for this model')
     if int(stroke) not in L: raise CodeError('Stroke must be a listed 50 mm increment')
-    if direction!='BC': raise CodeError('Folded motor mounting is unsupported')
+    if direction not in (('BC','BL','BR','BM') if radial else ('BC','RC')): raise CodeError('Motor direction is not offered by this family')
     if motor=='Z': raise CodeError('Customized motor requires unpublished installation dimensions')
     if motor[1:-1] not in D['powers'].split('|') or (motor=='M2000W'): raise CodeError('Motor power/brand combination is not offered')
     integral=float(D['mount_thread'])==0
     if mount!=('FA' if integral else 'NA'): raise CodeError('Accessory mounting geometry is unsupported')
-    return Cylinder(code,int(stroke),int(lead),motor,{k:float(v) if k not in ('model','leads','powers','source','page','status') else v for k,v in D.items()},int(sensors))
+    return Cylinder(code,int(stroke),int(lead),motor,{k:float(v) if k not in ('model','leads','powers','source','page','status') else v for k,v in D.items()},int(sensors),direction)
 
 def commands(s):
     d=s.d; c=[]
@@ -68,9 +72,48 @@ def commands(s):
     # Switch locations are adjustable; placement and contours are appearance only.
     for i in range(s.sensors):
         add('solid.box',length=float(SENSOR['width']),width=float(SENSOR['height']),height=float(SENSOR['length']),corner=[-float(SENSOR['width'])/2,bottom+h,-body+(i+1)*body/4],name=f'Sensor {i+1} (appearance, approximate)',body_name=f'Sensor {i+1}')
+    c.extend(motor_commands(s))
     add('component.metadata.set',component=s.code,part_number=s.code,description=s.description,material='Aluminum alloy; chrome plated S45C rod')
     add('document.metadata.set',values={'part_number':s.code,'description':s.description})
     return c
 
 def parse_build(code):
     s=parse(code); return s,commands(s)
+
+def motor_geometry(s):
+    """Mount interface; cover contour and axial thickness are appearance only."""
+    from math import sqrt
+    m=MOTOR[s.motor]; f=FOLD; body=s.length-s.d['nose']
+    x=y=0.0
+    if s.direction=='BL': x=-f['motor_offset_reference']
+    if s.direction=='BR': x=f['motor_offset_reference']
+    if s.direction in ('BM','RC'):
+        top=E['front_height']-E['axis_height'] if 'front_height' in E else E['height']-E['axis_height']
+        y=-f['motor_offset_reference']
+    # A direct motor faces away from the rod; folded motors face the rod.
+    z=-body if s.direction=='BC' else -body+f['cover_depth']
+    return x,y,z,m
+
+def motor_commands(s):
+    x,y,z,m=motor_geometry(s); f=FOLD; c=[]
+    def add(command,**params): c.append(dict(command=command,params=params))
+    thickness=f['mount_depth']; width=float(m['plate_width'])
+    if s.direction!='BC':
+        if s.direction in ('BL','BR'):
+            lo=min(-E['front_width']/2,x-width/2)
+            corner=[lo,-E['axis_height'],-(s.length-s.d['nose'])]
+            dims=[f['side_span'],f['side_height'],f['cover_depth']]
+        else:
+            top=E['height']-E['axis_height']
+            corner=[-f['cover_width']/2,top-f['down_span'],-(s.length-s.d['nose'])]
+            dims=[f['cover_width'],f['down_span'],f['cover_depth']]
+        add('solid.box',length=dims[0],width=dims[1],height=dims[2],corner=corner,name='Belt cover (appearance, approximate)',body_name='Belt cover')
+    if s.direction!='BC' and f['bracket_pitch']:
+        for i,(dx,dy) in enumerate(((-1,-1),(-1,1),(1,-1),(1,1))):
+            add('solid.hole',position=[dx*f['bracket_pitch']/2,dy*f['bracket_pitch']/2,z],direction=[0,0,-1],thread=f"M{f['bracket_thread']:g}",depth=f['bracket_depth'],targets=['Belt cover'],name='Belt bracket thread '+str(i+1))
+    add('solid.box',length=width,width=width,height=thickness,corner=[x-width/2,y-width/2,z],name='Motor mount (appearance, approximate)',body_name='Motor mount')
+    add('solid.hole',position=[x,y,z+thickness],direction=[0,0,-1],diameter=float(m['bore']),depth=thickness,targets=['Motor mount'],name='Motor locating bore')
+    pitch=float(m['pcd'])/sqrt(2)
+    for i,(dx,dy) in enumerate(((-1,-1),(-1,1),(1,-1),(1,1))):
+        add('solid.hole',position=[x+dx*pitch/2,y+dy*pitch/2,z+thickness],direction=[0,0,-1],thread='M'+m['thread'],depth=thickness,targets=['Motor mount'],name='Motor interface M'+m['thread']+' thread '+str(i+1))
+    return c
