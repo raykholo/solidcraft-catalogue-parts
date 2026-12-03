@@ -1,0 +1,41 @@
+id = "hiwin.ag.guideway"
+name = "HIWIN AG angle linear guideway matched set"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "AG25H1R280/R340ZBPII"
+
+[entry]
+build = "build:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+vendor = "HIWIN"
+labels = ["AG", "Angle linear guideway", "Crossed rails"]
+keywords = ["XY guideway", "perpendicular rails", "AG20H", "AG25C", "AG25H", "AG30C", "AG30H"]
+
+[[declares.matches]]
+id = "ag-set"
+generator = "guideway"
+pattern = '^AG\s*(?P<size>20|25|30)\s*(?P<load>[CH])\s*E?\s*(?P<blocks>\d+)\s*[RT]\s*\d+(?:\.\d+)?\s*E?\s*/\s*[RT]\s*\d+(?:\.\d+)?'
+flags = "i"
+confidence = "exact"
+params = {size = "{size}", load = "{load}", blocks = "{blocks}"}
+examples = ["AG20H1R220/R220Z0PI", "AG25C1R220/T280ZAPI", "AG30H1T600/T760Z0PI"]
+negative_examples = ["AG25C", "HGH25CA", "AG15C1R220/R220ZAPI", "AG25C1R220"]
+
+[inputs]
+size = {choices = ["20", "25", "30"]}
+load = {choices = ["C", "H"]}
+blocks = {choices = ["1"]}
+x_mount = {choices = ["R", "T"]}
+y_mount = {choices = ["R", "T"]}
+x_length = {min = 100, max = 1200}
+y_length = {min = 100, max = 1200}
+preload = {choices = ["Z0", "ZA", "ZB"]}
+precision = {choices = ["P"]}
+rails = {choices = ["I", "II", "III", "IV"]}
+
+[guarantee]
+not_guaranteed = ["Block casting outline and raceways: a square L1 envelope with perpendicular rectangular channels replaces the unlabelled detailed cross/rectangular outline (appearance, approximate)", "End seals, end caps, grease fittings, rail screws, ball grooves and edge treatments are omitted; L is recorded but the steel body uses L1", "Preload, precision, matched-rail count and material appearance do not alter nominal geometry", "Multiple crossing blocks require a specified axis assembly layout and are refused; only standard rail end distances are supported"]

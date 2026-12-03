@@ -2,6 +2,56 @@
  "schema": 1,
  "generators": [
   {
+   "id": "hiwin.ag.guideway",
+   "name": "HIWIN AG angle linear guideway matched set",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "AG",
+    "Angle linear guideway",
+    "Crossed rails"
+   ],
+   "keywords": [
+    "XY guideway",
+    "perpendicular rails",
+    "AG20H",
+    "AG25C",
+    "AG25H",
+    "AG30C",
+    "AG30H"
+   ],
+   "matches": [
+    {
+     "id": "ag-set",
+     "generator": "guideway",
+     "pattern": "^AG\\s*(?P<size>20|25|30)\\s*(?P<load>[CH])\\s*E?\\s*(?P<blocks>\\d+)\\s*[RT]\\s*\\d+(?:\\.\\d+)?\\s*E?\\s*/\\s*[RT]\\s*\\d+(?:\\.\\d+)?",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "load": "{load}",
+      "blocks": "{blocks}"
+     },
+     "examples": [
+      "AG20H1R220/R220Z0PI",
+      "AG25C1R220/T280ZAPI",
+      "AG30H1T600/T760Z0PI"
+     ],
+     "negative_examples": [
+      "AG25C",
+      "HGH25CA",
+      "AG15C1R220/R220ZAPI",
+      "AG25C1R220"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ag/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:996249aaf564d27a075c2ea974a358d29d04645bff42be5e01b5dd8955410847"
+  },
+  {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
    "version": "0.2.4",

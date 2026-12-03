@@ -151,7 +151,7 @@ class HarnessContracts(unittest.TestCase):
         adoption_paths = set(paths)
         paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
-        self.assertEqual(len(paths) + 2, 18)  # shared guideway builder covers three series
+        self.assertEqual(len(paths) + 2, 19)  # shared guideway builder covers three series
         def load(path, baseline):
             name = "adoption_fixture_" + str(paths.index(path)) + str(baseline)
             module = types.ModuleType(name)
@@ -202,6 +202,8 @@ class HarnessContracts(unittest.TestCase):
                     elif path.name == "gw_model.py":
                         for series in mod.SERIES.values():
                             recorded.append(mod.commands(series))
+                    elif path == root / "vendors/hiwin/ag/guideway/parametric/build.py":
+                        recorded.append(mod.model_commands())
                     elif "/sth/" in str(path):
                         stack.enter_context(patch.object(shared_build, "run", side_effect=fake_run))
                         shared_build.build_model(mod.spec(), Path(temporary), "unused")
@@ -514,7 +516,7 @@ class HarnessContracts(unittest.TestCase):
                    "rows": set("source page status note description".split()),
                    "example": set("code invalid message_contains volume_mm3 bbox_mm faces".split())}
         packages = list(ROOT.glob("vendors/*/*/*/parametric/*/generator.toml"))
-        self.assertEqual(len(packages), 18)
+        self.assertEqual(len(packages), 19)
         for path in packages:
             data = tomllib.loads(path.read_text())
             self.assertFalse(data.keys() - allowed["top"], path)
