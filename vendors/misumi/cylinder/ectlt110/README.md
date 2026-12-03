@@ -1,4 +1,5 @@
-# ECTLT110 catalogue transcription
+# E-ECTLT110
 
-Only cited catalogue dimensions and direct-connection stroke lengths are transcribed here.
-No generator is registered: mounting and envelope geometry, parser, checks and parametric form remain to be implemented.
+Catalogue-driven direct connection (BC), C0 and integral front flange (FA), without reducer (RA0), with every published stroke in 50 mm increments. The motor is sold separately; its envelope is not published on the cited pages.
+
+The body is an approximate envelope. Base channels, slide details, end transitions, internals and thread helices are omitted. Folded connections, mounting accessories, reducers and sensors are rejected explicitly. No geometry or parametric equivalence result is claimed until CI validates the fixtures.

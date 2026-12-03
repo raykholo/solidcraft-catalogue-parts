@@ -1,0 +1,28 @@
+id = "misumi.cylinder.ecrl8"
+name = "MISUMI Economy electric cylinder E-ECRL8"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-ECRL8-10-S100-BC-P200W-C0"
+[entry]
+build = "cylinder:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Electric cylinder", "E-ECRL8"]
+keywords = ["electric cylinder", "linear actuator", "ball screw"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "ecrl8"
+generator = "ecrl8"
+pattern = '^E-ECRL8-(?P<lead>\d{2})-S(?P<stroke>\d+)-(?P<direction>BC|BL|BR|BM)-(?P<motor>[PM]\d+W|Z)-C(?P<sensors>[0-3])$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}" }
+examples = ["E-ECRL8-10-S100-BC-P200W-C0"]
+negative_examples = ["E-ECRL8", "E-ECRL8-10", "E-DFAS01P"]
+[inputs]
+stroke_mm = { min = 50, max = 800, step = 50 }
+lead_mm = { choices = [5, 10, 20] }
+[guarantee]
+not_guaranteed = ["Body envelope (appearance, approximate): channel wall thickness, cap axial length, extrusion grooves, end-cap transitions and edge rounds are approximate", "Internals, seals and fasteners omitted (appearance, approximate)", "Thread helices omitted; mounting threads use nominal cylinders", "Motor sold separately: no motor envelope dimensions published on these pages", "Folded connections, accessory mountings, sensors and reducers are not implemented"]
