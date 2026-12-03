@@ -1,0 +1,18 @@
+== C-SCSMAW25-12
+PASS  1 closed body                                   spec         1  got          1           [S20]
+PASS  width B (Z)                                     spec        12  got    12.0000  +-0.005  [S20 p.545 width B]
+PASS  outer diameter D1 (X)                           spec        45  got    45.0000  +-0.01   [S20 table D1]
+PASS  outer diameter D1 (Y)                           spec     44.99  got    44.9944  +-0.005  [S20 table D1] slit / gap chord removed
+PASS  outer cylinder face O45                         spec       yes  got        yes           [S20 table D1]
+PASS  bore cylinder face I.D. 25                      spec       yes  got        yes           [S20 table I.D. D] nominal; +0.05/+0.01 is the tolerance before cutting
+PASS  bore tolerance written in the part description  spec       yes  got        yes           [S20 p.544 note]
+PASS  D1 larger than D                                spec       yes  got        yes           [derived]
+PASS  clamp screw thread M5 present                   spec       yes  got        yes           [S20 table M (coarse)] position and depth are appearance
+PASS  no other thread                                 spec       yes  got        yes           [S20 table M (coarse)]
+PASS  2 fixing through holes diameter S = 5.5         spec       yes  got        yes           [S20 p.545 S]
+PASS  hole pitch P                                    spec        36  got    36.0000  +-0.005  [S20 p.545 P]
+PASS  holes are axial (along Z)                       spec       yes  got        yes           [S20 p.545]
+PASS  holes clear the bore and the outer diameter     spec       yes  got        yes           [derived from P, S, D, D1]
+PASS  part number metadata                            spec C-SCSMAW25-12  got C-SCSMAW25-12           [-]
+PASS  design part number                              spec C-SCSMAW25-12  got C-SCSMAW25-12           [-]
+16/16 passed
