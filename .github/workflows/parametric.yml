@@ -5,6 +5,7 @@ name: parametric
 # change); pushes to main and manual runs: all.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ["vendors/**", "runtime/**", "tools/**", ".github/workflows/parametric.yml"]
   push:
     branches: [main]
@@ -20,6 +21,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   list:
+    # Draft PRs do not take runners; mark ready (or run workflow_dispatch on the branch) to check one.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     outputs:
       gens: ${{ steps.l.outputs.gens }}

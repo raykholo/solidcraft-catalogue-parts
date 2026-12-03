@@ -3,6 +3,7 @@ name: generator
 # On a push to main, or by hand: every generator. Cheap whole-tree checks (provenance, lint, index, packages) always run on everything.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ["vendors/**", "runtime/**", "schema/**", "tools/**", "packages/**", "docs/generator-package.md", ".github/workflows/generator.yml"]
   push:
     branches: [main]
@@ -13,6 +14,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
+    # Draft PRs do not take runners; mark ready (or run workflow_dispatch on the branch) to check one.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     name: spec check (SC ${{ matrix.sc_ver }})
     runs-on: ubuntu-latest
     strategy:
