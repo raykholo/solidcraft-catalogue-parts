@@ -950,6 +950,43 @@
    "sources_hash": "sha256:0bb244759b8a61b8c8134a03950f56003a7477684c282184e1e8660d873c7c41"
   },
   {
+   "id": "misumi.bearing.shaft-screw",
+   "name": "MISUMI Economy Bearing shaft screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing shaft screws"
+   ],
+   "keywords": [
+    "bearing",
+    "C-BMSB"
+   ],
+   "matches": [
+    {
+     "id": "bearing-shaft-screw",
+     "generator": "shaft-screw",
+     "pattern": "^C-BMSB(?P<size>\\d{1,2})-(?P<length>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "C-BMSB3-5"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "C-BMSB3-5-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/shaft-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:41ea9e1775f844d329862570a14cc9435b591338df4f0791496b89e7978c5e55"
+  },
+  {
    "id": "misumi.bearing.thrust-ball",
    "name": "MISUMI Economy thrust ball",
    "version": "0.1.0",
