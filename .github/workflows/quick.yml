@@ -26,3 +26,5 @@ jobs:
       - run: tools/export-package --check
       - run: tools/package-equiv
       - run: tools/test-parametric-runtime
+      - run: tools/workshop --check
+      - run: tools/test-workshop
