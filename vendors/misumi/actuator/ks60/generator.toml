@@ -1,0 +1,26 @@
+id = "misumi.actuator.ks60"
+name = "MISUMI Economy C-KS60 single axis actuator"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "C-KS6005-B1-150-F0"
+[entry]
+build = "actuator:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Single axis actuator", "C-KS60"]
+keywords = ["actuator", "ball screw", "linear motion"]
+[[declares.matches]]
+id = "ks60"
+generator = "ks60"
+pattern = '^C-KS60(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$'
+flags = "i"
+confidence = "exact"
+examples = ["C-KS6005-B1-150-F0", "C-KS6010-B1-600-F0"]
+negative_examples = ["C-KS60", "C-KS60-INVALID"]
+[inputs]
+stroke_mm = { choices = [60, 110, 210, 310, 410, 510] }
+[guarantee]
+not_guaranteed = ["Base internal relief, rail cross-section, end blocks and bearing internals (appearance, approximate).", "Motor bracket is an envelope only; motor and coupling are omitted.", "Nominal thread bores omit helices and tolerances. Ball screw and bearings are omitted.", "Cover, grooves, fasteners, lubrication and sensors are omitted (appearance, approximate).", "Only single-block F0 configurations without sensors (KS) and 150 mm tables without alterations (KUA) are supported."]

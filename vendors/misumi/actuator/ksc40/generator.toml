@@ -1,0 +1,26 @@
+id = "misumi.actuator.ksc40"
+name = "MISUMI Economy C-KSC40 single axis actuator"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "C-KSC4001-B1-100-F0"
+[entry]
+build = "actuator:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Single axis actuator", "C-KSC40"]
+keywords = ["actuator", "ball screw", "linear motion"]
+[[declares.matches]]
+id = "ksc40"
+generator = "ksc40"
+pattern = '^C-KSC40(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$'
+flags = "i"
+confidence = "exact"
+examples = ["C-KSC4001-B1-100-F0", "C-KSC4006-B1-200-F0"]
+negative_examples = ["C-KSC40", "C-KSC40-INVALID"]
+[inputs]
+stroke_mm = { choices = [36, 86, 136] }
+[guarantee]
+not_guaranteed = ["Base internal relief, rail cross-section, end blocks and bearing internals (appearance, approximate).", "Motor bracket is an envelope only; motor and coupling are omitted.", "Nominal thread bores omit helices and tolerances. Ball screw and bearings are omitted.", "Cover, grooves, fasteners, lubrication and sensors are omitted (appearance, approximate).", "Only single-block F0 configurations without sensors (KS) and 150 mm tables without alterations (KUA) are supported."]

@@ -1,0 +1,49 @@
+format = "solidcraft-generator/2"
+id = "ks50"
+name = "MISUMI Economy actuator ks50"
+license = "CC0-1.0"
+model = "ks50.sc"
+[parameters]
+raw = {type = "text", min = 1, max = 128, escape = "[ -~]"}
+[[template]]
+pattern = "{raw}"
+
+[rows."C-KS5002-B1-150-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"
+
+[rows."C-KS5002-B1-200-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"
+
+[rows."C-KS5002-B1-250-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"
+
+[rows."C-KS5002-B1-300-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"
+
+[rows."C-KS5010-B1-150-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"
+
+[rows."C-KS5010-B1-200-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"
+
+[rows."C-KS5010-B1-250-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"
+
+[rows."C-KS5010-B1-300-F0"]
+source = "S1, S2; sources.toml"
+page = "01-077 and facing selection table"
+status = "verified"

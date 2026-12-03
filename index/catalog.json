@@ -815,6 +815,376 @@
    "sources_hash": "sha256:0cdf2d70c40bfca7ba62f3c99e24247ee87be451449e586111192429bdcd00dc"
   },
   {
+   "id": "misumi.actuator.ks40",
+   "name": "MISUMI Economy C-KS40 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KS40"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ks40",
+     "generator": "ks40",
+     "pattern": "^C-KS40(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KS4001-B1-100-F0",
+      "C-KS4006-B1-200-F0"
+     ],
+     "negative_examples": [
+      "C-KS40",
+      "C-KS40-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ks40",
+   "level": "Checked",
+   "sources_hash": "sha256:9c93290af7f5960493e5ad605081ddfae0f803de8d94700f9d38716dbe38cb65"
+  },
+  {
+   "id": "misumi.actuator.ks50",
+   "name": "MISUMI Economy C-KS50 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KS50"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ks50",
+     "generator": "ks50",
+     "pattern": "^C-KS50(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KS5002-B1-150-F0",
+      "C-KS5010-B1-300-F0"
+     ],
+     "negative_examples": [
+      "C-KS50",
+      "C-KS50-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ks50",
+   "level": "Checked",
+   "sources_hash": "sha256:478c4a5084ee1713c979d9cdd9dccc76a1bbb8269bb7d96be82955edbac54205"
+  },
+  {
+   "id": "misumi.actuator.ks60",
+   "name": "MISUMI Economy C-KS60 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KS60"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ks60",
+     "generator": "ks60",
+     "pattern": "^C-KS60(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KS6005-B1-150-F0",
+      "C-KS6010-B1-600-F0"
+     ],
+     "negative_examples": [
+      "C-KS60",
+      "C-KS60-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ks60",
+   "level": "Checked",
+   "sources_hash": "sha256:c039fd85d6efcc8f63b32fd17a1fa1d924fdbb737bfd5ec1092d3502128840f6"
+  },
+  {
+   "id": "misumi.actuator.ks86",
+   "name": "MISUMI Economy C-KS86 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KS86"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ks86",
+     "generator": "ks86",
+     "pattern": "^C-KS86(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KS8610-B1-340-F0",
+      "C-KS8620-B1-940-F0"
+     ],
+     "negative_examples": [
+      "C-KS86",
+      "C-KS86-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ks86",
+   "level": "Checked",
+   "sources_hash": "sha256:13643d7546de2e693196acee9fa2d805bcfc74b6efc594fbefad46ab67636fa4"
+  },
+  {
+   "id": "misumi.actuator.ksc40",
+   "name": "MISUMI Economy C-KSC40 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KSC40"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ksc40",
+     "generator": "ksc40",
+     "pattern": "^C-KSC40(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KSC4001-B1-100-F0",
+      "C-KSC4006-B1-200-F0"
+     ],
+     "negative_examples": [
+      "C-KSC40",
+      "C-KSC40-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ksc40",
+   "level": "Checked",
+   "sources_hash": "sha256:947ec8e4d2548c01e4b3b52ca62787ef734fac12f559eeaf150ceed283fa3427"
+  },
+  {
+   "id": "misumi.actuator.ksc50",
+   "name": "MISUMI Economy C-KSC50 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KSC50"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ksc50",
+     "generator": "ksc50",
+     "pattern": "^C-KSC50(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KSC5002-B1-150-F0",
+      "C-KSC5010-B1-300-F0"
+     ],
+     "negative_examples": [
+      "C-KSC50",
+      "C-KSC50-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ksc50",
+   "level": "Checked",
+   "sources_hash": "sha256:da4169c79a8738763620ac8d55aea43df221b9cf1714f14cfb2e6a64492fb4d7"
+  },
+  {
+   "id": "misumi.actuator.ksc60",
+   "name": "MISUMI Economy C-KSC60 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KSC60"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ksc60",
+     "generator": "ksc60",
+     "pattern": "^C-KSC60(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KSC6005-B1-150-F0",
+      "C-KSC6010-B1-600-F0"
+     ],
+     "negative_examples": [
+      "C-KSC60",
+      "C-KSC60-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ksc60",
+   "level": "Checked",
+   "sources_hash": "sha256:ddeadaa61084a99fef707199e93eb69a395f5904463030c42206d75ca99b9b0a"
+  },
+  {
+   "id": "misumi.actuator.ksc86",
+   "name": "MISUMI Economy C-KSC86 single axis actuator",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "C-KSC86"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "ksc86",
+     "generator": "ksc86",
+     "pattern": "^C-KSC86(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-KSC8610-B1-340-F0",
+      "C-KSC8620-B1-940-F0"
+     ],
+     "negative_examples": [
+      "C-KSC86",
+      "C-KSC86-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/ksc86",
+   "level": "Checked",
+   "sources_hash": "sha256:b75b7482dad747cbff49ea23302613a202fbacc35f6db0172f555a892c4af662"
+  },
+  {
+   "id": "misumi.actuator.kua",
+   "name": "MISUMI Economy E-KUA single axis actuator",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "E-KUA"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "kua",
+     "generator": "kua",
+     "pattern": "^E-KUA(?P<configuration>[0-9][0-9A-Z]*(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-KUA1510L-340-150",
+      "E-KUA2020L-820-150"
+     ],
+     "negative_examples": [
+      "E-KUA",
+      "E-KUA-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/kua",
+   "level": "Checked",
+   "sources_hash": "sha256:8aa68eb19f090f82818265d17f39172009d28135defbe7cc31dd8929e88c1908"
+  },
+  {
+   "id": "misumi.actuator.kuac",
+   "name": "MISUMI Economy E-KUAC single axis actuator",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis actuator",
+    "E-KUAC"
+   ],
+   "keywords": [
+    "actuator",
+    "ball screw",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "kuac",
+     "generator": "kuac",
+     "pattern": "^E-KUAC(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-KUAC1510L-340-150",
+      "E-KUAC2020L-820-150"
+     ],
+     "negative_examples": [
+      "E-KUAC",
+      "E-KUAC-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/kuac",
+   "level": "Checked",
+   "sources_hash": "sha256:5b840fd400d791fb728080848d39b1c1053b39c450a7f0e33f189e96e0bda683"
+  },
+  {
    "id": "misumi.bearing.angular-contact",
    "name": "MISUMI Economy angular contact",
    "version": "0.1.0",
