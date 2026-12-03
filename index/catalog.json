@@ -1656,6 +1656,258 @@
    "sources_hash": "sha256:1f3e2269bf6fb2c4bb58af3664060d4bece229ac0e28f57548276c1bf779a5c8"
   },
   {
+   "id": "misumi.robot.mct12",
+   "name": "MISUMI E-MCT12 guide built-in single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-MCT12",
+    "Single axis robot, guide built-in"
+   ],
+   "keywords": [
+    "actuator",
+    "robot",
+    "built-in guide",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "mct12",
+     "generator": "mct12",
+     "pattern": "^E-MCT12-L(?P<lead>5|10|20)-(?P<stroke>\\d+)-(?P<position>BC|BL|BR|BM)-(?P<brand>[MPYTZH])(?P<power>10|20|40)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-MCT12-L10-100-BC-P40-C",
+      "E-MCT12-L5-50-BL-M40-C"
+     ],
+     "negative_examples": [
+      "E-MCT12",
+      "E-MCT12-L10-100",
+      "E-MCB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mct12",
+   "level": "Checked",
+   "sources_hash": "sha256:f1aba1b1851175b2954c8366e02e2a024ec981a2b979499995680ff0396a27f4"
+  },
+  {
+   "id": "misumi.robot.mct5",
+   "name": "MISUMI E-MCT5 guide built-in single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-MCT5",
+    "Single axis robot, guide built-in"
+   ],
+   "keywords": [
+    "actuator",
+    "robot",
+    "built-in guide",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "mct5",
+     "generator": "mct5",
+     "pattern": "^E-MCT5-L(?P<lead>5|10|20)-(?P<stroke>\\d+)-(?P<position>BC|BL|BR|BM)-(?P<brand>[MPYTZH])(?P<power>10|20|40)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-MCT5-L10-100-BC-P10-C",
+      "E-MCT5-L5-50-BL-M10-C"
+     ],
+     "negative_examples": [
+      "E-MCT5",
+      "E-MCT5-L10-100",
+      "E-MCB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mct5",
+   "level": "Checked",
+   "sources_hash": "sha256:a7c00e74a05c3b55444abdc3edcbf9aa7c1c4a9f317d1a024f1b1b0237f0a197"
+  },
+  {
+   "id": "misumi.robot.mct8",
+   "name": "MISUMI E-MCT8 guide built-in single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-MCT8",
+    "Single axis robot, guide built-in"
+   ],
+   "keywords": [
+    "actuator",
+    "robot",
+    "built-in guide",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "mct8",
+     "generator": "mct8",
+     "pattern": "^E-MCT8-L(?P<lead>5|10|20)-(?P<stroke>\\d+)-(?P<position>BC|BL|BR|BM)-(?P<brand>[MPYTZH])(?P<power>10|20|40)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-MCT8-L10-100-BC-P20-C",
+      "E-MCT8-L5-50-BL-M40-C"
+     ],
+     "negative_examples": [
+      "E-MCT8",
+      "E-MCT8-L10-100",
+      "E-MCB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mct8",
+   "level": "Checked",
+   "sources_hash": "sha256:319a1900b05cc6e1444c883264e7705b8197a6573c485a2de881c5f40293c0c5"
+  },
+  {
+   "id": "misumi.robot.mgt12",
+   "name": "MISUMI E-MGT12 guide built-in single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-MGT12",
+    "Single axis robot, guide built-in"
+   ],
+   "keywords": [
+    "actuator",
+    "robot",
+    "built-in guide",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "mgt12",
+     "generator": "mgt12",
+     "pattern": "^E-MGT12-L(?P<lead>5|10|20)-(?P<stroke>\\d+)-(?P<position>BC|BL|BR|BM)-(?P<brand>[MPYTZH])(?P<power>10|20|40)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-MGT12-L10-100-BC-P40-C",
+      "E-MGT12-L5-50-BL-M40-C"
+     ],
+     "negative_examples": [
+      "E-MGT12",
+      "E-MGT12-L10-100",
+      "E-MCB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mgt12",
+   "level": "Checked",
+   "sources_hash": "sha256:a6b52a53d843596c8ce1aa80be638784e370bdc4a761df352e5b63be3ec19543"
+  },
+  {
+   "id": "misumi.robot.mgt5",
+   "name": "MISUMI E-MGT5 guide built-in single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-MGT5",
+    "Single axis robot, guide built-in"
+   ],
+   "keywords": [
+    "actuator",
+    "robot",
+    "built-in guide",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "mgt5",
+     "generator": "mgt5",
+     "pattern": "^E-MGT5-L(?P<lead>5|10|20)-(?P<stroke>\\d+)-(?P<position>BC|BL|BR|BM)-(?P<brand>[MPYTZH])(?P<power>10|20|40)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-MGT5-L10-100-BC-P10-C",
+      "E-MGT5-L5-50-BL-M10-C"
+     ],
+     "negative_examples": [
+      "E-MGT5",
+      "E-MGT5-L10-100",
+      "E-MCB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mgt5",
+   "level": "Checked",
+   "sources_hash": "sha256:f154ab600be1099c0e221cb9e706f2b23ca12ab6ba576140d0bc9ca1af8fc758"
+  },
+  {
+   "id": "misumi.robot.mgt8",
+   "name": "MISUMI E-MGT8 guide built-in single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-MGT8",
+    "Single axis robot, guide built-in"
+   ],
+   "keywords": [
+    "actuator",
+    "robot",
+    "built-in guide",
+    "ball screw"
+   ],
+   "matches": [
+    {
+     "id": "mgt8",
+     "generator": "mgt8",
+     "pattern": "^E-MGT8-L(?P<lead>5|10|20)-(?P<stroke>\\d+)-(?P<position>BC|BL|BR|BM)-(?P<brand>[MPYTZH])(?P<power>10|20|40)-(?P<sensor>[CD])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-MGT8-L10-100-BC-P20-C",
+      "E-MGT8-L5-50-BL-M40-C"
+     ],
+     "negative_examples": [
+      "E-MGT8",
+      "E-MGT8-L10-100",
+      "E-MCB5-L10-100-BC-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mgt8",
+   "level": "Checked",
+   "sources_hash": "sha256:6cbfc97ef693102a15f05cc03a68b8b16425134adb965868e6783547dbcf574d"
+  },
+  {
    "id": "misumi.scs.collar",
    "name": "MISUMI Economy Series shaft collars: aluminium slit, split, slit with 2 through or 2 counterbored fixing holes, slit for bearing inner mount; steel / stainless slit and split collars with urethane",
    "version": "0.2.4",

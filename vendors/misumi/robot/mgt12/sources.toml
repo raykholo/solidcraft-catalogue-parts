@@ -1,0 +1,36 @@
+[meta]
+clean_room = "Only the manufacturer's published catalogue pages; no vendor CAD consulted."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, E-MGT12"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page139.html and page140.html (page images files/mobile/139.jpg and 140.jpg)"
+pages = "p.139-140, printed 01-102 to 01-103"
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, E-MGT12 ordering"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page138.html (page image files/mobile/138.jpg)"
+pages = "p.138"
+[[dimension]]
+id = 1
+item = "Body and slider envelopes, mounting and positioning holes; stroke tables"
+value = "See sizes.csv; nominal tapped bores omit thread geometry"
+source = ["S1"]
+page = "p.139-140"
+status = "published"
+note = "base_h, cover_w, cover_t and unprinted motor envelope subdivisions are appearance, approximate; never checked as catalogue dimensions."
+[[dimension]]
+id = 2
+item = "Ordering combinations"
+value = "See options.csv"
+source = ["S2"]
+page = "p.138"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "Unprinted section subdivisions"
+value = "See appearance.csv"
+source = ["S1"]
+page = "Drawings"
+status = "approximate"
+note = "Base height, cover section and motor-mount envelope subdivisions are appearance, approximate; not catalogue guarantees."
