@@ -39,7 +39,8 @@ def write_package():
 
 
 def branch(row):
-    holes=Expr(f'max(2, ceil((length - {row["E_threshold"]}) / {row["P"]}) + 2)')
+    # Explicit lengths make the ratio unit-less on unit-checking hosts.
+    holes=Expr(f'max(2, ceil((length - {row["E_threshold"]} mm) / ({row["P"]} mm)) + 2)')
     end=Expr(f'(length - (({holes}) - 1) * {row["P"]}) / 2')
     s=SimpleNamespace(code='Miniature guide',d=row,length=Expr('length'),holes=holes,end=end)
     cs=b.commands(s)
