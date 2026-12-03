@@ -118,7 +118,7 @@ class Runner:
 
     def python_message(self, code):
         try:
-            self.gen.module("housing").parse(code); return "accepted"
+            self.gen.build(code); return "accepted"
         except ValueError as ex:
             return str(ex)
 
