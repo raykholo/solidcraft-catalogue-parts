@@ -1,0 +1,41 @@
+AG20H1R220/R220Z0PI
+AG25C1R220/R280ZAPI
+AG25H1R640/R640ZBPII
+!AG25H2R640/R640ZBPII  # multi-block axis layout is not supported
+AG30C1R280/R440ZAPI
+AG30H1T600/T760Z0PI
+AG25C1R220/T280ZAPI
+AG25H1T280/R340ZBPII
+!AG20C1R220/R220Z0PI  # AG20C has no dimension row
+!AG25C0R220/R220ZAPI  # block count must be positive
+!AG25C1R220/R220ZAHI  # AG only offers precision P
+!AG25C1R220/R220ZCPI  # unsupported preload
+!AG25C1R220/R1300ZAPI  # exceeds maximum rail length
+!AG25C1R220/R221ZAPI  # custom rail end distance requires consultation
+!AG25CE1R220/R220ZAPI  # special block dimensions unavailable
+!AG25C1R220E/R220ZAPI  # special X rail dimensions unavailable
+!AG25C1R220/R220EZAPI  # special Y rail dimensions unavailable
+!AG25C1R220/R220ZAPI+DD  # accessories not implemented
+!AG25C1R220/R220ZAPI+E2  # self lubrication not implemented
+!AG25C1R220/R220ZAPI+SE  # metallic end caps not implemented
+!AG25C1R220/R220ZAPI+RC  # reinforced caps not implemented
+!AG25C  # interchangeable block-only ordering is unavailable for AG
+AG30H1R280/T440ZBPI
+!AG25C1R220/R220ZAPI+DD/E2+RC  # combined accessories are not implemented
+!AG25C1R90/R220ZAPI  # below the minimum length
+!AG25C1R220/R220ZAPV  # unsupported matched-rail count
+AG20H1R220/T280ZAPI
+AG20H1T280/R340ZBPI
+AG20H1T220/T220Z0PII
+AG25C1T220/R220ZBPIII
+AG25C1T280/T340Z0PIV
+AG25H1R220/T280ZAPI
+AG25H1T220/R280Z0PI
+AG25H1T340/T460ZBPIII
+AG30C1R280/T440Z0PI
+AG30C1T440/R600ZBPI
+AG30C1T280/T280ZAPII
+AG30H1R280/R440ZAPI
+AG30H1T440/R600Z0PI
+!AG25C1U220/R220ZAPI  # rail mounting must be R or T
+!AG25C1R220/R220ZAPM  # stainless material suffix is not offered by the AG model-number page

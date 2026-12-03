@@ -1,0 +1,58 @@
+[meta]
+clean_room = "Only the manufacturer's published catalogue was consulted. No vendor CAD, logos or photos were used."
+
+[[source]]
+id = "S1"
+catalogue = "HIWIN Linear Guideways, G99TE24-2410 (2024), section 2-12 AG Series"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "43 (bottom-tapped rails, referenced by p.204), 202-210 (PDF pages 205-213)"
+
+[[dimension]]
+id = 1
+item = "AG20H, AG25C/H and AG30C/H assembly, block and rail dimensions and load ratings"
+value = "data/blocks.csv; dimensions in mm, loads in kN, moments in kN-m"
+source = ["S1"]
+source_text = "S1 p.210, section 2-12-12"
+page = "210"
+status = "published"
+note = "Read against the PDF drawing and merged table cells. Blank C/C1 denotes the rectangular C block's absent inner mounting rows."
+
+[[dimension]]
+id = 2
+item = "Rail pitch, standard end distance and length limits"
+value = "data/rails.csv"
+source = ["S1"]
+source_text = "S1 p.203 and p.209, Table 2-12-15"
+page = "203,209"
+status = "published"
+note = "The 1200 mm maximum takes precedence over contradictory longer entries in the standard-length list. Nonstandard end distances require manufacturer consultation."
+
+[[dimension]]
+id = 3
+item = "Non-interchangeable ordering-code grammar"
+value = "AG25CE2R1000E/R500EZ0PII+DD/E2+RC"
+source = ["S1"]
+source_text = "S1 p.203, section 2-12-3"
+page = "203"
+status = "published"
+note = "Only matched sets; sizes 20/25/30, loads C/H, two independent R/T rail mounting types and lengths, preload Z0/ZA/ZB, precision P. Special parts and accessories require explicit support."
+
+[[dimension]]
+id = 4
+item = "Bottom-mounted HGR20T/25T/30T thread and depth, explicitly referenced by AG rail types"
+value = "data/tapped.csv"
+source = ["S1"]
+source_text = "S1 p.204 rail type note and p.43 table (6)"
+page = "43,204"
+status = "published"
+note = "M6 depth 10, M6 depth 12 and M8 depth 15 respectively; rail envelope and pitch agree with AG p.210."
+
+[[dimension]]
+id = 5
+item = "Envelope construction and omitted detail"
+value = "Square L1 steel envelope with perpendicular rectangular rail channels"
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "The detailed block outline, raceways, caps, seals and fittings are appearance only; no unspecified outline dimension is checked."

@@ -1,0 +1,20 @@
+format = "solidcraft-generator/2"
+id = "ag-guideway"
+name = "HIWIN AG angle linear guideway matched set"
+license = "CC0-1.0"
+model = "ag-guideway.sc"
+
+[parameters]
+preload_index = {type = "int", min = 0, max = 2}
+rail_count = {type = "int", min = 1, max = 4}
+size = {type = "text", min = 2, max = 2, escape = "[0-9]"}
+raw = {type = "text", min = 1, max = 128, escape = "[ -~]"}
+opt = {type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+/]"}
+x_length = {type = "decimal", min = 100, max = 1200, unit = "mm"}
+y_length = {type = "decimal", min = 100, max = 1200, unit = "mm"}
+
+[[template]]
+pattern = "AG{size}{load: C|H}[E:special]{blocks: int 0..9999}{xm: R|T}{xl: decimal 0..99999}[E:xe]/{ym: R|T}{yl: decimal 0..99999}[E:ye]{pre: Z0|ZA|ZB}{precision: P}{rails: I|II|III|IV}[+{opt}]"
+
+[[template]]
+pattern = "{raw}"
