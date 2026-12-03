@@ -1,0 +1,40 @@
+[meta]
+clean_room = "Only the supplied manufacturer's published catalogue was consulted. No vendor CAD, logos, photos or third-party geometry was used."
+[[source]]
+id = "S1"
+catalogue = "HIWIN Ball Spline Technical Information, P99TE01-2204, April 2022 first edition"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ball-Spline-Catalog-1.pdf"
+pages = "p.5, p.25, p.28-p.29, p.32"
+[[dimension]]
+id = 1
+item = "RS and FS sizes 13, 16, 20, 25, 32; nut outside diameter D, overall length L and lubrication diameter d0"
+source = ["S1"]
+page = "p.25"
+status = "published"
+[[dimension]]
+id = 2
+item = "RS keyway width b H8, radial depth t +0.1/0, length l0; FS flange diameter F, thickness Z1, bolt circle W, four holes m1 with counterbores m2 x t1 at 45 degrees"
+source = ["S1"]
+page = "p.25"
+status = "published"
+[[dimension]]
+id = 3
+item = "Ordering fields: SP, shaft diameter, number of nuts (omitted means one), RS/FS/FSR, straight groove length, total shaft length, C/H/P accuracy, S solid or absent hollow"
+source = ["S1"]
+page = "p.5"
+status = "published"
+[[dimension]]
+id = 4
+item = "Unspecified ball tracks, bore detail, shaft ends, nut position, keyway position, seals and omitted lubrication holes (appearance, approximate)"
+source = []
+page = "-"
+status = "approximate"
+note = "Only nominal shaft/nut envelopes and published mounting geometry are modelled. Groove length is preserved as metadata; no undocumented groove profile is dimension-checked."
+[[dimension]]
+id = 5
+item = "Initial parametric shaft and groove lengths (appearance, approximate); illustrative defaults only, not catalogue limits"
+source = []
+page = "-"
+status = "approximate"
+[[note]]
+text = "PDF page N corresponds to printed page N-2 from PDF page 4 (printed 2) through PDF page 36 (printed 34). Ordering is PDF 7/printed 5; RS and FS dimensions are PDF 27/printed 25. The supplied URL path is dated 2026, but the actual document identifies itself as the April 2022 first edition."
