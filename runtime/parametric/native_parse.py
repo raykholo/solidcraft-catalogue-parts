@@ -17,6 +17,7 @@ SEPARATOR_EXAMPLES = {
     "misumi.hnt.t-nut": "HNTT5-",
     "misumi.lb.linear-bushing": "E-LBF20UU-",
     "misumi.scs.collar": "E-SCD12-",
+    "misumi.pulley.timing-pulley": "E-HTPA14S2M040-A-H3-",
     "misumi.shf.shaft-holder": "E-SHSTM8-25-",
     "misumi.sth.dowel-flanged-shaft-support": "E-STHWRBK12-",
     "misumi.sth.flanged-shaft-support": "E-STHRB8-",

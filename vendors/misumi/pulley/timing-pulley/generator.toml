@@ -1,0 +1,55 @@
+id = "misumi.pulley.timing-pulley"
+name = "MISUMI Economy timing pulleys: S2M, S3M, S5M, S8M, L, XL, MXL, T5, T10 and keyless"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-HTPA24S5M150-B-N10"
+
+[entry]
+build = "pulley:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Timing pulley", "MISUMI Economy", "Keyless timing pulley"]
+keywords = ["synchronous belt drive", "toothed pulley", "power transmission"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "economy-timing-pulley"
+generator = "timing-pulley"
+pattern = '^E-(?P<type>HTPA|HTPB|HTPK|HTPM|HTPP|HTPS|ATPA|ATPB|ATPK|ATPP|ATP|TTPA|TTPB|TTPK|TTPT|TTPM|TTPP)(?P<teeth>\d{1,3})(?P<profile>S2M|S3M|S5M|S8M|MXL|XL|L|T10|T5)(?P<width>\d{3})-(?P<shape>A|B|K)-(?P<bore_spec>H|P|NK|N)(?P<bore>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { type = "E-{type}", teeth = "{teeth}", profile = "{profile}", width = "{width}", shape = "{shape}", bore_spec = "{bore_spec}", bore_mm = "{bore}" }
+examples = ["E-HTPA14S2M040-A-H3", "E-HTPA14S3M060-A-H4", "E-HTPA14S5M100-A-H6", "E-HTPA18S8M150-A-H12", "E-ATP10L050-A-H6", "E-ATP10XL025-A-H4", "E-ATP14MXL019-A-H3", "E-TTPA12T5100-A-H5", "E-TTPA12T10150-A-H12.7"]
+negative_examples = ["E-HTPA14S2M040-A-3", "E-HTPA14S2M040-A-H3-", "E-HTLA22S5M100-E-H8", "E-ATP10XL025-A-"]
+
+[[declares.matches]]
+id = "economy-keyless-pulley"
+generator = "timing-pulley"
+pattern = '^E-(?P<type>HTLA|HTLK|HTPL|HTLG|HHAA|HHTA)(?P<teeth>\d{1,3})(?P<profile>S5M|S8M)(?P<width>\d{3})-(?P<shape>E|F)-(?P<bore>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { type = "E-{type}", teeth = "{teeth}", profile = "{profile}", width = "{width}", shape = "{shape}", bore_spec = "keyless", bore_mm = "{bore}" }
+examples = ["E-HTLA22S5M100-E-8", "E-HHAA20S5M100-E-6", "E-HTLA18S8M150-E-12", "E-HHTA40S5M250-F-19"]
+negative_examples = ["E-HTLA22S5M100-E-H8", "E-HTLA22S5M100-E-8-", "E-HTPA14S5M100-A-6"]
+
+[inputs]
+type = { choices = ["E-HTPA", "E-HTPB", "E-HTPK", "E-HTPM", "E-HTPP", "E-HTPS", "E-ATPA", "E-ATPB", "E-ATPK", "E-ATP", "E-ATPP", "E-TTPA", "E-TTPB", "E-TTPK", "E-TTPT", "E-TTPM", "E-TTPP", "E-HTLA", "E-HTLK", "E-HTPL", "E-HTLG", "E-HHAA", "E-HHTA"] }
+bore_spec = { choices = ["H", "P", "N", "NK", "keyless"] }
+profile = { choices = ["S2M", "S3M", "S5M", "S8M", "L", "XL", "MXL", "T5", "T10"] }
+shape = { choices = ["A", "B", "K", "E", "F"] }
+teeth = { min = 10, max = 72 }
+width = { min = 19, max = 500 }
+bore_mm = { min = 3, max = 85 }
+
+[guarantee]
+not_guaranteed = [
+  "Tooth-count-specific rolling and engagement (appearance, approximate): printed nominal rack depth, flank angles, root and crest radii and S flank radii are used, but the catalogue says groove dimensions vary by tooth count and does not give every finished rolled flank or its placement. S root-flat width and flank placement remain approximate.",
+  "Flange slope, attachment, staking, axial edge breaks and finish colours (appearance, approximate); flanges are plain discs at the printed F, reference t and W.",
+  "Tap depth and precise circumferential/axial placement (appearance, approximate); two holes at 120 degrees use printed coarse threads where the tap table supplies a size. No screws are drawn. Bore selections beyond a printed tap-size table retain the bore without an invented thread size.",
+  "Keyways above bore 22 and unlisted intermediate keyway sizes (appearance, approximate): rectangular illustrative proportions only; the catalogue refers elsewhere for their dimensions. Printed keyways use b and t, without tolerance offsets or root corner rounding.",
+  "Keyless bushing tapers, screws, slots and insertion depths without a Y dimension (appearance, approximate). Bushings are separate annuli at the printed selected outside diameter. Tightening torque and load ratings are not certified.",
+  "Bore and keyway tolerances and reference dimensions are nominal, not a manufacturing fit guarantee. Virtual pitch diameters are catalogue references rather than solid faces."
+]
