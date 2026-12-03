@@ -1,6 +1,6 @@
 fn bad() { refuse("invalid", "Unsupported code: use an unambiguous catalogue stroke and lead, BC/BL/BR/BM mounting, listed motor power and sensor C or D; custom motor interfaces are unsupported"); }
 fn resolve(fields) {
-    let raw=fields.raw.trim().to_upper();
+    let raw = fields.raw; raw.trim(); raw = raw.to_upper();
     let a=raw.split("-");
     if a.len()!=7 { bad(); }
     if a[0]!="E" || a[1]!="MCHE14" || (a[4]!="BC" && a[4]!="BL" && a[4]!="BR" && a[4]!="BM") { bad(); }

@@ -1,6 +1,6 @@
 fn bad() { refuse("invalid", "Unsupported code: use an unambiguous catalogue stroke and lead, BC direct mounting, listed Panasonic power and sensor C or D; custom motors and folded mounting are unsupported"); }
 fn resolve(fields) {
-    let raw=fields.raw.trim().to_upper();
+    let raw = fields.raw; raw.trim(); raw = raw.to_upper();
     let a=raw.split("-");
     if a.len()!=7 { bad(); }
     if a[0]!="E" || a[1]!="MTHE12" || a[4]!="BC" { bad(); }

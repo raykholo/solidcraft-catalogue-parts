@@ -21,7 +21,7 @@ fn resolve(fields) {
 
 // Match Python's diagnostics for malformed codes, including a count on a joint.
 fn no_match(raw) {
-    let code = raw.trim().to_upper();
+    let code = raw; code.trim(); code = code.to_upper();
     let pieces = code.split("-");
     let joint_shape = pieces.len() == 4;
     if joint_shape { joint_shape = pieces[0] == "E" && pieces[1] == "JNT"; }
@@ -32,11 +32,7 @@ fn no_match(raw) {
             let number = tail.sub_string(1);
             let known = ["25", "35", "40", "50", "60", "80", "06B", "08B", "10B", "16B", "20B"];
             let digits = pieces[3];
-            let numeric = digits.len() > 0;
-            for c in digits.chars() {
-                let outside_digits = c < '0' || c > '9';
-                if outside_digits { numeric = false; }
-            }
+            let numeric = is_digits(digits);
             if known.contains(number) && numeric {
                 if table("sizes", number) == () { return "Chain number is not listed for this type"; }
                 return "Joint links do not take a link count";
@@ -44,4 +40,10 @@ fn no_match(raw) {
         }
     }
     "Expected C-CHE<number>-<links>, C-CHEL/T<number>-<links> or E-JNT-L/T<number>; offset and other options are unsupported"
+}
+
+fn is_digits(s) {
+    if s.len() == 0 { return false; }
+    for c in s.chars() { if c < '0' || c > '9' { return false; } }
+    true
 }

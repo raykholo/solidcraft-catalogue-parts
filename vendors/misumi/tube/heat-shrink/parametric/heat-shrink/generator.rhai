@@ -5,15 +5,15 @@ fn g(x) {
 }
 fn description(code, r) {
     if "family" in r {
-        let s = "MISUMI " + code + "; before shrinkage ID D (" + r.D_kind + ") " + g(r.D) + " +/-" + g(r.D_tol) + " mm, ";
-        s += "wall H " + g(r.T) + " +/-" + g(r.T_tol) + " mm; recovered ID d (" + r.d_kind + ") " + g(r.d) + " mm, ";
-        s += "wall h " + g(r.t) + " +/-" + g(r.t_tol) + " mm; packing " + g(r.packing_m) + " m/roll. ";
+        let s = "MISUMI " + code; s += "; before shrinkage ID D (" + r.D_kind + ") " + g(r.D); s += " +/-" + g(r.D_tol) + " mm, ";
+        s += "wall H " + g(r.T); s += " +/-" + g(r.T_tol) + " mm; recovered ID d (" + r.d_kind + ") " + g(r.d) + " mm, ";
+        s += "wall h " + g(r.t); s += " +/-" + g(r.t_tol) + " mm; packing " + g(r.packing_m) + " m/roll. ";
         return s + "Zero tolerance means unspecified. Cut length is a model input. Colour and adhesive layer (appearance, approximate).";
     }
     let s = "MISUMI " + code + ", capped thick wall 3:1; before shrinkage ";
-    s += "ID D " + g(r.D) + " +/-" + g(r.D_tol) + " mm, wall T " + g(r.T) + " +/-" + g(r.T_tol) + " mm, ";
-    s += "inner length l " + g(r.l) + " +/-" + g(r.l_tol) + " mm, total L " + g(r.L) + " +/-" + g(r.L_tol) + " mm; ";
-    s += "recovered ID d <= " + g(r.d_max) + " mm, wall t " + g(r.t) + " +/-" + g(r.t_tol) + " mm. ";
+    s += "ID D " + g(r.D); s += " +/-" + g(r.D_tol) + " mm, wall T " + g(r.T); s += " +/-" + g(r.T_tol) + " mm, ";
+    s += "inner length l " + g(r.l); s += " +/-" + g(r.l_tol) + " mm, total L " + g(r.L); s += " +/-" + g(r.L_tol) + " mm; ";
+    s += "recovered ID d <= " + g(r.d_max) + " mm, wall t " + g(r.t); s += " +/-" + g(r.t_tol) + " mm. ";
     s + "Cap contour (appearance, approximate): flat ended. Adhesive layer (appearance, approximate): not drawn separately."
 }
 fn no_match(raw) {

@@ -1,6 +1,6 @@
 // Exact catalogue ordering-code lookup. Dimensions are only read from tables.
 fn resolve(fields) {
-    let code = fields.raw.trim().to_upper();
+    let code = fields.raw; code.trim(); code = code.to_upper();
     let r = table("sizes", code);
     if r == () { refuse("invalid", "Unsupported catalogue size or option; use a listed ordering code"); }
     #{configuration: code, parameters: #{}, properties: #{part_number: code,

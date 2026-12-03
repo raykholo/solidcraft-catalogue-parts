@@ -1,6 +1,6 @@
 // Catalogue selection only; dimensions are read from generated tables.
 fn resolve(fields) {
-    let code=fields.raw.trim().to_upper(); let a=code.split("-");
+    let code = fields.raw; code.trim(); code = code.to_upper(); let a=code.split("-");
 
     if a.len()<9 { refuse("invalid", "Expected type-B-L-power-specification-ratio-belt-motor; voltage fields are unsupported"); }
     let o=table("options","0");
@@ -25,7 +25,7 @@ fn resolve(fields) {
     let reverse=0; let position=0; let bracket=0; let seen=[];
     if a.len()>9 {
         for i in 9..a.len() {
-            let token=a[i]; let key=if token.starts_with("MP") { "MP" } else { token };
+            let token=a[i]; let key=alteration_key(token);
             if key in seen { refuse("invalid","Duplicate alteration"); }
             seen.push(key);
             if token=="MK" && ar.MK==1 { reverse=1; }
@@ -44,3 +44,5 @@ fn resolve(fields) {
 }
 
 fn fields(configuration, parameters) { #{raw:parameters.ordering.to_string().replace("\"", "")} }
+
+fn alteration_key(token) { if token.starts_with("MP") { "MP" } else { token } }

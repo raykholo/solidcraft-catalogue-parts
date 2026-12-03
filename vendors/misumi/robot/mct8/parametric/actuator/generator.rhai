@@ -1,6 +1,6 @@
 // Only catalogue tables decide whether an ordering combination exists.
 fn resolve(f) {
-    let c=f.raw.trim().to_upper(); let p=c.split("-");
+    let c = f.raw; c.trim(); c = c.to_upper(); let p=c.split("-");
     let msg="Unsupported code or option; use a listed catalogue stroke, lead, motor position, brand/power and sensor combination; custom motors require installation dimensions.";
     if p.len()!=7 { refuse("invalid",msg); }
     if p[0]!="E" || p[1]!=table("options", "0").type.sub_string(2) { refuse("invalid",msg); }
@@ -18,7 +18,19 @@ fn fields(configuration, parameters) {
     for i in 0..144 {
         let o=table("options",i.to_string());
         if o.position==a[0] {
-            return #{raw:o.type+"-L"+o.lead.to_string()+"-"+a[1]+"-"+a[0]+"-"+o.brand+o.power.to_string()+"-"+o.sensor};
+            let raw = o.type;
+            raw += "-L";
+            raw += o.lead.to_string();
+            raw += "-";
+            raw += a[1];
+            raw += "-";
+            raw += a[0];
+            raw += "-";
+            raw += o.brand;
+            raw += o.power.to_string();
+            raw += "-";
+            raw += o.sensor;
+            return #{raw:raw};
         }
     }
     refuse("invalid","Unknown actuator configuration");

@@ -18,20 +18,7 @@ fn resolve(fields) {
             if !code.starts_with(prefix) { continue; }
             let tail = code.sub_string(prefix.len());
             for profile in profiles {
-                let pos = tail.index_of(profile);
-                if pos < 1 { continue; }
-                let number = tail.sub_string(0, pos);
-                let suffix = tail.sub_string(pos + profile.len());
-                let sep = ""; if suffix.starts_with("-") { sep = "-"; suffix = suffix.sub_string(1); }
-                if !digits(number) || !digits(suffix) { continue; }
-                let expected = "C-HTBN";
-                if ["MXL","XL","L","H"].contains(profile) { expected = "C-TBN"; }
-                if ["T5","T10"].contains(profile) { expected = "C-TTBN"; }
-                if prefix != expected || (prefix == "C-TBN" && sep != "") || (prefix != "C-TBN" && sep != "-") {
-                    return refuse("invalid", "Incorrect type prefix or width separator for profile");
-                }
-                if table("lengths", profile + ":" + number) == () { return refuse("invalid", "Belt number not listed in cited catalogue pages"); }
-                return refuse("invalid", "Nominal width not listed for profile");
+                if classify_profile(tail, profile, prefix) { return; }
             }
         }
         return refuse("invalid", no_match(code));
@@ -40,3 +27,21 @@ fn resolve(fields) {
       description: row.description, material: "Chloroprene rubber; glass fiber core", surface: ""}}
 }
 fn fields(configuration, parameters) { #{raw: configuration} }
+
+fn classify_profile(tail, profile, prefix) {
+                let pos = tail.index_of(profile);
+                if pos < 1 { return false; }
+                let number = tail.sub_string(0, pos);
+                let suffix = tail.sub_string(pos + profile.len());
+                let sep = ""; if suffix.starts_with("-") { sep = "-"; suffix = suffix.sub_string(1); }
+                if !digits(number) || !digits(suffix) { return false; }
+                let expected = "C-HTBN";
+                if ["MXL","XL","L","H"].contains(profile) { expected = "C-TBN"; }
+                if ["T5","T10"].contains(profile) { expected = "C-TTBN"; }
+                if prefix != expected || (prefix == "C-TBN" && sep != "") || (prefix != "C-TBN" && sep != "-") {
+                    return refuse("invalid", "Incorrect type prefix or width separator for profile");
+                }
+                if table("lengths", profile + ":" + number) == () { return refuse("invalid", "Belt number not listed in cited catalogue pages"); }
+                return refuse("invalid", "Nominal width not listed for profile");
+    false
+}

@@ -7,11 +7,16 @@ model = "oil-free-bushing.sc"
 [parameters]
 d = { type = "int", min = 0, max = 999 }
 l = { type = "int", min = 0, max = 999 }
+number = { type = "text", min = 4, max = 6, escape = "[0-9]" }
+length = { type = "decimal", min = 0, max = 100 }
 raw = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9 _./-]" }
-blen = { type = "int", min = 6, max = 100, unit = "mm" }
+blen = { type = "decimal", min = 3.0, max = 100.0, unit = "mm" }
 
 [[template]]
 pattern = '{otype: C-MUBZU|C-MUBZ|C-MUFZU|C-MUFZ|C-MUTSZ|C-MUTNZ|C-MUTZ|E-MUGZ|E-SHBZ|E-SHFZ|E-SHTNZ|E-SHTZ}[0:dz]{d}\-[0:lz]{l}[{ending: rest}]'
+
+[[template]]
+pattern = '{rtype: E-MXBZ|E-MXFZ|E-MJBZ|E-MJFZ|E-MGBZ|E-MGFZ}\-{number}\-{length}[{ending: rest}]'
 
 [[template]]
 pattern = '{raw}'
@@ -809,4 +814,459 @@ status = "verified"
 [rows."E-SHTNZ-30"]
 source = "MISUMI Economy Series catalogue S16 (sources.toml), p.520 table"
 page = "p.520 table"
+status = "verified"
+
+[rows."E-MXBZ-203"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-304"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-405"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-507"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-608"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-810"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-1012"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-1214"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-1416"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-1517"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-2023"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXBZ-2528"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-304"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-405"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-507"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-608"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-1012"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-1214"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-1416"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-1517"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-1618"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MXFZ-1820"]
+source = "MISUMI Economy Series catalogue S17 (sources.toml), p.523"
+page = "p.523"
+status = "verified"
+
+[rows."E-MJBZ-304"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-405"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-507"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-608"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-810"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-812"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-1012"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-1014"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-1214"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-1216"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-1416"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-1618"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJBZ-1620"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-304"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-405"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-506"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-507"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-608"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-810"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-1012"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-1214"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-1416"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-1517"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-1618"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-1820"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-2026"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MJFZ-3034"]
+source = "MISUMI Economy Series catalogue S18 (sources.toml), p.521"
+page = "p.521"
+status = "verified"
+
+[rows."E-MGBZ-304"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-405"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-506"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-507"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-608"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-810"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-1011"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-1012"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-1214"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-1315"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-1416"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-1517"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-1618"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-2022"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-2023"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGBZ-2528"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-304"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-405"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-506"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-507"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-607"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-608"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-708"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-809"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-810"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-81012"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-81013"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-81014"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-1012"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-1214"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-121418"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-1416"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-1517"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-1618"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-1719"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-1820"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-2023"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-3034"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-3236"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-3539"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-4044"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
+status = "verified"
+
+[rows."E-MGFZ-5055"]
+source = "MISUMI Economy Series catalogue S19 (sources.toml), p.522"
+page = "p.522"
 status = "verified"
