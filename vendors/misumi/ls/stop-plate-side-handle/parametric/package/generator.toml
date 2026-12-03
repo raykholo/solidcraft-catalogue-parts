@@ -1,0 +1,27 @@
+format = "solidcraft-generator/2"
+id = "stop-plate"
+name = "MISUMI Economy stop plate"
+license = "CC0-1.0"
+model = "stop-plate.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = '{raw}'
+[rows."C-MTSWB8"]
+source = "S1, sources.toml"
+page = "p.379"
+status = "verified"
+[rows."C-MTSWB10"]
+source = "S1, sources.toml"
+page = "p.379"
+status = "verified"
+[rows."C-MTSWB12"]
+source = "S1, sources.toml"
+page = "p.379"
+status = "verified"
+[rows."C-MTSWB15"]
+source = "S1, sources.toml"
+page = "p.379"
+status = "verified"
