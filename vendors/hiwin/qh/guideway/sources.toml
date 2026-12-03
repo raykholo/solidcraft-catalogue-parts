@@ -1,0 +1,32 @@
+[meta]
+clean_room = "Only HIWIN's published catalogue was used. No vendor CAD was used."
+
+[[source]]
+id = "S24"
+catalogue = "HIWIN Linear Guideways G99TE24-2410 (2024), section 2-5 QH"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "91-106 (PDF pages 94-109)"
+
+[[dimension]]
+id = 1
+item = "QHH assembly, body, mounting thread and rail dimensions"
+value = "data/qhh.csv and data/rails.csv"
+source = ["S24"]
+page = "103"
+status = "labelled"
+
+[[dimension]]
+id = 2
+item = "QHW assembly, body, mounting threads and through holes"
+value = "data/qhw.csv"
+source = ["S24"]
+page = "104-106"
+status = "labelled"
+
+[[dimension]]
+id = 3
+item = "Model numbers, stainless sizes and maximum rail length"
+value = "data/params.csv"
+source = ["S24"]
+page = "94-95"
+status = "published"
