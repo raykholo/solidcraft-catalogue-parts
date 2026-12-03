@@ -1,0 +1,14 @@
+== E-MGFZ-1416-8
+PASS  one closed body                                spec         1  got          1           [S19]
+PASS  overall length L (X)                           spec         9  got     9.0000  +-0.005  [S19 p.522 L]
+PASS  flange extent H (bbox Y)                       spec        22  got    22.0000  +-0.005  [S19 p.522 H]
+PASS  flange extent H (bbox Z)                       spec        22  got    22.0000  +-0.005  [S19 p.522 H]
+PASS  outside cylinder D 16                          spec       yes  got        yes           [S19 p.522 D]
+PASS  bore cylinder d 14                             spec       yes  got        yes           [S19 p.522 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S19 p.522] echoed, not drawn
+PASS  flange cylinder H 22                           spec       yes  got        yes           [S19 p.522 H]
+PASS  flange thickness t = 1                         spec       yes  got        yes           [S19 p.522 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec     603.2  got   603.1858  +-0.342119 [derived]
+PASS  part number metadata                           spec E-MGFZ-1416-8  got E-MGFZ-1416-8           [-]
+PASS  design part number                             spec E-MGFZ-1416-8  got E-MGFZ-1416-8           [-]
+12/12 passed

@@ -1,0 +1,12 @@
+== E-MGBZ-1618-25
+PASS  one closed body                             spec         1  got          1           [S19]
+PASS  overall length L (X)                        spec        25  got    25.0000  +-0.005  [S19 p.522 L]
+PASS  outer extent (bbox Y)                       spec        18  got    18.0000  +-0.005  [S19 p.522 D]
+PASS  outer extent (bbox Z)                       spec        18  got    18.0000  +-0.005  [S19 p.522 D]
+PASS  outside cylinder D 18                       spec       yes  got        yes           [S19 p.522 D]
+PASS  bore cylinder d 16                          spec       yes  got        yes           [S19 p.522 d]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S19 p.522] echoed, not drawn
+PASS  volume = pi/4 (D^2 - d^2) L                 spec      1335  got  1335.1769  +-0.636173 [derived]
+PASS  part number metadata                        spec E-MGBZ-1618-25  got E-MGBZ-1618-25           [-]
+PASS  design part number                          spec E-MGBZ-1618-25  got E-MGBZ-1618-25           [-]
+10/10 passed

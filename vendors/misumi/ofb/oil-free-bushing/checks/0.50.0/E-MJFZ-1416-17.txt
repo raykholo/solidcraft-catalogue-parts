@@ -1,0 +1,14 @@
+== E-MJFZ-1416-17
+PASS  one closed body                                spec         1  got          1           [S18]
+PASS  overall length L (X)                           spec        18  got    18.0000  +-0.005  [S18 p.521 L]
+PASS  flange extent H (bbox Y)                       spec        22  got    22.0000  +-0.005  [S18 p.521 H]
+PASS  flange extent H (bbox Z)                       spec        22  got    22.0000  +-0.005  [S18 p.521 H]
+PASS  outside cylinder D 16                          spec       yes  got        yes           [S18 p.521 D]
+PASS  bore cylinder d 14                             spec       yes  got        yes           [S18 p.521 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S18 p.521] echoed, not drawn
+PASS  flange cylinder H 22                           spec       yes  got        yes           [S18 p.521 H]
+PASS  flange thickness t = 1                         spec       yes  got        yes           [S18 p.521 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec      1027  got  1027.3008  +-0.684239 [derived]
+PASS  part number metadata                           spec E-MJFZ-1416-17  got E-MJFZ-1416-17           [-]
+PASS  design part number                             spec E-MJFZ-1416-17  got E-MJFZ-1416-17           [-]
+12/12 passed

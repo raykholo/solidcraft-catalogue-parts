@@ -28,7 +28,7 @@ def _rows(name):
 
 TYPES = {r["type"]: r for r in read_csv(DATA / "types.csv")}
 TABLES = {n: _rows(n + ".csv") for n in ("copper_straight", "copper_shouldered", "copper_flanged", "thrust",
-                                          "brass_straight", "brass_shouldered", "brass_flanged")}
+                                          "brass_straight", "brass_shouldered", "brass_flanged", "resin_peek", "resin_pom", "resin_pa66")}
 PARAMS = {r["key"]: num(r["value"]) for r in read_csv(DATA / "params.csv")}
 PAGE = {"copper_straight": "p.514", "copper_shouldered": "p.514", "copper_flanged": "p.515", "thrust": "p.516",
         "brass_straight": "p.519", "brass_shouldered": "p.519", "brass_flanged": "p.520"}
@@ -65,12 +65,15 @@ class Part:
     bore_tol: tuple        # (upper, lower)
     L_tol: tuple
     page: str
+    resin_length: float | None = None
     N: float | None = None           # wall thickness (straight, shouldered)
     flange: dict | None = None       # H, t (shouldered, thrust); H, T, t, d1, d2, pcd, W, F, A (flanged)
     notes: list = field(default_factory=list)
 
     @property
     def description(self) -> str:
+        if self.resin_length is not None:
+            return resin_description(self)
         fam = {"straight": "straight", "shouldered": "shouldered", "round": "round flanged", "square": "square flanged",
                "compact": "compact flanged", "thrust": "thrust type"}[self.family]
         d = (f"MISUMI Economy oil free bushing {self.code}, {fam}{', thin wall' if self.wall == 'thin' else ''}, I.D. d {self.d} mm "
@@ -96,6 +99,8 @@ class Part:
         return d + " Generated from the published catalogue dimensions."
 
 def parse(code: str) -> Part:
+    if code.strip().upper().startswith(tuple(f"E-M{m}{f}Z-" for m in "XJG" for f in "BF")):
+        return parse_resin(code)
     raw = code
     s = code.strip().upper()
     m = CODE.match(s)
@@ -215,3 +220,30 @@ def commands(b: Part) -> list[dict]:
 def parse_build(code: str):
     b = parse(code)
     return b, commands(b)
+
+RESIN_CODE = re.compile(r"^(E-M[XJG][BF]Z)-(\d{4}(?:\d{2})?)-(\d+(?:\.\d+)?)$")
+
+def resin_description(b):
+    return (f"MISUMI Economy resin oil free bushing {b.code}, {b.family}, {b.material}; "
+            f"nominal d {b.d:g}, D {b.D:g}, catalogue L {b.resin_length:g} mm; "
+            f"bore after pressing-in {b.bore_tol[1]:+.3f}/{b.bore_tol[0]:+.3f} mm. "
+            f"Chamfers {APPX}: not drawn.")
+
+def parse_resin(code):
+    s = code.strip().upper()
+    m = RESIN_CODE.fullmatch(s)
+    if not m:
+        raise CodeError("expected resin type-No.-L, e.g. E-MXBZ-0810-10; options are unsupported")
+    typ, no, length = m.groups()
+    t = TYPES[typ]; tab = TABLES[t['table']]; key = int(no); L = float(length)
+    if key not in tab:
+        raise CodeError(f"{s}: No. {no} is not in the catalogue table")
+    r = tab[key]; shoulder = t['family'] == 'shouldered'
+    offered = [float(x.strip('()*')) for x in r['lengths'].split() if not (x.startswith('(') and shoulder or x.endswith('*') and not shoulder)]
+    if L not in offered or (shoulder and not r['H']):
+        raise CodeError(f"{s}: unsupported length or flange")
+    return Part(code=f"{typ}-{no}-{L:g}", type=typ, family=t['family'], wall='standard',
+                material=t['material'], d=r['d'], D=r['D'], L=L + (r['t'] if shoulder else 0),
+                bore_class='after pressing-in', od_class='nominal',
+                bore_tol=(r['bore_tol_upper'], r['bore_tol_lower']), L_tol=(0, 0), page=next(r['page'] for r in read_csv(DATA / (t['table'] + '.csv'))),
+                resin_length=L, flange=dict(H=r['H'], t=r['t']) if shoulder else None)

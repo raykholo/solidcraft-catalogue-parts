@@ -39,7 +39,7 @@ def part_from(res):
     f = res["properties"]["facts"]
     return ob.Part(code=f["code"], type=f["typ"], family=f["family"], wall=f["wall"], material=f["material"], d=f["d"], L=f["L"], D=f["D"],
                    bore_class=f["bore_class"], od_class=f["od_class"], bore_tol=tuple(f["bore_tol"]), L_tol=tuple(f["L_tol"]), page=f["page"],
-                   N=f["N"], flange=f["flange"])
+                   N=f["N"], flange=f["flange"], resin_length=f.get("resin_length"))
 
 def python_part(code, out):
     part, cmds = registry.build(code)
@@ -49,8 +49,8 @@ def python_part(code, out):
 def all_valid():
     """Every code the Python generator accepts: type x d x L 3..100."""
     out = []
-    for typ in ob.TYPES:
-        for d in sorted({d for t in ob.TABLES.values() for d in t}):
+    for typ in (t for t in ob.TYPES if not ob.TYPES[t]["table"].startswith("resin_")):
+        for d in sorted({d for name, t in ob.TABLES.items() if not name.startswith("resin_") for d in t}):
             for L in range(3, 101):
                 code = f"{typ}{d}-{L}"
                 try: ob.parse(code)

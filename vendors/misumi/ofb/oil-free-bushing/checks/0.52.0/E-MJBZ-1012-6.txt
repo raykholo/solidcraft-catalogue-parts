@@ -1,0 +1,12 @@
+== E-MJBZ-1012-6
+PASS  one closed body                             spec         1  got          1           [S18]
+PASS  overall length L (X)                        spec         6  got     6.0000  +-0.005  [S18 p.521 L]
+PASS  outer extent (bbox Y)                       spec        12  got    12.0000  +-0.005  [S18 p.521 D]
+PASS  outer extent (bbox Z)                       spec        12  got    12.0000  +-0.005  [S18 p.521 D]
+PASS  outside cylinder D 12                       spec       yes  got        yes           [S18 p.521 D]
+PASS  bore cylinder d 10                          spec       yes  got        yes           [S18 p.521 d]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S18 p.521] echoed, not drawn
+PASS  volume = pi/4 (D^2 - d^2) L                 spec     207.3  got   207.3451  +-0.0678584 [derived]
+PASS  part number metadata                        spec E-MJBZ-1012-6  got E-MJBZ-1012-6           [-]
+PASS  design part number                          spec E-MJBZ-1012-6  got E-MJBZ-1012-6           [-]
+10/10 passed

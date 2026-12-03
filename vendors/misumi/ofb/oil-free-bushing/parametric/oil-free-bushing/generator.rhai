@@ -180,6 +180,7 @@ fn row_of(name, typ, t, d, L, thin, tab, pg) {
 }
 
 fn resolve(fields) {
+    if fields.rtype != () { return resin_resolve(fields); }
     if fields.raw != () { refuse_raw(fields.raw); }
     if fields.ending != () { refuse_raw(code_template(fields)); }
     let typ = fields.otype;
@@ -198,5 +199,48 @@ fn resolve(fields) {
 // the inverse, for code printing (a bill of materials): configuration row + parameters -> the fields of the first template
 fn fields(configuration, parameters) {
     let r = table("rows", configuration);
+    if table("types", r.type).table.starts_with("resin_") {
+        let v = table(table("types", r.type).table, r.dr);
+        let length = parse_float(parameters.blen.split(" ")[0]);
+        if table("types", r.type).family == "shouldered" { length -= v.t; }
+        let no = r.dr.to_string(); while no.len() < 4 { no = "0" + no; }
+        return #{rtype:r.type, number:no, length:length};
+    }
     #{ otype: r.type, d: r.dr, l: parse_int(parameters.blen.split(" ")[0]) }
+}
+
+fn resin_description(b) {
+    cat(["MISUMI Economy resin oil free bushing ", b.code, ", ", b.family, ", ", b.material, "; nominal d ", g(b.d), ", D ", g(b.D), ", catalogue L ", g(b.resin_length), " mm; bore after pressing-in ", sgn(b.bore_tol[1], 3), "/", sgn(b.bore_tol[0], 3), " mm. Chamfers ", table("appearance", "appx", "value"), ": not drawn."])
+}
+fn resin_resolve(fields) {
+    let typ = fields.rtype;
+    let no = fields.number.to_string();
+    if no.len() != 4 && no.len() != 6 {
+        refuse("invalid", "expected resin type-No.-L, e.g. E-MXBZ-0810-10; options are unsupported");
+    }
+    let L = fields.length.to_float();
+    let name = cat([typ, "-", no, "-", g(L)]);
+    if fields.ending != () { refuse("invalid", "expected resin type-No.-L, e.g. E-MXBZ-0810-10; options are unsupported"); }
+    let t = table("types", typ);
+    let r = table(t.table, parse_int(no));
+    if r == () { refuse("invalid", cat([name, ": No. ", no, " is not in the catalogue table"])); }
+    let shoulder = t.family == "shouldered";
+    let ok = [];
+    for token in r.lengths.split(" ") {
+        if token.starts_with("(") && shoulder { continue; }
+        if token.ends_with("*") && !shoulder { continue; }
+        let v = token; v.replace("(", ""); v.replace(")", ""); v.replace("*", "");
+        ok.push(parse_float(v));
+    }
+    if !(L in ok) || (shoulder && r.H == 0) {
+        let values = []; for v in ok { values.push(v.to_string()); }
+        refuse("invalid", cat([name, ": unsupported length or flange"]));
+    }
+    let total = L + (if shoulder { r.t } else { 0 });
+    let b = #{code: name, typ: typ, family: t.family, wall: "standard", material: t.material, d: r.d, L: total, D: r.D,
+        bore_class: "after pressing-in", od_class: "nominal", bore_tol: [r.bore_tol_upper, r.bore_tol_lower], L_tol: [0,0], page: r.page,
+        N: (), flange: (), resin_length: L};
+    if shoulder { b.flange = #{H:r.H, t:r.t}; }
+    #{configuration: cat([typ, "-", parse_int(no)]), parameters: #{blen: g(total) + " mm"},
+        properties: #{part_number:name, description:resin_description(b), material:t.material, facts:b}}
 }

@@ -1,0 +1,14 @@
+== E-MXFZ-1820-22
+PASS  one closed body                                spec         1  got          1           [S17]
+PASS  overall length L (X)                           spec        23  got    23.0000  +-0.005  [S17 p.523 L]
+PASS  flange extent H (bbox Y)                       spec        26  got    26.0000  +-0.005  [S17 p.523 H]
+PASS  flange extent H (bbox Z)                       spec        26  got    26.0000  +-0.005  [S17 p.523 H]
+PASS  outside cylinder D 20                          spec       yes  got        yes           [S17 p.523 D]
+PASS  bore cylinder d 18                             spec       yes  got        yes           [S17 p.523 d]
+PASS  tolerances written in the part description     spec       yes  got        yes           [S17 p.523] echoed, not drawn
+PASS  flange cylinder H 26                           spec       yes  got        yes           [S17 p.523 H]
+PASS  flange thickness t = 1                         spec       yes  got        yes           [S17 p.523 t]
+PASS  volume = pi/4 ((D^2 - d^2) L + (H^2 - D^2) t)  spec      1590  got  1589.6459  +-1.22114 [derived]
+PASS  part number metadata                           spec E-MXFZ-1820-22  got E-MXFZ-1820-22           [-]
+PASS  design part number                             spec E-MXFZ-1820-22  got E-MXFZ-1820-22           [-]
+12/12 passed

@@ -50,3 +50,13 @@ tools/provenance vendors/misumi/ofb/oil-free-bushing    # re-write PROVENANCE.md
 ```
 
 `SC_VER` picks the SolidCraft release. Invalid codes stop with a message (`CodeError: ...`). See `PROVENANCE.md` (generated) and `sources.toml`.
+
+
+POM (E-MJBZ/E-MJFZ, page 521) and PA66 (E-MGBZ/E-MGFZ,
+page 522) use the same straight/shouldered resin model as PEEK. All printed
+numbers and length combinations are transcribed in resin_pom.csv and
+resin_pa66.csv. Parenthesized lengths are straight only; starred lengths are
+shouldered only. A shoulder adds T to the ordering length L, as shown in the
+section drawing. PA66 numbers 081012, 081013, 081014 and 121418 distinguish
+flange diameters; 081012 offers the shouldered length 12.5 mm.
+These additions await SolidCraft and parametric equivalence checks.
