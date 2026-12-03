@@ -1,0 +1,17 @@
+format = "solidcraft-generator/2"
+id = "pg-guideway"
+name = "HIWIN PG positioning guideway"
+license = "CC0-1.0"
+model = "pg-guideway.sc"
+[parameters]
+size = { type = "text", min = 2, max = 2, escape = "[0-9]" }
+opt = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+/]" }
+raw = { type = "text", min = 1, max = 200, escape = "[A-Za-z0-9.+/_ -]" }
+length = { type = "decimal", min = 40, max = 25000, unit = "mm" }
+sensor_blocks = { type = "int", min = 1, max = 99, default = 1 }
+blocks = { type = "int", min = 1, max = 99, default = 1 }
+[[template]]
+pattern = 'PGH{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock]{sensors: int 0..9999}\/{n: int 0..9999}{rm: R|T}{length: decimal 0..99999}[E:erail][{preload: Z0|ZA|ZB}][{prec: SP|UP|C|H|P}][{strips: I|II|III|IIII}]\/{rails: I|II|III|IIII}[+{opt}]'
+description = "PGH{kind}{size}{load}{mount} positioning guideway"
+[[template]]
+pattern = "{raw}"

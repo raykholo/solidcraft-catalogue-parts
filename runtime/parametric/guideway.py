@@ -65,10 +65,17 @@ def check_part(check_module, s, path, out, native_names):
     inv, fwd, boxes = {}, {}, []
     if not native_names:
         measured = rc.run_measure(path, [c("inspect.measure")], str(out), "legacy-names")[0]
-        blocks = sorted((b for b in measured["bodies"] if b["name"] != "Rail"), key=lambda b: b["bbox"]["min"][0])
-        inv = {f"Block {i + 1}": b["name"] for i, b in enumerate(blocks)}
+        aliases = getattr(check_module, "legacy_body_aliases", None)
+        if aliases is not None:
+            inv = aliases(s, measured["bodies"])
+            by_name = {b["name"]: b for b in measured["bodies"]}
+            boxes = [(name, by_name[original]["bbox"]) for name, original in inv.items()
+                     if name.startswith("Block ")]
+        else:
+            blocks = sorted((b for b in measured["bodies"] if b["name"] != "Rail"), key=lambda b: b["bbox"]["min"][0])
+            inv = {f"Block {i + 1}": b["name"] for i, b in enumerate(blocks)}
+            boxes = [(f"Block {i + 1}", b["bbox"]) for i, b in enumerate(blocks)]
         fwd = {v: k for k, v in inv.items()}
-        boxes = [(f"Block {i + 1}", b["bbox"]) for i, b in enumerate(blocks)]
     real = check_module.run_measure
     def inside(p, b, t=1e-6): return all(b["min"][i] - t <= p[i] <= b["max"][i] + t for i in range(3))
     def wrapped(sc_path, cmds, out_dir, name):

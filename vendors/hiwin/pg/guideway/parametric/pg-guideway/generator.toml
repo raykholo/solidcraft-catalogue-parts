@@ -1,0 +1,365 @@
+format = "solidcraft-generator/2"
+id = "pg-guideway"
+name = "HIWIN PG positioning guideway"
+license = "CC0-1.0"
+model = "pg-guideway.sc"
+[parameters]
+size = { type = "text", min = 2, max = 2, escape = "[0-9]" }
+opt = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+/]" }
+raw = { type = "text", min = 1, max = 200, escape = "[A-Za-z0-9.+/_ -]" }
+length = { type = "decimal", min = 40, max = 25000, unit = "mm" }
+sensor_blocks = { type = "int", min = 1, max = 99, default = 1 }
+blocks = { type = "int", min = 1, max = 99, default = 1 }
+[[template]]
+pattern = 'PGH{kind: H|W|L}{size}{load: C|H}{mount: A|B|C}[E:eblock]{sensors: int 0..9999}\/{n: int 0..9999}{rm: R|T}{length: decimal 0..99999}[E:erail][{preload: Z0|ZA|ZB}][{prec: SP|UP|C|H|P}][{strips: I|II|III|IIII}]\/{rails: I|II|III|IIII}[+{opt}]'
+description = "PGH{kind}{size}{load}{mount} positioning guideway"
+[[template]]
+pattern = "{raw}"
+
+[rows."PGHH-CA-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-HA-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CA-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CB-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CC-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HA-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HB-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HC-20"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-CA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-HA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CB-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CC-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HB-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HC-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-CA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-HA-25"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-CA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-HA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CB-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CC-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HB-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HC-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-CA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-HA-30"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-CA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-HA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CB-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CC-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HB-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HC-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-CA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-HA-35"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-CA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-HA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CB-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CC-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HB-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HC-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-CA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-HA-45"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-CA-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHH-HA-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 227; S1 232"
+page = 227
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CA-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CB-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-CC-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HA-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 228; S1 232"
+page = 228
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HB-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 229; S1 232"
+page = 229
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHW-HC-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 230; S1 232"
+page = 230
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-CA-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
+
+[rows."PGHL-HA-55"]
+source = "HIWIN Linear Guideway catalogue G99TE24-2410, S1 231; S1 232"
+page = 231
+status = "needs_review"
+note = "rail and blocks; W1/L2 plan envelope only; head height, profile and placement approximate"
