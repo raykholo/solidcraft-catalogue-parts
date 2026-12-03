@@ -357,7 +357,7 @@ class HarnessContracts(unittest.TestCase):
                     elif "/sth/" in str(path):
                         stack.enter_context(patch.object(shared_build, "run", side_effect=fake_run))
                         shared_build.build_model(mod.spec(), Path(temporary), "unused")
-                    elif "/lhb/" in str(path):
+                    elif "/lhb/" in str(path) or "/bs/ballscrew/" in str(path):
                         def capture(pkg, model, commands, columns, features, rows, rules, first):
                             recorded.append(copy.deepcopy([commands, columns, features, rows, first]))
                         stack.enter_context(patch.object(kit, "build_model", side_effect=capture))
