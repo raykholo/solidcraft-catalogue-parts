@@ -4,12 +4,9 @@ name: parametric
 # tools/parametric-verdict decides. One job per generator. Pull requests: the generators they touch (all when runtime/ or tools/
 # change); pushes to main and manual runs: all.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths: ["vendors/**", "runtime/**", "tools/**", ".github/workflows/parametric.yml"]
-  push:
-    branches: [main]
-    paths: ["vendors/**", "runtime/**", "tools/**", ".github/workflows/parametric.yml"]
+  # The whole matrix runs nightly on main and by hand; pull requests get quick.yml (their checks/ results come committed).
+  schedule:
+    - cron: "47 2 * * *"
   workflow_dispatch:
     inputs:
       solidcraft_run:
@@ -21,8 +18,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   list:
-    # Draft PRs do not take runners; mark ready (or run workflow_dispatch on the branch) to check one.
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     outputs:
       gens: ${{ steps.l.outputs.gens }}
