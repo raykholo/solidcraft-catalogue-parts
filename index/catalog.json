@@ -2179,6 +2179,48 @@
    "sources_hash": "sha256:a9e60275f34511a1d0870e3e97b7546065d38dc125c9ee18613df06e38797e0c"
   },
   {
+   "id": "misumi.sprocket.roller-chain",
+   "name": "MISUMI Economy roller chains and attachment links",
+   "version": "0.1.2",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Roller chain",
+    "Attachment chain",
+    "Joint link"
+   ],
+   "keywords": [
+    "chain pitch",
+    "C-CHE",
+    "conveyor chain"
+   ],
+   "matches": [
+    {
+     "id": "chain",
+     "generator": "roller-chain",
+     "pattern": "^(?:C-CHE[LT]?(?:25|35|40|50|60|80|06B|08B|10B|16B|20B)-[0-9]+|E-JNT-[LT](?:40|50|60|06B|08B|10B))$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-CHE25-240",
+      "C-CHE40-120",
+      "C-CHET50-96",
+      "C-CHET06B-160",
+      "E-JNT-L40"
+     ],
+     "negative_examples": [
+      "C-SPA40B9-S-9",
+      "C-CHE40",
+      "C-CHE40-120-OL"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sprocket/roller-chain",
+   "level": "Checked",
+   "sources_hash": "sha256:7f4994bd9d6bd80bc207802b28974af4153346a7ec6c4fae44d77a5a295bc32d"
+  },
+  {
    "id": "misumi.sth.dowel-flanged-shaft-support",
    "name": "MISUMI Economy flanged shaft supports with slit and positioning holes, steel: round (E-STHWRBK, E-STHWRK, E-SSTHWRK) and compact (E-STHWCBK, E-SSTHWCK), with 2 dowel holes and clamp screw",
    "version": "0.1.5",
