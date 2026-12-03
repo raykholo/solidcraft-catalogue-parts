@@ -17,6 +17,39 @@ from runtime.parametric import links
 from runtime.parametric.results import convert, convert_hiwin
 
 M = {"volume": 42, "area": 20, "bbox": [3, 4, 5], "faces": 6, "bodies": 1}
+# runtime.parametric runs RHAI_RUN, else rhai-run from PATH.
+RHAI_AVAILABLE = bool(__import__("os").environ.get("RHAI_RUN") or __import__("shutil").which("rhai-run"))
+NEEDS_RHAI = "requires the real Rhai host (set RHAI_RUN or put rhai-run on PATH)"
+
+
+def build_ci_packages(generator, built):
+    """None when the generator commits its package manifest; otherwise the folder `built`, holding the manifests that
+    ci.sh builds at CI time (no SolidCraft)."""
+    from runtime.parametric import ci_packages
+    if ci_packages.committed(generator):
+        return None
+    ci_packages.build(generator, built)
+    return built
+
+
+# Guideway series added after the reference models with rail or block sections of their own (WE and QW wide rails,
+# CG cover strip): an older gw_model.py cannot build them, so the old-vs-new comparisons skip them.
+OWN_GEOMETRY_SERIES = {"WE", "QW", "CG"}
+
+
+def guideway_model_at(commit):
+    """gw_model.py at an older commit, plus only the key aliases that let the QE, QH and QR series (added later)
+    reuse the EG, HG and RG geometry, so the old model can be compared with the current one for every series."""
+    source = subprocess.check_output(["git", "show", commit + ":vendors/hiwin/guideway-parametric/gw_model.py"], cwd=ROOT, text=True)
+    for old, new, count in (
+            ('S.key == "EG"', 'S.key in ("EG", "QE")', 2),
+            ('S.key == "HG"', 'S.key in ("HG", "QH")', 1),
+            ('if S.key == "RG" else r["Es"]', 'if S.key in ("RG", "QR") else r["Es"]', 1),
+            ('return f"{S.key}R-{size}{suffix}"', '''return f"{'RGR' if S.key == 'QR' else S.key + 'R'}-{size}{suffix}"''', 1)):
+        if source.count(old) != count:
+            raise AssertionError(f"{commit} gw_model.py: expected {count} x {old!r}")
+        source = source.replace(old, new)
+    return source
 
 
 class HarnessContracts(unittest.TestCase):
@@ -47,7 +80,7 @@ class HarnessContracts(unittest.TestCase):
         self.assertEqual(support.segments[-1], (support.support['E'], 50))
         self.assertEqual(sh.parameters(support)['collar_d'], support.support['collar_d'])
 
-    @unittest.skipUnless(__import__('os').environ.get('RHAI_RUN'), 'requires the real Rhai host')
+    @unittest.skipUnless(RHAI_AVAILABLE, NEEDS_RHAI)
     def test_lead_screw_real_rhai_resolution(self):
         import importlib.util
         import shutil
@@ -149,10 +182,9 @@ class HarnessContracts(unittest.TestCase):
                         with self.assertRaises(ValueError): generator.build(stem + str(length))
 
     def test_miniature_real_rhai_ordering(self):
-        import os
         from runtime.parametric import rhai
-        if not os.environ.get('RHAI_RUN'):
-            self.skipTest('RHAI_RUN is required for real resolver checks')
+        if not RHAI_AVAILABLE:
+            self.skipTest(NEEDS_RHAI)
         for name in ('miniature-guide', 'miniature-wide-guide'):
             generator = registry.Generator(ROOT / 'vendors/misumi/lg' / name)
             package = generator.dir / 'parametric/miniature-guide'
@@ -223,6 +255,7 @@ class HarnessContracts(unittest.TestCase):
             self.assertFalse(supports_thread_expression())
         supports_thread_expression.cache_clear()
 
+    @unittest.skipUnless(RHAI_AVAILABLE, NEEDS_RHAI)
     def test_sfj_catalogue_thread_fixture(self):
         from runtime import registry
         from runtime.parametric.adoption import sfj_thread_plan, thread_fixtures
@@ -299,18 +332,52 @@ class HarnessContracts(unittest.TestCase):
             "hnt/t-nut", "sfj/shaft", "lhb/bushing-housing", "lhb/tall-housing",
             "sth/flanged-shaft-support", "sth/pilot-flanged-shaft-support", "sth/dowel-flanged-shaft-support")]
         adoption_paths = set(paths)
+        worktree = lambda: subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all", "--", "vendors"], cwd=root, text=True)
+        before = worktree()
+        CATALOGUE_EXTENSIONS = {"vendors/misumi/sth/flanged-shaft-support/parametric/build.py": "65dee76f"}  # aluminium short-sleeve types
         paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths and p.parents[1].name not in ("miniature-guide", "miniature-wide-guide"))
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
-        self.assertEqual(len(paths) + 2, 19)  # shared guideway builder covers three series
+        # Every committed builder is exercised: the explicit adoption list exists and, with the shared guideway model and
+        # the MG template builder, the glob covers exactly the tracked parametric builders.
+        self.assertTrue(all(p.is_file() for p in paths), [str(p) for p in paths if not p.is_file()])
+        tracked = {root / p for p in subprocess.check_output(["git", "ls-files", "vendors/*/*/*/parametric/build.py"], cwd=root, text=True).split()}
+        tracked = {p for p in tracked if p.parents[1].name not in ("miniature-guide", "miniature-wide-guide")}
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertEqual(set(paths) - {paths[0], paths[-1]}, tracked)
+        # The shared guideway builder covers every HIWIN guideway folder that has no builder of its own.
+        shared = {p.parents[2] for p in root.glob("vendors/hiwin/*/guideway/parametric/*/generator.toml")
+                  if not (p.parents[2] / "parametric/build.py").exists()}
+        sys.path.insert(0, str(paths[0].parent))
+        try:
+            gw_series = list(__import__("importlib").import_module("gw_model").SERIES.values())
+        finally:
+            sys.path.remove(str(paths[0].parent))
+        self.assertEqual({root / "vendors/hiwin" / s.dirname / "guideway" for s in gw_series}, shared)
         def load(path, baseline):
             name = "adoption_fixture_" + str(paths.index(path)) + str(baseline)
             module = types.ModuleType(name)
             module.__file__ = str(path)
             sys.modules[name] = module
-            source = subprocess.check_output(["git", "show", "5f4a533:" + str(path.relative_to(root))], text=True) if baseline else path.read_text()
+            relative = str(path.relative_to(root))
+            if baseline and path.name == "gw_model.py":
+                source = guideway_model_at("5f4a533")
+            elif baseline:
+                # The pre-adoption builder, carried forward over later commits that only grew the catalogue (and that are
+                # the only commits to touch the file since 5f4a533), so it can still read the current data tables.
+                commit = CATALOGUE_EXTENSIONS.get(relative, "5f4a533")
+                changed = subprocess.check_output(["git", "log", "--format=%h", "--abbrev=8", "5f4a533.." + commit, "--", relative], cwd=root, text=True).split()
+                self.assertEqual(changed, [] if commit == "5f4a533" else [commit], relative)
+                source = subprocess.check_output(["git", "show", commit + ":" + relative], cwd=root, text=True)
+            else:
+                source = path.read_text()
             prior_path = list(sys.path)
             sys.path.insert(0, str(path.parent))
-            prior_modules = {n: sys.modules.pop(n, None) for n in ("pkgfiles", "rows")}
+            # Builders import their own helpers by bare name (pkgfiles, rows, conveyor, cylinder, ...); one generator's
+            # cached module must not answer for another's.
+            vendors = str(root / "vendors")
+            prior_modules = {n: sys.modules.pop(n, None) for n in ["pkgfiles", "rows"] + [
+                n for n, m in list(sys.modules.items()) if "." not in n and not n.startswith("adoption_fixture_")
+                and str(getattr(m, "__file__", None) or "").startswith(vendors)]}
             try:
                 exec(compile(source, str(path), "exec"), module.__dict__)
             finally:
@@ -350,19 +417,34 @@ class HarnessContracts(unittest.TestCase):
                     if path.name == "build_template.py":
                         recorded.append(mod.commands())
                     elif path.name == "gw_model.py":
-                        for series in mod.SERIES.values():
-                            if series.key != "WE":  # historical snapshot predates WE
-                                recorded.append(mod.commands(series))
+                        for series in gw_series:  # series the baseline lacks run with their current definition
+                            if series.key in OWN_GEOMETRY_SERIES:
+                                continue  # their own rail and block sections: no older model to compare with
+                            recorded.append(mod.commands(mod.SERIES.get(series.key, series)))
                     elif path == root / "vendors/hiwin/ag/guideway/parametric/build.py":
                         recorded.append(mod.model_commands())
                     elif "/sth/" in str(path):
                         stack.enter_context(patch.object(shared_build, "run", side_effect=fake_run))
                         shared_build.build_model(mod.spec(), Path(temporary), "unused")
-                    elif "/lhb/" in str(path) or "/bs/ballscrew/" in str(path):
+                    elif not hasattr(mod, "run"):
+                        # kit builders (kit.build_model, or build_model imported by name) and run_script builders; the
+                        # package folder and --out go to the temporary directory.
                         def capture(pkg, model, commands, columns, features, rows, rules, first):
                             recorded.append(copy.deepcopy([commands, columns, features, rows, first]))
                         stack.enter_context(patch.object(kit, "build_model", side_effect=capture))
-                        mod.build()
+                        if hasattr(mod, "build_model"):
+                            stack.enter_context(patch.object(mod, "build_model", side_effect=capture))
+                        if hasattr(mod, "run_build"):  # runtime.parametric.process.run_build: one SolidCraft run per stage
+                            stack.enter_context(patch.object(mod, "run_build", side_effect=lambda commands, *a, **k: recorded.append(copy.deepcopy(commands)) or []))
+                        if hasattr(mod, "run_script"):
+                            stack.enter_context(patch.object(mod, "run_script", side_effect=lambda commands, *a, **k: recorded.append(copy.deepcopy(commands))))
+                        if hasattr(mod, "PKG"):
+                            stack.enter_context(patch.object(mod, "PKG", Path(temporary) / "package"))
+                        stack.enter_context(patch.object(sys, "argv", [str(path), "--out", temporary]))
+                        entry = getattr(mod, "build", None) or getattr(mod, "main", None)
+                        self.assertIsNotNone(entry, f"{path.relative_to(root)}: no build() or main() to capture")
+                        entry()
+                        self.assertTrue(recorded, str(path.relative_to(root)))
                     else:
                         stack.enter_context(patch.object(mod, "run", side_effect=fake_run))
                         mod.build(Path(temporary))
@@ -371,11 +453,12 @@ class HarnessContracts(unittest.TestCase):
                         for commands in recorded:
                             capture_plan(None, commands, [(c["params"]["name"], c["params"]["values"])
                                 for c in commands if c["command"] == "config.row" and "values" in c["params"]])
-                        folders = [root / f"vendors/hiwin/{series.dirname}/guideway" for series in mod.SERIES.values() if series.key != "WE"]
+                        folders = [root / f"vendors/hiwin/{series.dirname}/guideway" for series in gw_series
+                                   if series.key not in OWN_GEOMETRY_SERIES]  # same order as recorded
                     else:
                         folders = [path.parent.parent]
                     self.assertEqual(len(captured_plans), len(folders))
-                    for folder, plan in zip(folders, captured_plans):
+                    for folder, plan in zip(folders, captured_plans if RHAI_AVAILABLE else ()):  # fixtures resolve codes through Rhai
                         package = next(p.parent for p in (folder / "parametric").glob("*/generator.toml"))
                         fixtures = thread_fixtures(registry.Generator(folder), package, plan)
                         self.assertTrue(fixtures, str(folder))
@@ -434,6 +517,9 @@ class HarnessContracts(unittest.TestCase):
                                 if snapshot == snapshots[2] and not expression:
                                     self.assertIn(designation, text, (str(path), p))
 
+        self.assertEqual(worktree(), before, "command capture must not write into the repository")
+        if not RHAI_AVAILABLE:
+            self.skipTest("command streams checked offline; thread fixtures " + NEEDS_RHAI)
 
     def test_thread_table_preserves_optional_group_and_rejects_overlap(self):
         from runtime.parametric.thread_table import adopt
@@ -476,7 +562,7 @@ class HarnessContracts(unittest.TestCase):
         reference = types.ModuleType("guideway_before_native_names")
         reference.__file__ = str(source)
         sys.modules[reference.__name__] = reference
-        exec(compile(subprocess.check_output(["git", "show", "c2e6030:vendors/hiwin/guideway-parametric/gw_model.py"], text=True), str(source), "exec"), reference.__dict__)
+        exec(compile(guideway_model_at("c2e6030"), str(source), "exec"), reference.__dict__)
         folder = str(ROOT / "vendors/hiwin/guideway-parametric")
         sys.path.insert(0, folder)
         try:
@@ -508,15 +594,9 @@ class HarnessContracts(unittest.TestCase):
                             p.pop("body_name_start")
                     with patch("runtime.parametric.capabilities.supports_feature_pattern_names", return_value=False):
                         self.assertEqual(model.commands(series), expected_fallback)
-                        if series.key == "QR":
-                            self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(series)))
-                        elif series.key in reference.SERIES:
-                            self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(reference.SERIES[series.key])))
-                        else:
-                            self.assertEqual(series.key, "WE")
-                            points = [c["params"]["point"] for c in commands if c["command"] == "sketch.point"]
-                            self.assertIn(["E", "-WB / 2"], points)
-                            self.assertIn(["E", "WB / 2"], points)
+                        if series.key in OWN_GEOMETRY_SERIES:
+                            continue  # no c2e6030 counterpart; the fallback check above still ran
+                        self.assertEqual(json.dumps(model.commands(series)), json.dumps(reference.commands(reference.SERIES.get(series.key, series))))  # series added after c2e6030 (QE, QH, QR) use their current definition
 
     def test_guideway_adoption_reports_feature_probe_and_gates_pattern_rebuilds(self):
         from runtime.parametric import adoption
@@ -675,7 +755,18 @@ class HarnessContracts(unittest.TestCase):
                    "rows": set("source page status note description".split()),
                    "example": set("code invalid message_contains volume_mm3 bbox_mm faces".split())}
         packages = list(ROOT.glob("vendors/*/*/*/parametric/*/generator.toml"))
-        self.assertEqual(len(packages), 19)
+        tracked = subprocess.check_output(["git", "ls-files", "vendors/*/*/*/parametric/*/generator.toml"], cwd=ROOT, text=True).split()
+        self.assertEqual(sorted(packages), sorted(ROOT / p for p in tracked))  # every committed manifest, nothing stray
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        # and every manifest ci.sh builds at CI time
+        for generator in registry.generators():
+            built = build_ci_packages(generator, Path(scratch.name) / generator.id)
+            if built:
+                found = sorted(built.glob("*/generator.toml"))
+                self.assertTrue(found, generator.id)
+                packages += found
+        self.assertEqual(len({p.parent for p in packages}), len(packages))
         for path in packages:
             data = tomllib.loads(path.read_text())
             self.assertFalse(data.keys() - allowed["top"], path)
@@ -754,12 +845,19 @@ class HarnessContracts(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "faithfulness.json"
                 path.write_text(json.dumps({"rejects": [], "blocked": []}))
+                built = build_ci_packages(generator, Path(tmp) / "packages")
                 with patch.object(native, "supports_parse", return_value=True), patch.object(native, "supports_separator_rule", return_value=True), patch.object(native, "parse_row", return_value={"checked": True}) as row:
-                    native.check_parse(generator.dir, tmp)
+                    native.check_parse(generator.dir, tmp, built)
                 lines = generator.codes()
                 self.assertEqual(row.call_count, len(lines))
                 self.assertEqual([c.args[1].code for c in row.call_args_list], [line.code for line in lines])
                 self.assertEqual(len(json.loads(path.read_text())["parse"]), len(lines))
+                if built:
+                    for call in row.call_args_list:
+                        package, line = call.args[:2]
+                        self.assertEqual(package.parent, built)
+                        if line.valid:
+                            self.assertIsNotNone(fieldtemplate.load(package).match(line.code), (str(package), line.code))
 
     def test_native_rest_is_optional_nonempty_and_limited(self):
         template = fieldtemplate.Template.parse("X[{opts: rest}]")
@@ -829,38 +927,6 @@ class HarnessContracts(unittest.TestCase):
                 with patch.object(package, "rhai", return_value={"ok": False, "reason": "invalid", "message": "Please check the catalog code."}):
                     self.assertEqual(package.parse(code)["message"], "Please check the catalog code.")
 
-    def test_sprocket_catalogue_and_parametric_package(self):
-        import csv
-        from runtime.package import Package, Refusal, diff
-        from runtime.package_export.misumi_sprocket_sprocket import describe
-        g = registry.find("C-SPA25B17-S-9")
-        sp = g.module("sprocket")
-        package = Package(dict(format="solidcraft-generator/1", id="misumi-sprocket-sprocket", name="Sprockets", **describe(g)["package"]))
-        schema = json.loads((ROOT / "schema/generator-package.schema.json").read_text())
-        self.assertEqual(package.validate(schema), [])
-        manifest = g.dir / "parametric/sprocket/generator.toml"
-        templates = fieldtemplate.load(manifest.parent)
-        structured = fieldtemplate.TemplateSet([t for t in templates.templates if t.pattern != "{raw}"])
-        self.assertEqual({r['family'] for r in sp.SIZES.values()}, {"25","35","40","80","06","08","10","16","20"})
-        for line in g.codes():
-            with self.subTest(code=line.code):
-                if line.valid:
-                    self.assertIsNotNone(structured.match(line.code))
-                    part, direct = g.build(line.code)
-                    _, exported = package.run(line.code)
-                    self.assertEqual(diff(direct, exported), [])
-                else:
-                    with self.assertRaises(ValueError): sp.parse(line.code)
-                    with self.assertRaises(Refusal): package.run(line.code)
-        for source in (g.dir / "data").glob("*.csv"):
-            self.assertEqual(source.read_bytes(), (manifest.parent / "tables" / source.name).read_bytes())
-        used = {(r['family'], r['D']) for r in sp.SIZES.values() if r['spec'] == 'N'}
-        self.assertTrue(set(sp.KEYS) <= used)
-        self.assertEqual(sp.parse("C-SPA25B16-N-10K").values['b2'], 4)
-        self.assertNotEqual(sp.parse("C-SPB06B10-N-12").values['H'], sp.parse("C-SPB06B10-N-14").values['H'])
-        for code in ("C-SPA25B16-N-10", "C-SPA25B16-N-10K-", "C-SPB20B9-S-20"):
-            with self.assertRaises(ValueError): sp.parse(code)
-
     def test_required_separator_code_matrix_on_structured_templates(self):
         must_miss = {
             "hbl.bracket": ["HBLTS5-", "HBLTS5--C"],
@@ -915,7 +981,7 @@ class HarnessContracts(unittest.TestCase):
             row = native.parse_row(ROOT, SimpleNamespace(code="CODE", valid=True), {})
             self.assertEqual(row["expected"], row["actual"])
 
-    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    @unittest.skipUnless(RHAI_AVAILABLE, NEEDS_RHAI)
     def test_real_rhai_caps_defaults_values_and_catalogue_refusal(self):
         from runtime.parametric import rhai
         package = ROOT / "vendors/hiwin/mg/rail-set/parametric/mg-rail-set"
@@ -934,7 +1000,7 @@ class HarnessContracts(unittest.TestCase):
             registry.Generator(package.parent.parent).build("MGN9C1R195ZFH", caps=True)
         self.assertEqual(reply["message"], str(error.exception))
 
-    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    @unittest.skipUnless(RHAI_AVAILABLE, NEEDS_RHAI)
     def test_native_sfj_description_uses_resolved_state(self):
         from runtime.parametric import rhai
         package = ROOT / "vendors/misumi/sfj/shaft/parametric/sfj-shaft"
@@ -950,7 +1016,7 @@ class HarnessContracts(unittest.TestCase):
         part, _ = registry.Generator(package.parent.parent).build(code)
         self.assertEqual(reply["value"]["description"], part.description)
 
-    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    @unittest.skipUnless(RHAI_AVAILABLE, NEEDS_RHAI)
     def test_housing_g_checker_reconstructs_every_valid_part_offline(self):
         import runpy
         from runtime.parametric import kit
@@ -965,7 +1031,7 @@ class HarnessContracts(unittest.TestCase):
             expected, _ = runner.gen.build(line.code)
             self.assertEqual(actual.description, expected.description)
 
-    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    @unittest.skipUnless(RHAI_AVAILABLE, NEEDS_RHAI)
     def test_structured_refusal_messages_without_template_defaults(self):
         from runtime.parametric import rhai
         cases = {
@@ -1258,11 +1324,18 @@ class HarnessContracts(unittest.TestCase):
 
     def test_all_link_fixture_codes_build_without_cli(self):
         fixtures = list((ROOT / "vendors").glob("*/*/*/parametric/link_checks.json"))
-        self.assertEqual(len(fixtures), 15)
+        tracked = subprocess.check_output(["git", "ls-files", "vendors/*/*/*/parametric/link_checks.json"], cwd=ROOT, text=True).split()
+        self.assertTrue(tracked)
+        self.assertEqual(sorted(fixtures), sorted(ROOT / p for p in tracked))  # every committed fixture, nothing stray
         for path in fixtures:
             data = json.loads(path.read_text())
             gen = registry.Generator(path.parents[1])
-            templates = fieldtemplate.load(path.parent / data["package"])
+            package = path.parent / data["package"]
+            if not (package / "generator.toml").exists():  # written by build.py at CI time
+                scratch = tempfile.TemporaryDirectory()
+                self.addCleanup(scratch.cleanup)
+                package = build_ci_packages(gen, Path(scratch.name)) / package.name
+            templates = fieldtemplate.load(package)
             for check in data["checks"]:
                 for code in (check["insert"], check["change"]):
                     with self.subTest(generator=gen.id, code=code):

@@ -9,6 +9,14 @@ TABLES = {"short": "short", "std": "dims", "thick": "thick", "xend": "xend", "sl
 TEMPLATES = ["E-[S:stainless]STH[{series: X=xend, W=slit, M=mr}]{shape: R=round, S=square, C=compact}[B:black][N:thick][L:long]{d}",
              "E-{type}{d}"]
 
+
+def templates(data: Path):
+    """The types the first template cannot spell (E-ATHWSB, ...) get their own choice before the open E-{type}{d}: a text
+    field also takes digits, so E-{type}{d} alone reads E-ATHWSB10 as type ATHWSB1, D 0. E-{type}{d} still gives an
+    unknown type its catalogue message."""
+    others = [t["type"][2:] for t in read_csv(data / "types.csv") if not t["type"].startswith(("E-STH", "E-SSTH"))]
+    return TEMPLATES[:1] + ([f"E-{{type: {'|'.join(others)}}}{{d}}"] if others else []) + TEMPLATES[1:]
+
 def write_tables(pkg: Path, data: Path):
     t = pkg / "tables"; t.mkdir(parents=True, exist_ok=True)
     for f in list(TABLES.values()) + ["types"]:
@@ -27,7 +35,7 @@ def write_toml(pkg: Path, data: Path, row_keys):
     lines = ['format = "solidcraft-generator/2"', 'id = "flanged-shaft-support"',
              'name = "MISUMI Economy flanged shaft support"',
              'license = "CC0-1.0"', 'model = "flanged-shaft-support.sc"', ""]
-    for tpl in TEMPLATES + ["{raw}"]:
+    for tpl in templates(data) + ["{raw}"]:
         lines += ["[[template]]", f"pattern = '{tpl}'", ""]
     for key in row_keys:
         series, rest = key.split("-", 1)

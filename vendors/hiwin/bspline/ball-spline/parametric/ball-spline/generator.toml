@@ -11,8 +11,8 @@ length = { type = "text", min = 1, max = 12, escape = "[0-9]" }
 raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
 shaft_length = { type = "int", min = 1, unit = "mm" }
 groove_length = { type = "int", min = 1, unit = "mm" }
-kind = { choices = ["RS", "FS"] }
-accuracy = { choices = ["C", "H", "P"] }
+kind = { type = "choice", values = ["RS", "FS"] }
+accuracy = { type = "choice", values = ["C", "H", "P"] }
 [[template]]
 pattern = 'SP\-{size}\-{count}{kind: RS|FS}\-{groove}\-{length}\-{accuracy: C|H|P}[\-S:solid]'
 [[template]]
@@ -23,599 +23,599 @@ pattern = '{raw}'
 [rows."RS-13-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-13-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-13-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-16-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-16-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-20-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-20-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-25-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-25-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."RS-32-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-1-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-1-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-1-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-2-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-2-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-2-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-3-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-3-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-3-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-4-C"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-4-H"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"
 
 [rows."FS-32-4-P"]
 source = "S1"
 page = "p.25"
-status = "published"
+status = "verified"

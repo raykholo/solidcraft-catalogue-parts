@@ -18,6 +18,33 @@ fn finish(code,d,p,segments,shape,keyway,support,bearing,material) {
     #{configuration:"model",parameters:values,properties:#{part_number:code,description:desc,material:material,
         d:d,segments:segments,shape:shape,keyway:keyway,support:support,bearing:bearing}}
 }
+// One option token <LABEL><digits> (S20, Q7) into o. Kept out of resolve(): the generator profile allows 16 levels of
+// expression nesting inside a function.
+fn option_token(o,token) {
+    let label="";let digits="";
+    for ch in token.chars() {
+        if ch>='0' && ch<='9' {digits+=ch;continue;}
+        if ch<'A' || ch>'Z' || digits!="" {reject();}
+        label+=ch;
+    }
+    if label=="" || digits=="" || o.contains(label) {reject();}
+    o[label]=parse_int(digits);
+    o
+}
+// An end length (F, T, S) is at least min_length and at most its diameter's factor (o[of]) times that diameter.
+fn check_length(o,r,k,of) {
+    if !o.contains(k) { return; }
+    let size=o[of];let factor=if size<=r.small_limit{r.small_factor}else{r.large_factor};
+    if o[k]<r.min_length || o[k]>size*factor {reject();}
+}
+// The option tail -S20-Q7... as a map of label to number.
+fn options(tail) {
+    let o=#{};
+    if tail=="" { return o; }
+    if !tail.starts_with("-") { reject(); }
+    for token in tail.sub_string(1).split("-") { o=option_token(o,token); }
+    o
+}
 fn resolve(fields) {
     if fields.contains("raw") { reject(); }
     let code=code_template(fields).to_upper();
@@ -37,7 +64,7 @@ fn resolve(fields) {
         p.flat=if ["N","G"].contains(shape){1}else{0};
         p.flange_d=d.D1;p.flange_t=d.T;
         let fallback=table("nuts","standard-14");
-        p.square_side=if shape=="C"{d.W1}else{d.D1*fallback.W1/fallback.D1};p.flat_w=if shape=="N"{d.D}else{d.W};
+        p.square_side=if shape=="C"{d.W1}else{d.D1.to_float()*fallback.W1.to_float()/fallback.D1.to_float()};p.flat_w=if shape=="N"{d.D}else{d.W};
         p.bore=1;p.bore_d=d.d;p.hole_d=d.K;
         let i=0;
         for a in spec.angles.to_string().split("|") {
@@ -53,18 +80,7 @@ fn resolve(fields) {
     let kind=tr.kind;let L=fields.length;p.L=L;
     let lo=if kind=="straight"{d.min_L}else{d.step_min_L};let hi=if kind=="straight"{d.max_L}else{d.step_max_L};
     if L<lo || L>hi { reject(); }
-    let o=#{};let tail=if fields.contains("opts"){fields.opts}else{""};
-    if tail!="" {
-        if !tail.starts_with("-") { reject(); }
-        for token in tail.sub_string(1).split("-") {
-            let label="";let digits="";
-            for ch in token.chars() {
-                if ch>='A' && ch<='Z' && digits=="" {label+=ch;} else if ch>='0' && ch<='9' {digits+=ch;} else {reject();}
-            }
-            if label=="" || digits=="" || o.contains(label) {reject();}
-            o[label]=parse_int(digits);
-        }
-    }
+    let o=options(if fields.contains("opts"){fields.opts}else{""});
     let r=table("rules","stepped");
     if kind=="support" {
         if o.keys().len()!=1 || !o.contains("S") {reject();}
@@ -101,12 +117,8 @@ fn resolve(fields) {
         if kind=="D" && o.E<r.key_E_min {reject();}
     }
     if o.contains("G") && o.G<r.min_length {reject();}
-    for pair in [["F",if base=="K"{"R"}else{"V"}],["T","Q"],["S",if o.contains("E"){"E"}else{"Q"}]] {
-        if o.contains(pair[0]) {
-            let size=o[pair[1]];let factor=if size<=r.small_limit{r.small_factor}else{r.large_factor};
-            if o[pair[0]]<r.min_length || o[pair[0]]>size*factor {reject();}
-        }
-    }
+    let f_of=if base=="K"{"R"}else{"V"};let s_of=if o.contains("E"){"E"}else{"Q"};
+    for pair in [["F",f_of],["T","Q"],["S",s_of]] { check_length(o,r,pair[0],pair[1]); }
     let left=[];let right=[];
     if base=="W"{left=[[o.V,o.F]];right=[[o.Q,o.S]];}
     if base=="A"{right=[[o.Q,o.S]];}
