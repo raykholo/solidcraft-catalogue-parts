@@ -1,0 +1,11 @@
+format = "solidcraft-generator/2"
+id = "timing-belt"
+name = "MISUMI Economy timing belts"
+license = "CC0-1.0"
+model = "timing-belt.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 160, escape = "[A-Za-z0-9+._-]" }
+
+[[template]]
+pattern = '{raw}'
