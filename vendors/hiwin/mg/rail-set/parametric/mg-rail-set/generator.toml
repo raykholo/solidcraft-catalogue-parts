@@ -9,7 +9,7 @@ model = "mg-rail-set.sc"
 [parameters]
 code_options = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9+]" }
 size   = { type = "int", min = 2, max = 15 }
-block  = { type = "choice", values = ["C", "H"], labels = { C = "standard", H = "heavy" } }
+block  = { type = "choice", values = ["C", "CL", "H"], labels = { C = "standard", H = "heavy" } }
 blocks = { type = "int", min = 1, max = 4 }
 length = { type = "int", min = 40, max = 2000, unit = "mm" }
 caps   = { type = "int", min = 0, max = 1, default = 0 }   # option, not in the code: plastic bolt caps (MGN12, MGN15)
@@ -19,7 +19,7 @@ pattern = "MGN{size: int 1..99}{block: C|H}[E:special_block]{blocks: int 0..99}R
 
 
 [[template]]
-pattern = "MG{family: W}{size: int 1..99}{block: C|H}[E:special_block]{blocks: int 0..99}R{length: int 1..9999}[E:special_rail][{preload: Z0|ZF|Z1}][{precision: C|H|P}][{material: M|HC|NC}][{rails: I|II|III|IIII}][+{code_options}]"
+pattern = "MG{family: W}{size: int 1..99}{block: C|CL|H}[E:special_block]{blocks: int 0..99}R{length: int 1..9999}[E:special_rail][{preload: Z0|ZF|Z1}][{precision: C|H|P}][{material: M|HC|NC}][{rails: I|II|III|IIII}][-O:outer][+{code_options}]"
 
 [rows."W-C-2"]
 source = "S4 HIWIN G99TE24-2410 p.89 table (2), p.85"
@@ -82,6 +82,16 @@ page = 89
 status = "verified"
 
 [rows."W-H-15"]
+source = "S4 HIWIN G99TE24-2410 p.89 table (2), p.85"
+page = 89
+status = "verified"
+
+[rows."W-C-5"]
+source = "S4 HIWIN G99TE24-2410 p.89 table (2), p.85"
+page = 89
+status = "verified"
+
+[rows."W-CL-5"]
 source = "S4 HIWIN G99TE24-2410 p.89 table (2), p.85"
 page = 89
 status = "verified"

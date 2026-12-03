@@ -1,6 +1,6 @@
 // Exact table lookup; unlisted options receive an actionable refusal.
 fn resolve(fields) {
-    let code = fields.raw.trim().to_upper();
+    let code = fields.raw; code.trim(); code = code.to_upper();
     let row = table("sizes", code);
     if row == () {
         refuse("invalid", "Unsupported type or bearing size; choose a catalogue support unit of size 8, 10, 12 or 15.");

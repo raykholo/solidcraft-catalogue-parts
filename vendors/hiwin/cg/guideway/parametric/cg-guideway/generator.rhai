@@ -110,7 +110,8 @@ fn resolve_set(f) {                                 // CG<kind><size><load><moun
     fit_check(f, b);
     let row = `CG${f.kind}-${f.load}${f.mount}-${f.size}-${f.rm}`;
     let len = `${g(f.length)} mm`;
-    #{ configuration: row, parameters: #{ length: len, blocks: `${f.n}`, L: `${g(b.L)} mm` } }
+    let block_length = g(b.L) + " mm";
+    #{ configuration: row, parameters: #{ length: len, blocks: `${f.n}`, L: block_length } }
 }
 
 fn resolve_block(f) {                               // a block alone
@@ -119,7 +120,8 @@ fn resolve_block(f) {                               // a block alone
     let b = block_of(f);
     stainless_check(f, f.load);
     let row = `CG${f.kind}-${f.load}${f.mount}-${f.size}-block`;
-    #{ configuration: row, parameters: #{ L: `${g(b.L)} mm` } }
+    let block_length = g(b.L) + " mm";
+    #{ configuration: row, parameters: #{ L: block_length } }
 }
 
 fn resolve_rail(f) {                                // CGR<size><R|T><length>...
