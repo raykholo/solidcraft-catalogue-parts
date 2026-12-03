@@ -1,0 +1,28 @@
+id = "misumi.ls.support-unit"
+name = "MISUMI Economy support unit fixed and supported sides"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-MDWZ12"
+[entry]
+build = "support:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Lead screw support unit", "Fixed side", "Supported side"]
+keywords = ["lead screw", "bearing support", "support-unit"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "support-unit"
+generator = "support-unit"
+pattern = '^(?:C-MDWZ(?:-CP)?|C-MDUZ)(?P<size>\d{1,2})(?:-SET)?$'
+flags = "i"
+confidence = "exact"
+params = { bearing_diameter_mm = "{size}" }
+examples = ["C-MDWZ12", "C-MDUZ8"]
+negative_examples = ["C-MDWZP12", "C-MRWZP12", "C-MDWZ12-X"]
+[inputs]
+type = { choices = ["C-MDWZ", "C-MDUZ"] }
+bearing_diameter_mm = { choices = [8, 10, 12, 15] }
+[guarantee]
+not_guaranteed = ["Bearings, collars, retaining rings, bearing nuts and seals are omitted; fixed-side central opening (appearance, approximate) uses nominal bearing ID, not an undocumented housing seat.", "Edge breaks, surface finish and internal bearing seats (appearance, approximate) are omitted.", "Assembly placement, CP lever, clamp slit and detailed profiles (appearance, approximate); standalone stop plates are outside this generator.", "Fits, preload, load capacity and tolerances are not simulated."]

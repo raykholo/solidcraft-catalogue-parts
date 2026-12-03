@@ -1,0 +1,40 @@
+[meta]
+clean_room = "Only the manufacturer catalogue text and drawings were consulted. No vendor CAD or third party data."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, printed 03-079"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page376.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/376.jpg)"
+pages = "p.376 (printed 03-079)"
+[[dimension]]
+id = 1
+item = "All sizes, ordering types and labelled dimensions in data/sizes.csv; fixed and supported sides"
+value = ""
+source = ["S1"]
+source_text = "S1 p.376, tables and drawings"
+page = "p.376"
+status = "published"
+note = "Merged table cells expanded across sizes. E on supported rows stores the labelled V housing bore. Nominal q is the bearing ID."
+
+[[dimension]]
+id = 2
+item = "Fixed-side front tapped holes"
+value = ""
+source = ["S1"]
+source_text = "S1 p.376, fixed-side drawing"
+page = "p.376"
+status = "published"
+note = "Two M6 blind holes, depth 12, pitch 20; vertical location H below the shaft axis. The fixed column selects the fixed-side topology; tap fields apply only to fixed-side rows."
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, printed 03-081"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page378.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/378.jpg)"
+pages = "p.378 (printed 03-081)"
+[[dimension]]
+id = 3
+item = "CP stop plate dimensions"
+value = ""
+source = ["S2"]
+source_text = "S2 p.378, drawing and size table"
+page = "p.378"
+status = "published"
