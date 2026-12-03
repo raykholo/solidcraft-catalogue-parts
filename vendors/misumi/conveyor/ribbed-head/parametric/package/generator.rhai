@@ -4,9 +4,6 @@ fn resolve(fields) {
     let a=code.split("-");
     if a.len()<4 { refuse("invalid", "Unsupported ordering configuration: incomplete ordering code"); }
     let b=parse_int(a[2]); let l=parse_int(a[3]);
-    let ribs=if a.len()>4 { parse_int(a[4]) } else { 0 };
-    if ribs<1 { refuse("invalid", "Number of ribs must be a positive integer"); }
-    if ribs*50>2*l+160 { refuse("invalid", "Number of ribs exceeds the catalogue limit (2L+160)/50"); }
     let key=a[0]+"-"+a[1];
     for i in 4..a.len() { key+="-"+a[i]; }
     let row=table("variants",key);
@@ -14,6 +11,8 @@ fn resolve(fields) {
     let range=table("ranges",b);
     if range==() { refuse("invalid", "Unsupported B/L combination: consult the catalogue width versus pulley centre distance table"); }
     if l<range.L_min || l>range.L_max || l%range.L_step!=0 { refuse("invalid", "Unsupported B/L combination: consult the catalogue width versus pulley centre distance table"); }
+    let ribs=if a.len()>4 { parse_int(a[4]) } else { 0 };
+    if ribs<1 { refuse("invalid", "Number of ribs must be a positive integer"); }
     if row.light_length>0 && row.light_start+row.light_length>l { refuse("invalid", "L cannot contain the specified luminous area"); }
     if row.ribs>0 && row.ribs>(2*l+160)/50 { refuse("invalid", "Number of ribs exceeds the catalogue limit (2L+160)/50"); }
     let x=if row.drive_x==row.L/2.0 { l/2.0 } else { row.drive_x };
