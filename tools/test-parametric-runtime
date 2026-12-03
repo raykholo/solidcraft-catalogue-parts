@@ -151,7 +151,7 @@ class HarnessContracts(unittest.TestCase):
         adoption_paths = set(paths)
         paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
-        self.assertEqual(len(paths) + 2, 18)  # shared guideway builder covers three series
+        self.assertEqual(len(paths) + 2, 22)  # shared guideway builder covers three series
         def load(path, baseline):
             name = "adoption_fixture_" + str(paths.index(path)) + str(baseline)
             module = types.ModuleType(name)
@@ -205,7 +205,7 @@ class HarnessContracts(unittest.TestCase):
                     elif "/sth/" in str(path):
                         stack.enter_context(patch.object(shared_build, "run", side_effect=fake_run))
                         shared_build.build_model(mod.spec(), Path(temporary), "unused")
-                    elif "/lhb/" in str(path):
+                    elif "/lhb/" in str(path) or "/gripper/" in str(path):
                         def capture(pkg, model, commands, columns, features, rows, rules, first):
                             recorded.append(copy.deepcopy([commands, columns, features, rows, first]))
                         stack.enter_context(patch.object(kit, "build_model", side_effect=capture))
@@ -514,7 +514,7 @@ class HarnessContracts(unittest.TestCase):
                    "rows": set("source page status note description".split()),
                    "example": set("code invalid message_contains volume_mm3 bbox_mm faces".split())}
         packages = list(ROOT.glob("vendors/*/*/*/parametric/*/generator.toml"))
-        self.assertEqual(len(packages), 18)
+        self.assertEqual(len(packages), 22)
         for path in packages:
             data = tomllib.loads(path.read_text())
             self.assertFalse(data.keys() - allowed["top"], path)
@@ -1199,6 +1199,101 @@ class HarnessContracts(unittest.TestCase):
         offenders = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("vendors/*/*/*/parametric/*/*.rhai"))
                      if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
         self.assertEqual(offenders, [])
+
+class GripperCatalogueTests(unittest.TestCase):
+    families = ('electric-gripper','rotary-gripper','vacuum-gripper','brake-gripper')
+
+    def generators(self):
+        from runtime.registry import Generator
+        for family in self.families:
+            yield Generator(ROOT/'vendors/misumi/gripper'/family)
+
+    def test_catalogue_codes_and_data_only_export_commands(self):
+        from runtime.package import Package, diff, Refusal
+        from runtime.package_export._gripper import describe, code_with_options
+        for gen in self.generators():
+            body=describe(gen)
+            package=Package(dict(format='solidcraft-generator/1',id='fixture',name='fixture',**body['package']))
+            self.assertEqual(package.validate(),[],gen.id)
+            self.assertLessEqual(len(package.d['steps']),256,gen.id)
+            for line in gen.codes():
+                with self.subTest(generator=gen.id,code=line.code,options=line.opts):
+                    code=code_with_options(line.code,line.opts)
+                    if not line.valid:
+                        with self.assertRaises(ValueError):gen.build(line.code,**line.opts)
+                        with self.assertRaises(Refusal):package.run(code)
+                    else:
+                        part,commands=gen.build(line.code,**line.opts)
+                        _,exported=package.run(code)
+                        self.assertEqual(diff(commands,exported),[],code)
+                        self.assertTrue(part.holes)
+
+    def test_gripper_rhai_resolvers_and_inverse_codes(self):
+        import os
+        if not os.environ.get('RHAI_RUN'):
+            self.skipTest('RHAI_RUN is required for real resolver execution')
+        from runtime import fieldtemplate
+        from runtime.parametric import rhai
+        from runtime.package_export._gripper import code_with_options
+        for gen in self.generators():
+            package=gen.dir/'parametric'/gen.dir.name
+            templates=fieldtemplate.load(package)
+            for line in gen.codes():
+                code=code_with_options(line.code,line.opts)
+                match=templates.match(code)
+                self.assertIsNotNone(match,code)
+                resolved=rhai(package,'resolve',match[1])
+                with self.subTest(generator=gen.id,code=code):
+                    if not line.valid:
+                        self.assertFalse(resolved.get('ok'),resolved)
+                        try:gen.build(line.code,**line.opts)
+                        except ValueError as error:self.assertEqual(resolved['message'],str(error))
+                    else:
+                        self.assertTrue(resolved.get('ok'),resolved)
+                        part,_=gen.build(line.code,**line.opts)
+                        row=resolved['value']
+                        self.assertEqual(row['properties']['description'],part.description)
+                        inverse=rhai(package,'fields',row['configuration'],row['parameters'])
+                        self.assertTrue(inverse.get('ok'),inverse)
+                        printed=templates.print(inverse['value'])
+                        again=rhai(package,'resolve',templates.match(printed)[1])
+                        self.assertTrue(again.get('ok'),again)
+                        self.assertEqual(again['value']['configuration'],row['configuration'])
+                        self.assertEqual(again['value']['parameters'],row['parameters'])
+
+    def test_parametric_rows_cover_every_interface_and_pose(self):
+        import importlib
+        from runtime import expr
+        for gen in self.generators():
+            builder=importlib.import_module(gen.pkg.removesuffix('.src')+'.parametric.build')
+            commands,columns,features,rows=builder.plan()
+            self.assertEqual({r[0] for r in rows},{d['key'] for d in builder.G.MODELS})
+            self.assertEqual(len(columns),len(set(columns)))
+            for key,cells in rows:
+                self.assertEqual({c[6:] for c in cells if c.startswith('param:')},set(columns))
+                d=next(d for d in builder.G.MODELS if d['key']==key)
+                for opening in ([0,1] if d['stroke'] else [0]):
+                    values={name:float(cells['param:'+name].removesuffix(' mm')) for name in columns}
+                    values['opening']=opening
+                    def value(v):
+                        if isinstance(v,list):return [value(x) for x in v]
+                        if isinstance(v,dict):return {k:value(x) for k,x in v.items()}
+                        return v
+                    def number(v):
+                        return expr.evaluate(v,expr.Ctx(values,expr.Budget())) if isinstance(v,str) else v
+                    native=[]
+                    for cmd in commands:
+                        if cmd['command']!='solid.hole' or cells['suppress:'+cmd['params']['name']]:continue
+                        params=cmd['params'];copy={k:value(v) for k,v in params.items() if k!='name'}
+                        copy['position']=[number(v) for v in params['position']]
+                        for k in ('depth','diameter','cb_diameter','cb_depth'):
+                            if k in copy:copy[k]=number(copy[k])
+                        native.append(copy)
+                    part=builder.G.Gripper('Fixture',d,bool(opening))
+                    python=[{k:v for k,v in c['params'].items() if k!='name'} for c in builder.G.commands(part) if c['command']=='solid.hole']
+                    keyfn=lambda row:json.dumps(row,sort_keys=True)
+                    from runtime.package import diff
+                    self.assertEqual(diff(sorted(native,key=keyfn),sorted(python,key=keyfn)),[],(gen.id,key,opening))
 
 if __name__ == "__main__":
     unittest.main()

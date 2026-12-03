@@ -1,0 +1,30 @@
+id = "misumi.gripper.vacuum-gripper"
+name = "MISUMI Economy vacuum gripper"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-ELGVS01-T1-L1"
+[entry]
+build = "gripper:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Electric gripper", "E-ELGVS"]
+keywords = ["gripper", "electric", "vacuum-gripper"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "vacuum-gripper"
+generator = "vacuum-gripper"
+pattern = '^E-ELGVS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$'
+flags = "i"
+confidence = "exact"
+params = { model = "{model}", protocol = "{protocol}", cable = "{cable}" }
+examples = ["E-ELGVS01-T1-L5", "E-ELGVS01-T1-L1", "E-ELGVS08-T1-L5"]
+negative_examples = ["E-ELGVS", "E-ELGVS-INVALID"]
+[inputs]
+open = { choices = [false] }
+model = { choices = ["01", "08"] }
+protocol = { choices = ["T1"] }
+cable = { choices = ["L1", "L3", "L5"] }
+[guarantee]
+not_guaranteed = ["Housing outline, jaw outline, separation, jaw engagement depth and undimensioned rotary carrier outline (appearance, approximate)", "Slot ends and lengths are not dimensioned; locating slots use round nominal-width bores (appearance, approximate)", "Motor, brake, rotary internals, pump, electronics, cable connectors and internal passages are omitted (appearance, approximate)", "Accessory fingers and suction cups are not supplied and are not modelled", "Rotary carrier is shown at the drawing angle; continuous rotation, loads, performance, fits, tolerances and electrical behaviour are not simulated", "Pneumatic ports carry the printed G1/8 designation and depth; thread-class and internal flow passages are not modelled"]
