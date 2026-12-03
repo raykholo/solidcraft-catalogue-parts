@@ -9,14 +9,16 @@ ever has to) moved on its own. The folder is the unit; the repository only share
    (`runtime/`, `tools/`, `docs/`, workflows) or several generators are free-form. `tools/commit-scope <range>` checks it, from the pre-push hook and the
    `privacy` workflow, on the new commits only; old history is not rewritten.
 3. **Versions and tags per generator.** The `version` in a generator's `generator.toml` (x.Y.Z) is that generator's own. A pull request that changes a
-   generator's files must raise it (`tools/versions check origin/main`, run by `generator.yml`): patch for a fix, minor for a new code or feature.
+   generator's files must raise it (`tools/versions check origin/main`, run by `quick.yml`): patch for a fix, minor for a new code or feature.
    Needing no bump: `checks/` (a re-check on a new SolidCraft release), `PROVENANCE.md`, `review.toml`, the folder's `README.md`, `preview.png`, `shots/`.
    After the merge, the `tag` workflow creates the tag `<id>/v<version>` (for example `misumi.hnt.t-nut/v0.1.1`) for each generator whose version changed.
    The tag is made by the workflow, never by hand. A fix bumps only that generator; the others keep their version and tag.
-4. **CI runs only what changed.** On a pull request `generator.yml` takes the folders the diff touches and runs the spec check (`tools/check`) for those alone
-   (all generators when `runtime/`, `schema/` or `tools/` changed); the cheap whole-tree checks (provenance, lint, index, packages) always run. Where a
-   generator has a parametric form, `parametric.yml` builds a matrix with one job per touched generator (all when `runtime/` or `tools/` changed).
-   Pushes to main and manual runs cover every generator.
+4. **Pull requests get the quick checks; the full matrix runs nightly.** A pull request that changes a generator commits the results of
+   `tools/check` for every supported SolidCraft release (`checks/<version>/`, run on the contributor's or our own machines) and the `PROVENANCE.md`
+   that `tools/provenance` writes from them. On the pull request, `quick.yml` runs the whole-tree checks without SolidCraft: the version bump,
+   provenance, lint, index and packages (`tools/lint` and `tools/build-index` refuse a generator whose checks are missing). `generator.yml` (spec
+   checks) and `parametric.yml` (faithfulness of the parametric forms) run every generator on every supported release nightly on main, and by hand
+   (workflow_dispatch) on any branch.
 5. **Owners per folder.** `.github/CODEOWNERS` lists the vendor folders with their maintainers, so GitHub asks them to review changes to their generators. The
    file explains how to add one.
 
