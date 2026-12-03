@@ -1,0 +1,26 @@
+id = "misumi.actuator.kuac"
+name = "MISUMI Economy E-KUAC single axis actuator"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-KUAC1510L-340-150"
+[entry]
+build = "actuator:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Single axis actuator", "E-KUAC"]
+keywords = ["actuator", "ball screw", "linear motion"]
+[[declares.matches]]
+id = "kuac"
+generator = "kuac"
+pattern = '^E-KUAC(?P<configuration>[0-9A-Z]+(?:-[0-9A-Z]+)+)$'
+flags = "i"
+confidence = "exact"
+examples = ["E-KUAC1510L-340-150", "E-KUAC2020L-820-150"]
+negative_examples = ["E-KUAC", "E-KUAC-INVALID"]
+[inputs]
+stroke_mm = { choices = [130, 190, 250, 310, 370, 430, 490, 550, 610] }
+[guarantee]
+not_guaranteed = ["Rail cross-section, end blocks and bearing internals (appearance, approximate).", "Motor bracket is an envelope only; motor and coupling are omitted.", "Nominal thread bores omit helices and tolerances. Ball screw and bearings are omitted.", "Cover, grooves, fasteners, lubrication and sensors are omitted (appearance, approximate).", "Only single-block F0 configurations without sensors (KS) and 150 mm tables without alterations (KUA) are supported."]
