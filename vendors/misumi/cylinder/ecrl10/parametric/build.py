@@ -24,7 +24,7 @@ def build(package_only=False):
     pk.write_csv(PKG/'tables/codes.csv',['key','configuration','description','source','page','status'],codes)
     lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','body_length = { type = "float", unit = "mm", min = 1, max = 2000 }','[[template]]',"pattern = '{raw}'"]
     for stroke,values in rows:
-        lines.extend(['[rows."'+str(stroke)+'"]','source = "S2"','page = "'+D['page']+'"','status = "published"'])
+        lines.extend(['[rows."'+str(stroke)+'"]','source = "S2"','page = "'+D['page']+'"','status = "verified"'])
     for i in range(len(base_holes(parse(sample.replace('-S'+str(seed.stroke)+'-', '-S'+str(max(L))+'-'))))):
         lines.insert(lines.index('[[template]]'), 'hole_z_'+str(i)+' = { type = "float", unit = "mm", min = -2000, max = 0 }')
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')
