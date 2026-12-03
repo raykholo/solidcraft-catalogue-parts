@@ -714,6 +714,104 @@
    "sources_hash": "sha256:52c74a09f2029cfd504d10551cf57d3d0231e2e9d38d15d7506b7bfc57bb7884"
   },
   {
+   "id": "hiwin.qw.guideway",
+   "name": "HIWIN QW wide SynchMotion linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "QW rail",
+    "QW block",
+    "QWH",
+    "QWW",
+    "QWR"
+   ],
+   "keywords": [
+    "wide SynchMotion guideway",
+    "ball type linear guide",
+    "flange block",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "qw-set",
+     "generator": "guideway",
+     "pattern": "^QW(?P<kind>[HW])\\s*(?P<size>17|21|27|35)\\s*(?P<load>C)\\s*(?P<mount>[AC])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "QW{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "QWH21CA2R380ZAH",
+      "QWW27CC1R640ZAP",
+      "QWH35CA1R600"
+     ],
+     "negative_examples": [
+      "QWH21CA",
+      "QWR17R110",
+      "QWH21CA2",
+      "QW20"
+     ]
+    },
+    {
+     "id": "qw-block",
+     "generator": "guideway",
+     "pattern": "^QW(?P<kind>[HW])\\s*(?P<size>17|21|27|35)\\s*(?P<load>C)\\s*(?P<mount>[AC])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[CHP])?\\s*M?\\s*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "QW{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "QWW35CC",
+      "QWH21CA"
+     ],
+     "negative_examples": [
+      "QWH21CA2R380ZAH",
+      "QWR17R110",
+      "QWH20",
+      "QWW45"
+     ]
+    },
+    {
+     "id": "qw-rail",
+     "generator": "guideway",
+     "pattern": "^QWR\\s*(?P<size>17|21|27|35)\\s*(?P<rm>[RT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "QWR17R110",
+      "QWR27R640"
+     ],
+     "negative_examples": [
+      "QWR15",
+      "QWH21CA",
+      "QWR99R100",
+      "WER21R380"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/qw/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:4a311129cdbed905e6ffdb73441179ddc97fb63c3cfb67974c11970560adf2cf"
+  },
+  {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
    "version": "0.2.4",

@@ -1,0 +1,56 @@
+id = "hiwin.qw.guideway"
+name = "HIWIN QW wide SynchMotion linear guideway: rail, block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "QWH21CA2R380ZAH"
+
+[entry]
+build  = "build:parse_build"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guideway", "Linear rail", "QW rail", "QW block", "QWH", "QWW", "QWR"]
+keywords = ["wide SynchMotion guideway", "ball type linear guide", "flange block", "carriage"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "qw-set"
+generator  = "guideway"
+pattern    = '^QW(?P<kind>[HW])\s*(?P<size>17|21|27|35)\s*(?P<load>C)\s*(?P<mount>[AC])\s*E?\s*(?P<blocks>\d+)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { series = "QW{kind}", size = "{size}", load = "{load}", mount = "{mount}", blocks = "{blocks}", length_mm = "{length}" }
+examples          = ["QWH21CA2R380ZAH", "QWW27CC1R640ZAP", "QWH35CA1R600"]
+negative_examples = ["QWH21CA", "QWR17R110", "QWH21CA2", "QW20"]
+
+[[declares.matches]]
+id         = "qw-block"
+generator  = "guideway"
+pattern    = '^QW(?P<kind>[HW])\s*(?P<size>17|21|27|35)\s*(?P<load>C)\s*(?P<mount>[AC])\s*E?\s*(?:Z0|ZA)?\s*(?:[CHP])?\s*M?\s*$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "QW{kind}", size = "{size}", load = "{load}", mount = "{mount}" }
+examples          = ["QWW35CC", "QWH21CA"]
+negative_examples = ["QWH21CA2R380ZAH", "QWR17R110", "QWH20", "QWW45"]
+
+[[declares.matches]]
+id         = "qw-rail"
+generator  = "guideway"
+pattern    = '^QWR\s*(?P<size>17|21|27|35)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", length_mm = "{length}" }
+examples          = ["QWR17R110", "QWR27R640"]
+negative_examples = ["QWR15", "QWH21CA", "QWR99R100", "WER21R380"]
+
+[inputs]
+series = { choices = ["QWH", "QWW", "QWR"] }
+size = { choices = ["17", "21", "27", "35"] }
+load = { choices = ["C"] }
+mount = { choices = ["A", "C"] }
+length_mm = { min = 100, max = 4000 }
+
+[guarantee]
+not_guaranteed = ["Rail raceways, block flange outline and SynchMotion internals: catalogue envelopes only", "Chamfers, circular raceway grooves, cap/seal split, inset, nipple and finishes (appearance, approximate)", "Rail screws: standard ISO parts (appearance, approximate)", "10 mm inter-block gap (appearance, approximate)", "Preload and accuracy effects are not simulated"]

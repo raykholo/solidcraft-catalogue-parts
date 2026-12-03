@@ -52,6 +52,7 @@ SERIES = {
     "QE": Series("QE", "qe", "hiwin.qe.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "QR": Series("QR", "qr", "hiwin.qr.guideway", "HLW", "CH", {"H": "A", "L": "A", "W": "C"}, ("R",), extra_columns=("C1",)),
     "WE": Series("WE", "we", "hiwin.we.guideway", "HW", "C", {"H": "A", "W": "C"}, ("R", "T"), extra_columns=("hT", "tap", "WB")),
+    "QW": Series("QW", "qw", "hiwin.qw.guideway", "HW", "C", {"H": "A", "W": "C"}, ("R",), extra_columns=("WB", "six")),
     "EG": Series("EG", "eg", "hiwin.eg.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "HG": Series("HG", "hg", "hiwin.hg.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R", "T"), extra_columns=("hT", "tap")),
     "QH": Series("QH", "qh", "hiwin.qh.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R",)),
@@ -59,7 +60,7 @@ SERIES = {
 }
 
 BASE_COLUMNS = ["size", "rail", "WR", "HR", "D", "h", "d", "P", "Es", "Elo", "minlen", "maxlen", "W", "H", "H1", "L1", "L", "B", "C", "Mdepth", "hole_d"]
-NOUNIT = {"size", "rail", "blocks", "tap"}
+NOUNIT = {"size", "rail", "blocks", "tap", "six"}
 
 def columns(S: Series):
     return BASE_COLUMNS + list(S.extra_columns)
@@ -124,7 +125,7 @@ def rail_threads(S: Series):
 
 # ----------------------------------------------------------------------------------------------------------------------- features
 def layout_tags(S: Series):
-    return ("outer", "middle") if S.key in ("WE",) else (("col 1", "col 2") if S.key in ("EG", "QE") else ("",))
+    return ("outer", "middle") if S.key in ("WE", "QW") else (("col 1", "col 2") if S.key in ("EG", "QE") else ("",))
 
 def feature_names(S: Series, blocks):
     ms, through = thread_set(S, blocks)
@@ -169,6 +170,7 @@ def row_values(S: Series, blocks, product, b, size, rm):
              W=mm(d["W"]), H=mm(d["H"]), H1=mm(d["H1"]), L1=mm(d["L1"]), L=mm(d["L"]), B=mm(d["B"]),
              C=mm(d["C"] or 0), Mdepth=mm(d["M_depth"] or 1), hole_d=mm(d.get("hole_d") or 1))
     if "WB" in S.extra_columns: v["WB"] = mm(r["WB"])
+    if "six" in S.extra_columns: v["six"] = str(int(d["six"]))
     if "hT" in S.extra_columns: v["hT"] = mm(r["hT"])
     if "tap" in S.extra_columns: v["tap"] = str(int(r["S"][1:])) if rm == "T" else "0"      # the thread of a bottom-mounted rail: selects the tap feature
     if "C1" in S.extra_columns: v["C1"] = mm(d.get("C1") or d["C"])
@@ -192,7 +194,7 @@ def suppressed(S: Series, blocks, product, b, size, rm):
             is_through = h.startswith("Block through")
             m = None if is_through else h.split()[2]
             if (want == "through") != is_through or (not is_through and m != want): sup.add(h)
-            if S.key == "WE" and tag == "middle" and not b.d["extra"]: sup.add(h)
+            if (S.key == "WE" and tag == "middle" and not b.d["extra"]) or (S.key == "QW" and tag == "middle" and not b.d["six"]): sup.add(h)
             if tag == "col 2" and not b.d["C"]: sup.add(h)       # the short S block has one column of holes
     return sup
 
@@ -225,7 +227,7 @@ def commands(S: Series, rules_mode="expr"):
     # ---- rail: along +X from 0, centred on Y, bottom at z = 0; hole 1 at x = E, n holes at pitch P
     cm.append(c("solid.box", length="length", width="WR", height="HR", corner=[0, "-WR / 2", 0], operation="new", body_name="Rail", name="Rail"))
     cm.append(c("sketch.create", plane={"origin": [0, 0, "HR"], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name="Rail hole"))
-    cm += [c("sketch.point", point=["E", y]) for y in (["-WB / 2", "WB / 2"] if S.key == "WE" else [0])] + [c("sketch.finish")]
+    cm += [c("sketch.point", point=["E", y]) for y in (["-WB / 2", "WB / 2"] if S.key == "WE" else ["-WB/2", "WB/2"] if S.key == "QW" else [0])] + [c("sketch.finish")]
     if taps:       # one sketch and one tap per thread. A tap sits at x = E only when `tap` is its size; the others are displaced (the
         # alternatives must not cut into each other while all of them exist: a thread needs a cylindrical face), the row suppresses them anyway
         for tp in taps:
@@ -254,6 +256,8 @@ def commands(S: Series, rules_mode="expr"):
             points = [[f"{cx} {dx} C / 2", f"({sy}) * B / 2"] for sy in ("-1", "1")]
         elif S.key == "WE":
             points = [[f"{cx} + ({sx}) * C / 2", y] for sx in ("-1", "1") for y in ([0] if tag == "middle" else ["-B / 2", "B / 2"])]
+        elif S.key == "QW":
+            points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in (("0",) if tag == "middle" else ("-1", "1")) for sy in ("-1", "1")]
         elif S.key in ("HG", "QH"):
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in ("-1", "1") for sy in ("-1", "1")]
         else:       # RG: four flange holes C x B and two on the rail axis C1 apart (C1 = C for RGH)
