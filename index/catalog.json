@@ -815,6 +815,43 @@
    "sources_hash": "sha256:0cdf2d70c40bfca7ba62f3c99e24247ee87be451449e586111192429bdcd00dc"
   },
   {
+   "id": "misumi.bearing.angular-contact",
+   "name": "MISUMI Economy angular contact",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing",
+    "angular contact"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "angular-contact",
+     "generator": "angular-contact",
+     "pattern": "^E-B7[02]\\d{2}(?:SU|-DB|-DF)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-B7000",
+      "E-B7220SU"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-SZ",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/angular-contact",
+   "level": "Checked",
+   "sources_hash": "sha256:8e8823bc44da2bc593008ae4d88aae57e232fbe588a9615856a5bfcee5abaa79"
+  },
+  {
    "id": "misumi.bearing.ball-bearing",
    "name": "MISUMI Economy radial ball bearing envelopes: plain and flanged, steel, stainless and POM",
    "version": "0.1.0",
@@ -874,6 +911,117 @@
    "path": "vendors/misumi/bearing/ball-bearing",
    "level": "Checked",
    "sources_hash": "sha256:02a6dbfe277be5eaec4aa672bdf60401d782b6568a733b8bd39b18aedf4ac47b"
+  },
+  {
+   "id": "misumi.bearing.guide-bearing",
+   "name": "MISUMI Economy guide bearing",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing",
+    "guide bearing"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "guide-bearing",
+     "generator": "guide-bearing",
+     "pattern": "^E-SZ[VU](?P<bore>\\d+)-\\d+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-SZV3-12",
+      "E-SZU6-16"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-SZ",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/guide-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:0bb244759b8a61b8c8134a03950f56003a7477684c282184e1e8660d873c7c41"
+  },
+  {
+   "id": "misumi.bearing.thrust-ball",
+   "name": "MISUMI Economy thrust ball",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing",
+    "thrust ball"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "thrust-ball",
+     "generator": "thrust-ball",
+     "pattern": "^E-B51[12]\\d{2}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-B51100",
+      "E-B51206"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-SZ",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/thrust-ball",
+   "level": "Checked",
+   "sources_hash": "sha256:60d23fc3d17ebb868b07493df63468949ba545941b692849525670319a6eb2ed"
+  },
+  {
+   "id": "misumi.bearing.thrust-needle",
+   "name": "MISUMI Economy thrust needle",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing",
+    "thrust needle"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "thrust-needle",
+     "generator": "thrust-needle",
+     "pattern": "^E-BA\\d{4}$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-BA0414",
+      "E-BA3047"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-SZ",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/thrust-needle",
+   "level": "Checked",
+   "sources_hash": "sha256:97b9b180594c4358b07adf4a7bfdeb6c42fdc6151ad601586979bd47933c02d2"
   },
   {
    "id": "misumi.belt.timing",

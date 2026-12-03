@@ -1,0 +1,26 @@
+id = "misumi.bearing.thrust-needle"
+name = "MISUMI Economy thrust needle"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-BA0414"
+[entry]
+build = "bearing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Bearing", "thrust needle"]
+keywords = ["bearing", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "thrust-needle"
+generator = "thrust-needle"
+pattern = '^E-BA\d{4}$'
+flags = "i"
+confidence = "exact"
+examples = ["E-BA0414", "E-BA3047"]
+negative_examples = ["E-B", "E-SZ", "UNKNOWN"]
+[inputs]
+code = { choices = ["E-BA0414", "E-BA0515", "E-BA0619", "E-BA0821", "E-BA1024", "E-BA1226", "E-BA1528", "E-BA1730", "E-BA2035", "E-BA2542", "E-BA3047"] }
+[guarantee]
+not_guaranteed = ["Internals, raceways, seals, rolling elements and cage (appearance, approximate): simplified envelopes only", "Washer thickness split and internal clearances (appearance, approximate)", "Edge breaks and chamfers omitted (appearance, approximate)", "Catalogue reference values are nominal, not manufacturing guarantees; load and speed ratings are not simulated"]

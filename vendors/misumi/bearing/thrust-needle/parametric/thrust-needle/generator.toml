@@ -1,0 +1,64 @@
+format = "solidcraft-generator/2"
+id = "thrust-needle"
+name = "MISUMI Economy thrust-needle"
+license = "CC0-1.0"
+model = "thrust-needle.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9 _./-]" }
+[[template]]
+pattern = '{raw}'
+
+[rows."E-BA0414"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA0515"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA0619"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA0821"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA1024"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA1226"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA1528"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA1730"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA2035"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA2542"]
+source = "S810"
+page = "p.810"
+status = "verified"
+
+[rows."E-BA3047"]
+source = "S810"
+page = "p.810"
+status = "verified"

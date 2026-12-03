@@ -1,0 +1,1 @@
+The model is built once from named dimensional parameters, with one configuration per cited catalogue row. Run ci.sh OUTDIR on a worker. The shared harness compares all ordering codes, rejection messages, configuration rebuilds and spec checks. No host equivalence result is claimed before that run.
