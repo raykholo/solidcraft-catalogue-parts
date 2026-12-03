@@ -57,3 +57,36 @@ tools/provenance vendors/hiwin/mg/rail-set   # re-write PROVENANCE.md (never edi
 Invalid codes stop with a message (`CodeError: ...`); valid options that are not drawn give `NotModelled`.
 
 See `PROVENANCE.md` (generated) for where every number comes from and how it was verified, and `sources.toml` for the full citations.
+
+## MGW wide miniature sets
+
+Version 0.4 adds MGW2C, MGW5C-O/CL-O and MGW3/7/9/12/14/15 C/H beside MGN.
+Examples: `MGW12H2R300`, `MGW2C1R150M`, `MGW15H1R150Z0C`.
+The grammar is MGW + size + C/H + block count + R + integer rail length,
+then optional ZF/Z0/Z1 preload, C/H/P accuracy, M/HC/NC material and I..IIII rails per axis.
+The model draws one rail with 1..4 blocks. Preload, accuracy and rails per axis
+are ordering metadata; they do not alter nominal dimensions.
+Special E geometry, accessory tails (SS/U/EL/RC), standalone blocks/rails,
+and MGW caps are rejected. MGW2/3/5 require stainless M; MGWR14 rejects M;
+stainless MGWR7 is limited to 600 mm (carbon steel 2000 mm).
+
+The source is HIWIN G99TE24-2410 printed p.78 (codes), p.85 (lengths
+and materials), p.89 (dimensions), and p.84 (fixing screws). MGW2/3 have
+two central mounting threads; MGW15 has two rail-hole rows at WB=23.
+MGW3's M2-THRU is modelled to H-H1. MGW geometry includes the rail envelope,
+counterbores, steel block envelope L1 and mounting threads. End seals, caps,
+lubrication, balls, grooves and finishes are omitted from MGW. L is retained
+as the catalogue assembly length and used to space blocks. MGN retains its
+existing appearance geometry and command stream.
+
+MGW5C-O and MGW5CL-O (printed p.90) are also supported as
+`MGW5C1R150M-O` and `MGW5CL1R150M-O`: size 5 requires stainless M and
+outer recirculation suffix -O. C uses two transverse M2.5 threads;
+CL uses two central longitudinal M3 through threads. Other sizes reject -O.
+MGW2/3 reject Z1 preload, as required by the ordering-page note.
+
+Through-thread spec measurements for MGW3 and MGW5CL-O cover the steel
+between the top H and the rail-channel roof HR. The bore tool still extends
+through the block to H1; its thread-bearing wall is H-HR (1.6 mm for MGW3,
+2.5 mm for MGW5CL-O), derived from the p.89/p.90 catalogue envelopes.
+Blind mounting-thread depths retain their printed M-depth checks.

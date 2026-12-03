@@ -1,6 +1,9 @@
 #!/bin/bash
 # usage: ci.sh OUTDIR   (repo root; SC_CLI and RHAI_RUN set): build the parametric design, run every code both ways, write OUTDIR/faithfulness.json
 set -eu; P=vendors/hiwin/mg/rail-set/parametric; O=$1; mkdir -p "$O"
+python3 "$P/build_package.py"
+python3 "$P/../src/test_spec.py"
+python3 "$P/../src/test_catalogue.py"
 bash $P/run_all.sh "$O"
 python3 $P/faithfulness.py "$O/harness" "$O/faithfulness.json"
 

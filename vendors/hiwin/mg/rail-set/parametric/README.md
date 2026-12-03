@@ -170,3 +170,18 @@ shared link rebuild checks. Existing verdicts remain intact. Hosts without the
 capability record the dependency on SolidCraft with #23175. No design rebuild is
 needed for this change: the design already exposes `caps` and its suppression
 rules.
+
+## MGW extension
+
+The second ordering template selects W-C/H-size configurations. The CSV tables
+come from printed p.89 and p.85. The model retains MGN rows and adds MGW2C,
+MGW3/7/9/12/14/15 C/H. MGW2/3 use two center threads, MGW14/15 use M4,
+and MGW15 uses a second rail-hole row at WB. MGW is dimension-only: L1 steel
+body and rail envelopes, mounting holes and threads. Unsupported E geometry,
+accessories, caps and material/length combinations are refused by Rhai.
+The offline regression script is src/test_catalogue.py (run from the repository
+root with PYTHONPATH=. and RHAI_RUN pointing to the available Rhai runner).
+New SolidCraft faithfulness results must be produced before claiming parity.
+
+MGW5C-O / MGW5CL-O add transverse M2.5 and central M3 through-thread
+layouts. Size 5 requires M and -O; MGW2/3 reject Z1 preload (p.78).
