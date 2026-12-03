@@ -19,6 +19,7 @@ def base_holes(s):
     zs=[rear+i*B['longitudinal_pitch'] for i in range(int(row['pitches'])+1)]
     zs.append(-B['front_datum'])
     return [(x,z) for z in zs for x in (-B['hole_pitch']/2,B['hole_pitch']/2)]
+SENSOR=rows('sensor.csv')[0]
 class CodeError(ValueError): pass
 @dataclass
 class Cylinder:
@@ -27,6 +28,7 @@ class Cylinder:
     lead:int
     motor:str
     d:dict
+    sensors:int=0
     @property
     def length(self): return L[self.stroke]
     @property
@@ -47,10 +49,9 @@ def parse(code):
     if direction!='BC': raise CodeError('Folded motor mounting is unsupported')
     if motor=='Z': raise CodeError('Customized motor requires unpublished installation dimensions')
     if motor[1:-1] not in D['powers'].split('|') or (motor=='M2000W'): raise CodeError('Motor power/brand combination is not offered')
-    if sensors!='0': raise CodeError('Sensor geometry is unsupported; select C0')
     integral=float(D['mount_thread'])==0
     if mount!=('FA' if integral else 'NA'): raise CodeError('Accessory mounting geometry is unsupported')
-    return Cylinder(code,int(stroke),int(lead),motor,{k:float(v) if k not in ('model','leads','powers','source','page','status') else v for k,v in D.items()})
+    return Cylinder(code,int(stroke),int(lead),motor,{k:float(v) if k not in ('model','leads','powers','source','page','status') else v for k,v in D.items()},int(sensors))
 
 def commands(s):
     d=s.d; c=[]
@@ -90,6 +91,9 @@ def commands(s):
         for x in (-pitch/2,pitch/2):
             for y in (-pitch/2,pitch/2):
                 add('solid.hole',position=[x,y,0],direction=[0,0,-1],thread=f"M{d['mount_thread']:g}",depth=d['mount_depth'],targets=[s.code],name=f'Mount {x:g} {y:g}')
+    # Switch locations are adjustable; placement and contours are appearance only.
+    for i in range(s.sensors):
+        add('solid.box',length=float(SENSOR['width']),width=float(SENSOR['height']),height=float(SENSOR['length']),corner=[-float(SENSOR['width'])/2,bottom+h,-body+(i+1)*body/4],name=f'Sensor {i+1} (appearance, approximate)',body_name=f'Sensor {i+1}')
     add('component.metadata.set',component=s.code,part_number=s.code,description=s.description,material='Aluminum alloy; chrome plated S45C rod')
     add('document.metadata.set',values={'part_number':s.code,'description':s.description})
     return c

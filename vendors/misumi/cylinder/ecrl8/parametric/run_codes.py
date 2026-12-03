@@ -7,7 +7,7 @@ def part_from_result(R,res,code):
     module = R.gen.module("cylinder")
     row = res["properties"]
     dimensions = {k: float(v) if k not in ('model','leads','powers','source','page','status') else v for k,v in module.D.items()}
-    return module.Cylinder(row['part_number'], int(row['stroke']), int(row['lead']), row['motor'], dimensions)
+    return module.Cylinder(row['part_number'], int(row['stroke']), int(row['lead']), row['motor'], dimensions, int(row['sensors']))
 GEN=pk.Gen(gid="misumi.cylinder.ecrl8",sample="E-ECRL8-10-S100-BC-P200W-C0",pkg=HERE/'package',model='cylinder.sc',part_from_result=part_from_result)
 # Activate catalogue rows on a saved model: this also rebuilds dependent hole
 # positions and suppression, rather than changing the envelope length alone.
@@ -15,4 +15,6 @@ a = GEN.sample
 b = a.replace('-S100-', '-S50-')
 c = a.replace('-S100-', '-S150-')
 GEN.rebuilds = [(a, 'configuration', b, b), (b, 'configuration', c, c), (c, 'configuration', a, a)]
+sensor=a[:-1]+'3'
+GEN.rebuilds.extend([(a, 'configuration', sensor, sensor), (sensor, 'configuration', a, a)])
 if __name__=='__main__': pk.main(GEN)
