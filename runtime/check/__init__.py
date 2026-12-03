@@ -51,6 +51,41 @@ def cyl_groups(faces):
             g.setdefault(round(c["radius"], 3), []).append((c["origin"], c["axis"]))
     return g
 
+def hole_cylinders(faces, tol=0.005):
+    """One cylinder representative per (axis line, radius), in millimetres.
+
+    Split walls may have opposite axis directions and origins at different
+    positions along the same line. Normalize direction and project the origin
+    onto the plane through zero perpendicular to that line before comparing.
+    Keep the first representative; do not round or average measured dimensions.
+    Call separately for each body. Coaxial surfaces of different radii remain
+    separate (for example a counterbore and its bore).
+    """
+    groups = []
+    for face in faces:
+        cylinder = face.get("cylinder")
+        if not cylinder:
+            continue
+        axis = cylinder["axis"]
+        length = math.sqrt(sum(v*v for v in axis))
+        unit = [v/length for v in axis]
+        dominant = max(range(3), key=lambda i: abs(unit[i]))
+        if unit[dominant] < 0:
+            unit = [-v for v in unit]
+        origin = cylinder["origin"]
+        along = sum(a*b for a, b in zip(origin, unit))
+        projected = [o-along*a for o, a in zip(origin, unit)]
+        for representative in groups:
+            if abs(cylinder["radius"]-representative["radius"]) > tol:
+                continue
+            if math.dist(unit, representative["axis"]) > 1e-6:
+                continue
+            if math.dist(projected, representative["origin"]) <= tol:
+                break
+        else:
+            groups.append(dict(cylinder, axis=unit, origin=projected))
+    return groups
+
 def uniq(vals, tol=1e-3):
     out = []
     for v in sorted(vals):

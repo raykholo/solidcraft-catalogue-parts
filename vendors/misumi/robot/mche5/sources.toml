@@ -1,0 +1,44 @@
+[meta]
+clean_room = "Only the manufacturer catalogue supplied for this task; no vendor CAD used."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page191.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/191.jpg)"
+pages = "191, printed 01-154"
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, ordering table"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page190.html (page image files/mobile/190.jpg)"
+pages = "190, printed 01-153"
+[[dimension]]
+id = 1
+item = "BC body and table envelope, mounting pitches and nominal tapped diameters/depths; stroke rows in dimensions.csv"
+source = ["S1"]
+page = "191, printed 01-154"
+status = "published"
+[[dimension]]
+id = 2
+item = "Lead, stroke, motor selection and sensor options"
+source = ["S2"]
+page = "190"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "BC table nominal tapped and dowel bores, side bores where drawn, and base mounting patterns and dowels; dimensions.csv and layout.csv"
+source = ["S1"]
+page = "191"
+status = "published"
+
+[[source]]
+id = "S3"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, motor mounting drawing"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page193.html (page image files/mobile/193.jpg)"
+pages = "193, printed 01-156"
+
+[[dimension]]
+id = 5
+item = "Nominal motor interface pilot, bolt circle and tapped diameter in interfaces.csv"
+source = ["S3"]
+page = "193"
+status = "published"
