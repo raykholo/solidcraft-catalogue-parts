@@ -439,7 +439,17 @@ class HarnessContracts(unittest.TestCase):
                         if hasattr(mod, "run_script"):
                             stack.enter_context(patch.object(mod, "run_script", side_effect=lambda commands, *a, **k: recorded.append(copy.deepcopy(commands))))
                         if hasattr(mod, "PKG"):
+                            # a builder that reads back its own committed tables (e.g. package/tables/configurations.csv) finds
+                            # them in the temporary package; the committed files themselves are only read, never written
+                            if (mod.PKG / "tables").is_dir():
+                                import shutil
+                                shutil.copytree(mod.PKG / "tables", Path(temporary) / "package" / "tables")
                             stack.enter_context(patch.object(mod, "PKG", Path(temporary) / "package"))
+                        if (path.parent / "pkgfiles.py").exists():
+                            # the builder's own package writer (imported by bare name after the build): it regenerates the manifest
+                            # and tables, which are not SolidCraft commands, so the capture stubs it and records nothing for it
+                            stack.enter_context(patch.object(sys, "path", [str(path.parent), *sys.path]))
+                            stack.enter_context(patch("pkgfiles.write"))
                         stack.enter_context(patch.object(sys, "argv", [str(path), "--out", temporary]))
                         entry = getattr(mod, "build", None) or getattr(mod, "main", None)
                         self.assertIsNotNone(entry, f"{path.relative_to(root)}: no build() or main() to capture")

@@ -7,3 +7,4 @@ python3 $G/gw_harness.py QW $P "$O/harness"
 cp "$O/harness/report.json" "$O/harness/rebuild.json" "$O/build/build.json" "$O/"
 python3 $G/gw_faith.py QW "$O/harness" "$O/faithfulness.json"
 
+python3 -m runtime.parametric.native_parse "vendors/hiwin/qw/guideway" "$O"

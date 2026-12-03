@@ -26,7 +26,7 @@ def write_package():
     rows=list(csv.DictReader((HERE.parent/"data/dimensions.csv").open()))
     pk.write_csv(PKG/"tables/dimensions.csv",["key"]+list(rows[0]),[[r["stroke"]]+list(r.values()) for r in rows])
     manifest='format = "solidcraft-generator/2"\nid = "robot"\nname = "MISUMI screw drive robot"\nlicense = "CC0-1.0"\nmodel = "robot.sc"\n\n[[template]]\npattern = "{raw}"\n'
-    for code, r in configurations(): manifest+=f'\n[rows."{code}"]\nsource = "S1"\npage = "{r["page"]}"\nstatus = "published"\n'
+    for code, r in configurations(): manifest+=f'\n[rows."{code}"]\nsource = "S1"\npage = "{r["page"]}"\nstatus = "verified"\n'
     write_manifest(PKG/"generator.toml",manifest,{"raw":{"type":"text","min":1,"max":128,"escape":"[ -~]"}})
 def build():
     d=next(iter(M.ROWS.values()))
