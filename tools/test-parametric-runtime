@@ -93,6 +93,88 @@ class HarnessContracts(unittest.TestCase):
         from runtime.parametric import native_parse
         native_parse.supports_separator_rule.cache_clear()
 
+    def test_miniature_package_contracts(self):
+        import importlib.util
+        import tomllib
+        from runtime.table import read_csv
+        from runtime.package import Package, Refusal
+        from runtime.package_export.misumi_lg_miniature_guide import describe
+        for name in ('miniature-guide', 'miniature-wide-guide'):
+            folder = ROOT / 'vendors/misumi/lg' / name
+            generator = registry.Generator(folder)
+            path = folder / 'parametric/build.py'
+            spec = importlib.util.spec_from_file_location('mini_contract_' + name, path)
+            builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(builder)
+            commands, features, configs, rules = builder.model_plan()
+            table = read_csv(folder / 'data/dimensions.csv')
+            self.assertEqual(len(configs), len(table))
+            self.assertEqual(len(set(features)), len(features))
+            for row, (key, values) in zip(table, configs):
+                self.assertEqual(str(row['key']), key)
+                live = [f for f in features if not values['suppress:' + f]]
+                self.assertTrue(live)
+                self.assertTrue(all(f.startswith(key + ' ') for f in live))
+                self.assertEqual([r['effect']['maximum'] for r in rules({})], ['900 mm'] * len(table))
+            package = folder / 'parametric/miniature-guide'
+            self.assertEqual((package / 'tables/dimensions.csv').read_bytes(),
+                             (folder / 'data/dimensions.csv').read_bytes())
+            self.assertEqual(len(fieldtemplate.load(package).templates), 2)
+            manifest = tomllib.loads((package / 'generator.toml').read_text())
+            self.assertEqual(set(manifest['rows']), {r['key'] for r in table})
+            exported = describe(generator)['package']
+            exported.update(format='solidcraft-generator/1', id='miniature-contract', name='Miniature contract')
+            evaluator = Package(exported)
+            for line in generator.codes():
+                with self.subTest(generator=name, code=line.code):
+                    if line.valid:
+                        env, actual = evaluator.run(line.code)
+                        part, expected = generator.build(line.code)
+                        self.assertEqual(actual, expected)
+                        self.assertEqual(env['holes'], part.holes)
+                    else:
+                        with self.assertRaises(Refusal): evaluator.run(line.code)
+            # Every hole-count transition and both sides of each length range.
+            module = generator.module('build')
+            for row in builder.rows():
+                stem = 'E-GMLG' + ('W' if module.WIDE else '') + str(row['key']) + '-'
+                for length in (row['min_length']-1,row['min_length'],row['E_threshold'],
+                               row['E_threshold']+1,row['max_length'],row['max_length']+1):
+                    valid = row['min_length'] <= length <= row['max_length']
+                    if valid:
+                        part, expected = generator.build(stem + str(length))
+                        _, actual = evaluator.run(stem + str(length))
+                        self.assertEqual(actual, expected)
+                    else:
+                        with self.assertRaises(ValueError): generator.build(stem + str(length))
+
+    def test_miniature_real_rhai_ordering(self):
+        import os
+        from runtime.parametric import rhai
+        if not os.environ.get('RHAI_RUN'):
+            self.skipTest('RHAI_RUN is required for real resolver checks')
+        for name in ('miniature-guide', 'miniature-wide-guide'):
+            generator = registry.Generator(ROOT / 'vendors/misumi/lg' / name)
+            package = generator.dir / 'parametric/miniature-guide'
+            templates = fieldtemplate.load(package)
+            for line in generator.codes():
+                matched = templates.match(line.code)
+                self.assertIsNotNone(matched)
+                resolved = rhai(package, 'resolve', matched[1])
+                if not line.valid:
+                    with self.assertRaises(ValueError) as refusal: generator.build(line.code)
+                    self.assertFalse(resolved['ok'], line.code)
+                    self.assertEqual(resolved['message'], str(refusal.exception))
+                    continue
+                self.assertTrue(resolved['ok'], (line.code, resolved))
+                result = resolved['value']
+                direct, _ = generator.build(line.code)
+                self.assertEqual(result['properties']['part_number'], direct.code)
+                self.assertEqual(result['properties']['description'], direct.description)
+                inverse = rhai(package, 'fields', result['configuration'], result['parameters'])
+                self.assertTrue(inverse['ok'])
+                self.assertEqual(templates.print(inverse['value']), line.code)
+
     def test_thread_capability_requires_rebuilt_designation(self):
         from runtime.parametric.capabilities import supports_thread_parameter
         before = {"threads": [{"designation": "M5"}]}
@@ -217,7 +299,7 @@ class HarnessContracts(unittest.TestCase):
             "hnt/t-nut", "sfj/shaft", "lhb/bushing-housing", "lhb/tall-housing",
             "sth/flanged-shaft-support", "sth/pilot-flanged-shaft-support", "sth/dowel-flanged-shaft-support")]
         adoption_paths = set(paths)
-        paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths)
+        paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths and p.parents[1].name not in ("miniature-guide", "miniature-wide-guide"))
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
         self.assertEqual(len(paths) + 2, 19)  # shared guideway builder covers three series
         def load(path, baseline):

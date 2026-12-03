@@ -924,6 +924,94 @@
    "sources_hash": "sha256:777b18353e7ceae33f17ab5c04ed70cedeba2f446d3222aa9c0a99937da26fba"
   },
   {
+   "id": "misumi.lg.miniature-guide",
+   "name": "MISUMI Economy miniature linear guide sets",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "Miniature guide",
+    "Rail set"
+   ],
+   "keywords": [
+    "Economy",
+    "carriage",
+    "miniature linear guide"
+   ],
+   "matches": [
+    {
+     "id": "miniature-set",
+     "generator": "miniature-guide",
+     "pattern": "^E-[GS]MLG(?P<size>7|9|12|15)(?P<style>[SH]?)-(?P<length>\\d+)(?:-.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "style": "{style}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-GMLG9-100",
+      "E-SMLG12H-200"
+     ],
+     "negative_examples": [
+      "E-ELGH15SA-100",
+      "E-GMLGW9-100",
+      "E-GMLG9B"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/miniature-guide",
+   "level": "Checked",
+   "sources_hash": "sha256:7da7283fbeaffe484f9e68e38e996721e1a217b25f3e27c83c152c05a2f778c9"
+  },
+  {
+   "id": "misumi.lg.miniature-wide-guide",
+   "name": "MISUMI Economy miniature wide linear guide sets",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "Miniature guide",
+    "Rail set"
+   ],
+   "keywords": [
+    "Economy",
+    "carriage",
+    "miniature linear guide"
+   ],
+   "matches": [
+    {
+     "id": "miniature-set",
+     "generator": "miniature-wide-guide",
+     "pattern": "^E-[GS]MLGW(?P<size>7|9|12|15)(?P<style>H?)-(?P<length>\\d+)(?:-.*)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "style": "{style}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-GMLGW9-100",
+      "E-SMLGW12H-200"
+     ],
+     "negative_examples": [
+      "E-ELGH15SA-100",
+      "E-GMLG 9-100",
+      "E-GMLG9B"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/miniature-wide-guide",
+   "level": "Checked",
+   "sources_hash": "sha256:8d5138e6fc251ca383a6fd75444ca90258d43883a549f494416f459a1d802f2c"
+  },
+  {
    "id": "misumi.lhb.bushing-housing",
    "name": "MISUMI Economy linear bushing housing units, wide blocks: single / medium (E-LBHN) and double / medium long / long (E-LBHNW), with or without dowel holes",
    "version": "0.2.4",

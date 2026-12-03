@@ -1,0 +1,19 @@
+[meta]
+clean_room = "Only the manufacturer catalogue pages supplied for this change; no vendor CAD or external geometry."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, Miniature Linear Guides"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page397.html to page407.html (page images files/mobile/397.jpg to 407.jpg)"
+pages = "p.397-p.407, printed 04-012 through 04-022"
+[[dimension]]
+id = 1
+item = "Set sizes, length ranges, H H1 N W B B1 C L1 L2, WR HR D h d P, thread and depth, WB and published mounting-count intervals"
+value = "data/dimensions.csv"
+source = ["S1"]
+source_text = "S1 dimension tables and drawings"
+page = "p.398-p.407, printed 04-013 through 04-022"
+status = "published"
+note = "E=(L-(M-1)P)/2; mounting-hole counts follow the length-range tables. Wide size 15 has two rail-hole rows spaced WB."
+
+[[note]]
+text = "L2 is the published overall block envelope, which is checked. The end-cap split and rectangular raceway channel are appearance approximations, not independently checked dimensions. The E_threshold column stores the last rail length with two mounting stations in the published count table; count and centred end distance are derived from that column and P."

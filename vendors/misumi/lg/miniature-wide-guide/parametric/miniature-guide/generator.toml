@@ -1,0 +1,56 @@
+format = "solidcraft-generator/2"
+id = "miniature-wide-guide"
+name = "MISUMI Economy miniature wide guide sets"
+license = "CC0-1.0"
+model = "guide.sc"
+[parameters]
+material = {type = "choice", values = ["G", "S"]}
+size = {type = "choice", values = ["7", "9", "12", "15"]}
+style = {type = "choice", values = ["S", "H"]}
+length = {type = "int", min = 0, max = 9999, unit = "mm"}
+options = {type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.-]"}
+raw = {type = "text", min = 1, max = 128, escape = "[ -~]"}
+[[template]]
+pattern = 'E\-{material}MLGW{size}[{style}]\-{length}[\-{options}]'
+[[template]]
+pattern = '{raw}'
+
+[rows."7"]
+source = "S1"
+page = "p.404 / 04-019; p.405 / 04-020"
+status = "verified"
+
+[rows."9"]
+source = "S1"
+page = "p.404 / 04-019; p.405 / 04-020"
+status = "verified"
+
+[rows."12"]
+source = "S1"
+page = "p.404 / 04-019; p.405 / 04-020"
+status = "verified"
+
+[rows."15"]
+source = "S1"
+page = "p.404 / 04-019; p.405 / 04-020"
+status = "verified"
+
+[rows."7H"]
+source = "S1"
+page = "p.406 / 04-021; p.407 / 04-022"
+status = "verified"
+
+[rows."9H"]
+source = "S1"
+page = "p.406 / 04-021; p.407 / 04-022"
+status = "verified"
+
+[rows."12H"]
+source = "S1"
+page = "p.406 / 04-021; p.407 / 04-022"
+status = "verified"
+
+[rows."15H"]
+source = "S1"
+page = "p.406 / 04-021; p.407 / 04-022"
+status = "verified"

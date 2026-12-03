@@ -1,0 +1,1200 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-lg-miniature-guide",
+ "name": "MISUMI Economy miniature linear guide sets",
+ "description": "MISUMI Economy miniature linear guide sets. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.lg.miniature-guide 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Rectangular raceway channel and plain end caps (appearance, approximate); Ball circuits, seals, lubrication ports, edge breaks and finish (appearance, approximate); not modelled; Preload and manufacturing tolerances are metadata only",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Miniature Linear Guides",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page397.html to page407.html (page images files/mobile/397.jpg to 407.jpg)",
+   "pages": "p.397-p.407, printed 04-012 through 04-022"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Linear guide",
+   "Miniature guide",
+   "Rail set"
+  ],
+  "keywords": [
+   "Economy",
+   "carriage",
+   "miniature linear guide"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "miniature-set",
+    "generator": "miniature-guide",
+    "pattern": "^E-[GS]MLG(?P<size>7|9|12|15)(?P<style>[SH]?)-(?P<length>\\d+)(?:-.*)?$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "size": "{size}",
+     "style": "{style}",
+     "length_mm": "{length}"
+    },
+    "examples": [
+     "E-GMLG9-100",
+     "E-SMLG12H-200"
+    ],
+    "negative": [
+     "E-ELGH15SA-100",
+     "E-GMLGW9-100",
+     "E-GMLG9B"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "E-"
+    },
+    {
+     "field": "material",
+     "enum": [
+      "G",
+      "S"
+     ]
+    },
+    {
+     "lit": "MLG"
+    },
+    {
+     "field": "key",
+     "enum": [
+      "7S",
+      "9S",
+      "12S",
+      "15S",
+      "7",
+      "9",
+      "12",
+      "15",
+      "7H",
+      "9H",
+      "12H",
+      "15H"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "length",
+     "int": {
+      "min": 0,
+      "max": 999999
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "options",
+       "chars": "alnum",
+       "min_len": 1,
+       "max_len": 64
+      }
+     ],
+     "default": {
+      "options": ""
+     }
+    }
+   ]
+  ],
+  "refuse": "expected catalogue set code"
+ },
+ "tables": {
+  "dimensions": {
+   "columns": {
+    "key": "text",
+    "size": "number",
+    "style": "text",
+    "H": "number",
+    "H1": "number",
+    "N": "number",
+    "W": "number",
+    "B": "number",
+    "B1": "number",
+    "C": "number",
+    "L1": "number",
+    "L2": "number",
+    "min_length": "number",
+    "max_length": "number",
+    "WR": "number",
+    "HR": "number",
+    "D": "number",
+    "h": "number",
+    "d": "number",
+    "P": "number",
+    "E_threshold": "number",
+    "thread": "text",
+    "depth": "number",
+    "WB": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,size,style,H,H1,N,W,B,B1,C,L1,L2,min_length,max_length,WR,HR,D,h,d,P,E_threshold,thread,depth,WB,source,page,status\n7S,7,S,8,1.5,5,17,12,2.5,0,9.6,18.68,25,900,7,4.8,4.2,2.3,2.4,15,35,M2,2.5,0,S1,p.398 / 04-013; p.399 / 04-014,published\n9S,9,S,10,2,5.5,20,15,2.5,0,11.9,22.07,35,900,9,6.5,6,3.5,3.6,20,47,M3,3,0,S1,p.398 / 04-013; p.399 / 04-014,published\n12S,12,S,13,3,7.5,27,20,3.5,0,13,24.97,45,900,12,8,6,4.5,3.6,25,57,M3,3.5,0,S1,p.398 / 04-013; p.399 / 04-014,published\n15S,15,S,16,4,8.5,32,25,3.5,0,17.7,32.39,70,900,15,10,6,4.5,3.6,40,87,M3,4,0,S1,p.398 / 04-013; p.399 / 04-014,published\n7,7,standard,8,1.5,5,17,12,2.5,8,12.5,25.34,25,900,7,4.8,4.2,2.3,2.4,15,35,M2,2.5,0,S1,p.400 / 04-015; p.401 / 04-016,published\n9,9,standard,10,2,5.5,20,15,2.5,10,17.5,28.98,35,900,9,6.5,6,3.5,3.6,20,47,M3,3,0,S1,p.400 / 04-015; p.401 / 04-016,published\n12,12,standard,13,3,7.5,27,20,3.5,15,20.1,33.9,45,900,12,8,6,4.5,3.6,25,57,M3,3.5,0,S1,p.400 / 04-015; p.401 / 04-016,published\n15,15,standard,16,4,8.5,32,25,3.5,20,25.1,41.5,70,900,15,10,6,4.5,3.6,40,87,M3,4,0,S1,p.400 / 04-015; p.401 / 04-016,published\n7H,7,H,8,1.5,5,17,12,2.5,13,20.75,30.71,40,900,7,4.8,4.2,2.3,2.4,15,35,M2,2.5,0,S1,p.402 / 04-017; p.403 / 04-018,published\n9H,9,H,10,2,5.5,20,15,2.5,16,28.5,39.9,45,900,9,6.5,6,3.5,3.6,20,47,M3,3,0,S1,p.402 / 04-017; p.403 / 04-018,published\n12H,12,H,13,3,7.5,27,20,3.5,20,30.8,44.78,60,900,12,8,6,4.5,3.6,25,57,M3,3.5,0,S1,p.402 / 04-017; p.403 / 04-018,published\n15H,15,H,16,4,8.5,32,25,3.5,25,41.8,57.96,70,900,15,10,6,4.5,3.6,40,87,M3,4,0,S1,p.402 / 04-017; p.403 / 04-018,published\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "dimensions",
+   "as": "d",
+   "key": {
+    "key": "key"
+   },
+   "missing": "block style is not offered in this family"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "holes",
+   "expr": "max(2, ceil((length - d.E_threshold) / d.P) + 2)"
+  },
+  {
+   "name": "end",
+   "expr": "(length - (holes - 1) * d.P) / 2"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI Economy miniature guide; \",code,\"; plain caps and channel (appearance, approximate)\")"
+  },
+  {
+   "name": "mat",
+   "expr": "material == \"S\" ? \"Stainless steel block; stainless steel rail\" : \"Stainless steel block; carbon steel rail, vacuum chromium plated\""
+  }
+ ],
+ "rules": [
+  {
+   "when": "options != \"\" && options != \"ZF\" && options != \"Z1\" && options != \"Z2\"",
+   "refuse": "unsupported alteration: only ZF, Z1 and Z2 preload metadata are supported"
+  },
+  {
+   "when": "length < d.min_length || length > d.max_length",
+   "refuse": "length outside catalogue range"
+  }
+ ],
+ "steps": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${length}",
+    "width": "${d.WR}",
+    "height": "${d.HR}",
+    "corner": [
+     0,
+     "${(-(d.WR)) / (2)}",
+     0
+    ],
+    "operation": "new",
+    "body_name": "Rail",
+    "name": "Rail"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${d.HR}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Rail holes 0"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${end}",
+     0
+    ]
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Rail holes 0",
+    "diameter": "${d.d}",
+    "type": "counterbore",
+    "cb_diameter": "${d.D}",
+    "cb_depth": "${d.h}",
+    "targets": [
+     "Rail"
+    ],
+    "name": "Rail holes 0 first"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Rail holes 0 first"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "${holes}",
+    "spacing1": "${d.P}",
+    "name": "Rail holes 0 pattern"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${d.L1}",
+    "width": "${d.W}",
+    "height": "${(d.H) - (d.H1)}",
+    "corner": [
+     "${((length) / (2)) - ((d.L1) / (2))}",
+     "${(-(d.W)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block",
+    "name": "Block"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(d.L1) + (2)}",
+    "width": "${d.WR}",
+    "height": "${(d.HR) - (d.H1)}",
+    "corner": [
+     "${(((length) / (2)) - ((d.L1) / (2))) - (1)}",
+     "${(-(d.WR)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block"
+    ],
+    "name": "Channel (appearance, approximate)"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${d.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Mounting"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${((length) / (2)) + (0)}",
+     "${(-(d.B)) / (2)}"
+    ]
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${((length) / (2)) + (0)}",
+     "${(d.B) / (2)}"
+    ]
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Mounting",
+    "thread": "${d.thread}",
+    "depth": "${d.depth}",
+    "targets": [
+     "Block"
+    ],
+    "name": "Mounting threads"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${((d.L2) - (d.L1)) / (2)}",
+    "width": "${d.W}",
+    "height": "${(d.H) - (d.H1)}",
+    "corner": [
+     "${((length) / (2)) + ((-(d.L2)) / (2))}",
+     "${(-(d.W)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "new",
+    "body_name": "End -1 (appearance, approximate)",
+    "name": "End -1 (appearance, approximate)"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(((d.L2) - (d.L1)) / (2)) + (2)}",
+    "width": "${d.WR}",
+    "height": "${(d.HR) - (d.H1)}",
+    "corner": [
+     "${(((length) / (2)) + ((-(d.L2)) / (2))) - (1)}",
+     "${(-(d.WR)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "End -1 (appearance, approximate)"
+    ],
+    "name": "End -1 (appearance, approximate) channel"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${((d.L2) - (d.L1)) / (2)}",
+    "width": "${d.W}",
+    "height": "${(d.H) - (d.H1)}",
+    "corner": [
+     "${((length) / (2)) + ((d.L1) / (2))}",
+     "${(-(d.W)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "new",
+    "body_name": "End 1 (appearance, approximate)",
+    "name": "End 1 (appearance, approximate)"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(((d.L2) - (d.L1)) / (2)) + (2)}",
+    "width": "${d.WR}",
+    "height": "${(d.HR) - (d.H1)}",
+    "corner": [
+     "${(((length) / (2)) + ((d.L1) / (2))) - (1)}",
+     "${(-(d.WR)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "End 1 (appearance, approximate)"
+    ],
+    "name": "End 1 (appearance, approximate) channel"
+   },
+   "when": "d.C == 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${length}",
+    "width": "${d.WR}",
+    "height": "${d.HR}",
+    "corner": [
+     0,
+     "${(-(d.WR)) / (2)}",
+     0
+    ],
+    "operation": "new",
+    "body_name": "Rail",
+    "name": "Rail"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${d.HR}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Rail holes 0"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${end}",
+     0
+    ]
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Rail holes 0",
+    "diameter": "${d.d}",
+    "type": "counterbore",
+    "cb_diameter": "${d.D}",
+    "cb_depth": "${d.h}",
+    "targets": [
+     "Rail"
+    ],
+    "name": "Rail holes 0 first"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Rail holes 0 first"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "${holes}",
+    "spacing1": "${d.P}",
+    "name": "Rail holes 0 pattern"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${d.L1}",
+    "width": "${d.W}",
+    "height": "${(d.H) - (d.H1)}",
+    "corner": [
+     "${((length) / (2)) - ((d.L1) / (2))}",
+     "${(-(d.W)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block",
+    "name": "Block"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(d.L1) + (2)}",
+    "width": "${d.WR}",
+    "height": "${(d.HR) - (d.H1)}",
+    "corner": [
+     "${(((length) / (2)) - ((d.L1) / (2))) - (1)}",
+     "${(-(d.WR)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block"
+    ],
+    "name": "Channel (appearance, approximate)"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${d.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Mounting"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${((length) / (2)) + ((-(d.C)) / (2))}",
+     "${(-(d.B)) / (2)}"
+    ]
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${((length) / (2)) + ((-(d.C)) / (2))}",
+     "${(d.B) / (2)}"
+    ]
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${((length) / (2)) + ((d.C) / (2))}",
+     "${(-(d.B)) / (2)}"
+    ]
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${((length) / (2)) + ((d.C) / (2))}",
+     "${(d.B) / (2)}"
+    ]
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Mounting",
+    "thread": "${d.thread}",
+    "depth": "${d.depth}",
+    "targets": [
+     "Block"
+    ],
+    "name": "Mounting threads"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${((d.L2) - (d.L1)) / (2)}",
+    "width": "${d.W}",
+    "height": "${(d.H) - (d.H1)}",
+    "corner": [
+     "${((length) / (2)) + ((-(d.L2)) / (2))}",
+     "${(-(d.W)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "new",
+    "body_name": "End -1 (appearance, approximate)",
+    "name": "End -1 (appearance, approximate)"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(((d.L2) - (d.L1)) / (2)) + (2)}",
+    "width": "${d.WR}",
+    "height": "${(d.HR) - (d.H1)}",
+    "corner": [
+     "${(((length) / (2)) + ((-(d.L2)) / (2))) - (1)}",
+     "${(-(d.WR)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "End -1 (appearance, approximate)"
+    ],
+    "name": "End -1 (appearance, approximate) channel"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${((d.L2) - (d.L1)) / (2)}",
+    "width": "${d.W}",
+    "height": "${(d.H) - (d.H1)}",
+    "corner": [
+     "${((length) / (2)) + ((d.L1) / (2))}",
+     "${(-(d.W)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "new",
+    "body_name": "End 1 (appearance, approximate)",
+    "name": "End 1 (appearance, approximate)"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(((d.L2) - (d.L1)) / (2)) + (2)}",
+    "width": "${d.WR}",
+    "height": "${(d.HR) - (d.H1)}",
+    "corner": [
+     "${(((length) / (2)) + ((d.L1) / (2))) - (1)}",
+     "${(-(d.WR)) / (2)}",
+     "${d.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "End 1 (appearance, approximate)"
+    ],
+    "name": "End 1 (appearance, approximate) channel"
+   },
+   "when": "d.C > 0 && d.WB == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-GMLG7S-25",
+   "dimensions": {
+    "length": 25.0,
+    "holes": 2.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-GMLG7S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 60.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-SMLG7S-25",
+   "dimensions": {
+    "length": 25.0,
+    "holes": 2.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-SMLG7S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 60.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-GMLG9S-35",
+   "dimensions": {
+    "length": 35.0,
+    "holes": 2.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-GMLG9S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 45.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG9S-35",
+   "dimensions": {
+    "length": 35.0,
+    "holes": 2.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-SMLG9S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 45.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG12S-45",
+   "dimensions": {
+    "length": 45.0,
+    "holes": 2.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG12S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 36.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-SMLG12S-45",
+   "dimensions": {
+    "length": 45.0,
+    "holes": 2.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG12S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 36.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-GMLG15S-70",
+   "dimensions": {
+    "length": 70.0,
+    "holes": 2.0,
+    "end": 15.0
+   }
+  },
+  {
+   "code": "E-GMLG15S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 23.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG15S-70",
+   "dimensions": {
+    "length": 70.0,
+    "holes": 2.0,
+    "end": 15.0
+   }
+  },
+  {
+   "code": "E-SMLG15S-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 23.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG7-25",
+   "dimensions": {
+    "length": 25.0,
+    "holes": 2.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-GMLG7-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 60.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-SMLG7-25",
+   "dimensions": {
+    "length": 25.0,
+    "holes": 2.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-SMLG7-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 60.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-GMLG9-35",
+   "dimensions": {
+    "length": 35.0,
+    "holes": 2.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-GMLG9-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 45.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG9-35",
+   "dimensions": {
+    "length": 35.0,
+    "holes": 2.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-SMLG9-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 45.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG12-45",
+   "dimensions": {
+    "length": 45.0,
+    "holes": 2.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG12-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 36.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-SMLG12-45",
+   "dimensions": {
+    "length": 45.0,
+    "holes": 2.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG12-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 36.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-GMLG15-70",
+   "dimensions": {
+    "length": 70.0,
+    "holes": 2.0,
+    "end": 15.0
+   }
+  },
+  {
+   "code": "E-GMLG15-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 23.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG15-70",
+   "dimensions": {
+    "length": 70.0,
+    "holes": 2.0,
+    "end": 15.0
+   }
+  },
+  {
+   "code": "E-SMLG15-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 23.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG7H-40",
+   "dimensions": {
+    "length": 40.0,
+    "holes": 3.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-GMLG7H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 60.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-SMLG7H-40",
+   "dimensions": {
+    "length": 40.0,
+    "holes": 3.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-SMLG7H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 60.0,
+    "end": 7.5
+   }
+  },
+  {
+   "code": "E-GMLG9H-45",
+   "dimensions": {
+    "length": 45.0,
+    "holes": 2.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-GMLG9H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 45.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG9H-45",
+   "dimensions": {
+    "length": 45.0,
+    "holes": 2.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-SMLG9H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 45.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG12H-60",
+   "dimensions": {
+    "length": 60.0,
+    "holes": 3.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-GMLG12H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 36.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-SMLG12H-60",
+   "dimensions": {
+    "length": 60.0,
+    "holes": 3.0,
+    "end": 5.0
+   }
+  },
+  {
+   "code": "E-SMLG12H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 36.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-GMLG15H-70",
+   "dimensions": {
+    "length": 70.0,
+    "holes": 2.0,
+    "end": 15.0
+   }
+  },
+  {
+   "code": "E-GMLG15H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 23.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG15H-70",
+   "dimensions": {
+    "length": 70.0,
+    "holes": 2.0,
+    "end": 15.0
+   }
+  },
+  {
+   "code": "E-SMLG15H-900",
+   "dimensions": {
+    "length": 900.0,
+    "holes": 23.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-GMLG9-100-ZF",
+   "dimensions": {
+    "length": 100.0,
+    "holes": 5.0,
+    "end": 10.0
+   }
+  },
+  {
+   "code": "E-SMLG12H-200-Z1",
+   "dimensions": {
+    "length": 200.0,
+    "holes": 8.0,
+    "end": 12.5
+   }
+  },
+  {
+   "code": "E-GMLG9-100-B2",
+   "invalid": true,
+   "message_contains": "unsupported alteration: only ZF, Z1 and Z2 preload metadata are supported"
+  },
+  {
+   "code": "E-GMLG9-100-MC",
+   "invalid": true,
+   "message_contains": "unsupported alteration: only ZF, Z1 and Z2 preload metadata are supported"
+  },
+  {
+   "code": "E-GMLG9-100-ES5",
+   "invalid": true,
+   "message_contains": "unsupported alteration: only ZF, Z1 and Z2 preload metadata are supported"
+  },
+  {
+   "code": "E-GMLG9-901",
+   "invalid": true,
+   "message_contains": "length outside catalogue range"
+  },
+  {
+   "code": "E-GMLG9-100.5",
+   "invalid": true,
+   "message_contains": "expected catalogue set code"
+  },
+  {
+   "code": "E-GMLG9B",
+   "invalid": true,
+   "message_contains": "expected catalogue set code"
+  },
+  {
+   "code": "E-GMLG9R-100",
+   "invalid": true,
+   "message_contains": "expected catalogue set code"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.lg.miniature-guide",
+  "version": "0.1.1",
+  "sources_hash": "sha256:7da7283fbeaffe484f9e68e38e996721e1a217b25f3e27c83c152c05a2f778c9",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
