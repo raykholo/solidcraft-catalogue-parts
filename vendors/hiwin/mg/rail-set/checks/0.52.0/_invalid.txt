@@ -2,3 +2,15 @@ MGN12H2R3000	ValueError: MGNR12 max single length is 2000 mm
 MGN7C1R700	ValueError: MGNR7 max single length is 600 mm
 MGN12H2R15	ValueError: rail length 15 is shorter than two end distances (2 x 10 mm): no mounting hole fits
 MGN12H0R300	ValueError: 0 blocks per rail: this generator draws 1 to 4
+MGW2H1R100M	ValueError: MGW: unsupported size or block type
+MGW2C1R100	ValueError: MGW2/3/5 rails are stainless only; specify M (p.85)
+MGW14C1R150M	ValueError: MGWR14 is carbon steel only (p.85)
+MGW7C1R601M	ValueError: MGWR7: maximum length 600 mm
+MGW12C1R300+SS	ValueError: MGW: special E geometry and accessory options are unsupported
+MGW12CE1R300	ValueError: MGW: special E geometry and accessory options are unsupported
+MGW5C1R100	ValueError: MGW5 requires -O; other MGW sizes do not support -O
+MGW9C0R100	ValueError: MGW: blocks per rail must be 1 to 4
+MGW14H1R1801	ValueError: MGWR14: maximum length 1800 mm
+MGW5C1R150M	ValueError: MGW5 requires -O; other MGW sizes do not support -O
+MGW2C1R150Z1M	ValueError: MGW2/3 do not support Z1 preload (p.78)
+MGW3H1R150Z1M	ValueError: MGW2/3 do not support Z1 preload (p.78)

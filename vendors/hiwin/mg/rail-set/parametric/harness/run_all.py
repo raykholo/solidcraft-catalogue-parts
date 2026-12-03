@@ -104,7 +104,7 @@ for line in GEN.codes():
         continue
     assert r["ok"], r
     # round trip: code -> fields -> code
-    canon = PKG.code(r["fields"]); rt = PKG.parse(canon)
+    canon = PKG.code(r["fields"], r["template"]); rt = PKG.parse(canon)
     tag_code[tag] = line.code
     s, pypath = python_part(line.code, caps, tag)
     pm = measure(pypath, f"m-py-{tag}")

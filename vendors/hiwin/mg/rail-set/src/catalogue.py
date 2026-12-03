@@ -31,9 +31,9 @@ for _r in read_csv(DATA / "caps.csv"):
 
 # Model number (non-interchangeable set), p.78 example: "MGN 12 C E 2 R1600 E Z1 P M II + SS/U/EL+RC/-O"
 CODE = re.compile(
-    r"^MGN\s*(?P<size>\d+)\s*(?P<block>[CH])\s*(?P<eblock>E)?\s*(?P<n_blocks>\d+)\s*R\s*(?P<length>\d+)"
+    r"^MG(?P<family>[NW])\s*(?P<size>\d+)\s*(?P<block>CL|[CH])\s*(?P<eblock>E)?\s*(?P<n_blocks>\d+)\s*R\s*(?P<length>\d+)"
     r"\s*(?P<erail>E)?\s*(?P<preload>ZF|Z0|Z1)?\s*(?P<precision>[CHP])?\s*(?P<material>M|HC|NC)?"
-    r"\s*(?P<rails>I{1,4})?\s*(?:\+\s*(?P<options>.*))?$", re.I)
+    r"\s*(?P<rails>I{1,4})?\s*(?P<outer>-O)?\s*(?:\+\s*(?P<options>.*))?$", re.I)
 
 @dataclass
 class MgnSet:
@@ -71,6 +71,11 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
 def parse(code: str) -> MgnSet:
     m = CODE.match(code.strip())
     if not m:
+        raise ValueError(f"not an MGN set code: {code!r}")
+    if m["family"].upper() == "W":
+        from .mgw import parse_mgw
+        return parse_mgw(code, m)
+    if m["outer"]:
         raise ValueError(f"not an MGN set code: {code!r}")
     size, block = m["size"], m["block"].upper()
     if (size, block) not in BLOCKS:

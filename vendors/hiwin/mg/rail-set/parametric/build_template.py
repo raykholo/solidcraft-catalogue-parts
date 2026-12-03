@@ -17,22 +17,27 @@ def c(command, **p): return {"command": command, "params": p}
 
 RAILS = {r["size"]: r for r in rows("rails.csv")}
 BLOCKS = rows("blocks.csv")
+for r in rows('mgw_rails.csv'):
+    RAILS['W-' + r['size']] = r
+for b in rows('mgw_blocks.csv'):
+    b['wide'] = True
+    BLOCKS.append(b)
 CAPS = {r["size"]: r for r in rows("caps.csv")}
 
 # column -> (unit, source column(s)); values per row come from the csv
-COLUMNS = ["size", "WR", "HR", "D", "h", "d", "P", "Es", "maxlen", "W", "H", "H1", "L1", "L", "B", "C", "Mdepth", "capH"]
-NOUNIT = {"size", "blocks", "caps"}
+COLUMNS = ["size", "WR", "HR", "D", "h", "d", "P", "Es", "maxlen", "W", "H", "H1", "L1", "L", "B", "C", "Mdepth", "capH", "WB", "wide"]
+NOUNIT = {"size", "blocks", "caps", "wide"}
 FREE = ["length", "blocks", "caps"]   # configured too: rules range-check them and switch features on them; the row holds the defaults
 
 def row_values(b):
-    r = RAILS[b["size"]]; cap = CAPS.get(b["size"])
-    v = dict(size=r["size"], WR=r["WR"], HR=r["HR"], D=r["D"], h=r["h"], d=r["d"], P=r["P"], Es=r["Es"], maxlen=r["max_len"],
-             W=b["W"], H=b["H"], H1=b["H1"], L1=b["L1"], L=b["L"], B=b["B"], C=b["C"], Mdepth=b["M_depth"], capH=cap["H"] if cap else "1.2")   # sizes without a catalogue cap: placeholder, the caps features are suppressed there
+    r = RAILS[("W-" if b.get("wide") else "") + b["size"]]; cap = None if b.get("wide") else CAPS.get(b["size"])
+    v = dict(WB=r.get("WB", "0"), wide="1" if b.get("wide") else "0", size=r["size"], WR=r["WR"], HR=r["HR"], D=r["D"], h=r["h"], d=r["d"], P=r["P"], Es=r["Es"], maxlen=r["max_len"],
+             W=b["W"], H=b["H"], H1=b["H1"], L1=b["L1"], L=b["L"], B=b["B"], C=b["C"], Mdepth=str(float(b["H"])-float(b["H1"])) if b.get("wide") and b["size"] == "3" else b["M_depth"], capH=cap["H"] if cap else "1.2")   # sizes without a catalogue cap: placeholder, the caps features are suppressed there
     return {k: (x if k in NOUNIT else f"{x} mm") for k, x in v.items()}
 
 def commands(fids=None):
     cm = []
-    first = BLOCKS[0]
+    first = next(b for b in BLOCKS if b.get("wide") and b["size"] == "15")
     v0 = row_values(first)
     # --- parameters: size columns (initial values = first row), then the free ones, then derived ones
     for k in COLUMNS:
@@ -50,9 +55,12 @@ def commands(fids=None):
     # --- rail: along +X from 0, centred on Y, bottom at z=0; hole 1 at x=E, n holes at pitch P
     cm.append(c("solid.box", length="length", width="WR", height="HR", corner=[0, "-WR / 2", 0], operation="new", body_name="Rail", name="Rail"))
     cm.append(c("sketch.create", plane={"origin": [0, 0, "HR"], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name="Rail hole"))
-    cm += [c("sketch.point", point=["E", 0]), c("sketch.finish")]
+    cm += [c("sketch.point", point=["E", "-WB/2"]), c("sketch.finish")]
     cm.append(c("solid.hole", sketch="Rail hole", diameter="d", type="counterbore", cb_diameter="D", cb_depth="h", targets=["Rail"], name="Rail hole 1"))
     cm.append(c("solid.pattern.rectangular", features=["Rail hole 1"], dir1=[1, 0, 0], count1="n", spacing1="P", name="Rail holes"))
+    cm += [c("sketch.create", plane={"origin": [0, 0, "HR"], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name="Rail second row"), c("sketch.point", point=["E", "WB/2"]), c("sketch.finish")]
+    cm.append(c("solid.hole", sketch="Rail second row", diameter="d", type="counterbore", cb_diameter="D", cb_depth="h", targets=["Rail"], name="Rail second hole"))
+    cm.append(c("solid.pattern.rectangular", features=["Rail second hole"], dir1=[1,0,0], count1="n", spacing1="P", name="Rail second holes"))
     # --- hole caps (option): one cylinder per hole, flush in the counterbore; suppressed unless caps = 1 (rule below)
     cm.append(c("solid.cylinder", diameter="D", height="capH", base=["E", 0, "HR - capH"], axis="Z", operation="new", body_name="Rail cap", name="Rail cap 1"))
     cm.append(c("solid.pattern.rectangular", features=["Rail cap 1"], dir1=[1, 0, 0], count1="n", spacing1="P", name="Rail caps"))
@@ -69,18 +77,31 @@ def commands(fids=None):
                 direction="positive", operation="new", body_name="Block", name="Block"))
     cm.append(c("sketch.create", plane={"origin": [0, 0, "H"], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name="Block holes"))
     cm += [c("sketch.point", point=[f"x0 + L1/2 + ({sx}) * C/2", f"({sy}) * B/2"]) for sx in ("-1", "1") for sy in ("-1", "1")] + [c("sketch.finish")]
-    for m in ("M2", "M3"):
+    cm += [c("sketch.create", plane={"origin": [0,0,"H"], "x_dir": [1,0,0], "y_dir": [0,1,0]}, name="Block center holes")]
+    cm += [c("sketch.point", point=[f"x0 + L1/2 + ({sx}) * C/2", 0]) for sx in ("-1", "1")] + [c("sketch.finish")]
+    cm.append(c("solid.hole", sketch="Block center holes", thread="M2", depth="Mdepth", name="Block center threads"))
+    cm.append(c("solid.hole", sketch="Block center holes", thread="M3", depth="Mdepth", name="Block center threads M3"))
+    cm += [c("sketch.create", plane={"origin": [0,0,"H"], "x_dir": [1,0,0], "y_dir": [0,1,0]}, name="Block transverse holes")]
+    cm += [c("sketch.point", point=["x0 + L1/2", f"({sy}) * B/2"]) for sy in ("-1", "1")] + [c("sketch.finish")]
+    cm.append(c("solid.hole", sketch="Block transverse holes", thread="M2.5", depth="Mdepth", name="Block transverse threads"))
+    for m in ("M2", "M3", "M4"):
         cm.append(c("solid.hole", sketch="Block holes", thread=m, depth="Mdepth", name=f"Block threads {m}"))
-    cm.append(c("solid.pattern.rectangular", features=["Block", "Block threads M2", "Block threads M3"], dir1=[1, 0, 0], count1="blocks", spacing1="L + gap", name="Blocks"))
+    cm.append(c("solid.pattern.rectangular", features=["Block", "Block threads M2", "Block threads M3", "Block threads M4", "Block center threads", "Block center threads M3", "Block transverse threads"], dir1=[1, 0, 0], count1="blocks", spacing1="L + gap", name="Blocks"))
     cm.append(c("browser.visibility", items=["Rail hole", "Block holes", "Block profile"], visible=False))
     # --- configuration table: one row per size and block type
-    cm.append(c("config.configure", params=COLUMNS + FREE, features=["Block threads M2", "Block threads M3", "Rail cap 1", "Rail caps"]))
+    cm.append(c("config.configure", params=COLUMNS + FREE, features=["Block threads M2", "Block threads M3", "Block threads M4", "Block center threads", "Block center threads M3", "Block transverse threads", "Rail second hole", "Rail second holes", "Rail cap 1", "Rail caps"]))
     for b in BLOCKS:
         vals = {f"param:{k}": x for k, x in row_values(b).items()}
-        vals.update({"param:length": "300 mm", "param:blocks": "1", "param:caps": "0", "suppress:Rail cap 1": "true", "suppress:Rail caps": "true"})
-        vals["suppress:Block threads M2"] = "false" if b["M"] == "M2" else "true"
-        vals["suppress:Block threads M3"] = "false" if b["M"] == "M3" else "true"
-        cm.append(c("config.row", name=f"{b['block']}-{b['size']}", values=vals))
+        vals.update({"param:length": "150 mm" if b.get("wide") else "300 mm", "param:blocks": "1", "param:caps": "0", "suppress:Rail cap 1": "true", "suppress:Rail caps": "true"})
+        vals["suppress:Block threads M4"] = "false" if b["M"] == "M4" else "true"
+        vals["suppress:Block center threads"] = "false" if b.get("wide") and b["size"] in ("2", "3") else "true"
+        vals["suppress:Block center threads M3"] = "false" if b.get("wide") and b["block"] == "CL" else "true"
+        vals["suppress:Block transverse threads"] = "false" if b.get("wide") and b["size"] == "5" and b["block"] == "C" else "true"
+        for f in ("Rail second hole", "Rail second holes"):
+            vals["suppress:" + f] = "false" if b.get("wide") and b["size"] == "15" else "true"
+        vals["suppress:Block threads M2"] = "false" if b["M"] == "M2" and not b.get("wide") else "true"
+        vals["suppress:Block threads M3"] = "false" if b["M"] == "M3" and b["size"] != "5" else "true"
+        cm.append(c("config.row", name=("W-" if b.get("wide") else "") + f"{b['block']}-{b['size']}", values=vals))
     cm.append(c("config.row", name="Default", delete=True))   # the row SolidCraft seeds from the first parameter values
     if fids is None:
         return cm
@@ -96,8 +117,11 @@ def commands(fids=None):
     rules.append(dict(id="blocks-range", name="1 to 4 blocks", condition=dict(type="always"),
                       effect=dict(type="parameter_range", parameter="blocks", minimum="1", maximum="4")))
     for size, r in RAILS.items():
-        rules.append(dict(id=f"len-{size}", name=f"MGNR{size} lengths, S4 p.85 Table 2-4-15", condition=dict(type="parameter", parameter="size", operator="eq", expression=size),
+        if size.startswith("W-"): continue
+        rules.append(dict(id=f"len-{size}", name=f"MGNR{size} lengths, S4 p.85 Table 2-4-15", condition=dict(type="all", conditions=[dict(type="parameter", parameter="wide", operator="eq", expression="0"), dict(type="parameter", parameter="size", operator="eq", expression=size)]),
                           effect=dict(type="parameter_range", parameter="length", minimum=f"{2 * float(r['Es']):g} mm", maximum=f"{r['max_len']} mm")))
+    rules.append(dict(id="wide-length", name="MGW catalogue rail limits", condition=dict(type="parameter", parameter="wide", operator="eq", expression="1"), effect=dict(type="parameter_range", parameter="length", minimum="2 * Es", maximum="maxlen")))
+    rules.append(dict(id="wide-caps", name="MGW caps unsupported", condition=dict(type="parameter", parameter="wide", operator="eq", expression="1"), effect=dict(type="allow_parameter_values", parameter="caps", expressions=["0"])))
     from runtime.parametric import limit_rules
     cm.append(c("config.rule", rules=limit_rules(rules)))
     return cm

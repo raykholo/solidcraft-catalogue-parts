@@ -251,7 +251,7 @@
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.3.2",
+   "version": "0.4.1",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "HIWIN",
@@ -260,6 +260,7 @@
     "Linear rail",
     "Miniature guide",
     "MGN",
+    "MGW",
     "Block"
    ],
    "keywords": [
@@ -267,7 +268,8 @@
     "miniature rail",
     "carriage",
     "slider",
-    "HIWIN MGN rail set"
+    "HIWIN MGN rail set",
+    "HIWIN MGW wide rail set"
    ],
    "matches": [
     {
@@ -289,15 +291,37 @@
      ],
      "negative_examples": [
       "MGN12",
-      "MGW12H2R300",
       "MGNR12",
       "MGN12H"
+     ]
+    },
+    {
+     "id": "mgw-set",
+     "generator": "rail-set",
+     "pattern": "^MGW\\s*(?P<size>2|3|5|7|9|12|14|15)\\s*(?P<block>CL|[CH])\\s*E?\\s*(?P<blocks>\\d+)\\s*R\\s*(?P<length>\\d{1,4})",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "block": "{block}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "MGW12H2R300",
+      "MGW2C1R100M",
+      "MGW15H2R300Z0C"
+     ],
+     "negative_examples": [
+      "MGW12",
+      "MGWR12",
+      "MGW5C-O"
      ]
     }
    ],
    "path": "vendors/hiwin/mg/rail-set",
-   "level": "Reviewed",
-   "sources_hash": "sha256:6ff5d57a3813d897b01f9627dd87de888e0a251acf36ecddc34b7d567cffeb26"
+   "level": "Checked",
+   "sources_hash": "sha256:61a8cb94c8da31229e5552fdd019f73606804a5761b9cbf6dbdd312fadabb398"
   },
   {
    "id": "hiwin.qe.guideway",

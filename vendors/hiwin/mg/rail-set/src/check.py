@@ -10,8 +10,26 @@ from runtime.check import Rows, run_measure, cyl_groups, uniq, find_key
 from runtime.sc import slug
 from runtime.appearance import APPX
 
+
+def _position_rows(rows, name, expected, measured, source):
+    """Keep counts exact and compare each sorted catalogue coordinate in mm."""
+    rows.eq(f"{name} count", len(expected), len(measured), source)
+    for i, (spec, got) in enumerate(zip(expected, measured), 1):
+        rows.num(f"{name} {i}", spec, got, 0.005, source)
+
+
+def _thread_depth(s):
+    from .mgw import is_wide
+    # The central THRU holes exit into the rail channel at HR, not at H1.
+    # Catalogue p.89: MGW3 M2-THRU; p.90: MGW5CL-O M3-THRU.
+    if is_wide(s) and (s.size == "3" or (s.size == "5" and s.block_type == "CL")):
+        return round(s.block["H"] - s.rail["HR"], 3)
+    return s.block["M_depth"]
+
 # -------------------------------------------------------------------------------------------------
 def check_mgn(s, sc, out):
+    from .mgw import is_wide
+    wide = is_wide(s)
     r_, b_ = s.rail, s.block
     cmds = [{"command": "inspect.measure", "params": {}},
             {"command": "model.faces", "params": {"body": "Rail"}},
@@ -40,21 +58,30 @@ def check_mgn(s, sc, out):
             R.num(f"rail hole {i + 1} position", ex, gx, 0.005, "S4 p.85 E, P")
     if len(through) > 1:
         R.num("rail hole pitch P", r_["P"], (through[-1] - through[0]) / (len(through) - 1), 0.005, "S4 p.85")
+    if wide:
+        expected_y = [-r_["WB"]/2, r_["WB"]/2] if r_["WB"] else [0.0]
+        for diameter in (r_["d"], r_["D"]):
+            cylinders = g.get(round(diameter / 2, 3), [])
+            _position_rows(R, "rail hole row positions", expected_y,
+                           uniq([o[1] for o,a in cylinders]), "S4 p.89 WB")
+            for y in expected_y:
+                _position_rows(R, f"rail holes at y={y:g}", xs_exp,
+                               uniq([o[0] for o,a in cylinders if abs(o[1]-y)<0.005]), "S4 p.89 P, WB")
     cbfloor = [f for f in faces if f.get("plane_normal") and abs(f["plane_normal"][2] - 1) < 1e-6 and abs(f["centroid"][2] - (r_["HR"] - r_["h"])) < 1e-3]
-    R.eq("counterbore depth h (floors at HR-h)", s.holes, len(cbfloor), "S4 2-4-19", f"h={r_['h']}")
+    R.eq("counterbore depth h (floors at HR-h)", s.holes * (2 if r_.get("WB") else 1), len(cbfloor), "S4 2-4-19", f"h={r_['h']}")
     for i in range(s.n_blocks):
         nm = f"Block {i + 1}"; bb = bodies[nm]["bbox"]
-        R.num(f"{nm} length L", b_["L"], bb["max"][0] - bb["min"][0], 0.005, "S4 2-4-19")
+        R.num(f"{nm} length L1" if wide else f"{nm} length L", b_["L1"] if wide else b_["L"], bb["max"][0] - bb["min"][0], 0.005, "S4 2-4-19")
         R.num(f"{nm} width W", b_["W"], bb["max"][1] - bb["min"][1], 0.005, "S4 2-4-19")
         R.num(f"{nm} top height H", b_["H"], bb["max"][2], 0.005, "S4 2-4-19")
         R.num(f"{nm} bottom H1", b_["H1"], bb["min"][2], 0.005, "S4 2-4-19")
         bt = [t for t in th if t["body"] == nm]
-        R.eq(f"{nm} mounting threads", 4, len(bt), "S4 2-4-19")
+        R.eq(f"{nm} mounting threads", 2 if wide and (not b_["B"] or not b_["C"]) else 4, len(bt), "S4 2-4-19")
         if bt:
             ys = uniq([t["axis_point"][1] for t in bt]); xs = uniq([t["axis_point"][0] for t in bt])
             R.num(f"{nm} hole spacing B", b_["B"], ys[-1] - ys[0], 0.005, "S4 2-4-19")
             R.num(f"{nm} hole spacing C", b_["C"], xs[-1] - xs[0], 0.005, "S4 2-4-19")
-            R.eq(f"{nm} thread {b_['M']} depth", b_["M_depth"], round(bt[0]["end"] - bt[0]["start"], 3), "S4 2-4-19")
+            R.eq(f"{nm} thread {b_['M']} depth", _thread_depth(s), round(bt[0]["end"] - bt[0]["start"], 3), "S4 2-4-19")
     R.eq("rail/block interference count", 0, r[3]["count"], "-")
     R.eq("part number metadata", s.code, (r[4].get("metadata") or r[4]).get("part_number"), "-")
     R.eq("design part number", s.code, find_key(r[5], "part_number"), "-")
@@ -157,6 +184,9 @@ def check_mgn_appearance(s, sc, out, R=None):
     return R
 
 def check(part, sc, out):
+    from .mgw import is_wide
+    if is_wide(part):
+        return check_mgn(part, sc, out)
     R = check_mgn_dimensioned(part, sc, out)
     check_mgn_appearance(part, sc, out, R)
     check_finishes(part, sc, out, R)

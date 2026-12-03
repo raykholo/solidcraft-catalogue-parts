@@ -22,6 +22,7 @@ fn two_decimals(x) {
 }
 
 fn resolve(f) {
+    if f.family == "W" { return wide_resolve(f); }
     let caps = 0;
     if type_of(f.options) == "map" && f.options.caps != () {
         caps = f.options.caps;
@@ -58,7 +59,26 @@ fn resolve(f) {
 }
 
 fn describe(f) {
+    if f.family == "W" { return `MGW${f.size}${f.block}: wide rail set, HIWIN p.89`; }
     let rail = table("rails", f.size);
     let h = holes(f.length, rail);
     `MGNR${f.size} rail of ${f.length} mm: ${h.n} holes at pitch ${rail.P} mm, end distance ${h.e} mm; ${f.blocks} MGN${f.size}${f.block} block(s)`
+}
+
+fn wide_resolve(f) {
+    let rail = table("mgw_rails", f.size);
+    let row = f.block + "-" + f.size;
+    if rail == () || table("mgw_blocks", row) == () { refuse("invalid", "MGW: unsupported size or block type"); }
+    if (f.outer == true) != (f.size == 5) { refuse("invalid", "MGW5 requires -O; other MGW sizes do not support -O"); }
+    if (f.size == 2 || f.size == 3) && f.preload == "Z1" { refuse("invalid", "MGW2/3 do not support Z1 preload (p.78)"); }
+    if f.special_block == true || f.special_rail == true || f.code_options != () { refuse("invalid", "MGW: special E geometry and accessory options are unsupported"); }
+    if type_of(f.options) == "map" && f.options.caps != () && f.options.caps != 0 { refuse("invalid", "MGW: caps unsupported"); }
+    if f.blocks < 1 || f.blocks > 4 { refuse("invalid", "MGW: blocks per rail must be 1 to 4"); }
+    if (f.size == 2 || f.size == 3 || f.size == 5) && f.material != "M" { refuse("invalid", "MGW2/3/5 rails are stainless only; specify M (p.85)"); }
+    if f.size == 14 && f.material == "M" { refuse("invalid", "MGWR14 is carbon steel only (p.85)"); }
+    let maxlen = rail.max_len;
+    if f.material == "M" { maxlen = rail.max_stainless; }
+    if f.length > maxlen { refuse("invalid", `MGWR${f.size}: maximum length ${g(maxlen)} mm`); }
+    if f.length < 2 * rail.Es { refuse("invalid", `rail length ${g(f.length)} is shorter than two end distances (2 x ${g(rail.Es)} mm): no mounting hole fits`); }
+    #{ configuration: "W-" + row, parameters: #{length: `${f.length} mm`, blocks: `${f.blocks}`, caps: "0", maxlen: `${maxlen} mm`} }
 }

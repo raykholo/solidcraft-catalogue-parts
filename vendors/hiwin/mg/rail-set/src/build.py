@@ -15,6 +15,7 @@ chamfers, groove radius, end cap / end seal split, retainer strips and end screw
 from __future__ import annotations
 from . import catalogue as mgn
 from runtime.appearance import APPX
+from .mgw import is_wide
 
 BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalogue value
 
@@ -56,14 +57,16 @@ CAP_SIZES = mgn.CAP_SIZES   # data/caps.csv (S4 p.82 Table 2-4-9)
 def parse_build(code: str, appearance: bool = True, screws: bool = True, caps=None, base_plate: bool = False):
     import os
     s = mgn.parse(code)
+    if is_wide(s) and caps:
+        raise ValueError("MGW: bolt caps are not yet supported")
     if caps is None:      # from SC_MGN_CAPS: sizes without caps in the catalogue are built without
-        caps = os.environ.get("SC_MGN_CAPS", "") not in ("", "0") and s.size in CAP_SIZES
+        caps = os.environ.get("SC_MGN_CAPS", "") not in ("", "0") and s.size in CAP_SIZES and not is_wide(s)
     if caps and s.size not in CAP_SIZES:
         raise ValueError(f"MGN{s.size}: the catalogue lists bolt caps for MGN12 and MGN15 only (S4 Table 2-4-9)")
     return s, commands(s, appearance=appearance, screws=screws, caps=caps, base_plate=base_plate)
 
 def look(s: mgn.MgnSet) -> dict:
-    return LOOK[(s.size, s.block_type)]
+    return s.block if is_wide(s) else LOOK[(s.size, s.block_type)]
 
 def appearance_sizes(s: mgn.MgnSet) -> dict:
     """Every estimated size, in one place (approximate, scaled from the catalogue envelope)."""
@@ -81,10 +84,15 @@ def appearance_sizes(s: mgn.MgnSet) -> dict:
     )
 
 def description(s: mgn.MgnSet, appearance: bool = True, screws: bool = True, caps: bool = False) -> str:
+    if is_wide(s):
+        return (f"HIWIN MGW{s.size}{s.block_type} rail set. DIMENSIONED: catalogue rail and steel block L1 envelopes, "
+                f"counterbores and mounting threads, HIWIN G99TE24-2410 p.89; rail length {s.rail_length:g} mm, "
+                f"{s.n_blocks} blocks. End seals and lubrication omitted. Block spacing gap 10 mm (appearance, approximate).")
     k = look(s); a = appearance_sizes(s); r, b = s.rail, s.block
     lube = (f"grease nipple M3, projection G {k['G']:g} mm, on the +X end of each block" if k["G"]
             else f"lube hole O{k['Gn']:g} at {k['H2']:g} mm below the block top, in both end faces")
-    txt = (f"HIWIN MGN{s.size}{s.block_type} linear guide set: rail MGNR{s.size} L={s.rail_length:g} mm "
+    family = "MGW" if is_wide(s) else "MGN"
+    txt = (f"HIWIN {family}{s.size}{s.block_type} linear guide set: rail {family}R{s.size} L={s.rail_length:g} mm "
            f"({s.holes} holes, end distance {s.end_distance:g} mm) with {s.n_blocks} block(s).\n"
            f"DIMENSIONED (catalogue values, HIWIN MG Series catalogue G99TE24-2410): rail {r['WR']} x {r['HR']} mm, "
            f"counterbored holes O{r['D']:g} x {r['h']:g} deep, through O{r['d']:g}, pitch {r['P']:g}; block {b['W']} wide, "
@@ -111,6 +119,9 @@ def block_centres(s: mgn.MgnSet) -> list[float]:
     return [mid - span / 2 + i * (L + BLOCK_GAP) for i in range(s.n_blocks)]
 
 def commands(s: mgn.MgnSet, appearance: bool = True, screws: bool = True, caps: bool = False, base_plate: bool = False) -> list[dict]:
+    if is_wide(s):
+        appearance = False
+        screws = False
     r, b = s.rail, s.block
     a = appearance_sizes(s); k = look(s)
     cmds: list[dict] = []
@@ -126,7 +137,8 @@ def commands(s: mgn.MgnSet, appearance: bool = True, screws: bool = True, caps: 
         add("solid.chamfer", edges=[[s.rail_length / 2, sy * r["WR"] / 2, r["HR"]] for sy in (-1, 1)],
             distance=a["rail_chamfer"], body="Rail", name=f"Rail top chamfers {APPX}")
     add("sketch.create", plane={"origin": [0, 0, r["HR"]], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name="Rail hole")
-    add("sketch.point", point=[s.end_distance, 0])
+    for y in ([-r["WB"] / 2, r["WB"] / 2] if r.get("WB") else [0]):
+        add("sketch.point", point=[s.end_distance, y])
     add("sketch.finish")
     add("solid.hole", sketch="Rail hole", diameter=r["d"], type="counterbore", cb_diameter=r["D"],
         cb_depth=r["h"], name="Rail hole 1")
@@ -149,8 +161,8 @@ def commands(s: mgn.MgnSet, appearance: bool = True, screws: bool = True, caps: 
         add("solid.box", length=b["L1"] + 2, width=r["WR"], height=r["HR"] - b["H1"],
             corner=[x0 - 1, -r["WR"] / 2, b["H1"]], operation="cut", targets=[nm], name=f"{nm} channel")
         add("sketch.create", plane={"origin": [0, 0, b["H"]], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, name=f"{nm} holes")
-        for dx in (-b["C"] / 2, b["C"] / 2):
-            for dy in (-b["B"] / 2, b["B"] / 2):
+        for dx in ((-b["C"] / 2, b["C"] / 2) if b["C"] else (0,)):
+            for dy in ((-b["B"] / 2, b["B"] / 2) if b["B"] else (0,)):
                 add("sketch.point", point=[cx + dx, dy])
         add("sketch.finish")
         add("solid.hole", sketch=f"{nm} holes", thread=b["M"], depth=b["M_depth"], targets=[nm], name=f"{nm} mounting threads")

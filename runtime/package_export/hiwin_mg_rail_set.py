@@ -286,6 +286,7 @@ def describe(gen):
         "steps": steps,
         "insert": {"component": "${code}"},
     }
+    extend_wide(gen, pkg)
     return {"package": pkg, "dimension_vars": ["holes", "end_d", "seal", "capw", "lip"]}
 
 def sweep(rng, n):
@@ -313,7 +314,82 @@ def sweep(rng, n):
         if rng.random() < 0.25 and " " not in code:
             code += " caps"
         out.append(code)
-    out += ["MGN12", "MGN12H", "MGNR12", "MGW12H2R300", "MGN13H2R300", "MGN12X2R300", "MGN12H2R300Q", "MGN12H2R3.5", "MGN12H2R", "MGN12H2R300 caps caps",
+    out += ["MGN12", "MGN12H", "MGNR12", "MGN13H2R300", "MGN12X2R300", "MGN12H2R300Q", "MGN12H2R3.5", "MGN12H2R", "MGN12H2R300 caps caps",
             "MGN12H2R300Z9", "MGN12H2R300IIIII", "MGN7C1R600", "MGN7C1R601", "MGN7C1R700", "MGN7C1R700 caps", "MGN9C1R195ZFH caps", "MGN15H1R200Z0C caps", "MGN12H2R300Z0C caps",
             "MGN7C1R100 caps", "MGN9H1R100 caps", "MGN12H2R300HC", "MGN12H2R300 H C", "MGN12H2R300HHC", "MGN12H2R300CHC", "MGN12H2R300NC", "MGN12H2R300PM", "MGN12H2R300Z1PMII"]
     return out
+
+
+def extend_wide(gen, pkg):
+    """Add MGW dimension-only geometry; preserve the MGN expression/step branch."""
+    from copy import deepcopy
+    from . import table
+    wide_rails = read_csv(gen.dir / 'data/mgw_rails.csv')
+    wide_blocks = read_csv(gen.dir / 'data/mgw_blocks.csv')
+    import csv, io
+    for name, wide in (('rails', wide_rails), ('blocks', wide_blocks)):
+        old = pkg['tables'][name]
+        narrow = list(csv.DictReader(io.StringIO(old['csv'])))
+        columns = {'family': 'text', **old['columns']}
+        if name == 'rails': columns.update(WB='number', max_stainless='number')
+        header = list(columns)
+        result = []
+        for r in narrow:
+            result.append(['N' if c == 'family' else (0 if c in ('WB', 'max_stainless') else r[c]) for c in header])
+        for r in wide:
+            r = dict(r, family='W', cap_d=0, cap_h=0, note='HIWIN p.89 wide table; through depth H-H1 for MGW3')
+            if name == 'rails':
+                r['bolt_m'], _, r['bolt_len'] = r['bolt'].partition('x')
+            elif r['size'] == '3': r['M_depth'] = float(r['H']) - float(r['H1'])
+            result.append([r.get(c, 0) for c in header])
+        pkg['tables'][name] = table(columns, ['family'] + old['key'], header, result)
+    for lookup in pkg['lookups']: lookup['key']['family'] = 'family'
+    narrow_alts = pkg['grammar']['alternatives']
+    for alt in narrow_alts:
+        alt[0] = {'lit': 'MG'}
+        alt.insert(1, {'field': 'family', 'enum': ['N']})
+    wide_alts = deepcopy(narrow_alts)
+    for alt in narrow_alts:
+        alt.append({'field': 'outer', 'chars': 'digits', 'min_len': 0, 'max_len': 0})
+    for alt in wide_alts:
+        alt[1]['enum'] = ['W']
+        for token in alt:
+            if token.get('field') == 'size': token['enum'] = ['2','3','5','7','9','12','14','15']
+            if token.get('field') == 'block': token['enum'] = ['CL','C','H']
+        alt.append({'optional': [{'field': 'outer', 'enum': ['-O']}], 'default': {'outer': ''}})
+    pkg['grammar']['alternatives'] += wide_alts
+    pkg['rules'] += [
+        {'when': 'family == "W" && (eblock != "" || erail != "" || caps != "")', 'refuse': 'MGW special geometry and caps unsupported'},
+        {'when': 'family == "W" && size == "2" && block == "H"', 'refuse': 'MGW2H is not listed'},
+        {'when': 'family == "W" && (size == "2" || size == "3" || size == "5") && material != "M"', 'refuse': 'MGW2/3/5 require stainless M'},
+        {'when': 'family == "W" && ((size == "5" && outer == "") || (size != "5" && outer != ""))', 'refuse': 'MGW5 requires -O; other MGW sizes do not support -O'},
+        {'when': 'family == "W" && (size == "2" || size == "3") && preload == "Z1"', 'refuse': 'MGW2/3 do not support Z1 preload'},
+        {'when': 'family == "W" && size == "14" && material == "M"', 'refuse': 'MGWR14 carbon steel only'},
+        {'when': 'family == "W" && size == "7" && material == "M" && length > r.max_stainless', 'refuse': 'MGWR7 stainless maximum 600 mm'},
+    ]
+    pkg['vars'] += [{'name': 'wide_desc', 'expr': 'concat("HIWIN MGW", size, block, " rail set. DIMENSIONED: catalogue rail and steel block L1 envelopes, counterbores and mounting threads, HIWIN G99TE24-2410 p.89; rail length ", length, " mm, ", n_blocks, " blocks. End seals and lubrication omitted. Block spacing gap 10 mm (appearance, approximate).")'}]
+    for step in pkg['steps']:
+        step['when'] = 'family == "N"' + (' && (' + step['when'] + ')' if step.get('when') else '')
+    w = [S('solid.box', dict(length=T('length'), width=T('r.WR'), height=T('r.HR'), corner=[0,T('-r.WR/2'),0], operation='new', body_name='Rail', name='Rail')),
+         S('sketch.create', dict(plane=PLANE('r.HR'), name='Rail hole')),
+         S('sketch.point', dict(point=[T('end_d'),T('-r.WB/2')])),
+         S('sketch.point', dict(point=[T('end_d'),T('r.WB/2')]), when='r.WB > 0'),
+         S('sketch.finish', {}),
+         S('solid.hole', dict(sketch='Rail hole', diameter=T('r.d'), type='counterbore', cb_diameter=T('r.D'), cb_depth=T('r.h'), name='Rail hole 1')),
+         S('solid.pattern.rectangular', dict(features=['Rail hole 1'],dir1=[1,0,0],count1=T('holes'),spacing1=T('r.P'),name='Rail holes'),when='holes > 1')]
+    for i in range(4):
+        nm = f'Block {i+1}'; cx=f'cx{i}'
+        bs = [S('solid.box', dict(length=T('b.L1'),width=T('b.W'),height=T('b.H-b.H1'),corner=[T(cx+'-b.L1/2'),T('-b.W/2'),T('b.H1')],operation='new',body_name=nm,name=nm)),
+              S('solid.box',dict(length=T('b.L1+2'),width=T('r.WR'),height=T('r.HR-b.H1'),corner=[T(cx+'-b.L1/2-1'),T('-r.WR/2'),T('b.H1')],operation='cut',targets=[nm],name=nm+' channel')),
+              S('sketch.create',dict(plane=PLANE('b.H'),name=nm+' holes'))]
+        for sx in (-1,1):
+            bs.append(S('sketch.point',dict(point=[T(f'{cx}+{sx}*b.C/2'),T('-b.B/2')]),when='b.C > 0' if sx == 1 else None))
+            bs.append(S('sketch.point',dict(point=[T(f'{cx}+{sx}*b.C/2'),T('b.B/2')]),when='b.B > 0 && b.C > 0' if sx == 1 else 'b.B > 0'))
+        bs += [S('sketch.finish',{}),S('solid.hole',dict(sketch=nm+' holes',thread=T('b.M'),depth=T('b.M_depth'),targets=[nm],name=nm+' mounting threads'))]
+        for step in bs:
+            step['when'] = f'n_blocks > {i}' + (' && ('+step['when']+')' if step.get('when') else '')
+        w += bs
+    for n in range(1,5): w.append(S('browser.visibility',dict(items=['Rail hole']+[f'Block {k+1} holes' for k in range(n)],visible=False),when=f'n_blocks == {n}'))
+    w += [S('component.metadata.set',dict(component=T('code'),part_number=T('code'),description=T('wide_desc'),material=T('mat'))),S('document.metadata.set',dict(values=dict(part_number=T('code'),description=T('wide_desc'))))]
+    for step in w: step['when'] = 'family == "W"' + (' && ('+step['when']+')' if step.get('when') else '')
+    pkg['steps'] += w

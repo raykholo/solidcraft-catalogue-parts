@@ -6,8 +6,8 @@
  "description": "HIWIN MG miniature linear guide: rail with blocks. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
  "license": "Apache-2.0",
  "author": "raykholo",
- "guarantee": "reviewed",
- "provenance": "Generated from the catalogue generator hiwin.mg.rail-set 0.3.2 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-11-27); not reviewed by a person. Not guaranteed (appearance, approximate): Rail top chamfers (0.025 x rail width) and the two side ball grooves (a circular approximation: the catalogue draws no groove profile); Block top chamfers and the 0.2 mm black top insert between the mounting holes; End cap / end seal split of (L - L1) / 2, their 0.3 mm inset, colours (green cap, red seal as HIWIN's photo shows) and plastic material; Retainer strips, the four cross-head end screws (only their projection (L Max - L) / 2 is catalogue) and the grease nipple shape (only M3 and G are ca; Rail screws: SolidCraft's ISO 4762 standard part of the catalogue bolt size (the screw model is SolidCraft's, not HIWIN's); Rail hole caps (option `caps`, MGN12 / MGN15): thickness 1.2 is catalogue, the diameter is the counterbore diameter (the catalogue O6.15 is a press fi; Materials and PBR looks of every body (SolidCraft appearance-library entries: ground top and side faces, raceway faces, satin body, plastics, brass; b",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator hiwin.mg.rail-set 0.4.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): MGW end seals, end caps, lubrication, rolling elements, grooves and finishes are omitted; only steel block envelope L1 and mounting geometry are model; Rail top chamfers (0.025 x rail width) and the two side ball grooves (a circular approximation: the catalogue draws no groove profile); Block top chamfers and the 0.2 mm black top insert between the mounting holes; End cap / end seal split of (L - L1) / 2, their 0.3 mm inset, colours (green cap, red seal as HIWIN's photo shows) and plastic material; Retainer strips, the four cross-head end screws (only their projection (L Max - L) / 2 is catalogue) and the grease nipple shape (only M3 and G are ca; Rail screws: SolidCraft's ISO 4762 standard part of the catalogue bolt size (the screw model is SolidCraft's, not HIWIN's); Rail hole caps (option `caps`, MGN12 / MGN15): thickness 1.2 is catalogue, the diameter is the counterbore diameter (the catalogue O6.15 is a press fi; Materials and PBR looks of every body (SolidCraft appearance-library entries: ground top and side faces, raceway faces, satin body, plastics, brass; b",
  "sources": [
   {
    "id": "S4",
@@ -28,6 +28,7 @@
    "Linear rail",
    "Miniature guide",
    "MGN",
+   "MGW",
    "Block"
   ],
   "keywords": [
@@ -35,7 +36,8 @@
    "miniature rail",
    "carriage",
    "slider",
-   "HIWIN MGN rail set"
+   "HIWIN MGN rail set",
+   "HIWIN MGW wide rail set"
   ],
   "vendor": "HIWIN",
   "matches": [
@@ -58,9 +60,31 @@
     ],
     "negative": [
      "MGN12",
-     "MGW12H2R300",
      "MGNR12",
      "MGN12H"
+    ]
+   },
+   {
+    "id": "mgw-set",
+    "generator": "rail-set",
+    "pattern": "^MGW\\s*(?P<size>2|3|5|7|9|12|14|15)\\s*(?P<block>CL|[CH])\\s*E?\\s*(?P<blocks>\\d+)\\s*R\\s*(?P<length>\\d{1,4})",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "size": "{size}",
+     "block": "{block}",
+     "blocks": "{blocks}",
+     "length_mm": "{length}"
+    },
+    "examples": [
+     "MGW12H2R300",
+     "MGW2C1R100M",
+     "MGW15H2R300Z0C"
+    ],
+    "negative": [
+     "MGW12",
+     "MGWR12",
+     "MGW5C-O"
     ]
    }
   ]
@@ -69,7 +93,13 @@
   "alternatives": [
    [
     {
-     "lit": "MGN"
+     "lit": "MG"
+    },
+    {
+     "field": "family",
+     "enum": [
+      "N"
+     ]
     },
     {
      "optional": [
@@ -287,11 +317,23 @@
      "default": {
       "caps": ""
      }
+    },
+    {
+     "field": "outer",
+     "chars": "digits",
+     "min_len": 0,
+     "max_len": 0
     }
    ],
    [
     {
-     "lit": "MGN"
+     "lit": "MG"
+    },
+    {
+     "field": "family",
+     "enum": [
+      "N"
+     ]
     },
     {
      "optional": [
@@ -493,6 +535,488 @@
      "default": {
       "caps": ""
      }
+    },
+    {
+     "field": "outer",
+     "chars": "digits",
+     "min_len": 0,
+     "max_len": 0
+    }
+   ],
+   [
+    {
+     "lit": "MG"
+    },
+    {
+     "field": "family",
+     "enum": [
+      "W"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "size",
+     "enum": [
+      "2",
+      "3",
+      "5",
+      "7",
+      "9",
+      "12",
+      "14",
+      "15"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "block",
+     "enum": [
+      "CL",
+      "C",
+      "H"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "eblock",
+       "enum": [
+        "E"
+       ]
+      }
+     ],
+     "default": {
+      "eblock": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "n_blocks",
+     "int": {
+      "min": 0,
+      "max": 99999
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "lit": "R"
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "length",
+     "int": {
+      "min": 0,
+      "max": 99999
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "erail",
+       "enum": [
+        "E"
+       ]
+      }
+     ],
+     "default": {
+      "erail": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "preload",
+       "enum": [
+        "ZF",
+        "Z0",
+        "Z1"
+       ]
+      }
+     ],
+     "default": {
+      "preload": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "precision",
+       "enum": [
+        "C",
+        "H",
+        "P"
+       ]
+      }
+     ],
+     "default": {
+      "precision": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "material",
+       "enum": [
+        "M",
+        "HC",
+        "NC"
+       ]
+      }
+     ],
+     "default": {
+      "material": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "rails",
+       "enum": [
+        "I",
+        "II",
+        "III",
+        "IIII"
+       ]
+      }
+     ],
+     "default": {
+      "rails": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "caps",
+       "enum": [
+        "caps"
+       ]
+      }
+     ],
+     "default": {
+      "caps": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "field": "outer",
+       "enum": [
+        "-O"
+       ]
+      }
+     ],
+     "default": {
+      "outer": ""
+     }
+    }
+   ],
+   [
+    {
+     "lit": "MG"
+    },
+    {
+     "field": "family",
+     "enum": [
+      "W"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "size",
+     "enum": [
+      "2",
+      "3",
+      "5",
+      "7",
+      "9",
+      "12",
+      "14",
+      "15"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "block",
+     "enum": [
+      "CL",
+      "C",
+      "H"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "eblock",
+       "enum": [
+        "E"
+       ]
+      }
+     ],
+     "default": {
+      "eblock": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "n_blocks",
+     "int": {
+      "min": 0,
+      "max": 99999
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "lit": "R"
+    },
+    {
+     "optional": [
+      {
+       "lit": " "
+      }
+     ]
+    },
+    {
+     "field": "length",
+     "int": {
+      "min": 0,
+      "max": 99999
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "erail",
+       "enum": [
+        "E"
+       ]
+      }
+     ],
+     "default": {
+      "erail": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "preload",
+       "enum": [
+        "ZF",
+        "Z0",
+        "Z1"
+       ]
+      }
+     ],
+     "default": {
+      "preload": ""
+     }
+    },
+    {
+     "field": "precision",
+     "chars": "digits",
+     "min_len": 0,
+     "max_len": 0
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "material",
+       "enum": [
+        "M",
+        "HC",
+        "NC"
+       ]
+      }
+     ],
+     "default": {
+      "material": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "rails",
+       "enum": [
+        "I",
+        "II",
+        "III",
+        "IIII"
+       ]
+      }
+     ],
+     "default": {
+      "rails": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "optional": [
+        {
+         "lit": " "
+        }
+       ]
+      },
+      {
+       "field": "caps",
+       "enum": [
+        "caps"
+       ]
+      }
+     ],
+     "default": {
+      "caps": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "field": "outer",
+       "enum": [
+        "-O"
+       ]
+      }
+     ],
+     "default": {
+      "outer": ""
+     }
     }
    ]
   ],
@@ -501,6 +1025,7 @@
  "tables": {
   "rails": {
    "columns": {
+    "family": "text",
     "size": "text",
     "WR": "number",
     "HR": "number",
@@ -519,15 +1044,19 @@
     "source": "text",
     "page": "text",
     "status": "text",
-    "note": "text"
+    "note": "text",
+    "WB": "number",
+    "max_stainless": "number"
    },
    "key": [
+    "family",
     "size"
    ],
-   "csv": "size,WR,HR,D,h,d,P,Es,max_std,max_len,bolt,bolt_m,bolt_len,cap_d,cap_h,source,page,status,note\n7,7,4.8,4.2,2.3,2.4,15,5,595,600,M2x6,M2,6,0,0,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package\n9,9,6.5,6,3.5,3.5,20,7.5,1195,1200,M3x8,M3,8,0,0,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package\n12,12,8,6,4.5,3.5,25,10,1995,2000,M3x8,M3,8,6.15,1.2,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths); p.82 Table 2-4-9 (cap_d, cap_h)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package\n15,15,10,6,4.5,3.5,40,15,1990,2000,M3x10,M3,10,6.15,1.2,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths); p.82 Table 2-4-9 (cap_d, cap_h)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package\n"
+   "csv": "family,size,WR,HR,D,h,d,P,Es,max_std,max_len,bolt,bolt_m,bolt_len,cap_d,cap_h,source,page,status,note,WB,max_stainless\nN,7,7,4.8,4.2,2.3,2.4,15,5,595,600,M2x6,M2,6,0,0,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package,0,0\nN,9,9,6.5,6,3.5,3.5,20,7.5,1195,1200,M3x8,M3,8,0,0,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package,0,0\nN,12,12,8,6,4.5,3.5,25,10,1995,2000,M3x8,M3,8,6.15,1.2,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths); p.82 Table 2-4-9 (cap_d, cap_h)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package,0,0\nN,15,15,10,6,4.5,3.5,40,15,1990,2000,M3x10,M3,10,6.15,1.2,S4,\"p.88 table 2-4-19 (1); p.85 Table 2-4-15 (Es, max lengths); p.82 Table 2-4-9 (cap_d, cap_h)\",labelled,bolt_m and bolt_len are the two halves of bolt; cap_d and cap_h are the row of data/caps.csv for this size (0 = the catalogue lists no bolt caps); both derived by tools/export-package,0,0\nW,2,4,2.6,2.8,1,1.8,10,5,250,250,M1.6x4.4,M1.6,4.4,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15; p.84 Table 2-4-13,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,0,250\nW,3,6,2.9,3.6,1.5,2.4,15,5,250,250,M2x6,M2,6,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15; p.84 Table 2-4-13,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,0,250\nW,7,14,5.2,6,3.2,3.5,30,10,590,2000,M3x6,M3,6,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15; p.84 Table 2-4-13,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,0,600\nW,9,18,7,6,4.5,3.5,30,10,1970,2000,M3x8,M3,8,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15; p.84 Table 2-4-13,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,0,2000\nW,12,24,8.5,8,4.5,4.5,40,15,1990,2000,M4x8,M4,8,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15; p.84 Table 2-4-13,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,0,2000\nW,14,30,9,8,4.5,4.5,40,15,1790,1800,M4x10,M4,10,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15; p.84 Table 2-4-13,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,0,0\nW,15,42,9.5,8,4.5,4.5,40,15,1990,2000,M4x10,M4,10,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15; p.84 Table 2-4-13,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,23,2000\nW,5,10,4,5.5,1.6,3,20,5,250,250,M2.5x7,M2.5,7,0,0,S4,p.90 table 2-4-19 (4); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3,0,250\n"
   },
   "blocks": {
    "columns": {
+    "family": "text",
     "size": "text",
     "block": "text",
     "H": "number",
@@ -550,10 +1079,11 @@
     "note": "text"
    },
    "key": [
+    "family",
     "size",
     "block"
    ],
-   "csv": "size,block,H,H1,N,W,B,C,L1,L,M,M_depth,Lmax,H2,Gn,G,source,page,status,note\n7,C,8,1.5,5,17,12,8,13.5,22.5,M2,2.5,23.1,1.5,1.2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n7,H,8,1.5,5,17,12,13,21.8,30.8,M2,2.5,31.4,1.5,1.2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n9,C,10,2,5.5,20,15,10,18.9,28.9,M3,3,29.9,1.8,1.4,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n9,H,10,2,5.5,20,15,16,29.9,39.9,M3,3,40.9,1.8,1.4,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n12,C,13,3,7.5,27,20,15,21.7,34.7,M3,3.5,35.1,2.5,2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n12,H,13,3,7.5,27,20,20,32.4,45.4,M3,3.5,45.8,2.5,2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n15,C,16,4,8.5,32,25,20,26.7,42.1,M3,4,42.7,3,0,4.5,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n15,H,16,4,8.5,32,25,25,43.4,58.8,M3,4,59.4,3,0,4.5,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\n"
+   "csv": "family,size,block,H,H1,N,W,B,C,L1,L,M,M_depth,Lmax,H2,Gn,G,source,page,status,note\nN,7,C,8,1.5,5,17,12,8,13.5,22.5,M2,2.5,23.1,1.5,1.2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nN,7,H,8,1.5,5,17,12,13,21.8,30.8,M2,2.5,31.4,1.5,1.2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nN,9,C,10,2,5.5,20,15,10,18.9,28.9,M3,3,29.9,1.8,1.4,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nN,9,H,10,2,5.5,20,15,16,29.9,39.9,M3,3,40.9,1.8,1.4,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nN,12,C,13,3,7.5,27,20,15,21.7,34.7,M3,3.5,35.1,2.5,2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nN,12,H,13,3,7.5,27,20,20,32.4,45.4,M3,3.5,45.8,2.5,2,0,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nN,15,C,16,4,8.5,32,25,20,26.7,42.1,M3,4,42.7,3,0,4.5,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nN,15,H,16,4,8.5,32,25,25,43.4,58.8,M3,4,59.4,3,0,4.5,S4,p.88 table 2-4-19 (1),labelled,\"Gn and G are 0 where the cell of data/blocks.csv is blank (the catalogue has a lube hole or a grease nipple, not both)\"\nW,2,C,4,1,3,10,0,6.5,11.9,16.7,M2,1.3,16.7,0,0,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,3,C,4.5,1,3,12,0,4.5,9.6,15,M2,3.5,15.2,0.65,0.5,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,3,H,4.5,1,3,12,0,8,14.2,19.6,M2,3.5,19.8,0.65,0.5,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,7,C,9,1.9,5.5,25,19,10,21,31.2,M3,3,32.2,1.85,1.2,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,7,H,9,1.9,5.5,25,19,19,30.8,41,M3,3,42,1.85,1.2,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,9,C,12,2.9,6,30,21,12,27.5,39.3,M3,3,39.9,2.4,1.2,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,9,H,12,2.9,6,30,21,24,38.5,50.7,M3,3,50.9,2.4,1.2,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,12,C,14,3.4,8,40,28,15,31.3,46.1,M3,3.6,46.5,2.8,1.2,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,12,H,14,3.4,8,40,28,28,45.6,60.4,M3,3.6,60.8,2.8,1.2,0,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,14,C,15,3.5,10,50,35,18,34.8,49.4,M4,4.5,51.4,3.2,0,4.7,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,14,H,15,3.5,10,50,35,35,53,67.6,M4,4.5,69.6,3.2,0,4.7,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,15,C,16,3.4,9,60,45,20,38,54.8,M4,4.2,55.4,3.2,0,5.2,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,15,H,16,3.4,9,60,45,35,57,73.8,M4,4.2,74.4,3.2,0,5.2,S4,p.89 table 2-4-19 (2); p.85 Table 2-4-15,labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,5,C,6.5,1.5,3.5,17,13,0,14.1,20.5,M2.5,1.5,20.9,1,0.8,0,S4,p.90 table 2-4-19 (4),labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\nW,5,CL,6.5,1.5,3.5,17,0,6.5,14.1,20.5,M3,5,20.9,1,0.8,0,S4,p.90 table 2-4-19 (4),labelled,HIWIN p.89 wide table; through depth H-H1 for MGW3\n"
   }
  },
  "lookups": [
@@ -561,7 +1091,8 @@
    "table": "rails",
    "as": "r",
    "key": {
-    "size": "size"
+    "size": "size",
+    "family": "family"
    }
   },
   {
@@ -569,7 +1100,8 @@
    "as": "b",
    "key": {
     "size": "size",
-    "block": "block"
+    "block": "block",
+    "family": "family"
    }
   }
  ],
@@ -757,6 +1289,10 @@
   {
    "name": "desc",
    "expr": "concat(desc0, desc1, desc2, desc3, desc4)"
+  },
+  {
+   "name": "wide_desc",
+   "expr": "concat(\"HIWIN MGW\", size, block, \" rail set. DIMENSIONED: catalogue rail and steel block L1 envelopes, counterbores and mounting threads, HIWIN G99TE24-2410 p.89; rail length \", length, \" mm, \", n_blocks, \" blocks. End seals and lubrication omitted. Block spacing gap 10 mm (appearance, approximate).\")"
   }
  ],
  "rules": [
@@ -775,6 +1311,34 @@
   {
    "when": "caps == \"caps\" && r.cap_d == 0",
    "refuse": "MGN{size}: the catalogue lists bolt caps for MGN12 and MGN15 only (S4 Table 2-4-9)"
+  },
+  {
+   "when": "family == \"W\" && (eblock != \"\" || erail != \"\" || caps != \"\")",
+   "refuse": "MGW special geometry and caps unsupported"
+  },
+  {
+   "when": "family == \"W\" && size == \"2\" && block == \"H\"",
+   "refuse": "MGW2H is not listed"
+  },
+  {
+   "when": "family == \"W\" && (size == \"2\" || size == \"3\" || size == \"5\") && material != \"M\"",
+   "refuse": "MGW2/3/5 require stainless M"
+  },
+  {
+   "when": "family == \"W\" && ((size == \"5\" && outer == \"\") || (size != \"5\" && outer != \"\"))",
+   "refuse": "MGW5 requires -O; other MGW sizes do not support -O"
+  },
+  {
+   "when": "family == \"W\" && (size == \"2\" || size == \"3\") && preload == \"Z1\"",
+   "refuse": "MGW2/3 do not support Z1 preload"
+  },
+  {
+   "when": "family == \"W\" && size == \"14\" && material == \"M\"",
+   "refuse": "MGWR14 carbon steel only"
+  },
+  {
+   "when": "family == \"W\" && size == \"7\" && material == \"M\" && length > r.max_stainless",
+   "refuse": "MGWR7 stainless maximum 600 mm"
   }
  ],
  "x-lists": [
@@ -816,7 +1380,8 @@
     "operation": "new",
     "body_name": "Rail",
     "name": "Rail"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "solid.chamfer",
@@ -836,7 +1401,8 @@
     "distance": "${rch}",
     "body": "Rail",
     "name": "Rail top chamfers (appearance, approximate)"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "sketch.create",
@@ -859,7 +1425,8 @@
      ]
     },
     "name": "Rail hole"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "sketch.point",
@@ -868,11 +1435,13 @@
      "${end_d}",
      0
     ]
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "sketch.finish",
-   "params": {}
+   "params": {},
+   "when": "family == \"N\""
   },
   {
    "command": "solid.hole",
@@ -883,7 +1452,8 @@
     "cb_diameter": "${r.D}",
     "cb_depth": "${r.h}",
     "name": "Rail hole 1"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "solid.pattern.rectangular",
@@ -900,7 +1470,7 @@
     "spacing1": "${r.P}",
     "name": "Rail holes"
    },
-   "when": "holes > 1"
+   "when": "family == \"N\" && (holes > 1)"
   },
   {
    "command": "solid.cylinder",
@@ -923,7 +1493,8 @@
     "var": "i",
     "count": "2",
     "max": 2
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "solid.box",
@@ -940,7 +1511,7 @@
     "body_name": "Block 1",
     "name": "Block 1"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.chamfer",
@@ -961,7 +1532,7 @@
     "body": "Block 1",
     "name": "Block 1 top chamfers (appearance, approximate)"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -980,7 +1551,7 @@
     ],
     "name": "Block 1 channel"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "sketch.create",
@@ -1004,7 +1575,7 @@
     },
     "name": "Block 1 holes"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "sketch.point",
@@ -1014,7 +1585,7 @@
      "${((k % 2) * 2 - 1) * b.B / 2}"
     ]
    },
-   "when": "n_blocks > 0",
+   "when": "family == \"N\" && (n_blocks > 0)",
    "repeat": {
     "var": "k",
     "count": "4",
@@ -1024,7 +1595,7 @@
   {
    "command": "sketch.finish",
    "params": {},
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.hole",
@@ -1037,7 +1608,7 @@
     ],
     "name": "Block 1 mounting threads"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1056,7 +1627,7 @@
     ],
     "name": "Block 1 top pocket (appearance, approximate)"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1073,7 +1644,7 @@
     "body_name": "Block 1 top insert (appearance, approximate)",
     "name": "Block 1 top insert (appearance, approximate)"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1090,7 +1661,7 @@
     "body_name": "Block 1 end cap A (appearance, approximate)",
     "name": "Block 1 end cap A (appearance, approximate)"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1109,7 +1680,7 @@
     ],
     "name": "Block 1 end cap A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1126,7 +1697,7 @@
     "body_name": "Block 1 end seal A (appearance, approximate)",
     "name": "Block 1 end seal A (appearance, approximate)"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1145,7 +1716,7 @@
     ],
     "name": "Block 1 end seal A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1165,7 +1736,7 @@
     ],
     "name": "Block 1 lube hole A"
    },
-   "when": "n_blocks > 0 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 0 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1182,7 +1753,7 @@
     "body_name": "Block 1 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 1 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 0",
+   "when": "family == \"N\" && (n_blocks > 0)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -1204,7 +1775,7 @@
     "body_name": "Block 1 end cap B (appearance, approximate)",
     "name": "Block 1 end cap B (appearance, approximate)"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1223,7 +1794,7 @@
     ],
     "name": "Block 1 end cap B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1240,7 +1811,7 @@
     "body_name": "Block 1 end seal B (appearance, approximate)",
     "name": "Block 1 end seal B (appearance, approximate)"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.box",
@@ -1259,7 +1830,7 @@
     ],
     "name": "Block 1 end seal B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1279,7 +1850,7 @@
     ],
     "name": "Block 1 lube hole B"
    },
-   "when": "n_blocks > 0 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 0 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1296,7 +1867,7 @@
     "body_name": "Block 1 grease nipple (appearance, approximate)",
     "name": "Block 1 grease nipple (appearance, approximate)"
    },
-   "when": "n_blocks > 0 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 0 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1315,7 +1886,7 @@
     ],
     "name": "Block 1 grease nipple (appearance, approximate) head"
    },
-   "when": "n_blocks > 0 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 0 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1332,7 +1903,7 @@
     "body_name": "Block 1 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 1 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 0",
+   "when": "family == \"N\" && (n_blocks > 0)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -1354,7 +1925,7 @@
     "body_name": "Block 1 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)",
     "name": "Block 1 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 0",
+   "when": "family == \"N\" && (n_blocks > 0)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -1369,7 +1940,7 @@
     ],
     "material": "${matname}"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1379,7 +1950,7 @@
     ],
     "appearance": "${rail_app}"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1409,7 +1980,7 @@
     ],
     "appearance": "${ground_app}"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1434,7 +2005,7 @@
     ],
     "appearance": "starter.metal.silver-cool"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "material.assign",
@@ -1447,7 +2018,7 @@
     ],
     "material": "ABS Plastic"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1457,7 +2028,7 @@
     ],
     "appearance": "starter.plastic.tpu-matte-black"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "material.assign",
@@ -1467,7 +2038,7 @@
     ],
     "material": "Steel"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1484,7 +2055,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1501,7 +2072,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1520,7 +2091,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1530,7 +2101,7 @@
     ],
     "appearance": "starter.metal.brass-champagne"
    },
-   "when": "n_blocks > 0 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 0 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "appearance.assign",
@@ -1541,7 +2112,7 @@
     ],
     "appearance": "starter.metal.stainless-soft-satin"
    },
-   "when": "n_blocks > 0"
+   "when": "family == \"N\" && (n_blocks > 0)"
   },
   {
    "command": "material.assign",
@@ -1557,7 +2128,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 0 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 0 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "material.assign",
@@ -1572,7 +2143,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 0 && !(b.Gn == 0 && b.G > 0)"
+   "when": "family == \"N\" && (n_blocks > 0 && !(b.Gn == 0 && b.G > 0))"
   },
   {
    "command": "solid.box",
@@ -1589,7 +2160,7 @@
     "body_name": "Block 2",
     "name": "Block 2"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.chamfer",
@@ -1610,7 +2181,7 @@
     "body": "Block 2",
     "name": "Block 2 top chamfers (appearance, approximate)"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1629,7 +2200,7 @@
     ],
     "name": "Block 2 channel"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "sketch.create",
@@ -1653,7 +2224,7 @@
     },
     "name": "Block 2 holes"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "sketch.point",
@@ -1663,7 +2234,7 @@
      "${((k % 2) * 2 - 1) * b.B / 2}"
     ]
    },
-   "when": "n_blocks > 1",
+   "when": "family == \"N\" && (n_blocks > 1)",
    "repeat": {
     "var": "k",
     "count": "4",
@@ -1673,7 +2244,7 @@
   {
    "command": "sketch.finish",
    "params": {},
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.hole",
@@ -1686,7 +2257,7 @@
     ],
     "name": "Block 2 mounting threads"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1705,7 +2276,7 @@
     ],
     "name": "Block 2 top pocket (appearance, approximate)"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1722,7 +2293,7 @@
     "body_name": "Block 2 top insert (appearance, approximate)",
     "name": "Block 2 top insert (appearance, approximate)"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1739,7 +2310,7 @@
     "body_name": "Block 2 end cap A (appearance, approximate)",
     "name": "Block 2 end cap A (appearance, approximate)"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1758,7 +2329,7 @@
     ],
     "name": "Block 2 end cap A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1775,7 +2346,7 @@
     "body_name": "Block 2 end seal A (appearance, approximate)",
     "name": "Block 2 end seal A (appearance, approximate)"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1794,7 +2365,7 @@
     ],
     "name": "Block 2 end seal A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.cylinder",
@@ -1814,7 +2385,7 @@
     ],
     "name": "Block 2 lube hole A"
    },
-   "when": "n_blocks > 1 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 1 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1831,7 +2402,7 @@
     "body_name": "Block 2 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 2 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 1",
+   "when": "family == \"N\" && (n_blocks > 1)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -1853,7 +2424,7 @@
     "body_name": "Block 2 end cap B (appearance, approximate)",
     "name": "Block 2 end cap B (appearance, approximate)"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1872,7 +2443,7 @@
     ],
     "name": "Block 2 end cap B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1889,7 +2460,7 @@
     "body_name": "Block 2 end seal B (appearance, approximate)",
     "name": "Block 2 end seal B (appearance, approximate)"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.box",
@@ -1908,7 +2479,7 @@
     ],
     "name": "Block 2 end seal B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "solid.cylinder",
@@ -1928,7 +2499,7 @@
     ],
     "name": "Block 2 lube hole B"
    },
-   "when": "n_blocks > 1 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 1 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1945,7 +2516,7 @@
     "body_name": "Block 2 grease nipple (appearance, approximate)",
     "name": "Block 2 grease nipple (appearance, approximate)"
    },
-   "when": "n_blocks > 1 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 1 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1964,7 +2535,7 @@
     ],
     "name": "Block 2 grease nipple (appearance, approximate) head"
    },
-   "when": "n_blocks > 1 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 1 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -1981,7 +2552,7 @@
     "body_name": "Block 2 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 2 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 1",
+   "when": "family == \"N\" && (n_blocks > 1)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -2003,7 +2574,7 @@
     "body_name": "Block 2 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)",
     "name": "Block 2 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 1",
+   "when": "family == \"N\" && (n_blocks > 1)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -2018,7 +2589,7 @@
     ],
     "material": "${matname}"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2028,7 +2599,7 @@
     ],
     "appearance": "${rail_app}"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2058,7 +2629,7 @@
     ],
     "appearance": "${ground_app}"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2083,7 +2654,7 @@
     ],
     "appearance": "starter.metal.silver-cool"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "material.assign",
@@ -2096,7 +2667,7 @@
     ],
     "material": "ABS Plastic"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2106,7 +2677,7 @@
     ],
     "appearance": "starter.plastic.tpu-matte-black"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "material.assign",
@@ -2116,7 +2687,7 @@
     ],
     "material": "Steel"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2133,7 +2704,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2150,7 +2721,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2169,7 +2740,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "appearance.assign",
@@ -2179,7 +2750,7 @@
     ],
     "appearance": "starter.metal.brass-champagne"
    },
-   "when": "n_blocks > 1 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 1 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "appearance.assign",
@@ -2190,7 +2761,7 @@
     ],
     "appearance": "starter.metal.stainless-soft-satin"
    },
-   "when": "n_blocks > 1"
+   "when": "family == \"N\" && (n_blocks > 1)"
   },
   {
    "command": "material.assign",
@@ -2206,7 +2777,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 1 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 1 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "material.assign",
@@ -2221,7 +2792,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 1 && !(b.Gn == 0 && b.G > 0)"
+   "when": "family == \"N\" && (n_blocks > 1 && !(b.Gn == 0 && b.G > 0))"
   },
   {
    "command": "solid.box",
@@ -2238,7 +2809,7 @@
     "body_name": "Block 3",
     "name": "Block 3"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.chamfer",
@@ -2259,7 +2830,7 @@
     "body": "Block 3",
     "name": "Block 3 top chamfers (appearance, approximate)"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2278,7 +2849,7 @@
     ],
     "name": "Block 3 channel"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "sketch.create",
@@ -2302,7 +2873,7 @@
     },
     "name": "Block 3 holes"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "sketch.point",
@@ -2312,7 +2883,7 @@
      "${((k % 2) * 2 - 1) * b.B / 2}"
     ]
    },
-   "when": "n_blocks > 2",
+   "when": "family == \"N\" && (n_blocks > 2)",
    "repeat": {
     "var": "k",
     "count": "4",
@@ -2322,7 +2893,7 @@
   {
    "command": "sketch.finish",
    "params": {},
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.hole",
@@ -2335,7 +2906,7 @@
     ],
     "name": "Block 3 mounting threads"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2354,7 +2925,7 @@
     ],
     "name": "Block 3 top pocket (appearance, approximate)"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2371,7 +2942,7 @@
     "body_name": "Block 3 top insert (appearance, approximate)",
     "name": "Block 3 top insert (appearance, approximate)"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2388,7 +2959,7 @@
     "body_name": "Block 3 end cap A (appearance, approximate)",
     "name": "Block 3 end cap A (appearance, approximate)"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2407,7 +2978,7 @@
     ],
     "name": "Block 3 end cap A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2424,7 +2995,7 @@
     "body_name": "Block 3 end seal A (appearance, approximate)",
     "name": "Block 3 end seal A (appearance, approximate)"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2443,7 +3014,7 @@
     ],
     "name": "Block 3 end seal A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.cylinder",
@@ -2463,7 +3034,7 @@
     ],
     "name": "Block 3 lube hole A"
    },
-   "when": "n_blocks > 2 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 2 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -2480,7 +3051,7 @@
     "body_name": "Block 3 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 3 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 2",
+   "when": "family == \"N\" && (n_blocks > 2)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -2502,7 +3073,7 @@
     "body_name": "Block 3 end cap B (appearance, approximate)",
     "name": "Block 3 end cap B (appearance, approximate)"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2521,7 +3092,7 @@
     ],
     "name": "Block 3 end cap B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2538,7 +3109,7 @@
     "body_name": "Block 3 end seal B (appearance, approximate)",
     "name": "Block 3 end seal B (appearance, approximate)"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.box",
@@ -2557,7 +3128,7 @@
     ],
     "name": "Block 3 end seal B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "solid.cylinder",
@@ -2577,7 +3148,7 @@
     ],
     "name": "Block 3 lube hole B"
    },
-   "when": "n_blocks > 2 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 2 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -2594,7 +3165,7 @@
     "body_name": "Block 3 grease nipple (appearance, approximate)",
     "name": "Block 3 grease nipple (appearance, approximate)"
    },
-   "when": "n_blocks > 2 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 2 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -2613,7 +3184,7 @@
     ],
     "name": "Block 3 grease nipple (appearance, approximate) head"
    },
-   "when": "n_blocks > 2 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 2 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -2630,7 +3201,7 @@
     "body_name": "Block 3 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 3 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 2",
+   "when": "family == \"N\" && (n_blocks > 2)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -2652,7 +3223,7 @@
     "body_name": "Block 3 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)",
     "name": "Block 3 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 2",
+   "when": "family == \"N\" && (n_blocks > 2)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -2667,7 +3238,7 @@
     ],
     "material": "${matname}"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2677,7 +3248,7 @@
     ],
     "appearance": "${rail_app}"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2707,7 +3278,7 @@
     ],
     "appearance": "${ground_app}"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2732,7 +3303,7 @@
     ],
     "appearance": "starter.metal.silver-cool"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "material.assign",
@@ -2745,7 +3316,7 @@
     ],
     "material": "ABS Plastic"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2755,7 +3326,7 @@
     ],
     "appearance": "starter.plastic.tpu-matte-black"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "material.assign",
@@ -2765,7 +3336,7 @@
     ],
     "material": "Steel"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2782,7 +3353,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2799,7 +3370,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2818,7 +3389,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "appearance.assign",
@@ -2828,7 +3399,7 @@
     ],
     "appearance": "starter.metal.brass-champagne"
    },
-   "when": "n_blocks > 2 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 2 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "appearance.assign",
@@ -2839,7 +3410,7 @@
     ],
     "appearance": "starter.metal.stainless-soft-satin"
    },
-   "when": "n_blocks > 2"
+   "when": "family == \"N\" && (n_blocks > 2)"
   },
   {
    "command": "material.assign",
@@ -2855,7 +3426,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 2 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 2 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "material.assign",
@@ -2870,7 +3441,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 2 && !(b.Gn == 0 && b.G > 0)"
+   "when": "family == \"N\" && (n_blocks > 2 && !(b.Gn == 0 && b.G > 0))"
   },
   {
    "command": "solid.box",
@@ -2887,7 +3458,7 @@
     "body_name": "Block 4",
     "name": "Block 4"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.chamfer",
@@ -2908,7 +3479,7 @@
     "body": "Block 4",
     "name": "Block 4 top chamfers (appearance, approximate)"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -2927,7 +3498,7 @@
     ],
     "name": "Block 4 channel"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "sketch.create",
@@ -2951,7 +3522,7 @@
     },
     "name": "Block 4 holes"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "sketch.point",
@@ -2961,7 +3532,7 @@
      "${((k % 2) * 2 - 1) * b.B / 2}"
     ]
    },
-   "when": "n_blocks > 3",
+   "when": "family == \"N\" && (n_blocks > 3)",
    "repeat": {
     "var": "k",
     "count": "4",
@@ -2971,7 +3542,7 @@
   {
    "command": "sketch.finish",
    "params": {},
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.hole",
@@ -2984,7 +3555,7 @@
     ],
     "name": "Block 4 mounting threads"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3003,7 +3574,7 @@
     ],
     "name": "Block 4 top pocket (appearance, approximate)"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3020,7 +3591,7 @@
     "body_name": "Block 4 top insert (appearance, approximate)",
     "name": "Block 4 top insert (appearance, approximate)"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3037,7 +3608,7 @@
     "body_name": "Block 4 end cap A (appearance, approximate)",
     "name": "Block 4 end cap A (appearance, approximate)"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3056,7 +3627,7 @@
     ],
     "name": "Block 4 end cap A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3073,7 +3644,7 @@
     "body_name": "Block 4 end seal A (appearance, approximate)",
     "name": "Block 4 end seal A (appearance, approximate)"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3092,7 +3663,7 @@
     ],
     "name": "Block 4 end seal A (appearance, approximate) channel"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.cylinder",
@@ -3112,7 +3683,7 @@
     ],
     "name": "Block 4 lube hole A"
    },
-   "when": "n_blocks > 3 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 3 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -3129,7 +3700,7 @@
     "body_name": "Block 4 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 4 end screw A${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 3",
+   "when": "family == \"N\" && (n_blocks > 3)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -3151,7 +3722,7 @@
     "body_name": "Block 4 end cap B (appearance, approximate)",
     "name": "Block 4 end cap B (appearance, approximate)"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3170,7 +3741,7 @@
     ],
     "name": "Block 4 end cap B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3187,7 +3758,7 @@
     "body_name": "Block 4 end seal B (appearance, approximate)",
     "name": "Block 4 end seal B (appearance, approximate)"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.box",
@@ -3206,7 +3777,7 @@
     ],
     "name": "Block 4 end seal B (appearance, approximate) channel"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "solid.cylinder",
@@ -3226,7 +3797,7 @@
     ],
     "name": "Block 4 lube hole B"
    },
-   "when": "n_blocks > 3 && b.Gn > 0"
+   "when": "family == \"N\" && (n_blocks > 3 && b.Gn > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -3243,7 +3814,7 @@
     "body_name": "Block 4 grease nipple (appearance, approximate)",
     "name": "Block 4 grease nipple (appearance, approximate)"
    },
-   "when": "n_blocks > 3 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 3 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -3262,7 +3833,7 @@
     ],
     "name": "Block 4 grease nipple (appearance, approximate) head"
    },
-   "when": "n_blocks > 3 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 3 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "solid.cylinder",
@@ -3279,7 +3850,7 @@
     "body_name": "Block 4 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)",
     "name": "Block 4 end screw B${k == 0 ? \"-\" : \"+\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 3",
+   "when": "family == \"N\" && (n_blocks > 3)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -3301,7 +3872,7 @@
     "body_name": "Block 4 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)",
     "name": "Block 4 retainer strip ${k == 1 ? \"right\" : \"left\"} (appearance, approximate)"
    },
-   "when": "n_blocks > 3",
+   "when": "family == \"N\" && (n_blocks > 3)",
    "repeat": {
     "var": "k",
     "count": "2",
@@ -3316,7 +3887,7 @@
     ],
     "material": "${matname}"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3326,7 +3897,7 @@
     ],
     "appearance": "${rail_app}"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3356,7 +3927,7 @@
     ],
     "appearance": "${ground_app}"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3381,7 +3952,7 @@
     ],
     "appearance": "starter.metal.silver-cool"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "material.assign",
@@ -3394,7 +3965,7 @@
     ],
     "material": "ABS Plastic"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3404,7 +3975,7 @@
     ],
     "appearance": "starter.plastic.tpu-matte-black"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "material.assign",
@@ -3414,7 +3985,7 @@
     ],
     "material": "Steel"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3431,7 +4002,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3448,7 +4019,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3467,7 +4038,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "appearance.assign",
@@ -3477,7 +4048,7 @@
     ],
     "appearance": "starter.metal.brass-champagne"
    },
-   "when": "n_blocks > 3 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 3 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "appearance.assign",
@@ -3488,7 +4059,7 @@
     ],
     "appearance": "starter.metal.stainless-soft-satin"
    },
-   "when": "n_blocks > 3"
+   "when": "family == \"N\" && (n_blocks > 3)"
   },
   {
    "command": "material.assign",
@@ -3504,7 +4075,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 3 && b.Gn == 0 && b.G > 0"
+   "when": "family == \"N\" && (n_blocks > 3 && b.Gn == 0 && b.G > 0)"
   },
   {
    "command": "material.assign",
@@ -3519,7 +4090,7 @@
     ],
     "material": "Stainless Steel"
    },
-   "when": "n_blocks > 3 && !(b.Gn == 0 && b.G > 0)"
+   "when": "family == \"N\" && (n_blocks > 3 && !(b.Gn == 0 && b.G > 0))"
   },
   {
    "command": "material.assign",
@@ -3528,7 +4099,8 @@
      "Rail"
     ],
     "material": "${matname}"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "appearance.assign",
@@ -3537,7 +4109,8 @@
      "Rail"
     ],
     "appearance": "${rail_app}"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "appearance.assign",
@@ -3571,7 +4144,8 @@
       "${r.HR * 0.88}"
      ]
     ]
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "appearance.assign",
@@ -3590,7 +4164,8 @@
       "${grz}"
      ]
     ]
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "parts.insert",
@@ -3600,7 +4175,8 @@
     "length": "${r.bolt_len}",
     "at": "${screw_at}",
     "name": "Rail screws ${r.bolt}"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "appearance.assign",
@@ -3615,7 +4191,8 @@
      "roughness": 0.45,
      "dielectric_ior": 1.5
     }
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "solid.cylinder",
@@ -3632,7 +4209,7 @@
     "body_name": "Rail cap ${j + 1} (appearance, approximate)",
     "name": "Rail cap ${j + 1} (appearance, approximate)"
    },
-   "when": "caps == \"caps\"",
+   "when": "family == \"N\" && (caps == \"caps\")",
    "repeat": {
     "var": "j",
     "count": "holes",
@@ -3645,7 +4222,7 @@
     "bodies": "${cap_names}",
     "material": "ABS Plastic"
    },
-   "when": "caps == \"caps\""
+   "when": "family == \"N\" && (caps == \"caps\")"
   },
   {
    "command": "appearance.assign",
@@ -3659,7 +4236,7 @@
      "dielectric_ior": 1.5
     }
    },
-   "when": "caps == \"caps\""
+   "when": "family == \"N\" && (caps == \"caps\")"
   },
   {
    "command": "browser.visibility",
@@ -3670,7 +4247,7 @@
     ],
     "visible": false
    },
-   "when": "n_blocks == 1"
+   "when": "family == \"N\" && (n_blocks == 1)"
   },
   {
    "command": "browser.visibility",
@@ -3682,7 +4259,7 @@
     ],
     "visible": false
    },
-   "when": "n_blocks == 2"
+   "when": "family == \"N\" && (n_blocks == 2)"
   },
   {
    "command": "browser.visibility",
@@ -3695,7 +4272,7 @@
     ],
     "visible": false
    },
-   "when": "n_blocks == 3"
+   "when": "family == \"N\" && (n_blocks == 3)"
   },
   {
    "command": "browser.visibility",
@@ -3709,7 +4286,7 @@
     ],
     "visible": false
    },
-   "when": "n_blocks == 4"
+   "when": "family == \"N\" && (n_blocks == 4)"
   },
   {
    "command": "component.metadata.set",
@@ -3718,7 +4295,8 @@
     "part_number": "${code}",
     "description": "${desc}",
     "material": "${mat}"
-   }
+   },
+   "when": "family == \"N\""
   },
   {
    "command": "document.metadata.set",
@@ -3727,7 +4305,645 @@
      "part_number": "${code}",
      "description": "${desc}"
     }
-   }
+   },
+   "when": "family == \"N\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${length}",
+    "width": "${r.WR}",
+    "height": "${r.HR}",
+    "corner": [
+     0,
+     "${-r.WR/2}",
+     0
+    ],
+    "operation": "new",
+    "body_name": "Rail",
+    "name": "Rail"
+   },
+   "when": "family == \"W\""
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${r.HR}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Rail hole"
+   },
+   "when": "family == \"W\""
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${end_d}",
+     "${-r.WB/2}"
+    ]
+   },
+   "when": "family == \"W\""
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${end_d}",
+     "${r.WB/2}"
+    ]
+   },
+   "when": "family == \"W\" && (r.WB > 0)"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "family == \"W\""
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Rail hole",
+    "diameter": "${r.d}",
+    "type": "counterbore",
+    "cb_diameter": "${r.D}",
+    "cb_depth": "${r.h}",
+    "name": "Rail hole 1"
+   },
+   "when": "family == \"W\""
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Rail hole 1"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "${holes}",
+    "spacing1": "${r.P}",
+    "name": "Rail holes"
+   },
+   "when": "family == \"W\" && (holes > 1)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${cx0-b.L1/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 1",
+    "name": "Block 1"
+   },
+   "when": "family == \"W\" && (n_blocks > 0)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${cx0-b.L1/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ],
+    "name": "Block 1 channel"
+   },
+   "when": "family == \"W\" && (n_blocks > 0)"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 1 holes"
+   },
+   "when": "family == \"W\" && (n_blocks > 0)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx0+-1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 0)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx0+-1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 0 && (b.B > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx0+1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 0 && (b.C > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx0+1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 0 && (b.B > 0 && b.C > 0))"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "family == \"W\" && (n_blocks > 0)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 1 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 1"
+    ],
+    "name": "Block 1 mounting threads"
+   },
+   "when": "family == \"W\" && (n_blocks > 0)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${cx1-b.L1/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 2",
+    "name": "Block 2"
+   },
+   "when": "family == \"W\" && (n_blocks > 1)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${cx1-b.L1/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ],
+    "name": "Block 2 channel"
+   },
+   "when": "family == \"W\" && (n_blocks > 1)"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 2 holes"
+   },
+   "when": "family == \"W\" && (n_blocks > 1)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx1+-1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 1)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx1+-1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 1 && (b.B > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx1+1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 1 && (b.C > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx1+1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 1 && (b.B > 0 && b.C > 0))"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "family == \"W\" && (n_blocks > 1)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 2 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 2"
+    ],
+    "name": "Block 2 mounting threads"
+   },
+   "when": "family == \"W\" && (n_blocks > 1)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${cx2-b.L1/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 3",
+    "name": "Block 3"
+   },
+   "when": "family == \"W\" && (n_blocks > 2)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${cx2-b.L1/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 3"
+    ],
+    "name": "Block 3 channel"
+   },
+   "when": "family == \"W\" && (n_blocks > 2)"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 3 holes"
+   },
+   "when": "family == \"W\" && (n_blocks > 2)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx2+-1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 2)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx2+-1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 2 && (b.B > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx2+1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 2 && (b.C > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx2+1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 2 && (b.B > 0 && b.C > 0))"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "family == \"W\" && (n_blocks > 2)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 3 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 3"
+    ],
+    "name": "Block 3 mounting threads"
+   },
+   "when": "family == \"W\" && (n_blocks > 2)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${cx3-b.L1/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 4",
+    "name": "Block 4"
+   },
+   "when": "family == \"W\" && (n_blocks > 3)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${b.L1+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${cx3-b.L1/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 4"
+    ],
+    "name": "Block 4 channel"
+   },
+   "when": "family == \"W\" && (n_blocks > 3)"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 4 holes"
+   },
+   "when": "family == \"W\" && (n_blocks > 3)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx3+-1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 3)"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx3+-1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 3 && (b.B > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx3+1*b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 3 && (b.C > 0))"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${cx3+1*b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "family == \"W\" && (n_blocks > 3 && (b.B > 0 && b.C > 0))"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "family == \"W\" && (n_blocks > 3)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 4 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 4"
+    ],
+    "name": "Block 4 mounting threads"
+   },
+   "when": "family == \"W\" && (n_blocks > 3)"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Rail hole",
+     "Block 1 holes"
+    ],
+    "visible": false
+   },
+   "when": "family == \"W\" && (n_blocks == 1)"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Rail hole",
+     "Block 1 holes",
+     "Block 2 holes"
+    ],
+    "visible": false
+   },
+   "when": "family == \"W\" && (n_blocks == 2)"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Rail hole",
+     "Block 1 holes",
+     "Block 2 holes",
+     "Block 3 holes"
+    ],
+    "visible": false
+   },
+   "when": "family == \"W\" && (n_blocks == 3)"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Rail hole",
+     "Block 1 holes",
+     "Block 2 holes",
+     "Block 3 holes",
+     "Block 4 holes"
+    ],
+    "visible": false
+   },
+   "when": "family == \"W\" && (n_blocks == 4)"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${wide_desc}",
+    "material": "${mat}"
+   },
+   "when": "family == \"W\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${wide_desc}"
+    }
+   },
+   "when": "family == \"W\""
   }
  ],
  "insert": {
@@ -3820,6 +5036,186 @@
    "faces": 263
   },
   {
+   "code": "MGW2C1R150M",
+   "dimensions": {
+    "holes": 15.0,
+    "end_d": 5.0,
+    "seal": 0.72,
+    "capw": 1.68,
+    "lip": 0.0
+   }
+  },
+  {
+   "code": "MGW3C1R150M",
+   "dimensions": {
+    "holes": 10.0,
+    "end_d": 7.5,
+    "seal": 0.81,
+    "capw": 1.89,
+    "lip": 0.1
+   }
+  },
+  {
+   "code": "MGW3H1R150M",
+   "dimensions": {
+    "holes": 10.0,
+    "end_d": 7.5,
+    "seal": 0.81,
+    "capw": 1.89,
+    "lip": 0.1
+   }
+  },
+  {
+   "code": "MGW7C1R150",
+   "dimensions": {
+    "holes": 5.0,
+    "end_d": 15.0,
+    "seal": 1.53,
+    "capw": 3.57,
+    "lip": 0.5
+   }
+  },
+  {
+   "code": "MGW7H1R150",
+   "dimensions": {
+    "holes": 5.0,
+    "end_d": 15.0,
+    "seal": 1.53,
+    "capw": 3.57,
+    "lip": 0.5
+   }
+  },
+  {
+   "code": "MGW9C1R150",
+   "dimensions": {
+    "holes": 5.0,
+    "end_d": 15.0,
+    "seal": 1.77,
+    "capw": 4.13,
+    "lip": 0.3
+   }
+  },
+  {
+   "code": "MGW9H1R150",
+   "dimensions": {
+    "holes": 5.0,
+    "end_d": 15.0,
+    "seal": 1.83,
+    "capw": 4.27,
+    "lip": 0.1
+   }
+  },
+  {
+   "code": "MGW12C1R150",
+   "dimensions": {
+    "holes": 4.0,
+    "end_d": 15.0,
+    "seal": 2.22,
+    "capw": 5.18,
+    "lip": 0.2
+   }
+  },
+  {
+   "code": "MGW12H1R150",
+   "dimensions": {
+    "holes": 4.0,
+    "end_d": 15.0,
+    "seal": 2.22,
+    "capw": 5.18,
+    "lip": 0.2
+   }
+  },
+  {
+   "code": "MGW14C1R150",
+   "dimensions": {
+    "holes": 4.0,
+    "end_d": 15.0,
+    "seal": 2.19,
+    "capw": 5.11,
+    "lip": 1.0
+   }
+  },
+  {
+   "code": "MGW14H1R150",
+   "dimensions": {
+    "holes": 4.0,
+    "end_d": 15.0,
+    "seal": 2.19,
+    "capw": 5.11,
+    "lip": 1.0
+   }
+  },
+  {
+   "code": "MGW15C1R150",
+   "dimensions": {
+    "holes": 4.0,
+    "end_d": 15.0,
+    "seal": 2.52,
+    "capw": 5.88,
+    "lip": 0.3
+   }
+  },
+  {
+   "code": "MGW15H1R150",
+   "dimensions": {
+    "holes": 4.0,
+    "end_d": 15.0,
+    "seal": 2.52,
+    "capw": 5.88,
+    "lip": 0.3
+   }
+  },
+  {
+   "code": "MGW12H2R300",
+   "dimensions": {
+    "holes": 7.0,
+    "end_d": 30.0,
+    "seal": 2.22,
+    "capw": 5.18,
+    "lip": 0.2
+   }
+  },
+  {
+   "code": "MGW7H2R600M",
+   "dimensions": {
+    "holes": 20.0,
+    "end_d": 15.0,
+    "seal": 1.53,
+    "capw": 3.57,
+    "lip": 0.5
+   }
+  },
+  {
+   "code": "MGW12H2R300Z1PHCII",
+   "dimensions": {
+    "holes": 7.0,
+    "end_d": 30.0,
+    "seal": 2.22,
+    "capw": 5.18,
+    "lip": 0.2
+   }
+  },
+  {
+   "code": "MGW5C1R150M-O",
+   "dimensions": {
+    "holes": 8.0,
+    "end_d": 5.0,
+    "seal": 0.96,
+    "capw": 2.24,
+    "lip": 0.2
+   }
+  },
+  {
+   "code": "MGW5CL1R150M-O",
+   "dimensions": {
+    "holes": 8.0,
+    "end_d": 5.0,
+    "seal": 0.96,
+    "capw": 2.24,
+    "lip": 0.2
+   }
+  },
+  {
    "code": "MGN12H2R3000",
    "invalid": true,
    "message_contains": "MGNR12 max single length is 2000 mm"
@@ -3838,20 +5234,73 @@
    "code": "MGN12H0R300",
    "invalid": true,
    "message_contains": "0 blocks: this generator draws 1 to 4 blocks on a rail"
+  },
+  {
+   "code": "MGW2H1R100M",
+   "invalid": true,
+   "message_contains": "blocks: no row for 2, H, W"
+  },
+  {
+   "code": "MGW2C1R100",
+   "invalid": true,
+   "message_contains": "MGW2/3/5 require stainless M"
+  },
+  {
+   "code": "MGW14C1R150M",
+   "invalid": true,
+   "message_contains": "MGWR14 carbon steel only"
+  },
+  {
+   "code": "MGW7C1R601M",
+   "invalid": true,
+   "message_contains": "MGWR7 stainless maximum 600 mm"
+  },
+  {
+   "code": "MGW12C1R300+SS",
+   "invalid": true,
+   "message_contains": "MGW12C1R300+SS: expected MGN<size 7, 9, 12 or 15><C or H><blocks>R<rail length in mm>, e.g. MGN12H2R300Z0C (optional: E, preload ZF / Z0 / Z1, precision C / H / P, material M / HC / NC, rails I to IIII, ` caps`)"
+  },
+  {
+   "code": "MGW12CE1R300",
+   "invalid": true,
+   "message_contains": "MGW special geometry and caps unsupported"
+  },
+  {
+   "code": "MGW5C1R100",
+   "invalid": true,
+   "message_contains": "MGW2/3/5 require stainless M"
+  },
+  {
+   "code": "MGW9C0R100",
+   "invalid": true,
+   "message_contains": "0 blocks: this generator draws 1 to 4 blocks on a rail"
+  },
+  {
+   "code": "MGW14H1R1801",
+   "invalid": true,
+   "message_contains": "MGNR14 max single length is 1800 mm"
+  },
+  {
+   "code": "MGW5C1R150M",
+   "invalid": true,
+   "message_contains": "MGW5 requires -O; other MGW sizes do not support -O"
+  },
+  {
+   "code": "MGW2C1R150Z1M",
+   "invalid": true,
+   "message_contains": "MGW2/3 do not support Z1 preload"
+  },
+  {
+   "code": "MGW3H1R150Z1M",
+   "invalid": true,
+   "message_contains": "MGW2/3 do not support Z1 preload"
   }
  ],
  "x-generator": {
   "id": "hiwin.mg.rail-set",
-  "version": "0.3.2",
-  "sources_hash": "sha256:6ff5d57a3813d897b01f9627dd87de888e0a251acf36ecddc34b7d567cffeb26",
-  "level": "Reviewed",
-  "checked_on": "0.53.0",
-  "review": {
-   "reviewer_kind": "ai",
-   "reviewer": "AI review lane (Claude Sonnet), independent of the authoring lane",
-   "author": "AI authoring lanes (Claude)",
-   "date": "2026-11-27",
-   "sources_hash": "sha256:6ff5d57a3813d897b01f9627dd87de888e0a251acf36ecddc34b7d567cffeb26"
-  }
+  "version": "0.4.1",
+  "sources_hash": "sha256:61a8cb94c8da31229e5552fdd019f73606804a5761b9cbf6dbdd312fadabb398",
+  "level": "Checked",
+  "checked_on": "0.53.0"
  }
 }
