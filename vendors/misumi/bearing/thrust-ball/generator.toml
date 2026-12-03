@@ -1,0 +1,26 @@
+id = "misumi.bearing.thrust-ball"
+name = "MISUMI Economy thrust ball"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-B51100"
+[entry]
+build = "bearing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Bearing", "thrust ball"]
+keywords = ["bearing", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "thrust-ball"
+generator = "thrust-ball"
+pattern = '^E-B51[12]\d{2}$'
+flags = "i"
+confidence = "exact"
+examples = ["E-B51100", "E-B51206"]
+negative_examples = ["E-B", "E-SZ", "UNKNOWN"]
+[inputs]
+code = { choices = ["E-B51100", "E-B51200", "E-B51101", "E-B51201", "E-B51102", "E-B51202", "E-B51103", "E-B51203", "E-B51104", "E-B51204", "E-B51105", "E-B51205", "E-B51106", "E-B51206"] }
+[guarantee]
+not_guaranteed = ["Internals, raceways, seals, rolling elements and cage (appearance, approximate): simplified envelopes only", "Washer thickness split and internal clearances (appearance, approximate)", "Edge breaks and chamfers omitted (appearance, approximate)", "Catalogue reference values are nominal, not manufacturing guarantees; load and speed ratings are not simulated"]

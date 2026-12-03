@@ -1,0 +1,26 @@
+id = "misumi.bearing.guide-bearing"
+name = "MISUMI Economy guide bearing"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-SZV3-12"
+[entry]
+build = "bearing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Bearing", "guide bearing"]
+keywords = ["bearing", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "guide-bearing"
+generator = "guide-bearing"
+pattern = '^E-SZ[VU](?P<bore>\d+)-\d+$'
+flags = "i"
+confidence = "exact"
+examples = ["E-SZV3-12", "E-SZU6-16"]
+negative_examples = ["E-B", "E-SZ", "UNKNOWN"]
+[inputs]
+code = { choices = ["E-SZV3-12", "E-SZV3-14", "E-SZV4-12", "E-SZV4-14", "E-SZV6-16", "E-SZU3-12", "E-SZU3-14", "E-SZU4-12", "E-SZU4-14", "E-SZU6-16"] }
+[guarantee]
+not_guaranteed = ["Internals, raceways, seals, rolling elements and cage (appearance, approximate): simplified envelopes only", "Washer thickness split and internal clearances (appearance, approximate)", "Edge breaks and chamfers omitted (appearance, approximate)", "Catalogue reference values are nominal, not manufacturing guarantees; load and speed ratings are not simulated"]

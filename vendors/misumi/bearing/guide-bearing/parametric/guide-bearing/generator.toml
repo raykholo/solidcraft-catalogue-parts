@@ -1,0 +1,59 @@
+format = "solidcraft-generator/2"
+id = "guide-bearing"
+name = "MISUMI Economy guide-bearing"
+license = "CC0-1.0"
+model = "guide-bearing.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9 _./-]" }
+[[template]]
+pattern = '{raw}'
+
+[rows."E-SZV3-12"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZV3-14"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZV4-12"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZV4-14"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZV6-16"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZU3-12"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZU3-14"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZU4-12"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZU4-14"]
+source = "S803"
+page = "p.803"
+status = "verified"
+
+[rows."E-SZU6-16"]
+source = "S803"
+page = "p.803"
+status = "verified"
