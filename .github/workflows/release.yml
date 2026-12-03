@@ -28,10 +28,11 @@ jobs:
       - run: tools/provenance --check
       - run: tools/build-index --check
       - run: tools/release --tag "${GITHUB_REF_NAME}" --commit "${GITHUB_SHA}"
+      - run: tools/workshop --tag "${GITHUB_REF_NAME}"
       - name: GitHub release
         run: |
           ver="${GITHUB_REF_NAME#v}"
           lib=$(python3 -c 'import tomllib;print(tomllib.load(open("library.toml","rb"))["library"])')
           gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file <(cat dist/raykholo/*.json) \
-            "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/raykholo/${lib}.json"
+            "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/raykholo/${lib}.json" dist/workshop/*.zip dist/workshop/*.sha256 dist/workshop/*.json
         env: { GH_TOKEN: "${{ github.token }}" }
