@@ -1087,6 +1087,53 @@
    "sources_hash": "sha256:6a6a3c5fe492feac57969e903e9571fee53b7a8dd1a3f61cdc95ca0c2d82f0b1"
   },
   {
+   "id": "misumi.ls.lead-screw",
+   "name": "MISUMI Economy lead screws and flanged nuts",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw",
+    "Lead screw nut"
+   ],
+   "keywords": [
+    "trapezoidal screw",
+    "flanged nut",
+    "machined ends",
+    "Economy"
+   ],
+   "matches": [
+    {
+     "id": "ls-lead-screw",
+     "generator": "lead-screw",
+     "pattern": "^C-MT(?:S?WL?K\\d+-\\d+-S\\d+|ST?[RL][AWKCXVBD]?\\d+-\\d+(?:-[A-Z]+\\d+)*|SP?[FNGC][RL]C\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-MTSR12-400",
+      "C-MTSRW10-300-F20-V7-S20-Q7",
+      "C-MTSRK12-500-F10-R8-T20-Q8-S20-E5",
+      "C-MTSRX16-400-F20-V8-T40-G40-Q12-S30-E8",
+      "C-MTSFRC12",
+      "C-MTSPNRC14",
+      "C-MTWK12-300-S50",
+      "C-MTSWLK20-400-S50",
+      "C-MTSRD16-400-T20-Q12-S20-E8-C10-J5-B10"
+     ],
+     "negative_examples": [
+      "C-MTS",
+      "C-MTSR12",
+      "C-MDWZ12",
+      "C-MTSBHRC12"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/lead-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:b83ff321cb6706a3c43a5e102e922eb24e2ab7e1f8606883e9622abb61758f35"
+  },
+  {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI Economy oil free bushings: copper alloy straight, shouldered, flanged (round, square, compact) and thrust type, and special brass straight, shouldered, round and compact flanged",
    "version": "0.2.3",
