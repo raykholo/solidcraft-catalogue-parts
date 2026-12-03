@@ -117,7 +117,12 @@ class HarnessContracts(unittest.TestCase):
                     with patch.object(generator.module('cylinder'), 'parse', side_effect=AssertionError('Python parser used')):
                         actual = proof.part_from_result(runner, {'properties': properties}, fixture.code)
                     self.assertEqual(actual, expected)
-            self.assertEqual(len(proof.GEN.rebuilds), 3)
+            self.assertEqual(len(proof.GEN.rebuilds), 5)
+            sensor_case = proof.GEN.sample[:-1] + '3'
+            self.assertEqual(proof.GEN.rebuilds[-2:], [
+                (proof.GEN.sample, 'configuration', sensor_case, sensor_case),
+                (sensor_case, 'configuration', proof.GEN.sample, proof.GEN.sample),
+            ])
 
     def test_lead_screw_catalogue_families_and_package(self):
         import importlib

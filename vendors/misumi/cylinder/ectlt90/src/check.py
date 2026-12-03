@@ -37,4 +37,10 @@ def check(s,sc,out):
     rodend=next(b for b in bodies if b['name']=='Rod end')
     r.num('front face to rod end',d['nose'],rodend['bbox']['max'][2],0.005,'S1 '+d['page'])
     r.num('pilot starts at front datum',0,next(b for b in bodies if b['name']=='Pilot')['bbox']['min'][2],0.005,'S1 '+d['page'])
+    from .cylinder import SENSOR
+    switches=[b for b in bodies if b['name'].startswith('Sensor ')]
+    r.eq('sensor count',s.sensors,len(switches),'S2 '+SENSOR['page'])
+    for switch in switches:
+        for axis,key in enumerate(('width','height','length')):
+            r.num(switch['name']+' '+key,float(SENSOR[key]),extent(switch,axis),0.005,'S2 '+SENSOR['page'])
     return r

@@ -24,7 +24,7 @@ fn resolve(fields) {
     if !(motor.sub_string(1,motor.len()-2) in d.powers.to_string().split("|")) || motor=="M2000W" { refuse("invalid", "Motor power/brand combination is not offered"); }
     if a[6]!="C0" { refuse("invalid", "Sensor geometry is unsupported; select C0"); }
     let row = table("codes", code);
-    if row == () { refuse("unsupported", "Unsupported code: use a listed stroke, direct connection, body mounting, no reducer and C0; custom motors require installation dimensions"); }
-    #{ configuration: row.configuration.to_string(), parameters: #{}, properties: #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" } }
+    if row == () { refuse("unsupported", "Unsupported code: use a listed stroke, direct connection, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
+    #{ configuration: row.configuration.to_string(), parameters: #{}, properties: #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, sensors: row.sensors, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" } }
 }
 fn fields(configuration, parameters) { #{ raw: configuration } }

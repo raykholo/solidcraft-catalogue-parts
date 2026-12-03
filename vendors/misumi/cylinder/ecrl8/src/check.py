@@ -52,4 +52,10 @@ def check(s,sc,out):
     for i in range(2):
         z=-B['front_datum']-T['dowel_offset']-i*T['dowel_pitch']
         r.true(f'dowel {i+1} diameter and axis',any(abs(c['origin'][0])<0.005 and abs(c['origin'][2]-z)<0.005 and abs(c['radius']*2-T['dowel_diameter'])<0.005 for c in bores),'S1 '+T['page'])
+    from .cylinder import SENSOR
+    switches=[b for b in bodies if b['name'].startswith('Sensor ')]
+    r.eq('sensor count',s.sensors,len(switches),'S2 '+SENSOR['page'])
+    for switch in switches:
+        for axis,key in enumerate(('width','height','length')):
+            r.num(switch['name']+' '+key,float(SENSOR[key]),extent(switch,axis),0.005,'S2 '+SENSOR['page'])
     return r
