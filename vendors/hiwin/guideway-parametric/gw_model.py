@@ -50,6 +50,7 @@ class Series:
 
 SERIES = {
     "QE": Series("QE", "qe", "hiwin.qe.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
+    "QR": Series("QR", "qr", "hiwin.qr.guideway", "HLW", "CH", {"H": "A", "L": "A", "W": "C"}, ("R",), extra_columns=("C1",)),
     "EG": Series("EG", "eg", "hiwin.eg.guideway", "HW", "SC", {"H": "A", "W": "AB"}, ("R",)),
     "HG": Series("HG", "hg", "hiwin.hg.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R", "T"), extra_columns=("hT", "tap")),
     "QH": Series("QH", "qh", "hiwin.qh.guideway", "HW", "CH", {"H": "A", "W": "ABC"}, ("R",)),
@@ -151,7 +152,7 @@ def row_list(S: Series, blocks):
 
 def row_name(S: Series, product, b, size, rm):
     suffix = f"-{rm}" if S.rm_in_name and rm else ""
-    if product == "rail": return f"{S.key}R-{size}{suffix}"
+    if product == "rail": return f"{'RGR' if S.key == 'QR' else S.key + 'R'}-{size}{suffix}"
     if product == "block": return f"{b.key}-{size}-block"
     return f"{b.key}-{size}{suffix}"
 
@@ -162,7 +163,7 @@ def row_values(S: Series, blocks, product, b, size, rm):
     d = ref.d
     mm = lambda x: f"{g10(x)} mm"
     v = dict(size=size, rail="0" if product == "block" else "1", WR=mm(r["WR"]), HR=mm(r["HR"]), D=mm(r["D"]), h=mm(r["h"]), d=mm(r["d"]),
-             P=mm(r["P"]), Es=mm(r["Es"]), Elo=mm(min(r["Es"], r["P"] / 2) if S.key == "RG" else r["Es"]),
+             P=mm(r["P"]), Es=mm(r["Es"]), Elo=mm(min(r["Es"], r["P"] / 2) if S.key in ("RG", "QR") else r["Es"]),
              minlen=mm(max(getattr(cat, "MIN_LEN", 0.0), 2 * r["Es"])), maxlen=mm(cat.MAX_LEN),
              W=mm(d["W"]), H=mm(d["H"]), H1=mm(d["H1"]), L1=mm(d["L1"]), L=mm(d["L"]), B=mm(d["B"]),
              C=mm(d["C"] or 0), Mdepth=mm(d["M_depth"] or 1), hole_d=mm(d.get("hole_d") or 1))

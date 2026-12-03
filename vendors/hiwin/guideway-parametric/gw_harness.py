@@ -8,6 +8,7 @@ import gw_model as gm
 from runtime.parametric.guideway import main
 
 PLANS = {
+    "QR": dict(rebuild=[("length 1000 -> 1240", "QRH25HA2R1000ZAH", {"length": "1240 mm"}, "QRH25HA2R1240ZAH"), ("blocks 1 -> 2", "QRL25CA1R640ZAP", {"blocks": "2"}, "QRL25CA2R640ZAP")], insert=("QRH-CA-20", "QRH20CA1R400")),
     "EG": dict(rebuild=[("length 1000 -> 1240", "EGH20CA2R1000ZAH", {"length": "1240 mm"}, "EGH20CA2R1240ZAH"),
                         ("blocks 1 -> 2", "EGW25CA1R640ZAP", {"blocks": "2"}, "EGW25CA2R640ZAP")],
                insert=("EGH-CA-20", "EGH20CA1R400")),
