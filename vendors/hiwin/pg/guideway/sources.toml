@@ -1,0 +1,78 @@
+[meta]
+clean_room = "Only HIWIN's published Linear Guideways catalogue was consulted. No vendor CAD, distributor data, logos or photos are used. Page numbers are printed pages; PDF page = printed page + 3."
+
+[[source]]
+id = "S1"
+catalogue = "HIWIN Linear Guideways G99TE24-2410 (2024), section 2-14: PG positioning guideway"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "216-232 (PDF pages 219-235)"
+
+[[dimension]]
+id = 1
+item = "PGH assembly order: block type, size, load, mounting, sensor/total block counts, rail mounting and length, preload, precision, strip/total rail counts and position module"
+value = "See ordering-code grammar"
+source = ["S1"]
+source_text = "S1 section 2-14-1"
+page = "216-217"
+status = "published"
+note = "Standard S sensor cable selections are metadata. Unsupported special parts, external sensors, dust/lubrication accessories, translators and displays are rejected with messages."
+
+[[dimension]]
+id = 2
+item = "PGHH20-55, PGHW20-55 A/B/C and PGHL25-55 block dimensions, C and H load classes"
+value = "See data/pgh*.csv"
+source = ["S1"]
+source_text = "S1 section 2-14-5, tables (1)-(5)"
+page = "227-231"
+status = "labelled"
+note = "Flange A/B/C rows cite their own tables on pp.228/229/230. B rows use the published through-hole diameter; A/C rows use thread M and depth T. Square and low-square rows use M x l."
+
+[[dimension]]
+id = 3
+item = "Top-mounted rail WR, HR, D, h, d, P, E and mounting bolt"
+value = "See data/rails.csv"
+source = ["S1"]
+source_text = "S1 section 2-14-5, table (6)"
+page = "232"
+status = "labelled"
+note = "Only lengths with the standard E at both ends are accepted: L = (holes - 1) P + 2 E, derived from the drawing."
+
+[[dimension]]
+id = 4
+item = "Supported position measurement span"
+value = "25 m"
+source = ["S1"]
+source_text = "S1 section 2-14, feature 5"
+page = "216"
+status = "published"
+note = "Stored in params.csv as 25000 mm. This is a measuring span, not a guarantee that a single unjointed rail can be manufactured at that length."
+
+[[dimension]]
+id = 5
+item = "Raceways, flange outline, chamfers, end-cap split, seals, grease fittings, finishes and magnetic-tape details"
+value = "Appearance only"
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "These shapes and looks are appearance, approximate; no catalogue dimension checks use their estimated values."
+
+[[dimension]]
+id = 6
+item = "Gap between adjacent block envelopes"
+value = "10 mm"
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "Illustration spacing only, not a catalogue dimension or operating clearance."
+
+[[dimension]]
+id = 7
+item = "Read-head plan envelope W1 x L2"
+value = "See data/pgh*.csv"
+source = ["S1"]
+source_text = "S1 section 2-14-5, tables (1)-(5)"
+page = "227-231"
+status = "labelled"
+note = "W1 and L2 are retained as the cap plan envelope. Its height, cross-section and placement are appearance estimates, named accordingly and never dimension-checked. Drawing-callout interpretation still requires PDF review."

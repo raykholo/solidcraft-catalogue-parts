@@ -346,7 +346,7 @@ class HarnessContracts(unittest.TestCase):
         self.assertEqual(set(paths) - {paths[0], paths[-1]}, tracked)
         # The shared guideway builder covers every HIWIN guideway folder that has no builder of its own.
         shared = {p.parents[2] for p in root.glob("vendors/hiwin/*/guideway/parametric/*/generator.toml")
-                  if not (p.parents[2] / "parametric/build.py").exists()}
+                  if not any((p.parents[2] / "parametric").glob("build*.py"))}  # own builder (build.py, build_pg.py): not the shared model
         sys.path.insert(0, str(paths[0].parent))
         try:
             gw_series = list(__import__("importlib").import_module("gw_model").SERIES.values())
@@ -701,6 +701,38 @@ class HarnessContracts(unittest.TestCase):
         self.assertEqual(check_part(checker, None, "part.sc", "out", True), "1/1")
         self.assertIs(checker.run_measure, original)
         self.assertEqual(original.call_count, 1)
+
+    def test_pg_legacy_heads_are_not_counted_as_steel_blocks(self):
+        import copy
+        from unittest.mock import Mock
+        from runtime.parametric.guideway import check_part
+        from vendors.hiwin.pg.guideway.src.check import legacy_body_aliases
+
+        # Synthetic envelopes exercise legacy naming, not catalogue dimensions.
+        def body(name, x, length):
+            return {"name": name, "bbox": {"min": [x, -10, 0], "max": [x + length, 10, 20]}}
+        bodies = [body("Body3", 150, 25), body("Rail", 0, 200), body("Body2", 100, 50),
+                  body("Block", 0, 50), body("Read head 1", 50, 25)]
+        original = Mock(side_effect=lambda *args: [
+            {"bodies": copy.deepcopy(bodies)},
+            {"threads": [{"body": "Body2", "axis_point": [115, 0, 20]}]},
+        ])
+        checker = SimpleNamespace(run_measure=original, legacy_body_aliases=legacy_body_aliases)
+        def check(part, path, out, appearance):
+            replies = checker.run_measure(path, [{"command": "inspect.measure", "params": {}},
+                                                 {"command": "model.threads", "params": {}}], out, "spec")
+            self.assertEqual({b["name"] for b in replies[0]["bodies"]},
+                             {"Rail", "Block 1", "Block 2", "Read head 1", "Read head 2"})
+            self.assertEqual(replies[1]["threads"][0]["body"], "Block 2")
+            return SimpleNamespace(rows=[(True, "test")])
+        checker.check = check
+        part = SimpleNamespace(block={"L1": 50, "L2": 25})
+        with patch("runtime.parametric.guideway.rc.run_measure", side_effect=lambda *args: [{"bodies": copy.deepcopy(bodies)}]):
+            self.assertEqual(check_part(checker, part, "part.sc", "out", False), "1/1")
+            bodies.append(body("Unexpected", 180, 7))
+            with self.assertRaises(AssertionError):
+                check_part(checker, part, "part.sc", "out", False)
+        self.assertIs(checker.run_measure, original)
 
     def test_pattern_rebuild_proof_compares_every_count_to_fresh_and_python(self):
         from runtime.parametric import adoption

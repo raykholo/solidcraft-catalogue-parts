@@ -91,13 +91,15 @@ def blocks_of(S: Series):
                         d = cat.block_dims(kind, size, load, mount)
                     except cat.CodeError:
                         continue
-                    out.setdefault(size, []).append(Block(kind, load, mount, size, d, source_of(S, kind, size), S.key))
+                    out.setdefault(size, []).append(Block(kind, load, mount, size, d, source_of(S, kind, size, mount), S.key))
     return out
 
-def source_of(S: Series, kind, size):
+def source_of(S: Series, kind, size, mount=None):
     if S.key == "CG":
         return {"source": "S24", "page": "p.145-148", "status": "labelled"}
     f = HERE.parents[0] / S.dirname / "guideway" / "data" / f"{S.key.lower()}{kind.lower()}.csv"
+    if S.key == "PGH" and kind == "W" and mount in ("B", "C"):
+        f = f.with_name(f"pghw{mount.lower()}.csv")
     for r in csv.DictReader(f.open()):
         if r["size"] == size:
             return {"source": r["source"], "page": r["page"], "status": r["status"]}
@@ -153,6 +155,8 @@ def row_list(S: Series, blocks):
             for rm in S.rail_mounts:
                 rows.append(("set", b, size, rm))
             rows.append(("block", b, size, None))
+    if S.key == "PGH":
+        return [row for row in rows if row[0] == "set"]
     return rows
 
 def row_name(S: Series, product, b, size, rm):
@@ -177,6 +181,10 @@ def row_values(S: Series, blocks, product, b, size, rm):
     if "hT" in S.extra_columns: v["hT"] = mm(r["hT"])
     if "tap" in S.extra_columns: v["tap"] = str(int(r["S"][1:])) if rm == "T" else "0"      # the thread of a bottom-mounted rail: selects the tap feature
     if "C1" in S.extra_columns: v["C1"] = mm(d.get("C1") or d["C"])
+    if S.key == "PGH":
+        for key in S.extra_columns:
+            v[key] = mm(d[key])
+        v["sensor_blocks"] = "1"
     v["length"] = "400 mm"; v["blocks"] = "1"
     return v
 
@@ -263,7 +271,7 @@ def commands(S: Series, rules_mode="expr"):
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in (("0",) if tag == "middle" else ("-1", "1")) for sy in ("-1", "1")]
         elif S.key == "CG" and tag == "six":
             points = [[f"{cx} + ({sx}) * C1 / 2", 0] for sx in ("-1", "1")]
-        elif S.key in ("HG", "QH") or (S.key == "CG" and tag == "four"):
+        elif S.key in ("HG", "QH", "PGH") or (S.key == "CG" and tag == "four"):
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in ("-1", "1") for sy in ("-1", "1")]
         else:       # RG: four flange holes C x B and two on the rail axis C1 apart (C1 = C for RGH)
             points = [[f"{cx} + ({sx}) * C / 2", f"({sy}) * B / 2"] for sx in ("-1", "1") for sy in ("-1", "1")]
@@ -333,6 +341,9 @@ def commands(S: Series, rules_mode="expr"):
                 p["body_name"] = "Block 1"
             elif command["command"] == "solid.pattern.rectangular" and p.get("name") == "Blocks":
                 p.update(body_name_template="Block {i}", body_name_start=2)
+    if S.key == "PGH":
+        from vendors.hiwin.pg.guideway.parametric.model import extend
+        cm = extend(cm)
     return cm
 
 if __name__ == "__main__":
