@@ -234,7 +234,8 @@ def rebuild_and_probes(g: Gen, R: Runner, results, work):
             edit = ({"command": "config.activate", "params": {"row": expr}}
                     if param == "configuration" else
                     {"command": "parameters.change", "params": {"name": param, "expression": expr}})
-            cmds = R.code_row_cmds(res) + [{"command": "config.activate", "params": {"row": res["properties"]["part_number"]}}, edit]
+            target_rows = R.code_row_cmds(dres) if param == "configuration" else []
+            cmds = target_rows + R.code_row_cmds(res) + [{"command": "config.activate", "params": {"row": res["properties"]["part_number"]}}, edit]
             r, err = cli(cmds, src=g.pkg / g.model, save=wc)
             if err: ent["error"] = json.dumps(err)[:600]
             else:

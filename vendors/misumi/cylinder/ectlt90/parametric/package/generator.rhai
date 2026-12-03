@@ -1,34 +1,157 @@
-fn digits(s) { if s == "" { return false; } for c in s.chars() { if !"0123456789".contains(c) { return false; } } true }
+// Catalogue orders select stroke configurations and factored option parameters.
 fn resolve(fields) {
-    let code = fields.raw; code.trim(); code = code.to_upper();
-    let a = code.split("-");
-    let d = table("dimensions", "0");
-    if a.len()!=9 { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    let motor = a[6];
-    if a[0]+"-"+a[1]!=d.model { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if a[2].len()!=2 { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !digits(a[2]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !a[3].starts_with("S") { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !digits(a[3].sub_string(1)) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !(a[4] in ["BC","RC","BL","BR","BM"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !(a[8] in ["C0","C1","C2","C3"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !(a[5] in ["RA0","RA3","RA5"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !(a[7] in ["NA","FA","HA","GD"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    // Split into steps: as one expression this nests past SolidCraft's in-function depth limit (16).
-    let motor_ok = motor=="Z";
-    let motor_pm = motor.starts_with("P") || motor.starts_with("M");
-    if !motor_ok && motor.len()>2 && motor_pm && motor.ends_with("W") { motor_ok = digits(motor.sub_string(1,motor.len()-2)); }
-    if !motor_ok { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if a[5]!="RA0" { refuse("invalid", "Reducer geometry is unsupported; select RA0 (no reducer)"); }
-    if !(a[2] in d.leads.to_string().split("|")) { refuse("invalid", "Lead is not offered for this model"); }
-    if table("strokes", parse_int(a[3].sub_string(1)).to_string())==() { refuse("invalid", "Stroke must be a listed 50 mm increment"); }
-    if a[4]!="BC" { refuse("invalid", "Folded motor mounting is unsupported"); }
-    if motor=="Z" { refuse("invalid", "Customized motor requires unpublished installation dimensions"); }
-    if !(motor.sub_string(1,motor.len()-2) in d.powers.to_string().split("|")) || motor=="M2000W" { refuse("invalid", "Motor power/brand combination is not offered"); }
-    if a[8]!="C0" { refuse("invalid", "Sensor geometry is unsupported; select C0"); }
-    if a[7] != (if d.mount_thread==0 { "FA" } else { "NA" }) { refuse("invalid", "Accessory mounting geometry is unsupported"); }
-    let row = table("codes", code);
+    let code = fields.raw.trim().to_upper();
+    let row = table("orders", code);
     if row == () { refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
-    #{ configuration: row.configuration.to_string(), parameters: #{}, properties: #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, sensors: row.sensors, direction: row.direction, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" } }
+    let params = #{ order_code: "\"" + code + "\"" };
+    params.dim_0 = table("values", "dim_0", "value").to_string();
+    params.dim_1 = table("values", "dim_1", "value").to_string();
+    params.dim_2 = table("values", "dim_2" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_3 = table("values", "dim_3", "value").to_string();
+    params.dim_4 = table("values", "dim_4", "value").to_string();
+    params.dim_5 = table("values", "dim_5" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_6 = table("values", "dim_6", "value").to_string();
+    params.dim_7 = table("values", "dim_7", "value").to_string();
+    params.dim_8 = table("values", "dim_8", "value").to_string();
+    params.dim_9 = table("values", "dim_9", "value").to_string();
+    params.dim_10 = table("values", "dim_10", "value").to_string();
+    params.dim_11 = table("values", "dim_11", "value").to_string();
+    params.dim_12 = table("values", "dim_12", "value").to_string();
+    params.dim_13 = table("values", "dim_13", "value").to_string();
+    params.dim_14 = table("values", "dim_14", "value").to_string();
+    params.dim_15 = table("values", "dim_15", "value").to_string();
+    params.dim_16 = table("values", "dim_16", "value").to_string();
+    params.dim_17 = table("values", "dim_17", "value").to_string();
+    params.dim_18 = table("values", "dim_18", "value").to_string();
+    params.dim_19 = table("values", "dim_19", "value").to_string();
+    params.dim_20 = table("values", "dim_20", "value").to_string();
+    params.dim_21 = table("values", "dim_21", "value").to_string();
+    params.dim_22 = table("values", "dim_22", "value").to_string();
+    params.dim_23 = table("values", "dim_23", "value").to_string();
+    params.dim_24 = table("values", "dim_24", "value").to_string();
+    params.dim_25 = table("values", "dim_25", "value").to_string();
+    params.dim_26 = table("values", "dim_26", "value").to_string();
+    params.dim_27 = table("values", "dim_27", "value").to_string();
+    params.dim_28 = table("values", "dim_28", "value").to_string();
+    params.dim_29 = table("values", "dim_29", "value").to_string();
+    params.dim_30 = table("values", "dim_30", "value").to_string();
+    params.dim_31 = table("values", "dim_31", "value").to_string();
+    params.dim_32 = table("values", "dim_32", "value").to_string();
+    params.dim_33 = table("values", "dim_33", "value").to_string();
+    params.dim_34 = table("values", "dim_34", "value").to_string();
+    params.dim_35 = table("values", "dim_35", "value").to_string();
+    params.dim_36 = table("values", "dim_36", "value").to_string();
+    params.dim_37 = table("values", "dim_37", "value").to_string();
+    params.dim_38 = table("values", "dim_38", "value").to_string();
+    params.dim_39 = table("values", "dim_39", "value").to_string();
+    params.dim_40 = table("values", "dim_40", "value").to_string();
+    params.dim_41 = table("values", "dim_41", "value").to_string();
+    params.dim_42 = table("values", "dim_42", "value").to_string();
+    params.dim_43 = table("values", "dim_43", "value").to_string();
+    params.dim_44 = table("values", "dim_44", "value").to_string();
+    params.dim_45 = table("values", "dim_45", "value").to_string();
+    params.dim_46 = table("values", "dim_46", "value").to_string();
+    params.dim_47 = table("values", "dim_47", "value").to_string();
+    params.dim_48 = table("values", "dim_48", "value").to_string();
+    params.dim_49 = table("values", "dim_49", "value").to_string();
+    params.dim_50 = table("values", "dim_50", "value").to_string();
+    params.dim_51 = table("values", "dim_51", "value").to_string();
+    params.dim_52 = table("values", "dim_52", "value").to_string();
+    params.dim_53 = table("values", "dim_53", "value").to_string();
+    params.dim_54 = table("values", "dim_54", "value").to_string();
+    params.dim_55 = table("values", "dim_55", "value").to_string();
+    params.dim_56 = table("values", "dim_56", "value").to_string();
+    params.dim_57 = table("values", "dim_57", "value").to_string();
+    params.dim_58 = table("values", "dim_58", "value").to_string();
+    params.dim_59 = table("values", "dim_59", "value").to_string();
+    params.dim_60 = table("values", "dim_60", "value").to_string();
+    params.dim_61 = table("values", "dim_61", "value").to_string();
+    params.dim_62 = table("values", "dim_62", "value").to_string();
+    params.dim_63 = table("values", "dim_63", "value").to_string();
+    params.dim_64 = table("values", "dim_64" + "|" + row.stroke.to_string() + "|" + row.sensors.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_65 = table("values", "dim_65", "value").to_string();
+    params.dim_66 = table("values", "dim_66", "value").to_string();
+    params.dim_67 = table("values", "dim_67", "value").to_string();
+    params.dim_68 = table("values", "dim_68", "value").to_string();
+    params.dim_69 = table("values", "dim_69", "value").to_string();
+    params.dim_70 = table("values", "dim_70" + "|" + row.stroke.to_string() + "|" + row.sensors.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_71 = table("values", "dim_71", "value").to_string();
+    params.dim_72 = table("values", "dim_72", "value").to_string();
+    params.dim_73 = table("values", "dim_73", "value").to_string();
+    params.dim_74 = table("values", "dim_74", "value").to_string();
+    params.dim_75 = table("values", "dim_75", "value").to_string();
+    params.dim_76 = table("values", "dim_76" + "|" + row.stroke.to_string() + "|" + row.sensors.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_77 = table("values", "dim_77", "value").to_string();
+    params.dim_78 = table("values", "dim_78", "value").to_string();
+    params.dim_79 = table("values", "dim_79", "value").to_string();
+    params.dim_80 = table("values", "dim_80", "value").to_string();
+    params.dim_81 = table("values", "dim_81", "value").to_string();
+    params.dim_82 = table("values", "dim_82" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_83 = table("values", "dim_83", "value").to_string();
+    params.dim_84 = table("values", "dim_84", "value").to_string();
+    params.dim_85 = table("values", "dim_85", "value").to_string();
+    params.dim_86 = table("values", "dim_86", "value").to_string();
+    params.dim_87 = table("values", "dim_87" + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_88 = table("values", "dim_88" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_89 = table("values", "dim_89", "value").to_string();
+    params.dim_90 = table("values", "dim_90" + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_91 = table("values", "dim_91" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_92 = table("values", "dim_92", "value").to_string();
+    params.dim_93 = table("values", "dim_93", "value").to_string();
+    params.dim_94 = table("values", "dim_94", "value").to_string();
+    params.dim_95 = table("values", "dim_95", "value").to_string();
+    params.dim_96 = table("values", "dim_96", "value").to_string();
+    params.dim_97 = table("values", "dim_97", "value").to_string();
+    params.dim_98 = table("values", "dim_98" + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_99 = table("values", "dim_99" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_100 = table("values", "dim_100", "value").to_string();
+    params.dim_101 = table("values", "dim_101", "value").to_string();
+    params.dim_102 = table("values", "dim_102", "value").to_string();
+    params.dim_103 = table("values", "dim_103", "value").to_string();
+    params.dim_104 = table("values", "dim_104", "value").to_string();
+    params.dim_105 = table("values", "dim_105" + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_106 = table("values", "dim_106" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_107 = table("values", "dim_107", "value").to_string();
+    params.dim_108 = table("values", "dim_108", "value").to_string();
+    params.dim_109 = table("values", "dim_109", "value").to_string();
+    params.dim_110 = table("values", "dim_110", "value").to_string();
+    params.dim_111 = table("values", "dim_111", "value").to_string();
+    params.dim_112 = table("values", "dim_112" + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_113 = table("values", "dim_113" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_114 = table("values", "dim_114", "value").to_string();
+    params.dim_115 = table("values", "dim_115", "value").to_string();
+    params.dim_116 = table("values", "dim_116", "value").to_string();
+    params.dim_117 = table("values", "dim_117", "value").to_string();
+    params.dim_118 = table("values", "dim_118", "value").to_string();
+    params.dim_119 = table("values", "dim_119" + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_120 = table("values", "dim_120" + "|" + row.stroke.to_string() + "|" + row.direction.to_string(), "value").to_string();
+    params.dim_121 = table("values", "dim_121", "value").to_string();
+    params.dim_122 = table("values", "dim_122", "value").to_string();
+    params.dim_123 = table("values", "dim_123", "value").to_string();
+    params.dim_124 = table("values", "dim_124", "value").to_string();
+    params.off_0 = table("values", "off_0", "value").to_string();
+    params.off_1 = table("values", "off_1", "value").to_string();
+    params.off_2 = table("values", "off_2", "value").to_string();
+    params.off_3 = table("values", "off_3", "value").to_string();
+    params.off_4 = table("values", "off_4", "value").to_string();
+    params.off_5 = table("values", "off_5", "value").to_string();
+    params.off_6 = table("values", "off_6", "value").to_string();
+    params.off_7 = table("values", "off_7", "value").to_string();
+    params.off_8 = table("values", "off_8", "value").to_string();
+    params.off_9 = table("values", "off_9" + "|" + row.sensors.to_string(), "value").to_string();
+    params.off_10 = table("values", "off_10" + "|" + row.sensors.to_string(), "value").to_string();
+    params.off_11 = table("values", "off_11" + "|" + row.sensors.to_string(), "value").to_string();
+    params.off_12 = table("values", "off_12" + "|" + row.direction.to_string(), "value").to_string();
+    params.off_13 = table("values", "off_13", "value").to_string();
+    params.off_14 = table("values", "off_14", "value").to_string();
+    params.off_15 = table("values", "off_15", "value").to_string();
+    params.off_16 = table("values", "off_16", "value").to_string();
+    params.off_17 = table("values", "off_17", "value").to_string();
+    params.off_18 = table("values", "off_18", "value").to_string();
+    #{ configuration: row.configuration.to_string(), parameters: params, properties: #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, sensors: row.sensors, direction: row.direction, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" } }
 }
-fn fields(configuration, parameters) { #{ raw: configuration } }
+fn fields(configuration, parameters) {
+    let row = table("codes", configuration);
+    // Find the exact order through the selector parameters retained by resolve.
+    #{ raw: parameters.order_code.replace("\"", "") }
+}
