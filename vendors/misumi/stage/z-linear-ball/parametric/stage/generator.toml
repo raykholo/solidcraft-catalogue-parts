@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "stage"
+name = "MISUMI Economy ZSG manual positioning stages"
+license = "CC0-1.0"
+model = "stage.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+[[template]]
+pattern = "{raw}"
+[rows."E-ZSG25"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1100"
+status = "verified"
+[rows."E-ZSG40"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1100"
+status = "verified"
+[rows."E-ZSG60"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1100"
+status = "verified"
+[rows."E-ZSG80"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1100"
+status = "verified"

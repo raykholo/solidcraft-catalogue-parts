@@ -1,0 +1,28 @@
+id = "misumi.stage.xy-thin-linear-ball"
+name = "MISUMI Economy XYSSG manual positioning stages"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-XYSSG40"
+[entry]
+build = "stage:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Manual positioning stage", "XYSSG", "XY axis"]
+keywords = ["manual stage", "positioning", "XYSSG"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "xy-thin-linear-ball"
+generator = "xy-thin-linear-ball"
+pattern = '^E-XYSSG(?P<size>\d+)(?:-(?P<option>[A-Z]+))?$'
+flags = "i"
+confidence = "exact"
+params = { size_mm = "{size}" }
+examples = ["E-XYSSG40", "E-XYSSG100", "E-XYSSG40-A"]
+negative_examples = ["E-XYSSG", "E-XYSSG40-A-CR", "OTHER40"]
+[inputs]
+size_mm = { choices = [40, 60, 80, 100] }
+alteration = { choices = ["default", "A", "CR", "MN"] }
+[guarantee]
+not_guaranteed = ["Guide and feed internals omitted (appearance, approximate)", "Plate thickness split, guide gap, support foot thickness, webs and unlabelled Z base edge offsets (appearance, approximate)", "Feed and clamp silhouette lengths, axial segmentation, alteration envelope and orientation heights (appearance, approximate); this is not a standalone micrometer model", "Thread forms are cosmetic; the host chooses the pilot bore from the catalogue thread designation", "Colours, chamfers, fasteners and edge breaks omitted (appearance, approximate)", "Loads, travel performance, accuracy and mass are not simulated"]

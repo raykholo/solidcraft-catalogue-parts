@@ -1,0 +1,69 @@
+format = "solidcraft-generator/2"
+id = "stage"
+name = "MISUMI Economy ZPG manual positioning stages"
+license = "CC0-1.0"
+model = "stage.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+[[template]]
+pattern = "{raw}"
+[rows."E-ZPG40"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG40-AZR"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG40-C"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG40-CR"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG40-CU"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG60"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG60-AZR"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG60-C"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG60-CR"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG60-CU"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG80"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG80-AZR"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG80-C"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG80-CR"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
+[rows."E-ZPG80-CU"]
+source = "MISUMI Economy catalogue 2025; sources.toml"
+page = "p.1098"
+status = "verified"
