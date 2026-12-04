@@ -40,7 +40,7 @@ def write_package():
     dicts("alterations",[dict(key=o['option'],**o) for o in stage.OPTIONS])
     dicts("configurations",[dict(key=s.code,base=s.base_code,option=s.option) for s in parts])
     title='MISUMI Economy '+stage.INFO['type']+' manual positioning stages'
-    lines=['format = "solidcraft-generator/2"','id = "stage"',f'name = {json.dumps(title)}','license = "CC0-1.0"','model = "stage.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','[[template]]','pattern = "{raw}"']
+    lines=['format = "solidcraft-generator/2"','id = "xy-thin-linear-ball-stage"',f'name = {json.dumps(title)}','license = "CC0-1.0"','model = "stage.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','[[template]]','pattern = "{raw}"']
     for s in parts:
         lines += [f'[rows."{s.code}"]','source = "MISUMI Economy catalogue 2025; sources.toml"',f'page = "{stage.INFO["page"]}"','status = "verified"']
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')

@@ -10,7 +10,7 @@ def write():
     for name in ('geometry','options','alterations'):
         rows=list(csv.DictReader((HERE.parent/'data'/f'{name}.csv').open()))
         pk.write_csv(PKG/'tables'/f'{name}.csv',['key']+list(rows[0]),[[str(i)]+list(r.values()) for i,r in enumerate(rows)])
-    lines=['format = "solidcraft-generator/2"','id = "conveyor"','name = "MISUMI timing belt conveyor"','license = "CC0-1.0"','model = "conveyor.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','length = { type = "int", min = '+c.O['L_min']+', max = '+c.O['L_max']+', unit = "mm" }','spacing = { type = "int", min = 10, max = 600, unit = "mm" }',"[[template]]","pattern = '{raw}'"]
+    lines=['format = "solidcraft-generator/2"','id = "timing-belt-dual-built-in-70-conveyor"','name = "MISUMI timing belt conveyor"','license = "CC0-1.0"','model = "conveyor.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','length = { type = "int", min = '+c.O['L_min']+', max = '+c.O['L_max']+', unit = "mm" }','spacing = { type = "int", min = 10, max = 600, unit = "mm" }',"[[template]]","pattern = '{raw}'"]
     for i,g in enumerate(c.G):
         lines += ['[rows."'+str(i)+'"]','source = "S1"','page = "'+g['page']+'"','status = "verified"']
     for name in ('drive_x', 'side', 'motor_on', 'belt_on', 'bracket_on'):
