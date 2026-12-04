@@ -1,0 +1,9 @@
+== HSS 6.625 x 0.437
+PASS  one body                           spec         1  got          1           [S1 PDF page 3]
+PASS  closed                             spec       yes  got        yes           [S1 PDF page 3]
+PASS  length                             spec      1000  got  1000.0000  +-0.005  [free length input]
+PASS  outside width / OD                 spec     168.3  got   168.2750  +-0.005  [S1 PDF page 3]
+PASS  outside height / OD                spec     168.3  got   168.2750  +-0.005  [S1 PDF page 3]
+PASS  measured design wall               spec     10.31  got    10.3124  +-0.005  [S1 PDF page 3]
+PASS  cross-section area vs published A  spec      5116  got  5117.5712  +-3.2258 [S1 PDF page 3] OD and design wall reproduce A within half the last printed digit
+7/7 passed

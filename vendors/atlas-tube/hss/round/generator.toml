@@ -1,0 +1,53 @@
+id = "atlas-tube.hss.round"
+name = "Atlas Tube ASTM A500 round HSS"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "HSS 20 x 0.625"
+[entry]
+build = "section:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["HSS", "round hollow structural section"]
+keywords = ["steel", "ASTM A500", "Atlas Tube", "standard sections"]
+vendor = "Atlas Tube"
+[[declares.matches]]
+id = "section0"
+generator = "round"
+pattern = '^(?:HSS\ 20\ x\ (?:0\.625|0\.500|0\.375|0\.250)|HSS\ 18\ x\ (?:0\.625|0\.500|0\.375|0\.250)|HSS\ 16\ x\ (?:0\.625|0\.500|0\.375|0\.250)|HSS\ 14\ x\ (?:0\.625|0\.500|0\.437|0\.375|0\.250)|HSS\ 13\.375\ x\ (?:0\.625|0\.500|0\.375|0\.250)|HSS\ 12\.75\ x\ (?:0\.625|0\.500|0\.406|0\.393|0\.375|0\.250)|HSS\ 12\ x\ (?:0\.625|0\.500|0\.375|0\.250))$'
+confidence = "exact"
+examples = ["HSS 20 x 0.625", "HSS 20 x 0.500"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[[declares.matches]]
+id = "section1"
+generator = "round"
+pattern = '^(?:HSS\ 11\.75\ x\ (?:0\.625|0\.500|0\.375|0\.337|0\.250)|HSS\ 10\.75\ x\ (?:0\.625|0\.500|0\.375|0\.365|0\.313|0\.250|0\.188)|HSS\ 10\ x\ (?:0\.625|0\.500|0\.375|0\.313|0\.250|0\.188)|HSS\ 9\.625\ x\ (?:0\.625|0\.500|0\.375|0\.313|0\.250|0\.188)|HSS\ 8\.625\ x\ (?:0\.625|0\.500|0\.375|0\.322|0\.250|0\.188)|HSS\ 7\.000\ x\ (?:0\.500|0\.375|0\.313|0\.250))$'
+confidence = "exact"
+examples = ["HSS 11.75 x 0.625", "HSS 11.75 x 0.500"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[[declares.matches]]
+id = "section2"
+generator = "round"
+pattern = '^(?:HSS\ 6\.625\ x\ (?:0\.500|0\.437|0\.432|0\.375|0\.313|0\.280|0\.250|0\.188|0\.134|0\.125)|HSS\ 6\ x\ (?:0\.313|0\.250|0\.188)|HSS\ 5\.563\ x\ (?:0\.500|0\.375|0\.258|0\.250|0\.188|0\.134)|HSS\ 5\.000\ x\ (?:0\.500|0\.375|0\.313|0\.258|0\.250|0\.247|0\.188|0\.134|0\.125)|HSS\ 4\.500\ x\ (?:0\.375|0\.337|0\.313|0\.250|0\.237|0\.188|0\.134|0\.125|0\.120))$'
+confidence = "exact"
+examples = ["HSS 6.625 x 0.500", "HSS 6.625 x 0.437"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[[declares.matches]]
+id = "section3"
+generator = "round"
+pattern = '^(?:HSS\ 4\.000\ x\ (?:0\.318|0\.250|0\.188|0\.125|0\.120)|HSS\ 3\.500\ x\ (?:0\.300|0\.250|0\.216|0\.188|0\.125|0\.120)|HSS\ 3\.000\ x\ (?:0\.250|0\.188|0\.125)|HSS\ 2\.875\ x\ (?:0\.276|0\.250|0\.203|0\.188|0\.125|0\.120)|HSS\ 2\.500\ x\ (?:0\.250|0\.188|0\.125)|HSS\ 2\.375\ x\ (?:0\.250|0\.218|0\.188|0\.154|0\.134|0\.125|0\.109)|HSS\ 2\.250\ x\ (?:0\.250|0\.188|0\.125))$'
+confidence = "exact"
+examples = ["HSS 4.000 x 0.318", "HSS 4.000 x 0.250"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[[declares.matches]]
+id = "section4"
+generator = "round"
+pattern = '^(?:HSS\ 1\.900\ x\ (?:0\.200|0\.188|0\.145|0\.134|0\.125|0\.109|0\.100)|HSS\ 1\.660\ x\ (?:0\.191|0\.140|0\.134|0\.125|0\.109|0\.083)|HSS\ 1\.500\ x\ (?:0\.120)|HSS\ 1\.315\ x\ (?:0\.179|0\.133|0\.125|0\.109|0\.083)|HSS\ 1\.050\ x\ (?:0\.109)|HSS\ 0\.840\ x\ (?:0\.109))$'
+confidence = "exact"
+examples = ["HSS 1.900 x 0.200", "HSS 1.900 x 0.188"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[inputs]
+length_mm = { min = 1, max = 12000, default = 1000 }
+[guarantee]
+not_guaranteed = ["Surface finish (appearance, approximate)", "Published A is a data output where printed OD and design wall do not reproduce it within printed rounding; other section properties are data outputs", "Density and weight from geometry: no cited density; published weight is a data output"]
