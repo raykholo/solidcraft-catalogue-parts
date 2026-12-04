@@ -1,0 +1,26 @@
+id = "misumi.pin.pusher-threaded-flat"
+name = "MISUMI Economy pusher threaded"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-USLH6"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Polyurethane pusher"]
+keywords = ["pusher", "polyurethane", "MISUMI"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "pusher-threaded-flat"
+generator = "pusher-threaded-flat"
+pattern = '^(?:E-USLH|E-USLM|E-USLL)(?P<size>\d+A?)$'
+flags = "i"
+confidence = "exact"
+examples = ["E-USLH6"]
+negative_examples = ["E-USLH6-X", "UNKNOWN10"]
+[inputs]
+type = { choices = ["E-USLH", "E-USLM", "E-USLL"] }
+[guarantee]
+not_guaranteed = ["Internal metal-core outline and bonding interface (appearance, approximate): not represented; printed l1 and l2 are retained", "Thread helices and stud end chamfers (appearance, approximate): omitted; nominal thread diameter and designation are retained"]

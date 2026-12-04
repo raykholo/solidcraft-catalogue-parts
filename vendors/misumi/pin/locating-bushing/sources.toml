@@ -1,0 +1,19 @@
+[meta]
+clean_room = "Only the supplied manufacturer catalogue pages; no vendor CAD."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1065.html (page image files/mobile/1065.jpg)"
+pages = "p.1065; printed 12-053 / 12-054"
+[[dimension]]
+id = 1
+item = "Ordering types and size table; D, P, L, H, T and mounting dimensions"
+value = "data/sizes.csv and data/types.csv"
+source = ["S1"]
+source_text = "Published table and drawing"
+page = "p.1065"
+status = "published"
+note = "L excludes T where a flange exists"
+
+[[note]]
+text = "P/L/W increments and length ratios transcribe the ordering table and its footnotes. Zero H/T and hole fields mean the feature is absent, not a measured dimension. The fixing-groove width/depth and slotted flange notch diameter are present only in the relevant families."

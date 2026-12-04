@@ -1,0 +1,29 @@
+id = "misumi.pin.three-hole-flanged"
+name = "MISUMI Economy three hole flanged"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-JBTF10-P4-L5"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin bushing"]
+keywords = ["locating pin", "bushing", "MISUMI"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "three-hole-flanged"
+generator = "three-hole-flanged"
+pattern = '^(?:E-JBTF|E-JBTFM)(?P<d>\d+)-P(?P<p>\d+(?:\.\d+)?)-L(?P<l>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+examples = ["E-JBTF10-P4-L5"]
+negative_examples = ["E-JBTF10-P4-L5-X", "UNKNOWN10"]
+[inputs]
+type = { choices = ["E-JBTF", "E-JBTFM"] }
+length_mm = { min = 3, max = 60 }
+diameter_mm = { choices = [10, 12, 15, 18, 20, 22, 25, 26, 30, 35] }
+bore_mm = { min = 2, max = 29 }
+[guarantee]
+not_guaranteed = ["Chamfers, lead-in relief, edge radii and adhesive grooves (appearance, approximate): omitted", "Nominal dimensions only; tolerance deviations and surface finish are not modelled"]

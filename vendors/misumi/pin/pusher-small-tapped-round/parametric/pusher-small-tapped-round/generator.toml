@@ -1,0 +1,58 @@
+format = "solidcraft-generator/2"
+id = "pusher-small-tapped-round"
+name = "MISUMI Economy pusher small tapped"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-RSHEH|E-RSHES}{size}'
+[[template]]
+pattern = '{raw}'
+[rows."E-RSHEH-6"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHEH-8"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHEH-10"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHEH-12"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHEH-16"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHES-6"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHES-8"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHES-10"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHES-12"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"
+[rows."E-RSHES-16"]
+source = "S1 p.1082"
+page = "p.1082"
+status = "needs_review"

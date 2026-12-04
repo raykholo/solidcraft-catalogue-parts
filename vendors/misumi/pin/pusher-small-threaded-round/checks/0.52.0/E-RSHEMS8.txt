@@ -1,0 +1,15 @@
+== E-RSHEMS8
+PASS  one closed body                                   spec         1  got          1           [S1 p.1082]
+PASS  nominal envelope 0                                spec        18  got    18.0000  +-0.005  [S1 p.1082]
+PASS  nominal envelope 1                                spec         8  got     8.0000  +-0.005  [S1 p.1082]
+PASS  nominal envelope 2                                spec         8  got     8.0000  +-0.005  [S1 p.1082]
+PASS  nose datum                                        spec         0  got     0.0000  +-0.005  [S1 p.1082]
+PASS  body length L / mounting face                     spec       yes  got        yes           [S1 p.1082 L]
+PASS  flat axial start L-l2                             spec       yes  got        yes           [S1 p.1082 l2]
+PASS  wrench flat -1 at W/2                             spec       yes  got        yes           [S1 p.1082 W/l2]
+PASS  wrench flat 1 at W/2                              spec       yes  got        yes           [S1 p.1082 W/l2]
+PASS  nominal thread diameter M                         spec       yes  got        yes           [S1 p.1082 M]
+PASS  stud end L+m                                      spec       yes  got        yes           [S1 p.1082 m]
+PASS  spherical nose SR and independent nominal volume  spec     684.2  got   684.2386  +-0.00684239 [S1 p.1082 D/L/R/SR/W/l2/M/depth/m]
+PASS  part number                                       spec E-RSHEMS8  got  E-RSHEMS8           [-]
+13/13 passed

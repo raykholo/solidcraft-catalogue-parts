@@ -1,0 +1,26 @@
+id = "misumi.pin.pusher-small-threaded-round"
+name = "MISUMI Economy pusher small threaded"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-RSHEMH8"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Polyurethane pusher"]
+keywords = ["pusher", "polyurethane", "MISUMI"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "pusher-small-threaded-round"
+generator = "pusher-small-threaded-round"
+pattern = '^(?:E-RSHEMH|E-RSHEMS)(?P<size>\d+A?)$'
+flags = "i"
+confidence = "exact"
+examples = ["E-RSHEMH8"]
+negative_examples = ["E-PSHEMH8-X", "UNKNOWN10"]
+[inputs]
+type = { choices = ["E-RSHEMH", "E-RSHEMS"] }
+[guarantee]
+not_guaranteed = ["Internal metal-core outline and bonding interface (appearance, approximate): not represented; printed l1 and l2 are retained", "Thread helices and stud end chamfers (appearance, approximate): omitted; nominal thread diameter and designation are retained"]

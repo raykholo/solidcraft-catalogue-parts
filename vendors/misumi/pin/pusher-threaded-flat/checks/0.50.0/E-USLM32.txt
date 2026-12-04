@@ -1,0 +1,15 @@
+== E-USLM32
+PASS  one closed body                                         spec         1  got          1           [S1 p.1083]
+PASS  nominal envelope 0                                      spec        59  got    59.0000  +-0.005  [S1 p.1083]
+PASS  nominal envelope 1                                      spec        32  got    32.0000  +-0.005  [S1 p.1083]
+PASS  nominal envelope 2                                      spec        32  got    32.0000  +-0.005  [S1 p.1083]
+PASS  nose datum                                              spec         0  got     0.0000  +-0.005  [S1 p.1083]
+PASS  body length L / mounting face                           spec       yes  got        yes           [S1 p.1083 L]
+PASS  flat axial start L-l2                                   spec       yes  got        yes           [S1 p.1083 l2]
+PASS  wrench flat -1 at W/2                                   spec       yes  got        yes           [S1 p.1083 W/l2]
+PASS  wrench flat 1 at W/2                                    spec       yes  got        yes           [S1 p.1083 W/l2]
+PASS  nominal thread diameter M                               spec       yes  got        yes           [S1 p.1083 M]
+PASS  stud end L+m                                            spec       yes  got        yes           [S1 p.1083 m]
+PASS  flat nose edge radius R and independent nominal volume  spec 3.636e+04  got 36363.0925  +-0.363631 [S1 p.1083 D/L/R/SR/W/l2/M/depth/m]
+PASS  part number                                             spec  E-USLM32  got   E-USLM32           [-]
+13/13 passed

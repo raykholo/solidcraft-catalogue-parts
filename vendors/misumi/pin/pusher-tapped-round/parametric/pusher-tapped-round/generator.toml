@@ -1,0 +1,162 @@
+format = "solidcraft-generator/2"
+id = "pusher-tapped-round"
+name = "MISUMI Economy pusher tapped"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-URSH|E-URSM|E-URSL}{size}'
+[[template]]
+pattern = '{raw}'
+[rows."E-URSH-8"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-10"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-12"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-16"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-20"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-25"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-25A"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-30"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-32"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-36"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-40"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSH-40A"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-8"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-10"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-12"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-16"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-20"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-25"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-25A"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-30"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-32"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-36"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-40"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSM-40A"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-8"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-10"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-12"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-16"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-20"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-25"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-25A"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-30"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-32"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-36"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-40"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-URSL-40A"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"

@@ -1,0 +1,722 @@
+format = "solidcraft-generator/2"
+id = "straight-thin"
+name = "MISUMI Economy straight thin"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-JBAUF|E-JBAUFP|E-JBAUFB|E-JBAUFBP|E-JBAUFM|E-JBAUFMP|E-JBAUFC|E-JBAUFCP}{size}\-P{bore}\-L{len}'
+[[template]]
+pattern = '{raw}'
+[rows."E-JBAUF-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUF-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFP-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFB-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFBP-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFM-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFMP-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFC-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-5"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-6"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-7"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-8"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-9"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-10"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-11"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-12"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-13"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-14"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-15"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-17"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-18"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-19"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-20"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-21"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-22"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-25"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-26"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-30"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-31"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"
+[rows."E-JBAUFCP-35"]
+source = "S1 p.1067"
+page = "p.1067"
+status = "needs_review"

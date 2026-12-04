@@ -1,0 +1,584 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-pusher-small-threaded-flat",
+ "name": "MISUMI Economy pusher small threaded",
+ "description": "MISUMI Economy pusher small threaded. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.pusher-small-threaded-flat 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Internal metal-core outline and bonding interface (appearance, approximate): not represented; printed l1 and l2 are retained; Thread helices and stud end chamfers (appearance, approximate): omitted; nominal thread diameter and designation are retained",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1082.html (page image files/mobile/1082.jpg)",
+   "pages": "p.1082, printed 12-071 / 12-072"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Polyurethane pusher"
+  ],
+  "keywords": [
+   "pusher",
+   "polyurethane",
+   "MISUMI"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "pusher-small-threaded-flat",
+    "generator": "pusher-small-threaded-flat",
+    "pattern": "^(?:E-PSHEMH|E-PSHEMS)(?P<size>\\d+A?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "examples": [
+     "E-PSHEMH8"
+    ],
+    "negative": [
+     "E-PSHEMH8-X",
+     "UNKNOWN10"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "typ",
+     "enum": [
+      "E-PSHEMH",
+      "E-PSHEMS"
+     ]
+    },
+    {
+     "field": "size",
+     "enum": [
+      "8",
+      "10",
+      "12",
+      "16"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported type, option or ordering syntax; use a catalogue code without alterations"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "size": "text",
+    "D": "number",
+    "L": "number",
+    "M": "number",
+    "pitch": "number",
+    "m": "number",
+    "l1": "number",
+    "l2": "number",
+    "f": "number",
+    "W": "number",
+    "depth": "number",
+    "SR": "number",
+    "R": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "key": "text"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "size,D,L,M,pitch,m,l1,l2,f,W,depth,SR,R,source,page,status,key\n8,8.0,12,5,0.8,6,5,4,1.3,7,0,8.0,1,S1,p.1082,published,8\n10,10.0,15,6,1,7,5,4,1.5,8,0,10.0,1,S1,p.1082,published,10\n12,12.0,16,8,1.25,10,5,4,2,10,0,12.0,2,S1,p.1082,published,12\n16,16.0,20,10,1.5,12,6,5,2,14,0,16.0,2,S1,p.1082,published,16\n"
+  },
+  "types": {
+   "columns": {
+    "type": "text",
+    "round": "text",
+    "material": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "type"
+   ],
+   "csv": "type,round,material,source,page,status\nE-PSHEMH,0,Ether polyurethane Shore A90,S1,p.1082,published\nE-PSHEMS,0,Ester polyurethane Shore A70,S1,p.1082,published\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "key": "size"
+   },
+   "missing": "Unsupported catalogue size"
+  },
+  {
+   "table": "types",
+   "as": "t",
+   "key": {
+    "type": "typ"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "D",
+   "expr": "s.D"
+  },
+  {
+   "name": "L",
+   "expr": "s.L"
+  },
+  {
+   "name": "M",
+   "expr": "s.M"
+  },
+  {
+   "name": "pitch",
+   "expr": "s.pitch"
+  },
+  {
+   "name": "m",
+   "expr": "s.m"
+  },
+  {
+   "name": "l1",
+   "expr": "s.l1"
+  },
+  {
+   "name": "l2",
+   "expr": "s.l2"
+  },
+  {
+   "name": "f",
+   "expr": "s.f"
+  },
+  {
+   "name": "W",
+   "expr": "s.W"
+  },
+  {
+   "name": "depth",
+   "expr": "s.depth"
+  },
+  {
+   "name": "SR",
+   "expr": "s.SR"
+  },
+  {
+   "name": "R",
+   "expr": "s.R"
+  },
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "mat",
+   "expr": "concat(t.material, \"; SUS304 equivalent core\")"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \"; \", mat, \"; M\", M, \"x\", pitch, \"; core axial dimension l1 \", l1, \" mm; flats l2 \", l2, \" mm; nominal dimensions; internal core, thread helix and stud end chamfers (appearance, approximate): not represented\")"
+  }
+ ],
+ "rules": [],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${L}",
+      0
+     ],
+     [
+      "${L}",
+      "${D/2}"
+     ],
+     [
+      "${R}",
+      "${D/2}"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${R}",
+     "${D/2}"
+    ],
+    "through": [
+     "${R-R/sqrt(2)}",
+     "${D/2-R+R/sqrt(2)}"
+    ],
+    "end": [
+     0,
+     "${D/2-R}"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      "${D/2-R}"
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Body",
+    "body_name": "${code}"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${-D}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Flat profile 1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${L-l2}",
+      "${1*W/2}"
+     ],
+     [
+      "${L}",
+      "${1*W/2}"
+     ],
+     [
+      "${L}",
+      "${1*D}"
+     ],
+     [
+      "${L-l2}",
+      "${1*D}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${2*D}",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Wrench flat 1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${-D}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Flat profile -1"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${L-l2}",
+      "${-1*W/2}"
+     ],
+     [
+      "${L}",
+      "${-1*W/2}"
+     ],
+     [
+      "${L}",
+      "${-1*D}"
+     ],
+     [
+      "${L-l2}",
+      "${-1*D}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${2*D}",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Wrench flat -1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${M}",
+    "height": "${m}",
+    "base": [
+     "${L}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Nominal threaded stud"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-PSHEMH8",
+   "dimensions": {
+    "D": 8.0,
+    "L": 12.0,
+    "M": 5.0,
+    "pitch": 0.8,
+    "m": 6.0,
+    "l1": 5.0,
+    "l2": 4.0,
+    "f": 1.3,
+    "W": 7.0,
+    "depth": 0.0,
+    "SR": 8.0,
+    "R": 1.0
+   }
+  },
+  {
+   "code": "E-PSHEMH10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "M": 6.0,
+    "pitch": 1.0,
+    "m": 7.0,
+    "l1": 5.0,
+    "l2": 4.0,
+    "f": 1.5,
+    "W": 8.0,
+    "depth": 0.0,
+    "SR": 10.0,
+    "R": 1.0
+   }
+  },
+  {
+   "code": "E-PSHEMH12",
+   "dimensions": {
+    "D": 12.0,
+    "L": 16.0,
+    "M": 8.0,
+    "pitch": 1.25,
+    "m": 10.0,
+    "l1": 5.0,
+    "l2": 4.0,
+    "f": 2.0,
+    "W": 10.0,
+    "depth": 0.0,
+    "SR": 12.0,
+    "R": 2.0
+   }
+  },
+  {
+   "code": "E-PSHEMH16",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "M": 10.0,
+    "pitch": 1.5,
+    "m": 12.0,
+    "l1": 6.0,
+    "l2": 5.0,
+    "f": 2.0,
+    "W": 14.0,
+    "depth": 0.0,
+    "SR": 16.0,
+    "R": 2.0
+   }
+  },
+  {
+   "code": "E-PSHEMS8",
+   "dimensions": {
+    "D": 8.0,
+    "L": 12.0,
+    "M": 5.0,
+    "pitch": 0.8,
+    "m": 6.0,
+    "l1": 5.0,
+    "l2": 4.0,
+    "f": 1.3,
+    "W": 7.0,
+    "depth": 0.0,
+    "SR": 8.0,
+    "R": 1.0
+   }
+  },
+  {
+   "code": "E-PSHEMS10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "M": 6.0,
+    "pitch": 1.0,
+    "m": 7.0,
+    "l1": 5.0,
+    "l2": 4.0,
+    "f": 1.5,
+    "W": 8.0,
+    "depth": 0.0,
+    "SR": 10.0,
+    "R": 1.0
+   }
+  },
+  {
+   "code": "E-PSHEMS12",
+   "dimensions": {
+    "D": 12.0,
+    "L": 16.0,
+    "M": 8.0,
+    "pitch": 1.25,
+    "m": 10.0,
+    "l1": 5.0,
+    "l2": 4.0,
+    "f": 2.0,
+    "W": 10.0,
+    "depth": 0.0,
+    "SR": 12.0,
+    "R": 2.0
+   }
+  },
+  {
+   "code": "E-PSHEMS16",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "M": 10.0,
+    "pitch": 1.5,
+    "m": 12.0,
+    "l1": 6.0,
+    "l2": 5.0,
+    "f": 2.0,
+    "W": 14.0,
+    "depth": 0.0,
+    "SR": 16.0,
+    "R": 2.0
+   }
+  },
+  {
+   "code": "E-PSHEMH8-X",
+   "invalid": true,
+   "message_contains": "Unsupported type, option or ordering syntax; use a catalogue code without alterations"
+  },
+  {
+   "code": "E-PSHEMH999",
+   "invalid": true,
+   "message_contains": "Unsupported type, option or ordering syntax; use a catalogue code without alterations"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.pusher-small-threaded-flat",
+  "version": "0.1.1",
+  "sources_hash": "sha256:b159bad0e6284a6336ef217e0ea9952ac8cc8e4df8b2512a2d7253ebb8e48940",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
