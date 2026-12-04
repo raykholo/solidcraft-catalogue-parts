@@ -58,6 +58,27 @@ class WorkshopTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'size limit'):
             w.validate(self.folder)
 
+    def test_model_built_at_release(self):
+        # A package whose model parametric/build.py builds at release time passes the check without it; any other
+        # package must commit its model.
+        (self.folder/'mg-rail-set.sc').unlink()
+        m, files = w.validate(self.folder, built_at_release=True)
+        self.assertNotIn('mg-rail-set.sc', files)
+        self.assertIn('generator.toml', files)
+        with self.assertRaisesRegex(ValueError, 'missing or escaping package file'):
+            w.validate(self.folder)
+        manifest = self.folder/'generator.toml'
+        manifest.write_text(manifest.read_text().replace('model = "mg-rail-set.sc"', 'model = "../outside.sc"'))
+        with self.assertRaisesRegex(ValueError, 'unsafe package path'):
+            w.validate(self.folder, built_at_release=True)
+
+    def test_every_package_has_a_build_step(self):
+        # A release builds each package's model with the generator's own ci.sh build step, so every packaged generator needs one.
+        missing = [g.id for g in w.registry.generators()
+                   if list(g.dir.glob('parametric/*/generator.toml')) and w.builder(g) is None]
+        self.assertEqual(missing, [])
+        self.assertRegex(w.builder(self.g).splitlines()[-1], r'build[\w-]*\.py')
+
 
 if __name__ == '__main__':
     unittest.main()
