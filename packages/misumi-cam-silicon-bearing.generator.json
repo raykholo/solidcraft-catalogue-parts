@@ -1,0 +1,324 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-silicon-bearing",
+ "name": "MISUMI Economy silicon bearing",
+ "description": "MISUMI Economy silicon bearing. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.silicon-bearing 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S1003",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1003.html (page image files/mobile/1003.jpg)",
+   "pages": "11-120 (electronic page 1003)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "silicon-bearing",
+    "generator": "silicon-bearing",
+    "pattern": "^(?:E-SUMBB)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "bore_mm": "{size}",
+     "roller_diameter_mm": "{selection}"
+    },
+    "examples": [
+     "E-SUMBB4-13",
+     "E-SUMBB6-28"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "E-SUMBB4-13-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "E-SUMBB4-13",
+      "E-SUMBB4-16",
+      "E-SUMBB5-16",
+      "E-SUMBB5-20",
+      "E-SUMBB6-20",
+      "E-SUMBB6-28"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nE-SUMBB4-13,0,S1003,11-120,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-SUMBB4-16,0,S1003,11-120,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-SUMBB5-16,0,S1003,11-120,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-SUMBB5-20,0,S1003,11-120,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-SUMBB6-20,0,S1003,11-120,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-SUMBB6-28,0,S1003,11-120,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "number",
+    "g0v1": "number",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "text",
+    "g0v6": "text",
+    "g0v7": "text",
+    "g0v8": "text",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "text",
+    "g0v15": "text",
+    "g0v16": "text",
+    "g0v17": "text",
+    "g0v18": "number",
+    "g0v19": "number",
+    "g0v20": "number",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "text",
+    "g0v24": "text",
+    "g0v25": "text",
+    "g0v26": "text",
+    "g0v27": "number",
+    "g0v28": "number",
+    "g0v29": "number",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "text",
+    "g0v33": "text",
+    "g0v34": "text",
+    "g0v35": "text",
+    "g0v36": "number",
+    "g0v37": "number",
+    "g0v38": "number",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "text",
+    "g0v42": "text",
+    "g0v43": "text",
+    "g0v44": "text",
+    "g0v45": "text",
+    "g0v46": "text",
+    "g0v47": "text",
+    "g0v48": "text",
+    "g0v49": "text",
+    "g0v50": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50\nE-SUMBB4-13,13,4,0,0,0,X,new,E-SUMBB4-13 Roller,Roller,4,4,0,0,0,X,cut,E-SUMBB4-13 Roller,Roller bore,9,4,0,0,0,X,cut,E-SUMBB4-13 Roller,Coating interface,9,4,0,0,0,X,new,E-SUMBB4-13 Core,Core,4,4,0,0,0,X,cut,E-SUMBB4-13 Core,Core bore,E-SUMBB4-13,E-SUMBB4-13,\"MISUMI Economy E-SUMBB4-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; silicon Shore A70,E-SUMBB4-13,\"MISUMI Economy E-SUMBB4-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-SUMBB4-16,16,5,0,0,0,X,new,E-SUMBB4-16 Roller,Roller,4,5,0,0,0,X,cut,E-SUMBB4-16 Roller,Roller bore,13,5,0,0,0,X,cut,E-SUMBB4-16 Roller,Coating interface,13,5,0,0,0,X,new,E-SUMBB4-16 Core,Core,4,5,0,0,0,X,cut,E-SUMBB4-16 Core,Core bore,E-SUMBB4-16,E-SUMBB4-16,\"MISUMI Economy E-SUMBB4-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; silicon Shore A70,E-SUMBB4-16,\"MISUMI Economy E-SUMBB4-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-SUMBB5-16,16,5,0,0,0,X,new,E-SUMBB5-16 Roller,Roller,5,5,0,0,0,X,cut,E-SUMBB5-16 Roller,Roller bore,13,5,0,0,0,X,cut,E-SUMBB5-16 Roller,Coating interface,13,5,0,0,0,X,new,E-SUMBB5-16 Core,Core,5,5,0,0,0,X,cut,E-SUMBB5-16 Core,Core bore,E-SUMBB5-16,E-SUMBB5-16,\"MISUMI Economy E-SUMBB5-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; silicon Shore A70,E-SUMBB5-16,\"MISUMI Economy E-SUMBB5-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-SUMBB5-20,20,5,0,0,0,X,new,E-SUMBB5-20 Roller,Roller,5,5,0,0,0,X,cut,E-SUMBB5-20 Roller,Roller bore,16,5,0,0,0,X,cut,E-SUMBB5-20 Roller,Coating interface,16,5,0,0,0,X,new,E-SUMBB5-20 Core,Core,5,5,0,0,0,X,cut,E-SUMBB5-20 Core,Core bore,E-SUMBB5-20,E-SUMBB5-20,\"MISUMI Economy E-SUMBB5-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; silicon Shore A70,E-SUMBB5-20,\"MISUMI Economy E-SUMBB5-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-SUMBB6-20,20,5,0,0,0,X,new,E-SUMBB6-20 Roller,Roller,6,5,0,0,0,X,cut,E-SUMBB6-20 Roller,Roller bore,15,5,0,0,0,X,cut,E-SUMBB6-20 Roller,Coating interface,15,5,0,0,0,X,new,E-SUMBB6-20 Core,Core,6,5,0,0,0,X,cut,E-SUMBB6-20 Core,Core bore,E-SUMBB6-20,E-SUMBB6-20,\"MISUMI Economy E-SUMBB6-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; silicon Shore A70,E-SUMBB6-20,\"MISUMI Economy E-SUMBB6-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-SUMBB6-28,28,6,0,0,0,X,new,E-SUMBB6-28 Roller,Roller,6,6,0,0,0,X,cut,E-SUMBB6-28 Roller,Roller bore,19,6,0,0,0,X,cut,E-SUMBB6-28 Roller,Coating interface,19,6,0,0,0,X,new,E-SUMBB6-28 Core,Core,6,6,0,0,0,X,cut,E-SUMBB6-28 Core,Core bore,E-SUMBB6-28,E-SUMBB6-28,\"MISUMI Economy E-SUMBB6-28; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; silicon Shore A70,E-SUMBB6-28,\"MISUMI Economy E-SUMBB6-28; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v0}",
+    "height": "${a1.g0v1}",
+    "base": [
+     "${a1.g0v2}",
+     "${a1.g0v3}",
+     "${a1.g0v4}"
+    ],
+    "axis": "${a1.g0v5}",
+    "operation": "${a1.g0v6}",
+    "body_name": "${a1.g0v7}",
+    "name": "${a1.g0v8}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v9}",
+    "height": "${a1.g0v10}",
+    "base": [
+     "${a1.g0v11}",
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ],
+    "axis": "${a1.g0v14}",
+    "operation": "${a1.g0v15}",
+    "targets": [
+     "${a1.g0v16}"
+    ],
+    "name": "${a1.g0v17}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v18}",
+    "height": "${a1.g0v19}",
+    "base": [
+     "${a1.g0v20}",
+     "${a1.g0v21}",
+     "${a1.g0v22}"
+    ],
+    "axis": "${a1.g0v23}",
+    "operation": "${a1.g0v24}",
+    "targets": [
+     "${a1.g0v25}"
+    ],
+    "name": "${a1.g0v26}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v27}",
+    "height": "${a1.g0v28}",
+    "base": [
+     "${a1.g0v29}",
+     "${a1.g0v30}",
+     "${a1.g0v31}"
+    ],
+    "axis": "${a1.g0v32}",
+    "operation": "${a1.g0v33}",
+    "body_name": "${a1.g0v34}",
+    "name": "${a1.g0v35}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v36}",
+    "height": "${a1.g0v37}",
+    "base": [
+     "${a1.g0v38}",
+     "${a1.g0v39}",
+     "${a1.g0v40}"
+    ],
+    "axis": "${a1.g0v41}",
+    "operation": "${a1.g0v42}",
+    "targets": [
+     "${a1.g0v43}"
+    ],
+    "name": "${a1.g0v44}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a1.g0v45}",
+    "part_number": "${a1.g0v46}",
+    "description": "${a1.g0v47}",
+    "material": "${a1.g0v48}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a1.g0v49}",
+     "description": "${a1.g0v50}"
+    }
+   },
+   "when": "s.topology == 0"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-SUMBB4-13",
+   "dimensions": {}
+  },
+  {
+   "code": "E-SUMBB4-16",
+   "dimensions": {}
+  },
+  {
+   "code": "E-SUMBB5-16",
+   "dimensions": {}
+  },
+  {
+   "code": "E-SUMBB5-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-SUMBB6-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-SUMBB6-28",
+   "dimensions": {}
+  },
+  {
+   "code": "E-SUMBB4-13-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "E-SUMBB999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.silicon-bearing",
+  "version": "0.1.1",
+  "sources_hash": "sha256:7464d39a1c433646ec7c97f22ca527e4bab8cec2570ead02caf2297b4482c94c",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

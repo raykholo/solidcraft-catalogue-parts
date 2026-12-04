@@ -1,0 +1,26 @@
+[meta]
+clean_room = "Only the manufacturer's published catalogue pages; no vendor CAD."
+[[source]]
+id = "S1001"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1001.html (page image files/mobile/1001.jpg)"
+pages = "11-118 (electronic page 1001)"
+[[dimension]]
+id = 1
+item = "Ordering selections and nominal dimensions in data/sizes.csv"
+value = ""
+source = ["S1001"]
+source_text = "S1001 11-118 drawing and size table"
+page = "11-118"
+status = "published"
+note = "Nominal geometry; tolerances are not manufactured limits."
+
+[[dimension]]
+id = 2
+item = "Internal splits and drive recess proportions (appearance, approximate)"
+value = ""
+source = []
+source_text = "Not published"
+page = "-"
+status = "approximate"
+note = "Illustration choices in data/appearance.csv; never dimension checked."

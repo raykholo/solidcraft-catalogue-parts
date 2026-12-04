@@ -1,0 +1,39 @@
+format = "solidcraft-generator/2"
+id = "silicon-screw-bearing"
+name = "MISUMI Economy silicon-screw-bearing"
+license = "CC0-1.0"
+model = "silicon-screw-bearing.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.\\-]" }
+[[template]]
+pattern = '{raw}'
+
+[rows."E-SUMBH4-13"]
+source = "S1004"
+page = "11-121"
+status = "verified"
+
+[rows."E-SUMBH4-16"]
+source = "S1004"
+page = "11-121"
+status = "verified"
+
+[rows."E-SUMBH5-16"]
+source = "S1004"
+page = "11-121"
+status = "verified"
+
+[rows."E-SUMBH5-20"]
+source = "S1004"
+page = "11-121"
+status = "verified"
+
+[rows."E-SUMBH6-20"]
+source = "S1004"
+page = "11-121"
+status = "verified"
+
+[rows."E-SUMBH6-28"]
+source = "S1004"
+page = "11-121"
+status = "verified"

@@ -1,0 +1,420 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-miniature-cam-follower",
+ "name": "MISUMI Economy miniature cam follower",
+ "description": "MISUMI Economy miniature cam follower. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.miniature-cam-follower 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S999",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page999.html (page image files/mobile/999.jpg)",
+   "pages": "11-116 (electronic page 999)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "miniature-cam-follower",
+    "generator": "miniature-cam-follower",
+    "pattern": "^(?:C-CF|C-CFS)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "stud_diameter_mm": "{size}",
+     "roller_diameter_mm": "{selection}"
+    },
+    "examples": [
+     "C-CF2-4.5",
+     "C-CFS6-12"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "C-CF2-4.5-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-CF2-4.5",
+      "C-CF2.5-5",
+      "C-CF3-6",
+      "C-CF4-8",
+      "C-CF5-10",
+      "C-CF6-12",
+      "C-CFS2-4.5",
+      "C-CFS2.5-5",
+      "C-CFS3-6",
+      "C-CFS4-8",
+      "C-CFS5-10",
+      "C-CFS6-12"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nC-CF2-4.5,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CF2.5-5,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CF3-6,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CF4-8,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CF5-10,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CF6-12,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFS2-4.5,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFS2.5-5,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFS3-6,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFS4-8,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFS5-10,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFS6-12,0,S999,11-116,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "number",
+    "g0v1": "number",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "text",
+    "g0v6": "text",
+    "g0v7": "text",
+    "g0v8": "text",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "text",
+    "g0v15": "text",
+    "g0v16": "text",
+    "g0v17": "text",
+    "g0v18": "number",
+    "g0v19": "number",
+    "g0v20": "number",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "text",
+    "g0v24": "text",
+    "g0v25": "text",
+    "g0v26": "text",
+    "g0v27": "text",
+    "g0v28": "text",
+    "g0v29": "number",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "number",
+    "g0v33": "number",
+    "g0v34": "number",
+    "g0v35": "number",
+    "g0v36": "number",
+    "g0v37": "number",
+    "g0v38": "number",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "number",
+    "g0v42": "text",
+    "g0v43": "text",
+    "g0v44": "text",
+    "g0v45": "number",
+    "g0v46": "number",
+    "g0v47": "number",
+    "g0v48": "text",
+    "g0v49": "text",
+    "g0v50": "number",
+    "g0v51": "number",
+    "g0v52": "number",
+    "g0v53": "number",
+    "g0v54": "text",
+    "g0v55": "text",
+    "g0v56": "text",
+    "g0v57": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50,g0v51,g0v52,g0v53,g0v54,g0v55,g0v56,g0v57\nC-CF2-4.5,4.5,2.5,0.75,0,0,X,new,C-CF2-4.5 Roller,Roller,2,2.5,0.75,0,0,X,cut,C-CF2-4.5 Roller,Roller bore,2,8,0,0,0,X,new,C-CF2-4.5 Stud,Stud,YZ,Drive socket,0.5196152422706632,0,0.2598076211353317,0.45,-0.2598076211353315,0.45000000000000007,-0.5196152422706632,6.363451432349442e-17,-0.25980762113533185,-0.4499999999999999,0.2598076211353317,-0.45,0.45,cut,C-CF2-4.5 Stud,\"Hex socket depth (appearance, approximate)\",7,1,0,M2,length,2,8,1,0,Stud cosmetic thread,C-CF2-4.5,C-CF2-4.5,\"MISUMI Economy C-CF2-4.5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF2.5-5,5,3,0.75,0,0,X,new,C-CF2.5-5 Roller,Roller,2.5,3,0.75,0,0,X,cut,C-CF2.5-5 Roller,Roller bore,2.5,9.5,0,0,0,X,new,C-CF2.5-5 Stud,Stud,YZ,Drive socket,0.5196152422706632,0,0.2598076211353317,0.45,-0.2598076211353315,0.45000000000000007,-0.5196152422706632,6.363451432349442e-17,-0.25980762113533185,-0.4499999999999999,0.2598076211353317,-0.45,0.45,cut,C-CF2.5-5 Stud,\"Hex socket depth (appearance, approximate)\",8.25,1.25,0,M2.5,length,2.5,9.5,1.25,0,Stud cosmetic thread,C-CF2.5-5,C-CF2.5-5,\"MISUMI Economy C-CF2.5-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF3-6,6,4,0.75,0,0,X,new,C-CF3-6 Roller,Roller,3,4,0.75,0,0,X,cut,C-CF3-6 Roller,Roller bore,3,11.5,0,0,0,X,new,C-CF3-6 Stud,Stud,YZ,Drive socket,0.7505553499465135,0,0.37527767497325687,0.65,-0.3752776749732566,0.65,-0.7505553499465135,9.191652068949194e-17,-0.3752776749732571,-0.6499999999999998,0.37527767497325687,-0.65,0.65,cut,C-CF3-6 Stud,\"Hex socket depth (appearance, approximate)\",10,1.5,0,M3,length,3,11.5,1.5,0,Stud cosmetic thread,C-CF3-6,C-CF3-6,\"MISUMI Economy C-CF3-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF4-8,8,5,1,0,0,X,new,C-CF4-8 Roller,Roller,4,5,1,0,0,X,cut,C-CF4-8 Roller,Roller bore,4,15,0,0,0,X,new,C-CF4-8 Stud,Stud,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,C-CF4-8 Stud,\"Hex socket depth (appearance, approximate)\",13,2,0,M4,length,4,15,2,0,Stud cosmetic thread,C-CF4-8,C-CF4-8,\"MISUMI Economy C-CF4-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF5-10,10,6,1,0,0,X,new,C-CF5-10 Roller,Roller,5,6,1,0,0,X,cut,C-CF5-10 Roller,Roller bore,5,18,0,0,0,X,new,C-CF5-10 Stud,Stud,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,C-CF5-10 Stud,\"Hex socket depth (appearance, approximate)\",15.5,2.5,0,M5,length,5,18,2.5,0,Stud cosmetic thread,C-CF5-10,C-CF5-10,\"MISUMI Economy C-CF5-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF6-12,12,7,1.25,0,0,X,new,C-CF6-12 Roller,Roller,6,7,1.25,0,0,X,cut,C-CF6-12 Roller,Roller bore,6,21.5,0,0,0,X,new,C-CF6-12 Stud,Stud,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,C-CF6-12 Stud,\"Hex socket depth (appearance, approximate)\",18.5,3,0,M6,length,6,21.5,3,0,Stud cosmetic thread,C-CF6-12,C-CF6-12,\"MISUMI Economy C-CF6-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS2-4.5,4.5,2.5,0.75,0,0,X,new,C-CFS2-4.5 Roller,Roller,2,2.5,0.75,0,0,X,cut,C-CFS2-4.5 Roller,Roller bore,2,8,0,0,0,X,new,C-CFS2-4.5 Stud,Stud,YZ,Drive socket,0.5196152422706632,0,0.2598076211353317,0.45,-0.2598076211353315,0.45000000000000007,-0.5196152422706632,6.363451432349442e-17,-0.25980762113533185,-0.4499999999999999,0.2598076211353317,-0.45,0.45,cut,C-CFS2-4.5 Stud,\"Hex socket depth (appearance, approximate)\",7,1,0,M2,length,2,8,1,0,Stud cosmetic thread,C-CFS2-4.5,C-CFS2-4.5,\"MISUMI Economy C-CFS2-4.5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS2.5-5,5,3,0.75,0,0,X,new,C-CFS2.5-5 Roller,Roller,2.5,3,0.75,0,0,X,cut,C-CFS2.5-5 Roller,Roller bore,2.5,9.5,0,0,0,X,new,C-CFS2.5-5 Stud,Stud,YZ,Drive socket,0.5196152422706632,0,0.2598076211353317,0.45,-0.2598076211353315,0.45000000000000007,-0.5196152422706632,6.363451432349442e-17,-0.25980762113533185,-0.4499999999999999,0.2598076211353317,-0.45,0.45,cut,C-CFS2.5-5 Stud,\"Hex socket depth (appearance, approximate)\",8.25,1.25,0,M2.5,length,2.5,9.5,1.25,0,Stud cosmetic thread,C-CFS2.5-5,C-CFS2.5-5,\"MISUMI Economy C-CFS2.5-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS3-6,6,4,0.75,0,0,X,new,C-CFS3-6 Roller,Roller,3,4,0.75,0,0,X,cut,C-CFS3-6 Roller,Roller bore,3,11.5,0,0,0,X,new,C-CFS3-6 Stud,Stud,YZ,Drive socket,0.7505553499465135,0,0.37527767497325687,0.65,-0.3752776749732566,0.65,-0.7505553499465135,9.191652068949194e-17,-0.3752776749732571,-0.6499999999999998,0.37527767497325687,-0.65,0.65,cut,C-CFS3-6 Stud,\"Hex socket depth (appearance, approximate)\",10,1.5,0,M3,length,3,11.5,1.5,0,Stud cosmetic thread,C-CFS3-6,C-CFS3-6,\"MISUMI Economy C-CFS3-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS4-8,8,5,1,0,0,X,new,C-CFS4-8 Roller,Roller,4,5,1,0,0,X,cut,C-CFS4-8 Roller,Roller bore,4,15,0,0,0,X,new,C-CFS4-8 Stud,Stud,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,C-CFS4-8 Stud,\"Hex socket depth (appearance, approximate)\",13,2,0,M4,length,4,15,2,0,Stud cosmetic thread,C-CFS4-8,C-CFS4-8,\"MISUMI Economy C-CFS4-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS5-10,10,6,1,0,0,X,new,C-CFS5-10 Roller,Roller,5,6,1,0,0,X,cut,C-CFS5-10 Roller,Roller bore,5,18,0,0,0,X,new,C-CFS5-10 Stud,Stud,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,C-CFS5-10 Stud,\"Hex socket depth (appearance, approximate)\",15.5,2.5,0,M5,length,5,18,2.5,0,Stud cosmetic thread,C-CFS5-10,C-CFS5-10,\"MISUMI Economy C-CFS5-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS6-12,12,7,1.25,0,0,X,new,C-CFS6-12 Roller,Roller,6,7,1.25,0,0,X,cut,C-CFS6-12 Roller,Roller bore,6,21.5,0,0,0,X,new,C-CFS6-12 Stud,Stud,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,C-CFS6-12 Stud,\"Hex socket depth (appearance, approximate)\",18.5,3,0,M6,length,6,21.5,3,0,Stud cosmetic thread,C-CFS6-12,C-CFS6-12,\"MISUMI Economy C-CFS6-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  },
+  "arguments2": {
+   "columns": {
+    "code": "text",
+    "g0v58": "text",
+    "g0v59": "text",
+    "g0v60": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v58,g0v59,g0v60\nC-CF2-4.5,SUJ2 equivalent,C-CF2-4.5,\"MISUMI Economy C-CF2-4.5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF2.5-5,SUJ2 equivalent,C-CF2.5-5,\"MISUMI Economy C-CF2.5-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF3-6,SUJ2 equivalent,C-CF3-6,\"MISUMI Economy C-CF3-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF4-8,SUJ2 equivalent,C-CF4-8,\"MISUMI Economy C-CF4-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF5-10,SUJ2 equivalent,C-CF5-10,\"MISUMI Economy C-CF5-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CF6-12,SUJ2 equivalent,C-CF6-12,\"MISUMI Economy C-CF6-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS2-4.5,SUS440 equivalent,C-CFS2-4.5,\"MISUMI Economy C-CFS2-4.5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS2.5-5,SUS440 equivalent,C-CFS2.5-5,\"MISUMI Economy C-CFS2.5-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS3-6,SUS440 equivalent,C-CFS3-6,\"MISUMI Economy C-CFS3-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS4-8,SUS440 equivalent,C-CFS4-8,\"MISUMI Economy C-CFS4-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS5-10,SUS440 equivalent,C-CFS5-10,\"MISUMI Economy C-CFS5-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFS6-12,SUS440 equivalent,C-CFS6-12,\"MISUMI Economy C-CFS6-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments2",
+   "as": "a2",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v0}",
+    "height": "${a1.g0v1}",
+    "base": [
+     "${a1.g0v2}",
+     "${a1.g0v3}",
+     "${a1.g0v4}"
+    ],
+    "axis": "${a1.g0v5}",
+    "operation": "${a1.g0v6}",
+    "body_name": "${a1.g0v7}",
+    "name": "${a1.g0v8}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v9}",
+    "height": "${a1.g0v10}",
+    "base": [
+     "${a1.g0v11}",
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ],
+    "axis": "${a1.g0v14}",
+    "operation": "${a1.g0v15}",
+    "targets": [
+     "${a1.g0v16}"
+    ],
+    "name": "${a1.g0v17}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v18}",
+    "height": "${a1.g0v19}",
+    "base": [
+     "${a1.g0v20}",
+     "${a1.g0v21}",
+     "${a1.g0v22}"
+    ],
+    "axis": "${a1.g0v23}",
+    "operation": "${a1.g0v24}",
+    "body_name": "${a1.g0v25}",
+    "name": "${a1.g0v26}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a1.g0v27}",
+    "name": "${a1.g0v28}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v29}",
+      "${a1.g0v30}"
+     ],
+     [
+      "${a1.g0v31}",
+      "${a1.g0v32}"
+     ],
+     [
+      "${a1.g0v33}",
+      "${a1.g0v34}"
+     ],
+     [
+      "${a1.g0v35}",
+      "${a1.g0v36}"
+     ],
+     [
+      "${a1.g0v37}",
+      "${a1.g0v38}"
+     ],
+     [
+      "${a1.g0v39}",
+      "${a1.g0v40}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${a1.g0v41}",
+    "operation": "${a1.g0v42}",
+    "targets": [
+     "${a1.g0v43}"
+    ],
+    "name": "${a1.g0v44}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${a1.g0v45}",
+     "${a1.g0v46}",
+     "${a1.g0v47}"
+    ],
+    "designation": "${a1.g0v48}",
+    "extent": "${a1.g0v49}",
+    "length": "${a1.g0v50}",
+    "from": [
+     "${a1.g0v51}",
+     "${a1.g0v52}",
+     "${a1.g0v53}"
+    ],
+    "name": "${a1.g0v54}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a1.g0v55}",
+    "part_number": "${a1.g0v56}",
+    "description": "${a1.g0v57}",
+    "material": "${a2.g0v58}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a2.g0v59}",
+     "description": "${a2.g0v60}"
+    }
+   },
+   "when": "s.topology == 0"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-CF2-4.5",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CF2.5-5",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CF3-6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CF4-8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CF5-10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CF6-12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFS2-4.5",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFS2.5-5",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFS3-6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFS4-8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFS5-10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFS6-12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CF2-4.5-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-CF999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.miniature-cam-follower",
+  "version": "0.1.1",
+  "sources_hash": "sha256:6e7f3ec8ffaf6f4a9f87e16cd33a3194d2fbf0b72daff3e9528aa8e733f25bdd",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

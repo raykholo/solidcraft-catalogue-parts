@@ -1,0 +1,562 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-coated-cam-follower",
+ "name": "MISUMI Economy coated cam follower",
+ "description": "MISUMI Economy coated cam follower. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.coated-cam-follower 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S1000",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1000.html (page image files/mobile/1000.jpg)",
+   "pages": "11-117 (electronic page 1000)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "coated-cam-follower",
+    "generator": "coated-cam-follower",
+    "pattern": "^(?:C-CFFRUA|C-CFFRUCS)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "stud_diameter_mm": "{size}",
+     "roller_diameter_mm": "{selection}"
+    },
+    "examples": [
+     "C-CFFRUA3-10",
+     "C-CFFRUCS20-52"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "C-CFFRUA3-10-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-CFFRUA3-10",
+      "C-CFFRUA4-12",
+      "C-CFFRUA5-13",
+      "C-CFFRUA6-16",
+      "C-CFFRUA8-19",
+      "C-CFFRUA10-22",
+      "C-CFFRUA10-26",
+      "C-CFFRUA12-30",
+      "C-CFFRUA12-32",
+      "C-CFFRUA16-35",
+      "C-CFFRUA18-40",
+      "C-CFFRUA20-52",
+      "C-CFFRUCS3-10",
+      "C-CFFRUCS4-12",
+      "C-CFFRUCS5-13",
+      "C-CFFRUCS6-16",
+      "C-CFFRUCS8-19",
+      "C-CFFRUCS10-22",
+      "C-CFFRUCS10-26",
+      "C-CFFRUCS12-30",
+      "C-CFFRUCS12-32",
+      "C-CFFRUCS16-35",
+      "C-CFFRUCS18-40",
+      "C-CFFRUCS20-52"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nC-CFFRUA3-10,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA4-12,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA5-13,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA6-16,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA8-19,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA10-22,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA10-26,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA12-30,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA12-32,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA16-35,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA18-40,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUA20-52,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS3-10,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS4-12,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS5-13,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS6-16,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS8-19,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS10-22,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS10-26,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS12-30,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS12-32,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS16-35,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS18-40,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFRUCS20-52,0,S1000,11-117,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "number",
+    "g0v1": "number",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "text",
+    "g0v6": "text",
+    "g0v7": "text",
+    "g0v8": "text",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "text",
+    "g0v15": "text",
+    "g0v16": "text",
+    "g0v17": "text",
+    "g0v18": "number",
+    "g0v19": "number",
+    "g0v20": "number",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "text",
+    "g0v24": "text",
+    "g0v25": "text",
+    "g0v26": "text",
+    "g0v27": "number",
+    "g0v28": "number",
+    "g0v29": "number",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "text",
+    "g0v33": "text",
+    "g0v34": "text",
+    "g0v35": "text",
+    "g0v36": "number",
+    "g0v37": "number",
+    "g0v38": "number",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "text",
+    "g0v42": "text",
+    "g0v43": "text",
+    "g0v44": "text",
+    "g0v45": "number",
+    "g0v46": "number",
+    "g0v47": "number",
+    "g0v48": "number",
+    "g0v49": "number",
+    "g0v50": "text",
+    "g0v51": "text",
+    "g0v52": "text",
+    "g0v53": "text",
+    "g0v54": "text",
+    "g0v55": "text",
+    "g0v56": "number",
+    "g0v57": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50,g0v51,g0v52,g0v53,g0v54,g0v55,g0v56,g0v57\nC-CFFRUA3-10,18,7,0.5,0,0,X,new,C-CFFRUA3-10 Roller,Roller,3,7,0.5,0,0,X,cut,C-CFFRUA3-10 Roller,Roller bore,10,7,0.5,0,0,X,cut,C-CFFRUA3-10 Roller,Coating interface,10,7,0.5,0,0,X,new,C-CFFRUA3-10 Core,Core,3,7,0.5,0,0,X,cut,C-CFFRUA3-10 Core,Core bore,3,17.5,0,0,0,X,new,C-CFFRUA3-10 Stud,Stud,YZ,Drive socket,1.1547005383792517,0\nC-CFFRUA4-12,20,8,0.5,0,0,X,new,C-CFFRUA4-12 Roller,Roller,4,8,0.5,0,0,X,cut,C-CFFRUA4-12 Roller,Roller bore,12,8,0.5,0,0,X,cut,C-CFFRUA4-12 Roller,Coating interface,12,8,0.5,0,0,X,new,C-CFFRUA4-12 Core,Core,4,8,0.5,0,0,X,cut,C-CFFRUA4-12 Core,Core bore,4,20.5,0,0,0,X,new,C-CFFRUA4-12 Stud,Stud,YZ,Drive socket,1.4433756729740645,0\nC-CFFRUA5-13,21,9,0.5,0,0,X,new,C-CFFRUA5-13 Roller,Roller,5,9,0.5,0,0,X,cut,C-CFFRUA5-13 Roller,Roller bore,13,9,0.5,0,0,X,cut,C-CFFRUA5-13 Roller,Coating interface,13,9,0.5,0,0,X,new,C-CFFRUA5-13 Core,Core,5,9,0.5,0,0,X,cut,C-CFFRUA5-13 Core,Core bore,5,23.5,0,0,0,X,new,C-CFFRUA5-13 Stud,Stud,YZ,Drive socket,1.7320508075688774,0\nC-CFFRUA6-16,24,11,0.5999999999999996,0,0,X,new,C-CFFRUA6-16 Roller,Roller,6,11,0.5999999999999996,0,0,X,cut,C-CFFRUA6-16 Roller,Roller bore,16,11,0.5999999999999996,0,0,X,cut,C-CFFRUA6-16 Roller,Coating interface,16,11,0.5999999999999996,0,0,X,new,C-CFFRUA6-16 Core,Core,6,11,0.5999999999999996,0,0,X,cut,C-CFFRUA6-16 Core,Core bore,6,28.6,0,0,0,X,new,C-CFFRUA6-16 Stud,Stud,YZ,Drive socket,2.3094010767585034,0\nC-CFFRUA8-19,27,11,0.5999999999999996,0,0,X,new,C-CFFRUA8-19 Roller,Roller,8,11,0.5999999999999996,0,0,X,cut,C-CFFRUA8-19 Roller,Roller bore,19,11,0.5999999999999996,0,0,X,cut,C-CFFRUA8-19 Roller,Coating interface,19,11,0.5999999999999996,0,0,X,new,C-CFFRUA8-19 Core,Core,8,11,0.5999999999999996,0,0,X,cut,C-CFFRUA8-19 Core,Core bore,8,32.6,0,0,0,X,new,C-CFFRUA8-19 Stud,Stud,YZ,Drive socket,2.3094010767585034,0\nC-CFFRUA10-22,30,12,0.5999999999999996,0,0,X,new,C-CFFRUA10-22 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUA10-22 Roller,Roller bore,22,12,0.5999999999999996,0,0,X,cut,C-CFFRUA10-22 Roller,Coating interface,22,12,0.5999999999999996,0,0,X,new,C-CFFRUA10-22 Core,Core,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUA10-22 Core,Core bore,10,36.6,0,0,0,X,new,C-CFFRUA10-22 Stud,Stud,YZ,Drive socket,2.886751345948129,0\nC-CFFRUA10-26,34,12,0.5999999999999996,0,0,X,new,C-CFFRUA10-26 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUA10-26 Roller,Roller bore,26,12,0.5999999999999996,0,0,X,cut,C-CFFRUA10-26 Roller,Coating interface,26,12,0.5999999999999996,0,0,X,new,C-CFFRUA10-26 Core,Core,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUA10-26 Core,Core bore,10,36.6,0,0,0,X,new,C-CFFRUA10-26 Stud,Stud,YZ,Drive socket,2.886751345948129,0\nC-CFFRUA12-30,38,14,0.5999999999999996,0,0,X,new,C-CFFRUA12-30 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUA12-30 Roller,Roller bore,30,14,0.5999999999999996,0,0,X,cut,C-CFFRUA12-30 Roller,Coating interface,30,14,0.5999999999999996,0,0,X,new,C-CFFRUA12-30 Core,Core,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUA12-30 Core,Core bore,12,40.6,0,0,0,X,new,C-CFFRUA12-30 Stud,Stud,YZ,Drive socket,3.464101615137755,0\nC-CFFRUA12-32,40,14,0.5999999999999996,0,0,X,new,C-CFFRUA12-32 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUA12-32 Roller,Roller bore,32,14,0.5999999999999996,0,0,X,cut,C-CFFRUA12-32 Roller,Coating interface,32,14,0.5999999999999996,0,0,X,new,C-CFFRUA12-32 Core,Core,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUA12-32 Core,Core bore,12,40.6,0,0,0,X,new,C-CFFRUA12-32 Stud,Stud,YZ,Drive socket,3.464101615137755,0\nC-CFFRUA16-35,43,18,0.8000000000000007,0,0,X,new,C-CFFRUA16-35 Roller,Roller,16,18,0.8000000000000007,0,0,X,cut,C-CFFRUA16-35 Roller,Roller bore,35,18,0.8000000000000007,0,0,X,cut,C-CFFRUA16-35 Roller,Coating interface,35,18,0.8000000000000007,0,0,X,new,C-CFFRUA16-35 Core,Core,16,18,0.8000000000000007,0,0,X,cut,C-CFFRUA16-35 Core,Core bore,16,52.8,0,0,0,X,new,C-CFFRUA16-35 Stud,Stud,YZ,Drive socket,4.618802153517007,0\nC-CFFRUA18-40,48,20,0.8000000000000007,0,0,X,new,C-CFFRUA18-40 Roller,Roller,18,20,0.8000000000000007,0,0,X,cut,C-CFFRUA18-40 Roller,Roller bore,40,20,0.8000000000000007,0,0,X,cut,C-CFFRUA18-40 Roller,Coating interface,40,20,0.8000000000000007,0,0,X,new,C-CFFRUA18-40 Core,Core,18,20,0.8000000000000007,0,0,X,cut,C-CFFRUA18-40 Core,Core bore,18,58.8,0,0,0,X,new,C-CFFRUA18-40 Stud,Stud,YZ,Drive socket,4.618802153517007,0\nC-CFFRUA20-52,60,24,0.8000000000000007,0,0,X,new,C-CFFRUA20-52 Roller,Roller,20,24,0.8000000000000007,0,0,X,cut,C-CFFRUA20-52 Roller,Roller bore,52,24,0.8000000000000007,0,0,X,cut,C-CFFRUA20-52 Roller,Coating interface,52,24,0.8000000000000007,0,0,X,new,C-CFFRUA20-52 Core,Core,20,24,0.8000000000000007,0,0,X,cut,C-CFFRUA20-52 Core,Core bore,20,66.8,0,0,0,X,new,C-CFFRUA20-52 Stud,Stud,YZ,Drive socket,5.773502691896258,0\nC-CFFRUCS3-10,18,7,0.5,0,0,X,new,C-CFFRUCS3-10 Roller,Roller,3,7,0.5,0,0,X,cut,C-CFFRUCS3-10 Roller,Roller bore,10,7,0.5,0,0,X,cut,C-CFFRUCS3-10 Roller,Coating interface,10,7,0.5,0,0,X,new,C-CFFRUCS3-10 Core,Core,3,7,0.5,0,0,X,cut,C-CFFRUCS3-10 Core,Core bore,3,17.5,0,0,0,X,new,C-CFFRUCS3-10 Stud,Stud,YZ,Drive socket,1.1547005383792517,0\nC-CFFRUCS4-12,20,8,0.5,0,0,X,new,C-CFFRUCS4-12 Roller,Roller,4,8,0.5,0,0,X,cut,C-CFFRUCS4-12 Roller,Roller bore,12,8,0.5,0,0,X,cut,C-CFFRUCS4-12 Roller,Coating interface,12,8,0.5,0,0,X,new,C-CFFRUCS4-12 Core,Core,4,8,0.5,0,0,X,cut,C-CFFRUCS4-12 Core,Core bore,4,20.5,0,0,0,X,new,C-CFFRUCS4-12 Stud,Stud,YZ,Drive socket,1.4433756729740645,0\nC-CFFRUCS5-13,21,9,0.5,0,0,X,new,C-CFFRUCS5-13 Roller,Roller,5,9,0.5,0,0,X,cut,C-CFFRUCS5-13 Roller,Roller bore,13,9,0.5,0,0,X,cut,C-CFFRUCS5-13 Roller,Coating interface,13,9,0.5,0,0,X,new,C-CFFRUCS5-13 Core,Core,5,9,0.5,0,0,X,cut,C-CFFRUCS5-13 Core,Core bore,5,23.5,0,0,0,X,new,C-CFFRUCS5-13 Stud,Stud,YZ,Drive socket,1.7320508075688774,0\nC-CFFRUCS6-16,24,11,0.5999999999999996,0,0,X,new,C-CFFRUCS6-16 Roller,Roller,6,11,0.5999999999999996,0,0,X,cut,C-CFFRUCS6-16 Roller,Roller bore,16,11,0.5999999999999996,0,0,X,cut,C-CFFRUCS6-16 Roller,Coating interface,16,11,0.5999999999999996,0,0,X,new,C-CFFRUCS6-16 Core,Core,6,11,0.5999999999999996,0,0,X,cut,C-CFFRUCS6-16 Core,Core bore,6,28.6,0,0,0,X,new,C-CFFRUCS6-16 Stud,Stud,YZ,Drive socket,2.3094010767585034,0\nC-CFFRUCS8-19,27,11,0.5999999999999996,0,0,X,new,C-CFFRUCS8-19 Roller,Roller,8,11,0.5999999999999996,0,0,X,cut,C-CFFRUCS8-19 Roller,Roller bore,19,11,0.5999999999999996,0,0,X,cut,C-CFFRUCS8-19 Roller,Coating interface,19,11,0.5999999999999996,0,0,X,new,C-CFFRUCS8-19 Core,Core,8,11,0.5999999999999996,0,0,X,cut,C-CFFRUCS8-19 Core,Core bore,8,32.6,0,0,0,X,new,C-CFFRUCS8-19 Stud,Stud,YZ,Drive socket,2.3094010767585034,0\nC-CFFRUCS10-22,30,12,0.5999999999999996,0,0,X,new,C-CFFRUCS10-22 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUCS10-22 Roller,Roller bore,22,12,0.5999999999999996,0,0,X,cut,C-CFFRUCS10-22 Roller,Coating interface,22,12,0.5999999999999996,0,0,X,new,C-CFFRUCS10-22 Core,Core,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUCS10-22 Core,Core bore,10,36.6,0,0,0,X,new,C-CFFRUCS10-22 Stud,Stud,YZ,Drive socket,2.886751345948129,0\nC-CFFRUCS10-26,34,12,0.5999999999999996,0,0,X,new,C-CFFRUCS10-26 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUCS10-26 Roller,Roller bore,26,12,0.5999999999999996,0,0,X,cut,C-CFFRUCS10-26 Roller,Coating interface,26,12,0.5999999999999996,0,0,X,new,C-CFFRUCS10-26 Core,Core,10,12,0.5999999999999996,0,0,X,cut,C-CFFRUCS10-26 Core,Core bore,10,36.6,0,0,0,X,new,C-CFFRUCS10-26 Stud,Stud,YZ,Drive socket,2.886751345948129,0\nC-CFFRUCS12-30,38,14,0.5999999999999996,0,0,X,new,C-CFFRUCS12-30 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUCS12-30 Roller,Roller bore,30,14,0.5999999999999996,0,0,X,cut,C-CFFRUCS12-30 Roller,Coating interface,30,14,0.5999999999999996,0,0,X,new,C-CFFRUCS12-30 Core,Core,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUCS12-30 Core,Core bore,12,40.6,0,0,0,X,new,C-CFFRUCS12-30 Stud,Stud,YZ,Drive socket,3.464101615137755,0\nC-CFFRUCS12-32,40,14,0.5999999999999996,0,0,X,new,C-CFFRUCS12-32 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUCS12-32 Roller,Roller bore,32,14,0.5999999999999996,0,0,X,cut,C-CFFRUCS12-32 Roller,Coating interface,32,14,0.5999999999999996,0,0,X,new,C-CFFRUCS12-32 Core,Core,12,14,0.5999999999999996,0,0,X,cut,C-CFFRUCS12-32 Core,Core bore,12,40.6,0,0,0,X,new,C-CFFRUCS12-32 Stud,Stud,YZ,Drive socket,3.464101615137755,0\nC-CFFRUCS16-35,43,18,0.8000000000000007,0,0,X,new,C-CFFRUCS16-35 Roller,Roller,16,18,0.8000000000000007,0,0,X,cut,C-CFFRUCS16-35 Roller,Roller bore,35,18,0.8000000000000007,0,0,X,cut,C-CFFRUCS16-35 Roller,Coating interface,35,18,0.8000000000000007,0,0,X,new,C-CFFRUCS16-35 Core,Core,16,18,0.8000000000000007,0,0,X,cut,C-CFFRUCS16-35 Core,Core bore,16,52.8,0,0,0,X,new,C-CFFRUCS16-35 Stud,Stud,YZ,Drive socket,4.618802153517007,0\nC-CFFRUCS18-40,48,20,0.8000000000000007,0,0,X,new,C-CFFRUCS18-40 Roller,Roller,18,20,0.8000000000000007,0,0,X,cut,C-CFFRUCS18-40 Roller,Roller bore,40,20,0.8000000000000007,0,0,X,cut,C-CFFRUCS18-40 Roller,Coating interface,40,20,0.8000000000000007,0,0,X,new,C-CFFRUCS18-40 Core,Core,18,20,0.8000000000000007,0,0,X,cut,C-CFFRUCS18-40 Core,Core bore,18,58.8,0,0,0,X,new,C-CFFRUCS18-40 Stud,Stud,YZ,Drive socket,4.618802153517007,0\nC-CFFRUCS20-52,60,24,0.8000000000000007,0,0,X,new,C-CFFRUCS20-52 Roller,Roller,20,24,0.8000000000000007,0,0,X,cut,C-CFFRUCS20-52 Roller,Roller bore,52,24,0.8000000000000007,0,0,X,cut,C-CFFRUCS20-52 Roller,Coating interface,52,24,0.8000000000000007,0,0,X,new,C-CFFRUCS20-52 Core,Core,20,24,0.8000000000000007,0,0,X,cut,C-CFFRUCS20-52 Core,Core bore,20,66.8,0,0,0,X,new,C-CFFRUCS20-52 Stud,Stud,YZ,Drive socket,5.773502691896258,0\n"
+  },
+  "arguments2": {
+   "columns": {
+    "code": "text",
+    "g0v58": "number",
+    "g0v59": "number",
+    "g0v60": "number",
+    "g0v61": "number",
+    "g0v62": "number",
+    "g0v63": "number",
+    "g0v64": "number",
+    "g0v65": "number",
+    "g0v66": "number",
+    "g0v67": "number",
+    "g0v68": "number",
+    "g0v69": "text",
+    "g0v70": "text",
+    "g0v71": "text",
+    "g0v72": "number",
+    "g0v73": "number",
+    "g0v74": "number",
+    "g0v75": "text",
+    "g0v76": "text",
+    "g0v77": "number",
+    "g0v78": "number",
+    "g0v79": "number",
+    "g0v80": "number",
+    "g0v81": "text",
+    "g0v82": "text",
+    "g0v83": "text",
+    "g0v84": "text",
+    "g0v85": "text",
+    "g0v86": "text",
+    "g0v87": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v58,g0v59,g0v60,g0v61,g0v62,g0v63,g0v64,g0v65,g0v66,g0v67,g0v68,g0v69,g0v70,g0v71,g0v72,g0v73,g0v74,g0v75,g0v76,g0v77,g0v78,g0v79,g0v80,g0v81,g0v82,g0v83,g0v84,g0v85,g0v86,g0v87\nC-CFFRUA3-10,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,C-CFFRUA3-10 Stud,\"Hex socket depth (appearance, approximate)\",15,1.5,0,M3,length,5,17.5,1.5,0,Stud cosmetic thread,C-CFFRUA3-10,C-CFFRUA3-10,\"MISUMI Economy C-CFFRUA3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA3-10,\"MISUMI Economy C-CFFRUA3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA4-12,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,C-CFFRUA4-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,2,0,M4,length,6,20.5,2,0,Stud cosmetic thread,C-CFFRUA4-12,C-CFFRUA4-12,\"MISUMI Economy C-CFFRUA4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA4-12,\"MISUMI Economy C-CFFRUA4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA5-13,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,C-CFFRUA5-13 Stud,\"Hex socket depth (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFFRUA5-13,C-CFFRUA5-13,\"MISUMI Economy C-CFFRUA5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA5-13,\"MISUMI Economy C-CFFRUA5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA6-16,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,C-CFFRUA6-16 Stud,\"Hex socket depth (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFFRUA6-16,C-CFFRUA6-16,\"MISUMI Economy C-CFFRUA6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA6-16,\"MISUMI Economy C-CFFRUA6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA8-19,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,C-CFFRUA8-19 Stud,\"Hex socket depth (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFFRUA8-19,C-CFFRUA8-19,\"MISUMI Economy C-CFFRUA8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA8-19,\"MISUMI Economy C-CFFRUA8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA10-22,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFFRUA10-22 Stud,\"Hex socket depth (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFFRUA10-22,C-CFFRUA10-22,\"MISUMI Economy C-CFFRUA10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA10-22,\"MISUMI Economy C-CFFRUA10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA10-26,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFFRUA10-26 Stud,\"Hex socket depth (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFFRUA10-26,C-CFFRUA10-26,\"MISUMI Economy C-CFFRUA10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA10-26,\"MISUMI Economy C-CFFRUA10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA12-30,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFFRUA12-30 Stud,\"Hex socket depth (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFFRUA12-30,C-CFFRUA12-30,\"MISUMI Economy C-CFFRUA12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA12-30,\"MISUMI Economy C-CFFRUA12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA12-32,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFFRUA12-32 Stud,\"Hex socket depth (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFFRUA12-32,C-CFFRUA12-32,\"MISUMI Economy C-CFFRUA12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA12-32,\"MISUMI Economy C-CFFRUA12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA16-35,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,C-CFFRUA16-35 Stud,\"Hex socket depth (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFFRUA16-35,C-CFFRUA16-35,\"MISUMI Economy C-CFFRUA16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA16-35,\"MISUMI Economy C-CFFRUA16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA18-40,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,C-CFFRUA18-40 Stud,\"Hex socket depth (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFFRUA18-40,C-CFFRUA18-40,\"MISUMI Economy C-CFFRUA18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA18-40,\"MISUMI Economy C-CFFRUA18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUA20-52,2.8867513459481295,5,-2.8867513459481278,5.000000000000001,-5.773502691896258,7.07050159149938e-16,-2.8867513459481318,-4.999999999999999,2.8867513459481295,-5,5,cut,C-CFFRUA20-52 Stud,\"Hex socket depth (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFFRUA20-52,C-CFFRUA20-52,\"MISUMI Economy C-CFFRUA20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; urethane Shore A90 coating,C-CFFRUA20-52,\"MISUMI Economy C-CFFRUA20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS3-10,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,C-CFFRUCS3-10 Stud,\"Hex socket depth (appearance, approximate)\",15,1.5,0,M3,length,5,17.5,1.5,0,Stud cosmetic thread,C-CFFRUCS3-10,C-CFFRUCS3-10,\"MISUMI Economy C-CFFRUCS3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS3-10,\"MISUMI Economy C-CFFRUCS3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS4-12,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,C-CFFRUCS4-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,2,0,M4,length,6,20.5,2,0,Stud cosmetic thread,C-CFFRUCS4-12,C-CFFRUCS4-12,\"MISUMI Economy C-CFFRUCS4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS4-12,\"MISUMI Economy C-CFFRUCS4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS5-13,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,C-CFFRUCS5-13 Stud,\"Hex socket depth (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFFRUCS5-13,C-CFFRUCS5-13,\"MISUMI Economy C-CFFRUCS5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS5-13,\"MISUMI Economy C-CFFRUCS5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS6-16,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,C-CFFRUCS6-16 Stud,\"Hex socket depth (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFFRUCS6-16,C-CFFRUCS6-16,\"MISUMI Economy C-CFFRUCS6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS6-16,\"MISUMI Economy C-CFFRUCS6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS8-19,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,C-CFFRUCS8-19 Stud,\"Hex socket depth (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFFRUCS8-19,C-CFFRUCS8-19,\"MISUMI Economy C-CFFRUCS8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS8-19,\"MISUMI Economy C-CFFRUCS8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS10-22,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFFRUCS10-22 Stud,\"Hex socket depth (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFFRUCS10-22,C-CFFRUCS10-22,\"MISUMI Economy C-CFFRUCS10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS10-22,\"MISUMI Economy C-CFFRUCS10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS10-26,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFFRUCS10-26 Stud,\"Hex socket depth (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFFRUCS10-26,C-CFFRUCS10-26,\"MISUMI Economy C-CFFRUCS10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS10-26,\"MISUMI Economy C-CFFRUCS10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS12-30,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFFRUCS12-30 Stud,\"Hex socket depth (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFFRUCS12-30,C-CFFRUCS12-30,\"MISUMI Economy C-CFFRUCS12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS12-30,\"MISUMI Economy C-CFFRUCS12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS12-32,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFFRUCS12-32 Stud,\"Hex socket depth (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFFRUCS12-32,C-CFFRUCS12-32,\"MISUMI Economy C-CFFRUCS12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS12-32,\"MISUMI Economy C-CFFRUCS12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS16-35,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,C-CFFRUCS16-35 Stud,\"Hex socket depth (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFFRUCS16-35,C-CFFRUCS16-35,\"MISUMI Economy C-CFFRUCS16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS16-35,\"MISUMI Economy C-CFFRUCS16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS18-40,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,C-CFFRUCS18-40 Stud,\"Hex socket depth (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFFRUCS18-40,C-CFFRUCS18-40,\"MISUMI Economy C-CFFRUCS18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS18-40,\"MISUMI Economy C-CFFRUCS18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFRUCS20-52,2.8867513459481295,5,-2.8867513459481278,5.000000000000001,-5.773502691896258,7.07050159149938e-16,-2.8867513459481318,-4.999999999999999,2.8867513459481295,-5,5,cut,C-CFFRUCS20-52 Stud,\"Hex socket depth (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFFRUCS20-52,C-CFFRUCS20-52,\"MISUMI Economy C-CFFRUCS20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2; nylon coating,C-CFFRUCS20-52,\"MISUMI Economy C-CFFRUCS20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments2",
+   "as": "a2",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v0}",
+    "height": "${a1.g0v1}",
+    "base": [
+     "${a1.g0v2}",
+     "${a1.g0v3}",
+     "${a1.g0v4}"
+    ],
+    "axis": "${a1.g0v5}",
+    "operation": "${a1.g0v6}",
+    "body_name": "${a1.g0v7}",
+    "name": "${a1.g0v8}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v9}",
+    "height": "${a1.g0v10}",
+    "base": [
+     "${a1.g0v11}",
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ],
+    "axis": "${a1.g0v14}",
+    "operation": "${a1.g0v15}",
+    "targets": [
+     "${a1.g0v16}"
+    ],
+    "name": "${a1.g0v17}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v18}",
+    "height": "${a1.g0v19}",
+    "base": [
+     "${a1.g0v20}",
+     "${a1.g0v21}",
+     "${a1.g0v22}"
+    ],
+    "axis": "${a1.g0v23}",
+    "operation": "${a1.g0v24}",
+    "targets": [
+     "${a1.g0v25}"
+    ],
+    "name": "${a1.g0v26}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v27}",
+    "height": "${a1.g0v28}",
+    "base": [
+     "${a1.g0v29}",
+     "${a1.g0v30}",
+     "${a1.g0v31}"
+    ],
+    "axis": "${a1.g0v32}",
+    "operation": "${a1.g0v33}",
+    "body_name": "${a1.g0v34}",
+    "name": "${a1.g0v35}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v36}",
+    "height": "${a1.g0v37}",
+    "base": [
+     "${a1.g0v38}",
+     "${a1.g0v39}",
+     "${a1.g0v40}"
+    ],
+    "axis": "${a1.g0v41}",
+    "operation": "${a1.g0v42}",
+    "targets": [
+     "${a1.g0v43}"
+    ],
+    "name": "${a1.g0v44}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v45}",
+    "height": "${a1.g0v46}",
+    "base": [
+     "${a1.g0v47}",
+     "${a1.g0v48}",
+     "${a1.g0v49}"
+    ],
+    "axis": "${a1.g0v50}",
+    "operation": "${a1.g0v51}",
+    "body_name": "${a1.g0v52}",
+    "name": "${a1.g0v53}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a1.g0v54}",
+    "name": "${a1.g0v55}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v56}",
+      "${a1.g0v57}"
+     ],
+     [
+      "${a2.g0v58}",
+      "${a2.g0v59}"
+     ],
+     [
+      "${a2.g0v60}",
+      "${a2.g0v61}"
+     ],
+     [
+      "${a2.g0v62}",
+      "${a2.g0v63}"
+     ],
+     [
+      "${a2.g0v64}",
+      "${a2.g0v65}"
+     ],
+     [
+      "${a2.g0v66}",
+      "${a2.g0v67}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${a2.g0v68}",
+    "operation": "${a2.g0v69}",
+    "targets": [
+     "${a2.g0v70}"
+    ],
+    "name": "${a2.g0v71}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${a2.g0v72}",
+     "${a2.g0v73}",
+     "${a2.g0v74}"
+    ],
+    "designation": "${a2.g0v75}",
+    "extent": "${a2.g0v76}",
+    "length": "${a2.g0v77}",
+    "from": [
+     "${a2.g0v78}",
+     "${a2.g0v79}",
+     "${a2.g0v80}"
+    ],
+    "name": "${a2.g0v81}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a2.g0v82}",
+    "part_number": "${a2.g0v83}",
+    "description": "${a2.g0v84}",
+    "material": "${a2.g0v85}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a2.g0v86}",
+     "description": "${a2.g0v87}"
+    }
+   },
+   "when": "s.topology == 0"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-CFFRUA3-10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA4-12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS3-10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS4-12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUCS20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFRUA3-10-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-CFFRUA999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.coated-cam-follower",
+  "version": "0.1.1",
+  "sources_hash": "sha256:e59ddb69a1e2076c91125ea2f8b9021d032b5f312f7265456fca5f740b36c25b",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

@@ -1,0 +1,678 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-screw-bearing",
+ "name": "MISUMI Economy screw bearing",
+ "description": "MISUMI Economy screw bearing. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.screw-bearing 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S1006",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1006.html (page image files/mobile/1006.jpg)",
+   "pages": "11-123 (electronic page 1006)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "screw-bearing",
+    "generator": "screw-bearing",
+    "pattern": "^(?:E-NTBG|E-NTBGT|E-NTSBG|E-NTSBGT)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "outer_diameter_mm": "{size}",
+     "thread_length_mm": "{selection}"
+    },
+    "examples": [
+     "E-NTBG6-4",
+     "E-NTSBGT37-20"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "E-NTBG3-4-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "E-NTBG6-4",
+      "E-NTBG7-4",
+      "E-NTBG8-5",
+      "E-NTBG9-5",
+      "E-NTBG13-5",
+      "E-NTBG16-5",
+      "E-NTBG19-8",
+      "E-NTBG22-8",
+      "E-NTBG26-8",
+      "E-NTBG30-8",
+      "E-NTBG32-12",
+      "E-NTBG35-12",
+      "E-NTBG37-12",
+      "E-NTBG47-12",
+      "E-NTBG52-12",
+      "E-NTSBG6-4",
+      "E-NTSBG7-4",
+      "E-NTSBG8-5",
+      "E-NTSBG9-5",
+      "E-NTSBG13-5",
+      "E-NTSBG16-5",
+      "E-NTSBG19-8",
+      "E-NTSBG22-8",
+      "E-NTSBG26-8",
+      "E-NTSBG30-8",
+      "E-NTSBG32-12",
+      "E-NTSBG35-12",
+      "E-NTSBG37-12",
+      "E-NTSBG47-12",
+      "E-NTSBG52-12",
+      "E-NTBGT6-6",
+      "E-NTBGT7-6",
+      "E-NTBGT8-8",
+      "E-NTBGT9-8",
+      "E-NTBGT13-8",
+      "E-NTBGT16-8",
+      "E-NTBGT19-12",
+      "E-NTBGT22-12",
+      "E-NTBGT26-12",
+      "E-NTBGT30-12",
+      "E-NTBGT32-20",
+      "E-NTBGT35-20",
+      "E-NTBGT37-20",
+      "E-NTSBGT6-6",
+      "E-NTSBGT7-6",
+      "E-NTSBGT8-8",
+      "E-NTSBGT9-8",
+      "E-NTSBGT13-8",
+      "E-NTSBGT16-8",
+      "E-NTSBGT19-12",
+      "E-NTSBGT22-12",
+      "E-NTSBGT26-12",
+      "E-NTSBGT30-12",
+      "E-NTSBGT32-20",
+      "E-NTSBGT35-20",
+      "E-NTSBGT37-20"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nE-NTBG6-4,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG7-4,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG8-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG9-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG13-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG16-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG19-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG22-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG26-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG30-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG32-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG35-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG37-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG47-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBG52-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG6-4,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG7-4,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG8-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG9-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG13-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG16-5,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG19-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG22-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG26-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG30-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG32-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG35-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG37-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG47-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBG52-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT6-6,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT7-6,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT8-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT9-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT13-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT16-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT19-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT22-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT26-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT30-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT32-20,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT35-20,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTBGT37-20,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT6-6,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT7-6,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT8-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT9-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT13-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT16-8,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT19-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT22-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT26-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT30-12,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT32-20,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT35-20,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nE-NTSBGT37-20,0,S1006,11-123,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "number",
+    "g0v1": "number",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "text",
+    "g0v6": "text",
+    "g0v7": "text",
+    "g0v8": "text",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "text",
+    "g0v15": "text",
+    "g0v16": "text",
+    "g0v17": "text",
+    "g0v18": "number",
+    "g0v19": "number",
+    "g0v20": "number",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "text",
+    "g0v24": "text",
+    "g0v25": "text",
+    "g0v26": "text",
+    "g0v27": "number",
+    "g0v28": "number",
+    "g0v29": "number",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "text",
+    "g0v33": "text",
+    "g0v34": "text",
+    "g0v35": "text",
+    "g0v36": "text",
+    "g0v37": "text",
+    "g0v38": "number",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "number",
+    "g0v42": "number",
+    "g0v43": "number",
+    "g0v44": "number",
+    "g0v45": "number",
+    "g0v46": "number",
+    "g0v47": "number",
+    "g0v48": "number",
+    "g0v49": "number",
+    "g0v50": "number",
+    "g0v51": "text",
+    "g0v52": "text",
+    "g0v53": "text",
+    "g0v54": "number",
+    "g0v55": "number",
+    "g0v56": "number",
+    "g0v57": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50,g0v51,g0v52,g0v53,g0v54,g0v55,g0v56,g0v57\nE-NTBG6-4,6,2.5,0.5,0,0,X,new,E-NTBG6-4 Roller,Roller,3,2.5,0.5,0,0,X,cut,E-NTBG6-4 Roller,Roller bore,3,3.5,0,0,0,X,new,E-NTBG6-4 Stud,Stud,3,4,3.5,0,0,X,join,E-NTBG6-4 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTBG6-4 Stud,\"Hex socket depth (appearance, approximate)\",5.5,1.5,0,M3\nE-NTBG7-4,7,3,0.5,0,0,X,new,E-NTBG7-4 Roller,Roller,3,3,0.5,0,0,X,cut,E-NTBG7-4 Roller,Roller bore,3,4,0,0,0,X,new,E-NTBG7-4 Stud,Stud,3,4,4,0,0,X,join,E-NTBG7-4 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTBG7-4 Stud,\"Hex socket depth (appearance, approximate)\",6,1.5,0,M3\nE-NTBG8-5,8,2.5,0.5,0,0,X,new,E-NTBG8-5 Roller,Roller,5,2.5,0.5,0,0,X,cut,E-NTBG8-5 Roller,Roller bore,5,3.5,0,0,0,X,new,E-NTBG8-5 Stud,Stud,3,5,3.5,0,0,X,join,E-NTBG8-5 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTBG8-5 Stud,\"Hex socket depth (appearance, approximate)\",6,1.5,0,M3\nE-NTBG9-5,9,4,0.5,0,0,X,new,E-NTBG9-5 Roller,Roller,4,4,0.5,0,0,X,cut,E-NTBG9-5 Roller,Roller bore,4,5,0,0,0,X,new,E-NTBG9-5 Stud,Stud,4,5,5,0,0,X,join,E-NTBG9-5 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTBG9-5 Stud,\"Hex socket depth (appearance, approximate)\",7.5,2,0,M4\nE-NTBG13-5,13,5,0.5,0,0,X,new,E-NTBG13-5 Roller,Roller,4,5,0.5,0,0,X,cut,E-NTBG13-5 Roller,Roller bore,4,6,0,0,0,X,new,E-NTBG13-5 Stud,Stud,4,5,6,0,0,X,join,E-NTBG13-5 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTBG13-5 Stud,\"Hex socket depth (appearance, approximate)\",8.5,2,0,M4\nE-NTBG16-5,16,5,0.5,0,0,X,new,E-NTBG16-5 Roller,Roller,5,5,0.5,0,0,X,cut,E-NTBG16-5 Roller,Roller bore,5,6,0,0,0,X,new,E-NTBG16-5 Stud,Stud,4,5,6,0,0,X,join,E-NTBG16-5 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTBG16-5 Stud,\"Hex socket depth (appearance, approximate)\",8.5,2,0,M4\nE-NTBG19-8,19,6,0.5,0,0,X,new,E-NTBG19-8 Roller,Roller,6,6,0.5,0,0,X,cut,E-NTBG19-8 Roller,Roller bore,6,7,0,0,0,X,new,E-NTBG19-8 Stud,Stud,6,8,7,0,0,X,join,E-NTBG19-8 Stud,Threaded rod,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,E-NTBG19-8 Stud,\"Hex socket depth (appearance, approximate)\",11,3,0,M6\nE-NTBG22-8,22,7,0.5,0,0,X,new,E-NTBG22-8 Roller,Roller,8,7,0.5,0,0,X,cut,E-NTBG22-8 Roller,Roller bore,8,8,0,0,0,X,new,E-NTBG22-8 Stud,Stud,6,8,8,0,0,X,join,E-NTBG22-8 Stud,Threaded rod,YZ,Drive socket,2.3094010767585034,0,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,E-NTBG22-8 Stud,\"Hex socket depth (appearance, approximate)\",12,3,0,M6\nE-NTBG26-8,26,8,1.25,0,0,X,new,E-NTBG26-8 Roller,Roller,10,8,1.25,0,0,X,cut,E-NTBG26-8 Roller,Roller bore,10,10.5,0,0,0,X,new,E-NTBG26-8 Stud,Stud,6,8,10.5,0,0,X,join,E-NTBG26-8 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBG26-8 Stud,\"Hex socket depth (appearance, approximate)\",14.5,3,0,M6\nE-NTBG30-8,30,9,1,0,0,X,new,E-NTBG30-8 Roller,Roller,10,9,1,0,0,X,cut,E-NTBG30-8 Roller,Roller bore,10,11,0,0,0,X,new,E-NTBG30-8 Stud,Stud,6,8,11,0,0,X,join,E-NTBG30-8 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBG30-8 Stud,\"Hex socket depth (appearance, approximate)\",15,3,0,M6\nE-NTBG32-12,32,9,1.25,0,0,X,new,E-NTBG32-12 Roller,Roller,15,9,1.25,0,0,X,cut,E-NTBG32-12 Roller,Roller bore,15,11.5,0,0,0,X,new,E-NTBG32-12 Stud,Stud,10,12,11.5,0,0,X,join,E-NTBG32-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBG32-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,5,0,M10\nE-NTBG35-12,35,11,1.5,0,0,X,new,E-NTBG35-12 Roller,Roller,15,11,1.5,0,0,X,cut,E-NTBG35-12 Roller,Roller bore,15,14,0,0,0,X,new,E-NTBG35-12 Stud,Stud,10,12,14,0,0,X,join,E-NTBG35-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBG35-12 Stud,\"Hex socket depth (appearance, approximate)\",20,5,0,M10\nE-NTBG37-12,37,9,1.25,0,0,X,new,E-NTBG37-12 Roller,Roller,20,9,1.25,0,0,X,cut,E-NTBG37-12 Roller,Roller bore,20,11.5,0,0,0,X,new,E-NTBG37-12 Stud,Stud,10,12,11.5,0,0,X,join,E-NTBG37-12 Stud,Threaded rod,YZ,Drive socket,4.618802153517007,0,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,E-NTBG37-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,5,0,M10\nE-NTBG47-12,47,14,1.5,0,0,X,new,E-NTBG47-12 Roller,Roller,20,14,1.5,0,0,X,cut,E-NTBG47-12 Roller,Roller bore,20,17,0,0,0,X,new,E-NTBG47-12 Stud,Stud,10,12,17,0,0,X,join,E-NTBG47-12 Stud,Threaded rod,YZ,Drive socket,4.618802153517007,0,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,E-NTBG47-12 Stud,\"Hex socket depth (appearance, approximate)\",23,5,0,M10\nE-NTBG52-12,52,15,1.5,0,0,X,new,E-NTBG52-12 Roller,Roller,25,15,1.5,0,0,X,cut,E-NTBG52-12 Roller,Roller bore,25,18,0,0,0,X,new,E-NTBG52-12 Stud,Stud,10,12,18,0,0,X,join,E-NTBG52-12 Stud,Threaded rod,YZ,Drive socket,5.773502691896258,0,2.8867513459481295,5,-2.8867513459481278,5.000000000000001,-5.773502691896258,7.07050159149938e-16,-2.8867513459481318,-4.999999999999999,2.8867513459481295,-5,5,cut,E-NTBG52-12 Stud,\"Hex socket depth (appearance, approximate)\",24,5,0,M10\nE-NTSBG6-4,6,2.5,0.5,0,0,X,new,E-NTSBG6-4 Roller,Roller,3,2.5,0.5,0,0,X,cut,E-NTSBG6-4 Roller,Roller bore,3,3.5,0,0,0,X,new,E-NTSBG6-4 Stud,Stud,3,4,3.5,0,0,X,join,E-NTSBG6-4 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTSBG6-4 Stud,\"Hex socket depth (appearance, approximate)\",5.5,1.5,0,M3\nE-NTSBG7-4,7,3,0.5,0,0,X,new,E-NTSBG7-4 Roller,Roller,3,3,0.5,0,0,X,cut,E-NTSBG7-4 Roller,Roller bore,3,4,0,0,0,X,new,E-NTSBG7-4 Stud,Stud,3,4,4,0,0,X,join,E-NTSBG7-4 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTSBG7-4 Stud,\"Hex socket depth (appearance, approximate)\",6,1.5,0,M3\nE-NTSBG8-5,8,2.5,0.5,0,0,X,new,E-NTSBG8-5 Roller,Roller,5,2.5,0.5,0,0,X,cut,E-NTSBG8-5 Roller,Roller bore,5,3.5,0,0,0,X,new,E-NTSBG8-5 Stud,Stud,3,5,3.5,0,0,X,join,E-NTSBG8-5 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTSBG8-5 Stud,\"Hex socket depth (appearance, approximate)\",6,1.5,0,M3\nE-NTSBG9-5,9,4,0.5,0,0,X,new,E-NTSBG9-5 Roller,Roller,4,4,0.5,0,0,X,cut,E-NTSBG9-5 Roller,Roller bore,4,5,0,0,0,X,new,E-NTSBG9-5 Stud,Stud,4,5,5,0,0,X,join,E-NTSBG9-5 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTSBG9-5 Stud,\"Hex socket depth (appearance, approximate)\",7.5,2,0,M4\nE-NTSBG13-5,13,5,0.5,0,0,X,new,E-NTSBG13-5 Roller,Roller,4,5,0.5,0,0,X,cut,E-NTSBG13-5 Roller,Roller bore,4,6,0,0,0,X,new,E-NTSBG13-5 Stud,Stud,4,5,6,0,0,X,join,E-NTSBG13-5 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTSBG13-5 Stud,\"Hex socket depth (appearance, approximate)\",8.5,2,0,M4\nE-NTSBG16-5,16,5,0.5,0,0,X,new,E-NTSBG16-5 Roller,Roller,5,5,0.5,0,0,X,cut,E-NTSBG16-5 Roller,Roller bore,5,6,0,0,0,X,new,E-NTSBG16-5 Stud,Stud,4,5,6,0,0,X,join,E-NTSBG16-5 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTSBG16-5 Stud,\"Hex socket depth (appearance, approximate)\",8.5,2,0,M4\nE-NTSBG19-8,19,6,0.5,0,0,X,new,E-NTSBG19-8 Roller,Roller,6,6,0.5,0,0,X,cut,E-NTSBG19-8 Roller,Roller bore,6,7,0,0,0,X,new,E-NTSBG19-8 Stud,Stud,6,8,7,0,0,X,join,E-NTSBG19-8 Stud,Threaded rod,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,E-NTSBG19-8 Stud,\"Hex socket depth (appearance, approximate)\",11,3,0,M6\nE-NTSBG22-8,22,7,0.5,0,0,X,new,E-NTSBG22-8 Roller,Roller,8,7,0.5,0,0,X,cut,E-NTSBG22-8 Roller,Roller bore,8,8,0,0,0,X,new,E-NTSBG22-8 Stud,Stud,6,8,8,0,0,X,join,E-NTSBG22-8 Stud,Threaded rod,YZ,Drive socket,2.3094010767585034,0,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,E-NTSBG22-8 Stud,\"Hex socket depth (appearance, approximate)\",12,3,0,M6\nE-NTSBG26-8,26,8,1.25,0,0,X,new,E-NTSBG26-8 Roller,Roller,10,8,1.25,0,0,X,cut,E-NTSBG26-8 Roller,Roller bore,10,10.5,0,0,0,X,new,E-NTSBG26-8 Stud,Stud,6,8,10.5,0,0,X,join,E-NTSBG26-8 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBG26-8 Stud,\"Hex socket depth (appearance, approximate)\",14.5,3,0,M6\nE-NTSBG30-8,30,9,1,0,0,X,new,E-NTSBG30-8 Roller,Roller,10,9,1,0,0,X,cut,E-NTSBG30-8 Roller,Roller bore,10,11,0,0,0,X,new,E-NTSBG30-8 Stud,Stud,6,8,11,0,0,X,join,E-NTSBG30-8 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBG30-8 Stud,\"Hex socket depth (appearance, approximate)\",15,3,0,M6\nE-NTSBG32-12,32,9,1.25,0,0,X,new,E-NTSBG32-12 Roller,Roller,15,9,1.25,0,0,X,cut,E-NTSBG32-12 Roller,Roller bore,15,11.5,0,0,0,X,new,E-NTSBG32-12 Stud,Stud,10,12,11.5,0,0,X,join,E-NTSBG32-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBG32-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,5,0,M10\nE-NTSBG35-12,35,11,1.5,0,0,X,new,E-NTSBG35-12 Roller,Roller,15,11,1.5,0,0,X,cut,E-NTSBG35-12 Roller,Roller bore,15,14,0,0,0,X,new,E-NTSBG35-12 Stud,Stud,10,12,14,0,0,X,join,E-NTSBG35-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBG35-12 Stud,\"Hex socket depth (appearance, approximate)\",20,5,0,M10\nE-NTSBG37-12,37,9,1.25,0,0,X,new,E-NTSBG37-12 Roller,Roller,20,9,1.25,0,0,X,cut,E-NTSBG37-12 Roller,Roller bore,20,11.5,0,0,0,X,new,E-NTSBG37-12 Stud,Stud,10,12,11.5,0,0,X,join,E-NTSBG37-12 Stud,Threaded rod,YZ,Drive socket,4.618802153517007,0,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,E-NTSBG37-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,5,0,M10\nE-NTSBG47-12,47,14,1.5,0,0,X,new,E-NTSBG47-12 Roller,Roller,20,14,1.5,0,0,X,cut,E-NTSBG47-12 Roller,Roller bore,20,17,0,0,0,X,new,E-NTSBG47-12 Stud,Stud,10,12,17,0,0,X,join,E-NTSBG47-12 Stud,Threaded rod,YZ,Drive socket,4.618802153517007,0,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,E-NTSBG47-12 Stud,\"Hex socket depth (appearance, approximate)\",23,5,0,M10\nE-NTSBG52-12,52,15,1.5,0,0,X,new,E-NTSBG52-12 Roller,Roller,25,15,1.5,0,0,X,cut,E-NTSBG52-12 Roller,Roller bore,25,18,0,0,0,X,new,E-NTSBG52-12 Stud,Stud,10,12,18,0,0,X,join,E-NTSBG52-12 Stud,Threaded rod,YZ,Drive socket,5.773502691896258,0,2.8867513459481295,5,-2.8867513459481278,5.000000000000001,-5.773502691896258,7.07050159149938e-16,-2.8867513459481318,-4.999999999999999,2.8867513459481295,-5,5,cut,E-NTSBG52-12 Stud,\"Hex socket depth (appearance, approximate)\",24,5,0,M10\nE-NTBGT6-6,6,2.5,0.5,0,0,X,new,E-NTBGT6-6 Roller,Roller,3,2.5,0.5,0,0,X,cut,E-NTBGT6-6 Roller,Roller bore,3,3.5,0,0,0,X,new,E-NTBGT6-6 Stud,Stud,3,6,3.5,0,0,X,join,E-NTBGT6-6 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTBGT6-6 Stud,\"Hex socket depth (appearance, approximate)\",6.5,1.5,0,M3\nE-NTBGT7-6,7,3,0.5,0,0,X,new,E-NTBGT7-6 Roller,Roller,3,3,0.5,0,0,X,cut,E-NTBGT7-6 Roller,Roller bore,3,4,0,0,0,X,new,E-NTBGT7-6 Stud,Stud,3,6,4,0,0,X,join,E-NTBGT7-6 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTBGT7-6 Stud,\"Hex socket depth (appearance, approximate)\",7,1.5,0,M3\nE-NTBGT8-8,8,2.5,0.5,0,0,X,new,E-NTBGT8-8 Roller,Roller,5,2.5,0.5,0,0,X,cut,E-NTBGT8-8 Roller,Roller bore,5,3.5,0,0,0,X,new,E-NTBGT8-8 Stud,Stud,3,8,3.5,0,0,X,join,E-NTBGT8-8 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTBGT8-8 Stud,\"Hex socket depth (appearance, approximate)\",7.5,1.5,0,M3\nE-NTBGT9-8,9,4,0.5,0,0,X,new,E-NTBGT9-8 Roller,Roller,4,4,0.5,0,0,X,cut,E-NTBGT9-8 Roller,Roller bore,4,5,0,0,0,X,new,E-NTBGT9-8 Stud,Stud,4,8,5,0,0,X,join,E-NTBGT9-8 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTBGT9-8 Stud,\"Hex socket depth (appearance, approximate)\",9,2,0,M4\nE-NTBGT13-8,13,5,0.5,0,0,X,new,E-NTBGT13-8 Roller,Roller,4,5,0.5,0,0,X,cut,E-NTBGT13-8 Roller,Roller bore,4,6,0,0,0,X,new,E-NTBGT13-8 Stud,Stud,4,8,6,0,0,X,join,E-NTBGT13-8 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTBGT13-8 Stud,\"Hex socket depth (appearance, approximate)\",10,2,0,M4\nE-NTBGT16-8,16,5,0.5,0,0,X,new,E-NTBGT16-8 Roller,Roller,5,5,0.5,0,0,X,cut,E-NTBGT16-8 Roller,Roller bore,5,6,0,0,0,X,new,E-NTBGT16-8 Stud,Stud,4,8,6,0,0,X,join,E-NTBGT16-8 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTBGT16-8 Stud,\"Hex socket depth (appearance, approximate)\",10,2,0,M4\nE-NTBGT19-12,19,6,0.5,0,0,X,new,E-NTBGT19-12 Roller,Roller,6,6,0.5,0,0,X,cut,E-NTBGT19-12 Roller,Roller bore,6,7,0,0,0,X,new,E-NTBGT19-12 Stud,Stud,6,12,7,0,0,X,join,E-NTBGT19-12 Stud,Threaded rod,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,E-NTBGT19-12 Stud,\"Hex socket depth (appearance, approximate)\",13,3,0,M6\nE-NTBGT22-12,22,7,0.5,0,0,X,new,E-NTBGT22-12 Roller,Roller,8,7,0.5,0,0,X,cut,E-NTBGT22-12 Roller,Roller bore,8,8,0,0,0,X,new,E-NTBGT22-12 Stud,Stud,6,12,8,0,0,X,join,E-NTBGT22-12 Stud,Threaded rod,YZ,Drive socket,2.3094010767585034,0,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,E-NTBGT22-12 Stud,\"Hex socket depth (appearance, approximate)\",14,3,0,M6\nE-NTBGT26-12,26,8,1.25,0,0,X,new,E-NTBGT26-12 Roller,Roller,10,8,1.25,0,0,X,cut,E-NTBGT26-12 Roller,Roller bore,10,10.5,0,0,0,X,new,E-NTBGT26-12 Stud,Stud,6,12,10.5,0,0,X,join,E-NTBGT26-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBGT26-12 Stud,\"Hex socket depth (appearance, approximate)\",16.5,3,0,M6\nE-NTBGT30-12,30,9,1,0,0,X,new,E-NTBGT30-12 Roller,Roller,10,9,1,0,0,X,cut,E-NTBGT30-12 Roller,Roller bore,10,11,0,0,0,X,new,E-NTBGT30-12 Stud,Stud,6,12,11,0,0,X,join,E-NTBGT30-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBGT30-12 Stud,\"Hex socket depth (appearance, approximate)\",17,3,0,M6\nE-NTBGT32-20,32,9,1.25,0,0,X,new,E-NTBGT32-20 Roller,Roller,15,9,1.25,0,0,X,cut,E-NTBGT32-20 Roller,Roller bore,15,11.5,0,0,0,X,new,E-NTBGT32-20 Stud,Stud,10,20,11.5,0,0,X,join,E-NTBGT32-20 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBGT32-20 Stud,\"Hex socket depth (appearance, approximate)\",21.5,5,0,M10\nE-NTBGT35-20,35,11,1.5,0,0,X,new,E-NTBGT35-20 Roller,Roller,15,11,1.5,0,0,X,cut,E-NTBGT35-20 Roller,Roller bore,15,14,0,0,0,X,new,E-NTBGT35-20 Stud,Stud,10,20,14,0,0,X,join,E-NTBGT35-20 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTBGT35-20 Stud,\"Hex socket depth (appearance, approximate)\",24,5,0,M10\nE-NTBGT37-20,37,9,1.25,0,0,X,new,E-NTBGT37-20 Roller,Roller,20,9,1.25,0,0,X,cut,E-NTBGT37-20 Roller,Roller bore,20,11.5,0,0,0,X,new,E-NTBGT37-20 Stud,Stud,10,20,11.5,0,0,X,join,E-NTBGT37-20 Stud,Threaded rod,YZ,Drive socket,4.618802153517007,0,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,E-NTBGT37-20 Stud,\"Hex socket depth (appearance, approximate)\",21.5,5,0,M10\nE-NTSBGT6-6,6,2.5,0.5,0,0,X,new,E-NTSBGT6-6 Roller,Roller,3,2.5,0.5,0,0,X,cut,E-NTSBGT6-6 Roller,Roller bore,3,3.5,0,0,0,X,new,E-NTSBGT6-6 Stud,Stud,3,6,3.5,0,0,X,join,E-NTSBGT6-6 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTSBGT6-6 Stud,\"Hex socket depth (appearance, approximate)\",6.5,1.5,0,M3\nE-NTSBGT7-6,7,3,0.5,0,0,X,new,E-NTSBGT7-6 Roller,Roller,3,3,0.5,0,0,X,cut,E-NTSBGT7-6 Roller,Roller bore,3,4,0,0,0,X,new,E-NTSBGT7-6 Stud,Stud,3,6,4,0,0,X,join,E-NTSBGT7-6 Stud,Threaded rod,YZ,Drive socket,0.8660254037844387,0,0.43301270189221946,0.75,-0.4330127018922192,0.7500000000000001,-0.8660254037844387,1.0605752387249069e-16,-0.43301270189221974,-0.7499999999999998,0.43301270189221946,-0.75,0.75,cut,E-NTSBGT7-6 Stud,\"Hex socket depth (appearance, approximate)\",7,1.5,0,M3\nE-NTSBGT8-8,8,2.5,0.5,0,0,X,new,E-NTSBGT8-8 Roller,Roller,5,2.5,0.5,0,0,X,cut,E-NTSBGT8-8 Roller,Roller bore,5,3.5,0,0,0,X,new,E-NTSBGT8-8 Stud,Stud,3,8,3.5,0,0,X,join,E-NTSBGT8-8 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTSBGT8-8 Stud,\"Hex socket depth (appearance, approximate)\",7.5,1.5,0,M3\nE-NTSBGT9-8,9,4,0.5,0,0,X,new,E-NTSBGT9-8 Roller,Roller,4,4,0.5,0,0,X,cut,E-NTSBGT9-8 Roller,Roller bore,4,5,0,0,0,X,new,E-NTSBGT9-8 Stud,Stud,4,8,5,0,0,X,join,E-NTSBGT9-8 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTSBGT9-8 Stud,\"Hex socket depth (appearance, approximate)\",9,2,0,M4\nE-NTSBGT13-8,13,5,0.5,0,0,X,new,E-NTSBGT13-8 Roller,Roller,4,5,0.5,0,0,X,cut,E-NTSBGT13-8 Roller,Roller bore,4,6,0,0,0,X,new,E-NTSBGT13-8 Stud,Stud,4,8,6,0,0,X,join,E-NTSBGT13-8 Stud,Threaded rod,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,E-NTSBGT13-8 Stud,\"Hex socket depth (appearance, approximate)\",10,2,0,M4\nE-NTSBGT16-8,16,5,0.5,0,0,X,new,E-NTSBGT16-8 Roller,Roller,5,5,0.5,0,0,X,cut,E-NTSBGT16-8 Roller,Roller bore,5,6,0,0,0,X,new,E-NTSBGT16-8 Stud,Stud,4,8,6,0,0,X,join,E-NTSBGT16-8 Stud,Threaded rod,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,E-NTSBGT16-8 Stud,\"Hex socket depth (appearance, approximate)\",10,2,0,M4\nE-NTSBGT19-12,19,6,0.5,0,0,X,new,E-NTSBGT19-12 Roller,Roller,6,6,0.5,0,0,X,cut,E-NTSBGT19-12 Roller,Roller bore,6,7,0,0,0,X,new,E-NTSBGT19-12 Stud,Stud,6,12,7,0,0,X,join,E-NTSBGT19-12 Stud,Threaded rod,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,E-NTSBGT19-12 Stud,\"Hex socket depth (appearance, approximate)\",13,3,0,M6\nE-NTSBGT22-12,22,7,0.5,0,0,X,new,E-NTSBGT22-12 Roller,Roller,8,7,0.5,0,0,X,cut,E-NTSBGT22-12 Roller,Roller bore,8,8,0,0,0,X,new,E-NTSBGT22-12 Stud,Stud,6,12,8,0,0,X,join,E-NTSBGT22-12 Stud,Threaded rod,YZ,Drive socket,2.3094010767585034,0,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,E-NTSBGT22-12 Stud,\"Hex socket depth (appearance, approximate)\",14,3,0,M6\nE-NTSBGT26-12,26,8,1.25,0,0,X,new,E-NTSBGT26-12 Roller,Roller,10,8,1.25,0,0,X,cut,E-NTSBGT26-12 Roller,Roller bore,10,10.5,0,0,0,X,new,E-NTSBGT26-12 Stud,Stud,6,12,10.5,0,0,X,join,E-NTSBGT26-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBGT26-12 Stud,\"Hex socket depth (appearance, approximate)\",16.5,3,0,M6\nE-NTSBGT30-12,30,9,1,0,0,X,new,E-NTSBGT30-12 Roller,Roller,10,9,1,0,0,X,cut,E-NTSBGT30-12 Roller,Roller bore,10,11,0,0,0,X,new,E-NTSBGT30-12 Stud,Stud,6,12,11,0,0,X,join,E-NTSBGT30-12 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBGT30-12 Stud,\"Hex socket depth (appearance, approximate)\",17,3,0,M6\nE-NTSBGT32-20,32,9,1.25,0,0,X,new,E-NTSBGT32-20 Roller,Roller,15,9,1.25,0,0,X,cut,E-NTSBGT32-20 Roller,Roller bore,15,11.5,0,0,0,X,new,E-NTSBGT32-20 Stud,Stud,10,20,11.5,0,0,X,join,E-NTSBGT32-20 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBGT32-20 Stud,\"Hex socket depth (appearance, approximate)\",21.5,5,0,M10\nE-NTSBGT35-20,35,11,1.5,0,0,X,new,E-NTSBGT35-20 Roller,Roller,15,11,1.5,0,0,X,cut,E-NTSBGT35-20 Roller,Roller bore,15,14,0,0,0,X,new,E-NTSBGT35-20 Stud,Stud,10,20,14,0,0,X,join,E-NTSBGT35-20 Stud,Threaded rod,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,E-NTSBGT35-20 Stud,\"Hex socket depth (appearance, approximate)\",24,5,0,M10\nE-NTSBGT37-20,37,9,1.25,0,0,X,new,E-NTSBGT37-20 Roller,Roller,20,9,1.25,0,0,X,cut,E-NTSBGT37-20 Roller,Roller bore,20,11.5,0,0,0,X,new,E-NTSBGT37-20 Stud,Stud,10,20,11.5,0,0,X,join,E-NTSBGT37-20 Stud,Threaded rod,YZ,Drive socket,4.618802153517007,0,2.309401076758504,4,-2.3094010767585025,4.000000000000001,-4.618802153517007,5.656401273199504e-16,-2.3094010767585056,-3.999999999999999,2.309401076758504,-4,4,cut,E-NTSBGT37-20 Stud,\"Hex socket depth (appearance, approximate)\",21.5,5,0,M10\n"
+  },
+  "arguments2": {
+   "columns": {
+    "code": "text",
+    "g0v58": "text",
+    "g0v59": "number",
+    "g0v60": "number",
+    "g0v61": "number",
+    "g0v62": "number",
+    "g0v63": "text",
+    "g0v64": "text",
+    "g0v65": "text",
+    "g0v66": "text",
+    "g0v67": "text",
+    "g0v68": "text",
+    "g0v69": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v58,g0v59,g0v60,g0v61,g0v62,g0v63,g0v64,g0v65,g0v66,g0v67,g0v68,g0v69\nE-NTBG6-4,length,4,7.5,1.5,0,Stud cosmetic thread,E-NTBG6-4,E-NTBG6-4,\"MISUMI Economy E-NTBG6-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG6-4,\"MISUMI Economy E-NTBG6-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG7-4,length,4,8,1.5,0,Stud cosmetic thread,E-NTBG7-4,E-NTBG7-4,\"MISUMI Economy E-NTBG7-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG7-4,\"MISUMI Economy E-NTBG7-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG8-5,length,5,8.5,1.5,0,Stud cosmetic thread,E-NTBG8-5,E-NTBG8-5,\"MISUMI Economy E-NTBG8-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG8-5,\"MISUMI Economy E-NTBG8-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG9-5,length,5,10,2,0,Stud cosmetic thread,E-NTBG9-5,E-NTBG9-5,\"MISUMI Economy E-NTBG9-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG9-5,\"MISUMI Economy E-NTBG9-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG13-5,length,5,11,2,0,Stud cosmetic thread,E-NTBG13-5,E-NTBG13-5,\"MISUMI Economy E-NTBG13-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG13-5,\"MISUMI Economy E-NTBG13-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG16-5,length,5,11,2,0,Stud cosmetic thread,E-NTBG16-5,E-NTBG16-5,\"MISUMI Economy E-NTBG16-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG16-5,\"MISUMI Economy E-NTBG16-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG19-8,length,8,15,3,0,Stud cosmetic thread,E-NTBG19-8,E-NTBG19-8,\"MISUMI Economy E-NTBG19-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG19-8,\"MISUMI Economy E-NTBG19-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG22-8,length,8,16,3,0,Stud cosmetic thread,E-NTBG22-8,E-NTBG22-8,\"MISUMI Economy E-NTBG22-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG22-8,\"MISUMI Economy E-NTBG22-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG26-8,length,8,18.5,3,0,Stud cosmetic thread,E-NTBG26-8,E-NTBG26-8,\"MISUMI Economy E-NTBG26-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG26-8,\"MISUMI Economy E-NTBG26-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG30-8,length,8,19,3,0,Stud cosmetic thread,E-NTBG30-8,E-NTBG30-8,\"MISUMI Economy E-NTBG30-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG30-8,\"MISUMI Economy E-NTBG30-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG32-12,length,12,23.5,5,0,Stud cosmetic thread,E-NTBG32-12,E-NTBG32-12,\"MISUMI Economy E-NTBG32-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG32-12,\"MISUMI Economy E-NTBG32-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG35-12,length,12,26,5,0,Stud cosmetic thread,E-NTBG35-12,E-NTBG35-12,\"MISUMI Economy E-NTBG35-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG35-12,\"MISUMI Economy E-NTBG35-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG37-12,length,12,23.5,5,0,Stud cosmetic thread,E-NTBG37-12,E-NTBG37-12,\"MISUMI Economy E-NTBG37-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG37-12,\"MISUMI Economy E-NTBG37-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG47-12,length,12,29,5,0,Stud cosmetic thread,E-NTBG47-12,E-NTBG47-12,\"MISUMI Economy E-NTBG47-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG47-12,\"MISUMI Economy E-NTBG47-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBG52-12,length,12,30,5,0,Stud cosmetic thread,E-NTBG52-12,E-NTBG52-12,\"MISUMI Economy E-NTBG52-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBG52-12,\"MISUMI Economy E-NTBG52-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG6-4,length,4,7.5,1.5,0,Stud cosmetic thread,E-NTSBG6-4,E-NTSBG6-4,\"MISUMI Economy E-NTSBG6-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG6-4,\"MISUMI Economy E-NTSBG6-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG7-4,length,4,8,1.5,0,Stud cosmetic thread,E-NTSBG7-4,E-NTSBG7-4,\"MISUMI Economy E-NTSBG7-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG7-4,\"MISUMI Economy E-NTSBG7-4; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG8-5,length,5,8.5,1.5,0,Stud cosmetic thread,E-NTSBG8-5,E-NTSBG8-5,\"MISUMI Economy E-NTSBG8-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG8-5,\"MISUMI Economy E-NTSBG8-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG9-5,length,5,10,2,0,Stud cosmetic thread,E-NTSBG9-5,E-NTSBG9-5,\"MISUMI Economy E-NTSBG9-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG9-5,\"MISUMI Economy E-NTSBG9-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG13-5,length,5,11,2,0,Stud cosmetic thread,E-NTSBG13-5,E-NTSBG13-5,\"MISUMI Economy E-NTSBG13-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG13-5,\"MISUMI Economy E-NTSBG13-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG16-5,length,5,11,2,0,Stud cosmetic thread,E-NTSBG16-5,E-NTSBG16-5,\"MISUMI Economy E-NTSBG16-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG16-5,\"MISUMI Economy E-NTSBG16-5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG19-8,length,8,15,3,0,Stud cosmetic thread,E-NTSBG19-8,E-NTSBG19-8,\"MISUMI Economy E-NTSBG19-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG19-8,\"MISUMI Economy E-NTSBG19-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG22-8,length,8,16,3,0,Stud cosmetic thread,E-NTSBG22-8,E-NTSBG22-8,\"MISUMI Economy E-NTSBG22-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG22-8,\"MISUMI Economy E-NTSBG22-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG26-8,length,8,18.5,3,0,Stud cosmetic thread,E-NTSBG26-8,E-NTSBG26-8,\"MISUMI Economy E-NTSBG26-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG26-8,\"MISUMI Economy E-NTSBG26-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG30-8,length,8,19,3,0,Stud cosmetic thread,E-NTSBG30-8,E-NTSBG30-8,\"MISUMI Economy E-NTSBG30-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG30-8,\"MISUMI Economy E-NTSBG30-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG32-12,length,12,23.5,5,0,Stud cosmetic thread,E-NTSBG32-12,E-NTSBG32-12,\"MISUMI Economy E-NTSBG32-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG32-12,\"MISUMI Economy E-NTSBG32-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG35-12,length,12,26,5,0,Stud cosmetic thread,E-NTSBG35-12,E-NTSBG35-12,\"MISUMI Economy E-NTSBG35-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG35-12,\"MISUMI Economy E-NTSBG35-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG37-12,length,12,23.5,5,0,Stud cosmetic thread,E-NTSBG37-12,E-NTSBG37-12,\"MISUMI Economy E-NTSBG37-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG37-12,\"MISUMI Economy E-NTSBG37-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG47-12,length,12,29,5,0,Stud cosmetic thread,E-NTSBG47-12,E-NTSBG47-12,\"MISUMI Economy E-NTSBG47-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG47-12,\"MISUMI Economy E-NTSBG47-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBG52-12,length,12,30,5,0,Stud cosmetic thread,E-NTSBG52-12,E-NTSBG52-12,\"MISUMI Economy E-NTSBG52-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBG52-12,\"MISUMI Economy E-NTSBG52-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT6-6,length,6,9.5,1.5,0,Stud cosmetic thread,E-NTBGT6-6,E-NTBGT6-6,\"MISUMI Economy E-NTBGT6-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT6-6,\"MISUMI Economy E-NTBGT6-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT7-6,length,6,10,1.5,0,Stud cosmetic thread,E-NTBGT7-6,E-NTBGT7-6,\"MISUMI Economy E-NTBGT7-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT7-6,\"MISUMI Economy E-NTBGT7-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT8-8,length,8,11.5,1.5,0,Stud cosmetic thread,E-NTBGT8-8,E-NTBGT8-8,\"MISUMI Economy E-NTBGT8-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT8-8,\"MISUMI Economy E-NTBGT8-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT9-8,length,8,13,2,0,Stud cosmetic thread,E-NTBGT9-8,E-NTBGT9-8,\"MISUMI Economy E-NTBGT9-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT9-8,\"MISUMI Economy E-NTBGT9-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT13-8,length,8,14,2,0,Stud cosmetic thread,E-NTBGT13-8,E-NTBGT13-8,\"MISUMI Economy E-NTBGT13-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT13-8,\"MISUMI Economy E-NTBGT13-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT16-8,length,8,14,2,0,Stud cosmetic thread,E-NTBGT16-8,E-NTBGT16-8,\"MISUMI Economy E-NTBGT16-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT16-8,\"MISUMI Economy E-NTBGT16-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT19-12,length,12,19,3,0,Stud cosmetic thread,E-NTBGT19-12,E-NTBGT19-12,\"MISUMI Economy E-NTBGT19-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT19-12,\"MISUMI Economy E-NTBGT19-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT22-12,length,12,20,3,0,Stud cosmetic thread,E-NTBGT22-12,E-NTBGT22-12,\"MISUMI Economy E-NTBGT22-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT22-12,\"MISUMI Economy E-NTBGT22-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT26-12,length,12,22.5,3,0,Stud cosmetic thread,E-NTBGT26-12,E-NTBGT26-12,\"MISUMI Economy E-NTBGT26-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT26-12,\"MISUMI Economy E-NTBGT26-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT30-12,length,12,23,3,0,Stud cosmetic thread,E-NTBGT30-12,E-NTBGT30-12,\"MISUMI Economy E-NTBGT30-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT30-12,\"MISUMI Economy E-NTBGT30-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT32-20,length,20,31.5,5,0,Stud cosmetic thread,E-NTBGT32-20,E-NTBGT32-20,\"MISUMI Economy E-NTBGT32-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT32-20,\"MISUMI Economy E-NTBGT32-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT35-20,length,20,34,5,0,Stud cosmetic thread,E-NTBGT35-20,E-NTBGT35-20,\"MISUMI Economy E-NTBGT35-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT35-20,\"MISUMI Economy E-NTBGT35-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTBGT37-20,length,20,31.5,5,0,Stud cosmetic thread,E-NTBGT37-20,E-NTBGT37-20,\"MISUMI Economy E-NTBGT37-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Steel bearing; stainless steel shaft,E-NTBGT37-20,\"MISUMI Economy E-NTBGT37-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT6-6,length,6,9.5,1.5,0,Stud cosmetic thread,E-NTSBGT6-6,E-NTSBGT6-6,\"MISUMI Economy E-NTSBGT6-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT6-6,\"MISUMI Economy E-NTSBGT6-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT7-6,length,6,10,1.5,0,Stud cosmetic thread,E-NTSBGT7-6,E-NTSBGT7-6,\"MISUMI Economy E-NTSBGT7-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT7-6,\"MISUMI Economy E-NTSBGT7-6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT8-8,length,8,11.5,1.5,0,Stud cosmetic thread,E-NTSBGT8-8,E-NTSBGT8-8,\"MISUMI Economy E-NTSBGT8-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT8-8,\"MISUMI Economy E-NTSBGT8-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT9-8,length,8,13,2,0,Stud cosmetic thread,E-NTSBGT9-8,E-NTSBGT9-8,\"MISUMI Economy E-NTSBGT9-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT9-8,\"MISUMI Economy E-NTSBGT9-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT13-8,length,8,14,2,0,Stud cosmetic thread,E-NTSBGT13-8,E-NTSBGT13-8,\"MISUMI Economy E-NTSBGT13-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT13-8,\"MISUMI Economy E-NTSBGT13-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT16-8,length,8,14,2,0,Stud cosmetic thread,E-NTSBGT16-8,E-NTSBGT16-8,\"MISUMI Economy E-NTSBGT16-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT16-8,\"MISUMI Economy E-NTSBGT16-8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT19-12,length,12,19,3,0,Stud cosmetic thread,E-NTSBGT19-12,E-NTSBGT19-12,\"MISUMI Economy E-NTSBGT19-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT19-12,\"MISUMI Economy E-NTSBGT19-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT22-12,length,12,20,3,0,Stud cosmetic thread,E-NTSBGT22-12,E-NTSBGT22-12,\"MISUMI Economy E-NTSBGT22-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT22-12,\"MISUMI Economy E-NTSBGT22-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT26-12,length,12,22.5,3,0,Stud cosmetic thread,E-NTSBGT26-12,E-NTSBGT26-12,\"MISUMI Economy E-NTSBGT26-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT26-12,\"MISUMI Economy E-NTSBGT26-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT30-12,length,12,23,3,0,Stud cosmetic thread,E-NTSBGT30-12,E-NTSBGT30-12,\"MISUMI Economy E-NTSBGT30-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT30-12,\"MISUMI Economy E-NTSBGT30-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT32-20,length,20,31.5,5,0,Stud cosmetic thread,E-NTSBGT32-20,E-NTSBGT32-20,\"MISUMI Economy E-NTSBGT32-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT32-20,\"MISUMI Economy E-NTSBGT32-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT35-20,length,20,34,5,0,Stud cosmetic thread,E-NTSBGT35-20,E-NTSBGT35-20,\"MISUMI Economy E-NTSBGT35-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT35-20,\"MISUMI Economy E-NTSBGT35-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nE-NTSBGT37-20,length,20,31.5,5,0,Stud cosmetic thread,E-NTSBGT37-20,E-NTSBGT37-20,\"MISUMI Economy E-NTSBGT37-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",Stainless steel bearing; stainless steel shaft,E-NTSBGT37-20,\"MISUMI Economy E-NTSBGT37-20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments2",
+   "as": "a2",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v0}",
+    "height": "${a1.g0v1}",
+    "base": [
+     "${a1.g0v2}",
+     "${a1.g0v3}",
+     "${a1.g0v4}"
+    ],
+    "axis": "${a1.g0v5}",
+    "operation": "${a1.g0v6}",
+    "body_name": "${a1.g0v7}",
+    "name": "${a1.g0v8}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v9}",
+    "height": "${a1.g0v10}",
+    "base": [
+     "${a1.g0v11}",
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ],
+    "axis": "${a1.g0v14}",
+    "operation": "${a1.g0v15}",
+    "targets": [
+     "${a1.g0v16}"
+    ],
+    "name": "${a1.g0v17}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v18}",
+    "height": "${a1.g0v19}",
+    "base": [
+     "${a1.g0v20}",
+     "${a1.g0v21}",
+     "${a1.g0v22}"
+    ],
+    "axis": "${a1.g0v23}",
+    "operation": "${a1.g0v24}",
+    "body_name": "${a1.g0v25}",
+    "name": "${a1.g0v26}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v27}",
+    "height": "${a1.g0v28}",
+    "base": [
+     "${a1.g0v29}",
+     "${a1.g0v30}",
+     "${a1.g0v31}"
+    ],
+    "axis": "${a1.g0v32}",
+    "operation": "${a1.g0v33}",
+    "targets": [
+     "${a1.g0v34}"
+    ],
+    "name": "${a1.g0v35}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a1.g0v36}",
+    "name": "${a1.g0v37}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v38}",
+      "${a1.g0v39}"
+     ],
+     [
+      "${a1.g0v40}",
+      "${a1.g0v41}"
+     ],
+     [
+      "${a1.g0v42}",
+      "${a1.g0v43}"
+     ],
+     [
+      "${a1.g0v44}",
+      "${a1.g0v45}"
+     ],
+     [
+      "${a1.g0v46}",
+      "${a1.g0v47}"
+     ],
+     [
+      "${a1.g0v48}",
+      "${a1.g0v49}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${a1.g0v50}",
+    "operation": "${a1.g0v51}",
+    "targets": [
+     "${a1.g0v52}"
+    ],
+    "name": "${a1.g0v53}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${a1.g0v54}",
+     "${a1.g0v55}",
+     "${a1.g0v56}"
+    ],
+    "designation": "${a1.g0v57}",
+    "extent": "${a2.g0v58}",
+    "length": "${a2.g0v59}",
+    "from": [
+     "${a2.g0v60}",
+     "${a2.g0v61}",
+     "${a2.g0v62}"
+    ],
+    "name": "${a2.g0v63}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a2.g0v64}",
+    "part_number": "${a2.g0v65}",
+    "description": "${a2.g0v66}",
+    "material": "${a2.g0v67}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a2.g0v68}",
+     "description": "${a2.g0v69}"
+    }
+   },
+   "when": "s.topology == 0"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-NTBG6-4",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG7-4",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG8-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG9-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG13-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG16-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG19-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG22-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG26-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG30-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG32-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG35-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG37-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG47-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG52-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG6-4",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG7-4",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG8-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG9-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG13-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG16-5",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG19-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG22-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG26-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG30-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG32-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG35-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG37-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG47-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBG52-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT6-6",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT7-6",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT8-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT9-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT13-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT16-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT19-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT22-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT26-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT30-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT32-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT35-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBGT37-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT6-6",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT7-6",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT8-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT9-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT13-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT16-8",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT19-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT22-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT26-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT30-12",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT32-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT35-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTSBGT37-20",
+   "dimensions": {}
+  },
+  {
+   "code": "E-NTBG3-4-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "E-NTBG999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "E-NTBGT47-20",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "E-NTSBGT52-20",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.screw-bearing",
+  "version": "0.1.1",
+  "sources_hash": "sha256:dd5ce6d39cb6bc0e2c968299bf94e009ff485c1e78581419b50ddb34014646e9",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

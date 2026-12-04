@@ -292,6 +292,46 @@ class HarnessContracts(unittest.TestCase):
                     again = rhai(package, 'resolve', templates.match(printed)[1])
                     self.assertEqual(again, reply)
 
+    def test_cam_catalogue_export_and_parametric_rows_cover_every_selection(self):
+        from runtime.package import Package, Refusal
+        from runtime.package_export.cam_catalogue import describe
+        from runtime.table import read_csv, num
+        import importlib.util
+        folders = sorted((ROOT / "vendors/misumi/cam").iterdir())
+        self.assertEqual(len(folders), 10)
+        for folder in folders:
+            generator = registry.Generator(folder)
+            module = generator.module("follower")
+            body = describe(generator)["package"]
+            package = Package(dict(format="solidcraft-generator/1", id=generator.id.replace(".", "-"),
+                                   name=generator.manifest["name"], declares={}, checks=[], **body))
+            self.assertEqual(package.validate(json.loads((ROOT / "schema/generator-package.schema.json").read_text())), [], generator.id)
+            native = folder / "parametric" / folder.name
+            rows = {r["code"]: r for r in read_csv(native / "tables/sizes.csv")}
+            self.assertEqual(set(rows), set(module.ROWS), generator.id)
+            templates = fieldtemplate.load(native)
+            for line in generator.codes():
+                if line.valid:
+                    part, expected = generator.build(line.code)
+                    threads = [i for i, cmd in enumerate(expected) if cmd["command"] == "solid.thread"]
+                    self.assertEqual(len(threads), int(bool(part.M)), line.code)
+                    if threads:
+                        # A later drive cut can discard the threaded face reference.
+                        self.assertFalse(any(cmd["command"].startswith("solid.")
+                                             for cmd in expected[threads[0] + 1:]), line.code)
+                    self.assertEqual(package.run(line.code)[1], expected, line.code)
+                    matched = templates.match(line.code)
+                    self.assertIsNotNone(matched, line.code)
+                    self.assertEqual(templates.print(matched[1], matched[0]), line.code)
+                    support = module.Part(line.code, {k: num(v) for k,v in rows[line.code].items()})
+                    self.assertEqual(support.row, module.parse(line.code).row)
+                else:
+                    with self.assertRaises(Refusal, msg=line.code): package.run(line.code)
+                    with self.assertRaises(ValueError, msg=line.code): generator.build(line.code)
+            self.assertIn("runtime.parametric.native_parse", (folder / "parametric/ci.sh").read_text())
+            export_name = generator.id.replace(".", "_").replace("-", "_")
+            self.assertIsNotNone(importlib.util.find_spec("runtime.package_export." + export_name))
+
     def test_thread_capability_requires_rebuilt_designation(self):
         from runtime.parametric.capabilities import supports_thread_parameter
         before = {"threads": [{"designation": "M5"}]}

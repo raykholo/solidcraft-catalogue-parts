@@ -1,0 +1,29 @@
+id = "misumi.cam.cam-follower"
+name = "MISUMI Economy cam follower"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-CFU5-13"
+[entry]
+build = "follower:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Cam follower", "Bearing"]
+keywords = ["roller", "cam follower", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "cam-follower"
+generator = "cam-follower"
+pattern = '^(?:C-CFFR|C-CFR|C-CFU|C-CFUG|C-CFUR|C-CFURG)(?P<size>\d+(?:\.\d+)?)-(?P<selection>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { stud_diameter_mm = "{size}", roller_diameter_mm = "{selection}" }
+examples = ["C-CFU5-13", "C-CFFR20-52"]
+negative_examples = ["UNKNOWN8-19", "C-CFU5-13-X"]
+[inputs]
+type = { choices = ["C-CFFR", "C-CFR", "C-CFU", "C-CFUG", "C-CFUR", "C-CFURG"] }
+stud_diameter_mm = { min = 5, max = 20 }
+roller_diameter_mm = { min = 13, max = 52 }
+[guarantee]
+not_guaranteed = ["Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted", "Accessory nut (appearance, approximate); omitted because its dimensions are not published", "Drive recess depth and slot width (appearance, approximate)", "Chamfers, edge radii and colours (appearance, approximate)", "Thread runout and screw-head protrusion (appearance, approximate)", "Unpublished socket width (appearance, approximate)"]

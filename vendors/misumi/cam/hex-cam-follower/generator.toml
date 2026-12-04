@@ -1,0 +1,29 @@
+id = "misumi.cam.hex-cam-follower"
+name = "MISUMI Economy hex cam follower"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-CUA3-10"
+[entry]
+build = "follower:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Cam follower", "Bearing"]
+keywords = ["roller", "cam follower", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "hex-cam-follower"
+generator = "hex-cam-follower"
+pattern = '^(?:C-CFA|C-CFAG|C-CFFA|C-CFFAG|C-CFUA|C-CFUAG|C-CUA|C-CUAG)(?P<size>\d+(?:\.\d+)?)-(?P<selection>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { stud_diameter_mm = "{size}", roller_diameter_mm = "{selection}" }
+examples = ["C-CUA3-10", "C-CFFAG30-90"]
+negative_examples = ["UNKNOWN8-19", "C-CUA3-10-X"]
+[inputs]
+type = { choices = ["C-CFA", "C-CFAG", "C-CFFA", "C-CFFAG", "C-CFUA", "C-CFUAG", "C-CUA", "C-CUAG"] }
+stud_diameter_mm = { min = 3, max = 30 }
+roller_diameter_mm = { min = 10, max = 90 }
+[guarantee]
+not_guaranteed = ["Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted", "Accessory nut (appearance, approximate); omitted because its dimensions are not published", "Drive recess depth and slot width (appearance, approximate)", "Chamfers, edge radii and colours (appearance, approximate)", "Thread runout and screw-head protrusion (appearance, approximate)", "Unpublished socket width (appearance, approximate)"]

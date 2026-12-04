@@ -1,0 +1,29 @@
+id = "misumi.cam.silicon-screw-bearing"
+name = "MISUMI Economy silicon screw bearing"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-SUMBH4-13"
+[entry]
+build = "follower:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Cam follower", "Bearing"]
+keywords = ["roller", "cam follower", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "silicon-screw-bearing"
+generator = "silicon-screw-bearing"
+pattern = '^(?:E-SUMBH)(?P<size>\d+(?:\.\d+)?)-(?P<selection>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { stud_diameter_mm = "{size}", roller_diameter_mm = "{selection}" }
+examples = ["E-SUMBH4-13", "E-SUMBH6-28"]
+negative_examples = ["UNKNOWN8-19", "E-SUMBH4-13-X"]
+[inputs]
+type = { choices = ["E-SUMBH"] }
+stud_diameter_mm = { min = 4, max = 6 }
+roller_diameter_mm = { min = 13, max = 28 }
+[guarantee]
+not_guaranteed = ["Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted", "Accessory nut (appearance, approximate); omitted because its dimensions are not published", "Drive recess depth and slot width (appearance, approximate)", "Chamfers, edge radii and colours (appearance, approximate)", "Thread runout and screw-head protrusion (appearance, approximate)", "Unpublished socket width (appearance, approximate)"]

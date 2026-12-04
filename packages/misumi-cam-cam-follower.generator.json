@@ -1,0 +1,819 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-cam-follower",
+ "name": "MISUMI Economy cam follower",
+ "description": "MISUMI Economy cam follower. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.cam-follower 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S996",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page996.html (page image files/mobile/996.jpg)",
+   "pages": "11-113 (electronic page 996)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "cam-follower",
+    "generator": "cam-follower",
+    "pattern": "^(?:C-CFFR|C-CFR|C-CFU|C-CFUG|C-CFUR|C-CFURG)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "stud_diameter_mm": "{size}",
+     "roller_diameter_mm": "{selection}"
+    },
+    "examples": [
+     "C-CFU5-13",
+     "C-CFFR20-52"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "C-CFU5-13-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-CFU5-13",
+      "C-CFU6-16",
+      "C-CFU8-19",
+      "C-CFU10-22",
+      "C-CFU10-26",
+      "C-CFU12-30",
+      "C-CFU12-32",
+      "C-CFU16-35",
+      "C-CFU18-40",
+      "C-CFU20-52",
+      "C-CFUR5-13",
+      "C-CFUR6-16",
+      "C-CFUR8-19",
+      "C-CFUR10-22",
+      "C-CFUR10-26",
+      "C-CFUR12-30",
+      "C-CFUR12-32",
+      "C-CFUR16-35",
+      "C-CFUR18-40",
+      "C-CFUR20-52",
+      "C-CFUG5-13",
+      "C-CFUG6-16",
+      "C-CFUG8-19",
+      "C-CFUG10-22",
+      "C-CFUG10-26",
+      "C-CFUG12-30",
+      "C-CFUG12-32",
+      "C-CFUG16-35",
+      "C-CFUG18-40",
+      "C-CFUG20-52",
+      "C-CFURG5-13",
+      "C-CFURG6-16",
+      "C-CFURG8-19",
+      "C-CFURG10-22",
+      "C-CFURG10-26",
+      "C-CFURG12-30",
+      "C-CFURG12-32",
+      "C-CFURG16-35",
+      "C-CFURG18-40",
+      "C-CFURG20-52",
+      "C-CFR5-13",
+      "C-CFR6-16",
+      "C-CFR8-19",
+      "C-CFR10-22",
+      "C-CFR10-26",
+      "C-CFR12-30",
+      "C-CFR12-32",
+      "C-CFR16-35",
+      "C-CFR18-40",
+      "C-CFR20-52",
+      "C-CFFR5-13",
+      "C-CFFR6-16",
+      "C-CFFR8-19",
+      "C-CFFR10-22",
+      "C-CFFR10-26",
+      "C-CFFR12-30",
+      "C-CFFR12-32",
+      "C-CFFR16-35",
+      "C-CFFR18-40",
+      "C-CFFR20-52"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nC-CFU5-13,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU6-16,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU8-19,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU10-22,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU10-26,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU12-30,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU12-32,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU16-35,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU18-40,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFU20-52,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR5-13,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR6-16,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR8-19,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR10-22,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR10-26,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR12-30,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR12-32,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR16-35,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR18-40,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUR20-52,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG5-13,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG6-16,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG8-19,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG10-22,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG10-26,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG12-30,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG12-32,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG16-35,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG18-40,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFUG20-52,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG5-13,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG6-16,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG8-19,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG10-22,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG10-26,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG12-30,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG12-32,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG16-35,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG18-40,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFURG20-52,0,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR5-13,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR6-16,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR8-19,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR10-22,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR10-26,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR12-30,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR12-32,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR16-35,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR18-40,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFR20-52,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR5-13,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR6-16,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR8-19,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR10-22,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR10-26,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR12-30,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR12-32,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR16-35,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR18-40,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFFR20-52,1,S996,11-113,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "text",
+    "g0v1": "text",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "number",
+    "g0v6": "number",
+    "g0v7": "number",
+    "g0v8": "number",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "number",
+    "g0v15": "number",
+    "g0v16": "number",
+    "g0v17": "number",
+    "g0v18": "text",
+    "g0v19": "text",
+    "g0v20": "text",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "number",
+    "g0v24": "number",
+    "g0v25": "number",
+    "g0v26": "text",
+    "g0v27": "text",
+    "g0v28": "text",
+    "g0v29": "text",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "number",
+    "g0v33": "number",
+    "g0v34": "number",
+    "g0v35": "number",
+    "g0v36": "text",
+    "g0v37": "text",
+    "g0v38": "text",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "number",
+    "g0v42": "text",
+    "g0v43": "text",
+    "g0v44": "number",
+    "g0v45": "number",
+    "g0v46": "number",
+    "g0v47": "number",
+    "g0v48": "text",
+    "g0v49": "text",
+    "g0v50": "text",
+    "g0v51": "text",
+    "g0v52": "text",
+    "g0v53": "text",
+    "g0v54": "text",
+    "g1v0": "number",
+    "g1v1": "number",
+    "g1v2": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50,g0v51,g0v52,g0v53,g0v54,g1v0,g1v1,g1v2\nC-CFU5-13,XY,Roller profile,0.5,2.5,9.5,2.5,9.5,6.479749589920914,9.5,6.479749589920914,5,6.5,0.5,6.479749589920914,0.5,6.479749589920914,0.5,2.5,x,Roller R500,C-CFU5-13 Roller,5,23.5,0,0,0,X,new,C-CFU5-13 Stud,Stud,0.625,5,0.625,0,-2.5,-0.3125,cut,C-CFU5-13 Stud,\"Straight slot (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFU5-13,C-CFU5-13,\"MISUMI Economy C-CFU5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU5-13,\"MISUMI Economy C-CFU5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU6-16,XY,Roller profile,0.5999999999999996,3,11.6,3,11.6,7.969749084882153,11.6,7.969749084882153,6.1,8,0.5999999999999996,7.969749084882153,0.5999999999999996,7.969749084882153,0.5999999999999996,3,x,Roller R500,C-CFU6-16 Roller,6,28.6,0,0,0,X,new,C-CFU6-16 Stud,Stud,0.75,6,0.75,0,-3,-0.375,cut,C-CFU6-16 Stud,\"Straight slot (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFU6-16,C-CFU6-16,\"MISUMI Economy C-CFU6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU6-16,\"MISUMI Economy C-CFU6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU8-19,XY,Roller profile,0.5999999999999996,4,11.6,4,11.6,9.469749084882153,11.6,9.469749084882153,6.1,9.5,0.5999999999999996,9.469749084882153,0.5999999999999996,9.469749084882153,0.5999999999999996,4,x,Roller R500,C-CFU8-19 Roller,8,32.6,0,0,0,X,new,C-CFU8-19 Stud,Stud,1,8,1,0,-4,-0.5,cut,C-CFU8-19 Stud,\"Straight slot (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFU8-19,C-CFU8-19,\"MISUMI Economy C-CFU8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU8-19,\"MISUMI Economy C-CFU8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU10-22,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,10.963998703906668,12.6,10.963998703906668,6.6,11,0.5999999999999996,10.963998703906668,0.5999999999999996,10.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFU10-22 Roller,10,36.6,0,0,0,X,new,C-CFU10-22 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFU10-22 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFU10-22,C-CFU10-22,\"MISUMI Economy C-CFU10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU10-22,\"MISUMI Economy C-CFU10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU10-26,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,12.963998703906668,12.6,12.963998703906668,6.6,13,0.5999999999999996,12.963998703906668,0.5999999999999996,12.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFU10-26 Roller,10,36.6,0,0,0,X,new,C-CFU10-26 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFU10-26 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFU10-26,C-CFU10-26,\"MISUMI Economy C-CFU10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU10-26,\"MISUMI Economy C-CFU10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU12-30,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,14.950997598764673,14.6,14.950997598764673,7.6,15,0.5999999999999996,14.950997598764673,0.5999999999999996,14.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFU12-30 Roller,12,40.6,0,0,0,X,new,C-CFU12-30 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFU12-30 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFU12-30,C-CFU12-30,\"MISUMI Economy C-CFU12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU12-30,\"MISUMI Economy C-CFU12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU12-32,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,15.950997598764673,14.6,15.950997598764673,7.6,16,0.5999999999999996,15.950997598764673,0.5999999999999996,15.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFU12-32 Roller,12,40.6,0,0,0,X,new,C-CFU12-32 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFU12-32 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFU12-32,C-CFU12-32,\"MISUMI Economy C-CFU12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU12-32,\"MISUMI Economy C-CFU12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU16-35,XY,Roller profile,0.8000000000000007,8,18.8,8,18.8,17.418993437936876,18.8,17.418993437936876,9.8,17.5,0.8000000000000007,17.418993437936876,0.8000000000000007,17.418993437936876,0.8000000000000007,8,x,Roller R500,C-CFU16-35 Roller,16,52.8,0,0,0,X,new,C-CFU16-35 Stud,Stud,2,16,2,0,-8,-1,cut,C-CFU16-35 Stud,\"Straight slot (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFU16-35,C-CFU16-35,\"MISUMI Economy C-CFU16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU16-35,\"MISUMI Economy C-CFU16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU18-40,XY,Roller profile,0.8000000000000007,9,20.8,9,20.8,19.899989997999512,20.8,19.899989997999512,10.8,20,0.8000000000000007,19.899989997999512,0.8000000000000007,19.899989997999512,0.8000000000000007,9,x,Roller R500,C-CFU18-40 Roller,18,58.8,0,0,0,X,new,C-CFU18-40 Stud,Stud,2.25,18,2.25,0,-9,-1.125,cut,C-CFU18-40 Stud,\"Straight slot (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFU18-40,C-CFU18-40,\"MISUMI Economy C-CFU18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU18-40,\"MISUMI Economy C-CFU18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFU20-52,XY,Roller profile,0.8000000000000007,10,24.8,10,24.8,25.855979258025855,24.8,25.855979258025855,12.8,26,0.8000000000000007,25.855979258025855,0.8000000000000007,25.855979258025855,0.8000000000000007,10,x,Roller R500,C-CFU20-52 Roller,20,66.8,0,0,0,X,new,C-CFU20-52 Stud,Stud,2.5,20,2.5,0,-10,-1.25,cut,C-CFU20-52 Stud,\"Straight slot (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFU20-52,C-CFU20-52,\"MISUMI Economy C-CFU20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFU20-52,\"MISUMI Economy C-CFU20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR5-13,XY,Roller profile,0.5,2.5,9.5,2.5,9.5,6.479749589920914,9.5,6.479749589920914,5,6.5,0.5,6.479749589920914,0.5,6.479749589920914,0.5,2.5,x,Roller R500,C-CFUR5-13 Roller,5,23.5,0,0,0,X,new,C-CFUR5-13 Stud,Stud,0.625,5,0.625,0,-2.5,-0.3125,cut,C-CFUR5-13 Stud,\"Straight slot (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFUR5-13,C-CFUR5-13,\"MISUMI Economy C-CFUR5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR5-13,\"MISUMI Economy C-CFUR5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR6-16,XY,Roller profile,0.5999999999999996,3,11.6,3,11.6,7.969749084882153,11.6,7.969749084882153,6.1,8,0.5999999999999996,7.969749084882153,0.5999999999999996,7.969749084882153,0.5999999999999996,3,x,Roller R500,C-CFUR6-16 Roller,6,28.6,0,0,0,X,new,C-CFUR6-16 Stud,Stud,0.75,6,0.75,0,-3,-0.375,cut,C-CFUR6-16 Stud,\"Straight slot (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFUR6-16,C-CFUR6-16,\"MISUMI Economy C-CFUR6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR6-16,\"MISUMI Economy C-CFUR6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR8-19,XY,Roller profile,0.5999999999999996,4,11.6,4,11.6,9.469749084882153,11.6,9.469749084882153,6.1,9.5,0.5999999999999996,9.469749084882153,0.5999999999999996,9.469749084882153,0.5999999999999996,4,x,Roller R500,C-CFUR8-19 Roller,8,32.6,0,0,0,X,new,C-CFUR8-19 Stud,Stud,1,8,1,0,-4,-0.5,cut,C-CFUR8-19 Stud,\"Straight slot (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFUR8-19,C-CFUR8-19,\"MISUMI Economy C-CFUR8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR8-19,\"MISUMI Economy C-CFUR8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR10-22,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,10.963998703906668,12.6,10.963998703906668,6.6,11,0.5999999999999996,10.963998703906668,0.5999999999999996,10.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFUR10-22 Roller,10,36.6,0,0,0,X,new,C-CFUR10-22 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFUR10-22 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFUR10-22,C-CFUR10-22,\"MISUMI Economy C-CFUR10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR10-22,\"MISUMI Economy C-CFUR10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR10-26,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,12.963998703906668,12.6,12.963998703906668,6.6,13,0.5999999999999996,12.963998703906668,0.5999999999999996,12.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFUR10-26 Roller,10,36.6,0,0,0,X,new,C-CFUR10-26 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFUR10-26 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFUR10-26,C-CFUR10-26,\"MISUMI Economy C-CFUR10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR10-26,\"MISUMI Economy C-CFUR10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR12-30,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,14.950997598764673,14.6,14.950997598764673,7.6,15,0.5999999999999996,14.950997598764673,0.5999999999999996,14.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFUR12-30 Roller,12,40.6,0,0,0,X,new,C-CFUR12-30 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFUR12-30 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFUR12-30,C-CFUR12-30,\"MISUMI Economy C-CFUR12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR12-30,\"MISUMI Economy C-CFUR12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR12-32,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,15.950997598764673,14.6,15.950997598764673,7.6,16,0.5999999999999996,15.950997598764673,0.5999999999999996,15.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFUR12-32 Roller,12,40.6,0,0,0,X,new,C-CFUR12-32 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFUR12-32 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFUR12-32,C-CFUR12-32,\"MISUMI Economy C-CFUR12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR12-32,\"MISUMI Economy C-CFUR12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR16-35,XY,Roller profile,0.8000000000000007,8,18.8,8,18.8,17.418993437936876,18.8,17.418993437936876,9.8,17.5,0.8000000000000007,17.418993437936876,0.8000000000000007,17.418993437936876,0.8000000000000007,8,x,Roller R500,C-CFUR16-35 Roller,16,52.8,0,0,0,X,new,C-CFUR16-35 Stud,Stud,2,16,2,0,-8,-1,cut,C-CFUR16-35 Stud,\"Straight slot (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFUR16-35,C-CFUR16-35,\"MISUMI Economy C-CFUR16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR16-35,\"MISUMI Economy C-CFUR16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR18-40,XY,Roller profile,0.8000000000000007,9,20.8,9,20.8,19.899989997999512,20.8,19.899989997999512,10.8,20,0.8000000000000007,19.899989997999512,0.8000000000000007,19.899989997999512,0.8000000000000007,9,x,Roller R500,C-CFUR18-40 Roller,18,58.8,0,0,0,X,new,C-CFUR18-40 Stud,Stud,2.25,18,2.25,0,-9,-1.125,cut,C-CFUR18-40 Stud,\"Straight slot (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFUR18-40,C-CFUR18-40,\"MISUMI Economy C-CFUR18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR18-40,\"MISUMI Economy C-CFUR18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUR20-52,XY,Roller profile,0.8000000000000007,10,24.8,10,24.8,25.855979258025855,24.8,25.855979258025855,12.8,26,0.8000000000000007,25.855979258025855,0.8000000000000007,25.855979258025855,0.8000000000000007,10,x,Roller R500,C-CFUR20-52 Roller,20,66.8,0,0,0,X,new,C-CFUR20-52 Stud,Stud,2.5,20,2.5,0,-10,-1.25,cut,C-CFUR20-52 Stud,\"Straight slot (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFUR20-52,C-CFUR20-52,\"MISUMI Economy C-CFUR20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUR20-52,\"MISUMI Economy C-CFUR20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG5-13,XY,Roller profile,0.5,2.5,9.5,2.5,9.5,6.479749589920914,9.5,6.479749589920914,5,6.5,0.5,6.479749589920914,0.5,6.479749589920914,0.5,2.5,x,Roller R500,C-CFUG5-13 Roller,5,23.5,0,0,0,X,new,C-CFUG5-13 Stud,Stud,0.625,5,0.625,0,-2.5,-0.3125,cut,C-CFUG5-13 Stud,\"Straight slot (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFUG5-13,C-CFUG5-13,\"MISUMI Economy C-CFUG5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG5-13,\"MISUMI Economy C-CFUG5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG6-16,XY,Roller profile,0.5999999999999996,3,11.6,3,11.6,7.969749084882153,11.6,7.969749084882153,6.1,8,0.5999999999999996,7.969749084882153,0.5999999999999996,7.969749084882153,0.5999999999999996,3,x,Roller R500,C-CFUG6-16 Roller,6,28.6,0,0,0,X,new,C-CFUG6-16 Stud,Stud,0.75,6,0.75,0,-3,-0.375,cut,C-CFUG6-16 Stud,\"Straight slot (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFUG6-16,C-CFUG6-16,\"MISUMI Economy C-CFUG6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG6-16,\"MISUMI Economy C-CFUG6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG8-19,XY,Roller profile,0.5999999999999996,4,11.6,4,11.6,9.469749084882153,11.6,9.469749084882153,6.1,9.5,0.5999999999999996,9.469749084882153,0.5999999999999996,9.469749084882153,0.5999999999999996,4,x,Roller R500,C-CFUG8-19 Roller,8,32.6,0,0,0,X,new,C-CFUG8-19 Stud,Stud,1,8,1,0,-4,-0.5,cut,C-CFUG8-19 Stud,\"Straight slot (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFUG8-19,C-CFUG8-19,\"MISUMI Economy C-CFUG8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG8-19,\"MISUMI Economy C-CFUG8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG10-22,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,10.963998703906668,12.6,10.963998703906668,6.6,11,0.5999999999999996,10.963998703906668,0.5999999999999996,10.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFUG10-22 Roller,10,36.6,0,0,0,X,new,C-CFUG10-22 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFUG10-22 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFUG10-22,C-CFUG10-22,\"MISUMI Economy C-CFUG10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG10-22,\"MISUMI Economy C-CFUG10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG10-26,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,12.963998703906668,12.6,12.963998703906668,6.6,13,0.5999999999999996,12.963998703906668,0.5999999999999996,12.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFUG10-26 Roller,10,36.6,0,0,0,X,new,C-CFUG10-26 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFUG10-26 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFUG10-26,C-CFUG10-26,\"MISUMI Economy C-CFUG10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG10-26,\"MISUMI Economy C-CFUG10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG12-30,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,14.950997598764673,14.6,14.950997598764673,7.6,15,0.5999999999999996,14.950997598764673,0.5999999999999996,14.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFUG12-30 Roller,12,40.6,0,0,0,X,new,C-CFUG12-30 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFUG12-30 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFUG12-30,C-CFUG12-30,\"MISUMI Economy C-CFUG12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG12-30,\"MISUMI Economy C-CFUG12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG12-32,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,15.950997598764673,14.6,15.950997598764673,7.6,16,0.5999999999999996,15.950997598764673,0.5999999999999996,15.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFUG12-32 Roller,12,40.6,0,0,0,X,new,C-CFUG12-32 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFUG12-32 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFUG12-32,C-CFUG12-32,\"MISUMI Economy C-CFUG12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG12-32,\"MISUMI Economy C-CFUG12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG16-35,XY,Roller profile,0.8000000000000007,8,18.8,8,18.8,17.418993437936876,18.8,17.418993437936876,9.8,17.5,0.8000000000000007,17.418993437936876,0.8000000000000007,17.418993437936876,0.8000000000000007,8,x,Roller R500,C-CFUG16-35 Roller,16,52.8,0,0,0,X,new,C-CFUG16-35 Stud,Stud,2,16,2,0,-8,-1,cut,C-CFUG16-35 Stud,\"Straight slot (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFUG16-35,C-CFUG16-35,\"MISUMI Economy C-CFUG16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG16-35,\"MISUMI Economy C-CFUG16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG18-40,XY,Roller profile,0.8000000000000007,9,20.8,9,20.8,19.899989997999512,20.8,19.899989997999512,10.8,20,0.8000000000000007,19.899989997999512,0.8000000000000007,19.899989997999512,0.8000000000000007,9,x,Roller R500,C-CFUG18-40 Roller,18,58.8,0,0,0,X,new,C-CFUG18-40 Stud,Stud,2.25,18,2.25,0,-9,-1.125,cut,C-CFUG18-40 Stud,\"Straight slot (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFUG18-40,C-CFUG18-40,\"MISUMI Economy C-CFUG18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG18-40,\"MISUMI Economy C-CFUG18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFUG20-52,XY,Roller profile,0.8000000000000007,10,24.8,10,24.8,25.855979258025855,24.8,25.855979258025855,12.8,26,0.8000000000000007,25.855979258025855,0.8000000000000007,25.855979258025855,0.8000000000000007,10,x,Roller R500,C-CFUG20-52 Roller,20,66.8,0,0,0,X,new,C-CFUG20-52 Stud,Stud,2.5,20,2.5,0,-10,-1.25,cut,C-CFUG20-52 Stud,\"Straight slot (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFUG20-52,C-CFUG20-52,\"MISUMI Economy C-CFUG20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFUG20-52,\"MISUMI Economy C-CFUG20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG5-13,XY,Roller profile,0.5,2.5,9.5,2.5,9.5,6.479749589920914,9.5,6.479749589920914,5,6.5,0.5,6.479749589920914,0.5,6.479749589920914,0.5,2.5,x,Roller R500,C-CFURG5-13 Roller,5,23.5,0,0,0,X,new,C-CFURG5-13 Stud,Stud,0.625,5,0.625,0,-2.5,-0.3125,cut,C-CFURG5-13 Stud,\"Straight slot (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFURG5-13,C-CFURG5-13,\"MISUMI Economy C-CFURG5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG5-13,\"MISUMI Economy C-CFURG5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG6-16,XY,Roller profile,0.5999999999999996,3,11.6,3,11.6,7.969749084882153,11.6,7.969749084882153,6.1,8,0.5999999999999996,7.969749084882153,0.5999999999999996,7.969749084882153,0.5999999999999996,3,x,Roller R500,C-CFURG6-16 Roller,6,28.6,0,0,0,X,new,C-CFURG6-16 Stud,Stud,0.75,6,0.75,0,-3,-0.375,cut,C-CFURG6-16 Stud,\"Straight slot (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFURG6-16,C-CFURG6-16,\"MISUMI Economy C-CFURG6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG6-16,\"MISUMI Economy C-CFURG6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG8-19,XY,Roller profile,0.5999999999999996,4,11.6,4,11.6,9.469749084882153,11.6,9.469749084882153,6.1,9.5,0.5999999999999996,9.469749084882153,0.5999999999999996,9.469749084882153,0.5999999999999996,4,x,Roller R500,C-CFURG8-19 Roller,8,32.6,0,0,0,X,new,C-CFURG8-19 Stud,Stud,1,8,1,0,-4,-0.5,cut,C-CFURG8-19 Stud,\"Straight slot (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFURG8-19,C-CFURG8-19,\"MISUMI Economy C-CFURG8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG8-19,\"MISUMI Economy C-CFURG8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG10-22,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,10.963998703906668,12.6,10.963998703906668,6.6,11,0.5999999999999996,10.963998703906668,0.5999999999999996,10.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFURG10-22 Roller,10,36.6,0,0,0,X,new,C-CFURG10-22 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFURG10-22 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFURG10-22,C-CFURG10-22,\"MISUMI Economy C-CFURG10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG10-22,\"MISUMI Economy C-CFURG10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG10-26,XY,Roller profile,0.5999999999999996,5,12.6,5,12.6,12.963998703906668,12.6,12.963998703906668,6.6,13,0.5999999999999996,12.963998703906668,0.5999999999999996,12.963998703906668,0.5999999999999996,5,x,Roller R500,C-CFURG10-26 Roller,10,36.6,0,0,0,X,new,C-CFURG10-26 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFURG10-26 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFURG10-26,C-CFURG10-26,\"MISUMI Economy C-CFURG10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG10-26,\"MISUMI Economy C-CFURG10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG12-30,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,14.950997598764673,14.6,14.950997598764673,7.6,15,0.5999999999999996,14.950997598764673,0.5999999999999996,14.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFURG12-30 Roller,12,40.6,0,0,0,X,new,C-CFURG12-30 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFURG12-30 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFURG12-30,C-CFURG12-30,\"MISUMI Economy C-CFURG12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG12-30,\"MISUMI Economy C-CFURG12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG12-32,XY,Roller profile,0.5999999999999996,6,14.6,6,14.6,15.950997598764673,14.6,15.950997598764673,7.6,16,0.5999999999999996,15.950997598764673,0.5999999999999996,15.950997598764673,0.5999999999999996,6,x,Roller R500,C-CFURG12-32 Roller,12,40.6,0,0,0,X,new,C-CFURG12-32 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFURG12-32 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFURG12-32,C-CFURG12-32,\"MISUMI Economy C-CFURG12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG12-32,\"MISUMI Economy C-CFURG12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG16-35,XY,Roller profile,0.8000000000000007,8,18.8,8,18.8,17.418993437936876,18.8,17.418993437936876,9.8,17.5,0.8000000000000007,17.418993437936876,0.8000000000000007,17.418993437936876,0.8000000000000007,8,x,Roller R500,C-CFURG16-35 Roller,16,52.8,0,0,0,X,new,C-CFURG16-35 Stud,Stud,2,16,2,0,-8,-1,cut,C-CFURG16-35 Stud,\"Straight slot (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFURG16-35,C-CFURG16-35,\"MISUMI Economy C-CFURG16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG16-35,\"MISUMI Economy C-CFURG16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG18-40,XY,Roller profile,0.8000000000000007,9,20.8,9,20.8,19.899989997999512,20.8,19.899989997999512,10.8,20,0.8000000000000007,19.899989997999512,0.8000000000000007,19.899989997999512,0.8000000000000007,9,x,Roller R500,C-CFURG18-40 Roller,18,58.8,0,0,0,X,new,C-CFURG18-40 Stud,Stud,2.25,18,2.25,0,-9,-1.125,cut,C-CFURG18-40 Stud,\"Straight slot (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFURG18-40,C-CFURG18-40,\"MISUMI Economy C-CFURG18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG18-40,\"MISUMI Economy C-CFURG18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFURG20-52,XY,Roller profile,0.8000000000000007,10,24.8,10,24.8,25.855979258025855,24.8,25.855979258025855,12.8,26,0.8000000000000007,25.855979258025855,0.8000000000000007,25.855979258025855,0.8000000000000007,10,x,Roller R500,C-CFURG20-52 Roller,20,66.8,0,0,0,X,new,C-CFURG20-52 Stud,Stud,2.5,20,2.5,0,-10,-1.25,cut,C-CFURG20-52 Stud,\"Straight slot (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFURG20-52,C-CFURG20-52,\"MISUMI Economy C-CFURG20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFURG20-52,\"MISUMI Economy C-CFURG20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0\nC-CFR5-13,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,13,9,0.5\nC-CFR6-16,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,16,11,0.5999999999999996\nC-CFR8-19,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,19,11,0.5999999999999996\nC-CFR10-22,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,22,12,0.5999999999999996\nC-CFR10-26,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,26,12,0.5999999999999996\nC-CFR12-30,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,30,14,0.5999999999999996\nC-CFR12-32,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,32,14,0.5999999999999996\nC-CFR16-35,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,35,18,0.8000000000000007\nC-CFR18-40,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,40,20,0.8000000000000007\nC-CFR20-52,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,52,24,0.8000000000000007\nC-CFFR5-13,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,13,9,0.5\nC-CFFR6-16,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,16,11,0.5999999999999996\nC-CFFR8-19,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,19,11,0.5999999999999996\nC-CFFR10-22,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,22,12,0.5999999999999996\nC-CFFR10-26,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,26,12,0.5999999999999996\nC-CFFR12-30,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,30,14,0.5999999999999996\nC-CFFR12-32,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,32,14,0.5999999999999996\nC-CFFR16-35,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,35,18,0.8000000000000007\nC-CFFR18-40,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,40,20,0.8000000000000007\nC-CFFR20-52,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,,52,24,0.8000000000000007\n"
+  },
+  "arguments2": {
+   "columns": {
+    "code": "text",
+    "g1v3": "number",
+    "g1v4": "number",
+    "g1v5": "text",
+    "g1v6": "text",
+    "g1v7": "text",
+    "g1v8": "text",
+    "g1v9": "number",
+    "g1v10": "number",
+    "g1v11": "number",
+    "g1v12": "number",
+    "g1v13": "number",
+    "g1v14": "text",
+    "g1v15": "text",
+    "g1v16": "text",
+    "g1v17": "text",
+    "g1v18": "number",
+    "g1v19": "number",
+    "g1v20": "number",
+    "g1v21": "number",
+    "g1v22": "number",
+    "g1v23": "text",
+    "g1v24": "text",
+    "g1v25": "text",
+    "g1v26": "text",
+    "g1v27": "number",
+    "g1v28": "number",
+    "g1v29": "number",
+    "g1v30": "number",
+    "g1v31": "number",
+    "g1v32": "number",
+    "g1v33": "text",
+    "g1v34": "text",
+    "g1v35": "text",
+    "g1v36": "number",
+    "g1v37": "number",
+    "g1v38": "number",
+    "g1v39": "text",
+    "g1v40": "text",
+    "g1v41": "number",
+    "g1v42": "number",
+    "g1v43": "number",
+    "g1v44": "number",
+    "g1v45": "text",
+    "g1v46": "text",
+    "g1v47": "text",
+    "g1v48": "text",
+    "g1v49": "text",
+    "g1v50": "text",
+    "g1v51": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g1v3,g1v4,g1v5,g1v6,g1v7,g1v8,g1v9,g1v10,g1v11,g1v12,g1v13,g1v14,g1v15,g1v16,g1v17,g1v18,g1v19,g1v20,g1v21,g1v22,g1v23,g1v24,g1v25,g1v26,g1v27,g1v28,g1v29,g1v30,g1v31,g1v32,g1v33,g1v34,g1v35,g1v36,g1v37,g1v38,g1v39,g1v40,g1v41,g1v42,g1v43,g1v44,g1v45,g1v46,g1v47,g1v48,g1v49,g1v50,g1v51\nC-CFU5-13,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU6-16,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU8-19,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU10-22,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU10-26,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU12-30,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU12-32,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU16-35,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU18-40,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFU20-52,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR5-13,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR6-16,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR8-19,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR10-22,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR10-26,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR12-30,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR12-32,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR16-35,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR18-40,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUR20-52,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG5-13,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG6-16,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG8-19,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG10-22,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG10-26,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG12-30,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG12-32,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG16-35,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG18-40,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFUG20-52,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG5-13,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG6-16,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG8-19,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG10-22,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG10-26,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG12-30,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG12-32,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG16-35,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG18-40,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFURG20-52,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,,,,\nC-CFR5-13,0,0,X,new,C-CFR5-13 Roller,Roller,5,9,0.5,0,0,X,cut,C-CFR5-13 Roller,Roller bore,5,23.5,0,0,0,X,new,C-CFR5-13 Stud,Stud,0.625,5,0.625,0,-2.5,-0.3125,cut,C-CFR5-13 Stud,\"Straight slot (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFR5-13,C-CFR5-13,\"MISUMI Economy C-CFR5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR5-13,\"MISUMI Economy C-CFR5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR6-16,0,0,X,new,C-CFR6-16 Roller,Roller,6,11,0.5999999999999996,0,0,X,cut,C-CFR6-16 Roller,Roller bore,6,28.6,0,0,0,X,new,C-CFR6-16 Stud,Stud,0.75,6,0.75,0,-3,-0.375,cut,C-CFR6-16 Stud,\"Straight slot (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFR6-16,C-CFR6-16,\"MISUMI Economy C-CFR6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR6-16,\"MISUMI Economy C-CFR6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR8-19,0,0,X,new,C-CFR8-19 Roller,Roller,8,11,0.5999999999999996,0,0,X,cut,C-CFR8-19 Roller,Roller bore,8,32.6,0,0,0,X,new,C-CFR8-19 Stud,Stud,1,8,1,0,-4,-0.5,cut,C-CFR8-19 Stud,\"Straight slot (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFR8-19,C-CFR8-19,\"MISUMI Economy C-CFR8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR8-19,\"MISUMI Economy C-CFR8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR10-22,0,0,X,new,C-CFR10-22 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFR10-22 Roller,Roller bore,10,36.6,0,0,0,X,new,C-CFR10-22 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFR10-22 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFR10-22,C-CFR10-22,\"MISUMI Economy C-CFR10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR10-22,\"MISUMI Economy C-CFR10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR10-26,0,0,X,new,C-CFR10-26 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFR10-26 Roller,Roller bore,10,36.6,0,0,0,X,new,C-CFR10-26 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFR10-26 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFR10-26,C-CFR10-26,\"MISUMI Economy C-CFR10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR10-26,\"MISUMI Economy C-CFR10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR12-30,0,0,X,new,C-CFR12-30 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFR12-30 Roller,Roller bore,12,40.6,0,0,0,X,new,C-CFR12-30 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFR12-30 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFR12-30,C-CFR12-30,\"MISUMI Economy C-CFR12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR12-30,\"MISUMI Economy C-CFR12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR12-32,0,0,X,new,C-CFR12-32 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFR12-32 Roller,Roller bore,12,40.6,0,0,0,X,new,C-CFR12-32 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFR12-32 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFR12-32,C-CFR12-32,\"MISUMI Economy C-CFR12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR12-32,\"MISUMI Economy C-CFR12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR16-35,0,0,X,new,C-CFR16-35 Roller,Roller,16,18,0.8000000000000007,0,0,X,cut,C-CFR16-35 Roller,Roller bore,16,52.8,0,0,0,X,new,C-CFR16-35 Stud,Stud,2,16,2,0,-8,-1,cut,C-CFR16-35 Stud,\"Straight slot (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFR16-35,C-CFR16-35,\"MISUMI Economy C-CFR16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR16-35,\"MISUMI Economy C-CFR16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR18-40,0,0,X,new,C-CFR18-40 Roller,Roller,18,20,0.8000000000000007,0,0,X,cut,C-CFR18-40 Roller,Roller bore,18,58.8,0,0,0,X,new,C-CFR18-40 Stud,Stud,2.25,18,2.25,0,-9,-1.125,cut,C-CFR18-40 Stud,\"Straight slot (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFR18-40,C-CFR18-40,\"MISUMI Economy C-CFR18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR18-40,\"MISUMI Economy C-CFR18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFR20-52,0,0,X,new,C-CFR20-52 Roller,Roller,20,24,0.8000000000000007,0,0,X,cut,C-CFR20-52 Roller,Roller bore,20,66.8,0,0,0,X,new,C-CFR20-52 Stud,Stud,2.5,20,2.5,0,-10,-1.25,cut,C-CFR20-52 Stud,\"Straight slot (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFR20-52,C-CFR20-52,\"MISUMI Economy C-CFR20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFR20-52,\"MISUMI Economy C-CFR20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR5-13,0,0,X,new,C-CFFR5-13 Roller,Roller,5,9,0.5,0,0,X,cut,C-CFFR5-13 Roller,Roller bore,5,23.5,0,0,0,X,new,C-CFFR5-13 Stud,Stud,0.625,5,0.625,0,-2.5,-0.3125,cut,C-CFFR5-13 Stud,\"Straight slot (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFFR5-13,C-CFFR5-13,\"MISUMI Economy C-CFFR5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR5-13,\"MISUMI Economy C-CFFR5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR6-16,0,0,X,new,C-CFFR6-16 Roller,Roller,6,11,0.5999999999999996,0,0,X,cut,C-CFFR6-16 Roller,Roller bore,6,28.6,0,0,0,X,new,C-CFFR6-16 Stud,Stud,0.75,6,0.75,0,-3,-0.375,cut,C-CFFR6-16 Stud,\"Straight slot (appearance, approximate)\",24.6,3,0,M6,length,8,28.6,3,0,Stud cosmetic thread,C-CFFR6-16,C-CFFR6-16,\"MISUMI Economy C-CFFR6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR6-16,\"MISUMI Economy C-CFFR6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR8-19,0,0,X,new,C-CFFR8-19 Roller,Roller,8,11,0.5999999999999996,0,0,X,cut,C-CFFR8-19 Roller,Roller bore,8,32.6,0,0,0,X,new,C-CFFR8-19 Stud,Stud,1,8,1,0,-4,-0.5,cut,C-CFFR8-19 Stud,\"Straight slot (appearance, approximate)\",27.6,4,0,M8,length,10,32.6,4,0,Stud cosmetic thread,C-CFFR8-19,C-CFFR8-19,\"MISUMI Economy C-CFFR8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR8-19,\"MISUMI Economy C-CFFR8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR10-22,0,0,X,new,C-CFFR10-22 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFFR10-22 Roller,Roller bore,10,36.6,0,0,0,X,new,C-CFFR10-22 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFFR10-22 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFFR10-22,C-CFFR10-22,\"MISUMI Economy C-CFFR10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR10-22,\"MISUMI Economy C-CFFR10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR10-26,0,0,X,new,C-CFFR10-26 Roller,Roller,10,12,0.5999999999999996,0,0,X,cut,C-CFFR10-26 Roller,Roller bore,10,36.6,0,0,0,X,new,C-CFFR10-26 Stud,Stud,1.25,10,1.25,0,-5,-0.625,cut,C-CFFR10-26 Stud,\"Straight slot (appearance, approximate)\",30.6,5,0,M10x1,length,12,36.6,5,0,Stud cosmetic thread,C-CFFR10-26,C-CFFR10-26,\"MISUMI Economy C-CFFR10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR10-26,\"MISUMI Economy C-CFFR10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR12-30,0,0,X,new,C-CFFR12-30 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFFR12-30 Roller,Roller bore,12,40.6,0,0,0,X,new,C-CFFR12-30 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFFR12-30 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFFR12-30,C-CFFR12-30,\"MISUMI Economy C-CFFR12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR12-30,\"MISUMI Economy C-CFFR12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR12-32,0,0,X,new,C-CFFR12-32 Roller,Roller,12,14,0.5999999999999996,0,0,X,cut,C-CFFR12-32 Roller,Roller bore,12,40.6,0,0,0,X,new,C-CFFR12-32 Stud,Stud,1.5,12,1.5,0,-6,-0.75,cut,C-CFFR12-32 Stud,\"Straight slot (appearance, approximate)\",34.1,6,0,M12x1.5,length,13,40.6,6,0,Stud cosmetic thread,C-CFFR12-32,C-CFFR12-32,\"MISUMI Economy C-CFFR12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR12-32,\"MISUMI Economy C-CFFR12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR16-35,0,0,X,new,C-CFFR16-35 Roller,Roller,16,18,0.8000000000000007,0,0,X,cut,C-CFFR16-35 Roller,Roller bore,16,52.8,0,0,0,X,new,C-CFFR16-35 Stud,Stud,2,16,2,0,-8,-1,cut,C-CFFR16-35 Stud,\"Straight slot (appearance, approximate)\",44.3,8,0,M16x1.5,length,17,52.8,8,0,Stud cosmetic thread,C-CFFR16-35,C-CFFR16-35,\"MISUMI Economy C-CFFR16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR16-35,\"MISUMI Economy C-CFFR16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR18-40,0,0,X,new,C-CFFR18-40 Roller,Roller,18,20,0.8000000000000007,0,0,X,cut,C-CFFR18-40 Roller,Roller bore,18,58.8,0,0,0,X,new,C-CFFR18-40 Stud,Stud,2.25,18,2.25,0,-9,-1.125,cut,C-CFFR18-40 Stud,\"Straight slot (appearance, approximate)\",49.3,9,0,M18x1.5,length,19,58.8,9,0,Stud cosmetic thread,C-CFFR18-40,C-CFFR18-40,\"MISUMI Economy C-CFFR18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR18-40,\"MISUMI Economy C-CFFR18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFFR20-52,0,0,X,new,C-CFFR20-52 Roller,Roller,20,24,0.8000000000000007,0,0,X,cut,C-CFFR20-52 Roller,Roller bore,20,66.8,0,0,0,X,new,C-CFFR20-52 Stud,Stud,2.5,20,2.5,0,-10,-1.25,cut,C-CFFR20-52 Stud,\"Straight slot (appearance, approximate)\",56.3,10,0,M20x1.5,length,21,66.8,10,0,Stud cosmetic thread,C-CFFR20-52,C-CFFR20-52,\"MISUMI Economy C-CFFR20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-CFFR20-52,\"MISUMI Economy C-CFFR20-52; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments2",
+   "as": "a2",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a1.g0v0}",
+    "name": "${a1.g0v1}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v2}",
+      "${a1.g0v3}"
+     ],
+     [
+      "${a1.g0v4}",
+      "${a1.g0v5}"
+     ],
+     [
+      "${a1.g0v6}",
+      "${a1.g0v7}"
+     ]
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${a1.g0v8}",
+     "${a1.g0v9}"
+    ],
+    "through": [
+     "${a1.g0v10}",
+     "${a1.g0v11}"
+    ],
+    "end": [
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v14}",
+      "${a1.g0v15}"
+     ],
+     [
+      "${a1.g0v16}",
+      "${a1.g0v17}"
+     ]
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "${a1.g0v18}",
+    "name": "${a1.g0v19}",
+    "body_name": "${a1.g0v20}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v21}",
+    "height": "${a1.g0v22}",
+    "base": [
+     "${a1.g0v23}",
+     "${a1.g0v24}",
+     "${a1.g0v25}"
+    ],
+    "axis": "${a1.g0v26}",
+    "operation": "${a1.g0v27}",
+    "body_name": "${a1.g0v28}",
+    "name": "${a1.g0v29}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${a1.g0v30}",
+    "width": "${a1.g0v31}",
+    "height": "${a1.g0v32}",
+    "corner": [
+     "${a1.g0v33}",
+     "${a1.g0v34}",
+     "${a1.g0v35}"
+    ],
+    "operation": "${a1.g0v36}",
+    "targets": [
+     "${a1.g0v37}"
+    ],
+    "name": "${a1.g0v38}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${a1.g0v39}",
+     "${a1.g0v40}",
+     "${a1.g0v41}"
+    ],
+    "designation": "${a1.g0v42}",
+    "extent": "${a1.g0v43}",
+    "length": "${a1.g0v44}",
+    "from": [
+     "${a1.g0v45}",
+     "${a1.g0v46}",
+     "${a1.g0v47}"
+    ],
+    "name": "${a1.g0v48}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a1.g0v49}",
+    "part_number": "${a1.g0v50}",
+    "description": "${a1.g0v51}",
+    "material": "${a1.g0v52}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a1.g0v53}",
+     "description": "${a1.g0v54}"
+    }
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g1v0}",
+    "height": "${a1.g1v1}",
+    "base": [
+     "${a1.g1v2}",
+     "${a2.g1v3}",
+     "${a2.g1v4}"
+    ],
+    "axis": "${a2.g1v5}",
+    "operation": "${a2.g1v6}",
+    "body_name": "${a2.g1v7}",
+    "name": "${a2.g1v8}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a2.g1v9}",
+    "height": "${a2.g1v10}",
+    "base": [
+     "${a2.g1v11}",
+     "${a2.g1v12}",
+     "${a2.g1v13}"
+    ],
+    "axis": "${a2.g1v14}",
+    "operation": "${a2.g1v15}",
+    "targets": [
+     "${a2.g1v16}"
+    ],
+    "name": "${a2.g1v17}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a2.g1v18}",
+    "height": "${a2.g1v19}",
+    "base": [
+     "${a2.g1v20}",
+     "${a2.g1v21}",
+     "${a2.g1v22}"
+    ],
+    "axis": "${a2.g1v23}",
+    "operation": "${a2.g1v24}",
+    "body_name": "${a2.g1v25}",
+    "name": "${a2.g1v26}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${a2.g1v27}",
+    "width": "${a2.g1v28}",
+    "height": "${a2.g1v29}",
+    "corner": [
+     "${a2.g1v30}",
+     "${a2.g1v31}",
+     "${a2.g1v32}"
+    ],
+    "operation": "${a2.g1v33}",
+    "targets": [
+     "${a2.g1v34}"
+    ],
+    "name": "${a2.g1v35}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${a2.g1v36}",
+     "${a2.g1v37}",
+     "${a2.g1v38}"
+    ],
+    "designation": "${a2.g1v39}",
+    "extent": "${a2.g1v40}",
+    "length": "${a2.g1v41}",
+    "from": [
+     "${a2.g1v42}",
+     "${a2.g1v43}",
+     "${a2.g1v44}"
+    ],
+    "name": "${a2.g1v45}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a2.g1v46}",
+    "part_number": "${a2.g1v47}",
+    "description": "${a2.g1v48}",
+    "material": "${a2.g1v49}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a2.g1v50}",
+     "description": "${a2.g1v51}"
+    }
+   },
+   "when": "s.topology == 1"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-CFU5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUR20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFUG20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFURG20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFR20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFFR20-52",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFU5-13-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-CFU999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.cam-follower",
+  "version": "0.1.1",
+  "sources_hash": "sha256:6fab81b7ef5d13a7c99ffdf389d8d7875cf02c47ee009e83e808ed1b1fbabca0",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

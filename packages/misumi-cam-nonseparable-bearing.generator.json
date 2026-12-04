@@ -1,0 +1,441 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-nonseparable-bearing",
+ "name": "MISUMI Economy nonseparable bearing",
+ "description": "MISUMI Economy nonseparable bearing. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.nonseparable-bearing 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S1001",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1001.html (page image files/mobile/1001.jpg)",
+   "pages": "11-118 (electronic page 1001)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "nonseparable-bearing",
+    "generator": "nonseparable-bearing",
+    "pattern": "^(?:C-NARTR|C-NARTU|C-NARTV)(?P<size>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "bore_mm": "{size}"
+    },
+    "examples": [
+     "C-NARTU5",
+     "C-NARTR12"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "C-NARTU5-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-NARTU5",
+      "C-NARTU6",
+      "C-NARTU8",
+      "C-NARTU10",
+      "C-NARTU12",
+      "C-NARTU15",
+      "C-NARTU17",
+      "C-NARTU20",
+      "C-NARTV5",
+      "C-NARTV6",
+      "C-NARTV8",
+      "C-NARTV10",
+      "C-NARTV12",
+      "C-NARTV15",
+      "C-NARTV17",
+      "C-NARTV20",
+      "C-NARTR5",
+      "C-NARTR6",
+      "C-NARTR8",
+      "C-NARTR10",
+      "C-NARTR12"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nC-NARTU5,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTU6,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTU8,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTU10,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTU12,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTU15,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTU17,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTU20,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV5,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV6,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV8,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV10,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV12,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV15,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV17,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTV20,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTR5,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTR6,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTR8,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTR10,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NARTR12,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "text",
+    "g0v1": "text",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "number",
+    "g0v6": "number",
+    "g0v7": "number",
+    "g0v8": "number",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "number",
+    "g0v15": "number",
+    "g0v16": "number",
+    "g0v17": "number",
+    "g0v18": "text",
+    "g0v19": "text",
+    "g0v20": "text",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "number",
+    "g0v24": "number",
+    "g0v25": "number",
+    "g0v26": "text",
+    "g0v27": "text",
+    "g0v28": "text",
+    "g0v29": "text",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "number",
+    "g0v33": "number",
+    "g0v34": "number",
+    "g0v35": "text",
+    "g0v36": "text",
+    "g0v37": "text",
+    "g0v38": "text",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "number",
+    "g0v42": "number",
+    "g0v43": "number",
+    "g0v44": "text",
+    "g0v45": "text",
+    "g0v46": "text",
+    "g0v47": "text",
+    "g0v48": "text",
+    "g0v49": "text",
+    "g0v50": "text",
+    "g0v51": "text",
+    "g0v52": "text",
+    "g0v53": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50,g0v51,g0v52,g0v53\nC-NARTU5,XY,Roller profile,0.5,2.5,11.5,2.5,11.5,7.969749084882153,11.5,7.969749084882153,6,8,0.5,7.969749084882153,0.5,7.969749084882153,0.5,2.5,x,Roller R500,C-NARTU5 Roller,12.5,12,0,0,0,X,new,\"C-NARTU5 Inner ring (appearance, approximate)\",\"C-NARTU5 Inner ring (appearance, approximate)\",5,12,0,0,0,X,cut,\"C-NARTU5 Inner ring (appearance, approximate)\",Bore,12.5,11,0.5,0,0,X,cut,C-NARTU5 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU5,C-NARTU5,\"MISUMI Economy C-NARTU5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU5,\"MISUMI Economy C-NARTU5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTU6,XY,Roller profile,0.5,3,11.5,3,11.5,9.469749084882153,11.5,9.469749084882153,6,9.5,0.5,9.469749084882153,0.5,9.469749084882153,0.5,3,x,Roller R500,C-NARTU6 Roller,15,12,0,0,0,X,new,\"C-NARTU6 Inner ring (appearance, approximate)\",\"C-NARTU6 Inner ring (appearance, approximate)\",6,12,0,0,0,X,cut,\"C-NARTU6 Inner ring (appearance, approximate)\",Bore,15,11,0.5,0,0,X,cut,C-NARTU6 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU6,C-NARTU6,\"MISUMI Economy C-NARTU6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU6,\"MISUMI Economy C-NARTU6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTU8,XY,Roller profile,0.5,4,14.5,4,14.5,11.950997598764673,14.5,11.950997598764673,7.5,12,0.5,11.950997598764673,0.5,11.950997598764673,0.5,4,x,Roller R500,C-NARTU8 Roller,19,15,0,0,0,X,new,\"C-NARTU8 Inner ring (appearance, approximate)\",\"C-NARTU8 Inner ring (appearance, approximate)\",8,15,0,0,0,X,cut,\"C-NARTU8 Inner ring (appearance, approximate)\",Bore,19,14,0.5,0,0,X,cut,C-NARTU8 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU8,C-NARTU8,\"MISUMI Economy C-NARTU8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU8,\"MISUMI Economy C-NARTU8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTU10,XY,Roller profile,0.5,5,14.5,5,14.5,14.950997598764673,14.5,14.950997598764673,7.5,15,0.5,14.950997598764673,0.5,14.950997598764673,0.5,5,x,Roller R500,C-NARTU10 Roller,23,15,0,0,0,X,new,\"C-NARTU10 Inner ring (appearance, approximate)\",\"C-NARTU10 Inner ring (appearance, approximate)\",10,15,0,0,0,X,cut,\"C-NARTU10 Inner ring (appearance, approximate)\",Bore,23,14,0.5,0,0,X,cut,C-NARTU10 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU10,C-NARTU10,\"MISUMI Economy C-NARTU10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU10,\"MISUMI Economy C-NARTU10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTU12,XY,Roller profile,0.5,6,14.5,6,14.5,15.950997598764673,14.5,15.950997598764673,7.5,16,0.5,15.950997598764673,0.5,15.950997598764673,0.5,6,x,Roller R500,C-NARTU12 Roller,25,15,0,0,0,X,new,\"C-NARTU12 Inner ring (appearance, approximate)\",\"C-NARTU12 Inner ring (appearance, approximate)\",12,15,0,0,0,X,cut,\"C-NARTU12 Inner ring (appearance, approximate)\",Bore,25,14,0.5,0,0,X,cut,C-NARTU12 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU12,C-NARTU12,\"MISUMI Economy C-NARTU12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU12,\"MISUMI Economy C-NARTU12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTU15,XY,Roller profile,0.5,7.5,18.5,7.5,18.5,17.418993437936876,18.5,17.418993437936876,9.5,17.5,0.5,17.418993437936876,0.5,17.418993437936876,0.5,7.5,x,Roller R500,C-NARTU15 Roller,27.6,19,0,0,0,X,new,\"C-NARTU15 Inner ring (appearance, approximate)\",\"C-NARTU15 Inner ring (appearance, approximate)\",15,19,0,0,0,X,cut,\"C-NARTU15 Inner ring (appearance, approximate)\",Bore,27.6,18,0.5,0,0,X,cut,C-NARTU15 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU15,C-NARTU15,\"MISUMI Economy C-NARTU15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU15,\"MISUMI Economy C-NARTU15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTU17,XY,Roller profile,0.5,8.5,20.5,8.5,20.5,19.899989997999512,20.5,19.899989997999512,10.5,20,0.5,19.899989997999512,0.5,19.899989997999512,0.5,8.5,x,Roller R500,C-NARTU17 Roller,31.5,21,0,0,0,X,new,\"C-NARTU17 Inner ring (appearance, approximate)\",\"C-NARTU17 Inner ring (appearance, approximate)\",17,21,0,0,0,X,cut,\"C-NARTU17 Inner ring (appearance, approximate)\",Bore,31.5,20,0.5,0,0,X,cut,C-NARTU17 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU17,C-NARTU17,\"MISUMI Economy C-NARTU17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU17,\"MISUMI Economy C-NARTU17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTU20,XY,Roller profile,0.5,10,24.5,10,24.5,23.355979258025855,24.5,23.355979258025855,12.5,23.5,0.5,23.355979258025855,0.5,23.355979258025855,0.5,10,x,Roller R500,C-NARTU20 Roller,36.5,25,0,0,0,X,new,\"C-NARTU20 Inner ring (appearance, approximate)\",\"C-NARTU20 Inner ring (appearance, approximate)\",20,25,0,0,0,X,cut,\"C-NARTU20 Inner ring (appearance, approximate)\",Bore,36.5,24,0.5,0,0,X,cut,C-NARTU20 Roller,\"Internal clearance (appearance, approximate)\",C-NARTU20,C-NARTU20,\"MISUMI Economy C-NARTU20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTU20,\"MISUMI Economy C-NARTU20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV5,XY,Roller profile,0.5,2.5,11.5,2.5,11.5,7.969749084882153,11.5,7.969749084882153,6,8,0.5,7.969749084882153,0.5,7.969749084882153,0.5,2.5,x,Roller R500,C-NARTV5 Roller,12.5,12,0,0,0,X,new,\"C-NARTV5 Inner ring (appearance, approximate)\",\"C-NARTV5 Inner ring (appearance, approximate)\",5,12,0,0,0,X,cut,\"C-NARTV5 Inner ring (appearance, approximate)\",Bore,12.5,11,0.5,0,0,X,cut,C-NARTV5 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV5,C-NARTV5,\"MISUMI Economy C-NARTV5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV5,\"MISUMI Economy C-NARTV5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV6,XY,Roller profile,0.5,3,11.5,3,11.5,9.469749084882153,11.5,9.469749084882153,6,9.5,0.5,9.469749084882153,0.5,9.469749084882153,0.5,3,x,Roller R500,C-NARTV6 Roller,15,12,0,0,0,X,new,\"C-NARTV6 Inner ring (appearance, approximate)\",\"C-NARTV6 Inner ring (appearance, approximate)\",6,12,0,0,0,X,cut,\"C-NARTV6 Inner ring (appearance, approximate)\",Bore,15,11,0.5,0,0,X,cut,C-NARTV6 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV6,C-NARTV6,\"MISUMI Economy C-NARTV6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV6,\"MISUMI Economy C-NARTV6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV8,XY,Roller profile,0.5,4,14.5,4,14.5,11.950997598764673,14.5,11.950997598764673,7.5,12,0.5,11.950997598764673,0.5,11.950997598764673,0.5,4,x,Roller R500,C-NARTV8 Roller,19,15,0,0,0,X,new,\"C-NARTV8 Inner ring (appearance, approximate)\",\"C-NARTV8 Inner ring (appearance, approximate)\",8,15,0,0,0,X,cut,\"C-NARTV8 Inner ring (appearance, approximate)\",Bore,19,14,0.5,0,0,X,cut,C-NARTV8 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV8,C-NARTV8,\"MISUMI Economy C-NARTV8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV8,\"MISUMI Economy C-NARTV8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV10,XY,Roller profile,0.5,5,14.5,5,14.5,14.950997598764673,14.5,14.950997598764673,7.5,15,0.5,14.950997598764673,0.5,14.950997598764673,0.5,5,x,Roller R500,C-NARTV10 Roller,23,15,0,0,0,X,new,\"C-NARTV10 Inner ring (appearance, approximate)\",\"C-NARTV10 Inner ring (appearance, approximate)\",10,15,0,0,0,X,cut,\"C-NARTV10 Inner ring (appearance, approximate)\",Bore,23,14,0.5,0,0,X,cut,C-NARTV10 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV10,C-NARTV10,\"MISUMI Economy C-NARTV10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV10,\"MISUMI Economy C-NARTV10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV12,XY,Roller profile,0.5,6,14.5,6,14.5,15.950997598764673,14.5,15.950997598764673,7.5,16,0.5,15.950997598764673,0.5,15.950997598764673,0.5,6,x,Roller R500,C-NARTV12 Roller,25,15,0,0,0,X,new,\"C-NARTV12 Inner ring (appearance, approximate)\",\"C-NARTV12 Inner ring (appearance, approximate)\",12,15,0,0,0,X,cut,\"C-NARTV12 Inner ring (appearance, approximate)\",Bore,25,14,0.5,0,0,X,cut,C-NARTV12 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV12,C-NARTV12,\"MISUMI Economy C-NARTV12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV12,\"MISUMI Economy C-NARTV12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV15,XY,Roller profile,0.5,7.5,18.5,7.5,18.5,17.418993437936876,18.5,17.418993437936876,9.5,17.5,0.5,17.418993437936876,0.5,17.418993437936876,0.5,7.5,x,Roller R500,C-NARTV15 Roller,27.6,19,0,0,0,X,new,\"C-NARTV15 Inner ring (appearance, approximate)\",\"C-NARTV15 Inner ring (appearance, approximate)\",15,19,0,0,0,X,cut,\"C-NARTV15 Inner ring (appearance, approximate)\",Bore,27.6,18,0.5,0,0,X,cut,C-NARTV15 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV15,C-NARTV15,\"MISUMI Economy C-NARTV15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV15,\"MISUMI Economy C-NARTV15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV17,XY,Roller profile,0.5,8.5,20.5,8.5,20.5,19.899989997999512,20.5,19.899989997999512,10.5,20,0.5,19.899989997999512,0.5,19.899989997999512,0.5,8.5,x,Roller R500,C-NARTV17 Roller,31.5,21,0,0,0,X,new,\"C-NARTV17 Inner ring (appearance, approximate)\",\"C-NARTV17 Inner ring (appearance, approximate)\",17,21,0,0,0,X,cut,\"C-NARTV17 Inner ring (appearance, approximate)\",Bore,31.5,20,0.5,0,0,X,cut,C-NARTV17 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV17,C-NARTV17,\"MISUMI Economy C-NARTV17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV17,\"MISUMI Economy C-NARTV17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTV20,XY,Roller profile,0.5,10,24.5,10,24.5,23.355979258025855,24.5,23.355979258025855,12.5,23.5,0.5,23.355979258025855,0.5,23.355979258025855,0.5,10,x,Roller R500,C-NARTV20 Roller,36.5,25,0,0,0,X,new,\"C-NARTV20 Inner ring (appearance, approximate)\",\"C-NARTV20 Inner ring (appearance, approximate)\",20,25,0,0,0,X,cut,\"C-NARTV20 Inner ring (appearance, approximate)\",Bore,36.5,24,0.5,0,0,X,cut,C-NARTV20 Roller,\"Internal clearance (appearance, approximate)\",C-NARTV20,C-NARTV20,\"MISUMI Economy C-NARTV20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTV20,\"MISUMI Economy C-NARTV20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTR5,XY,Roller profile,0.5,2.5,11.5,2.5,11.5,7.969749084882153,11.5,7.969749084882153,6,8,0.5,7.969749084882153,0.5,7.969749084882153,0.5,2.5,x,Roller R500,C-NARTR5 Roller,12.5,12,0,0,0,X,new,\"C-NARTR5 Inner ring (appearance, approximate)\",\"C-NARTR5 Inner ring (appearance, approximate)\",5,12,0,0,0,X,cut,\"C-NARTR5 Inner ring (appearance, approximate)\",Bore,12.5,11,0.5,0,0,X,cut,C-NARTR5 Roller,\"Internal clearance (appearance, approximate)\",C-NARTR5,C-NARTR5,\"MISUMI Economy C-NARTR5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTR5,\"MISUMI Economy C-NARTR5; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTR6,XY,Roller profile,0.5,3,11.5,3,11.5,9.469749084882153,11.5,9.469749084882153,6,9.5,0.5,9.469749084882153,0.5,9.469749084882153,0.5,3,x,Roller R500,C-NARTR6 Roller,15,12,0,0,0,X,new,\"C-NARTR6 Inner ring (appearance, approximate)\",\"C-NARTR6 Inner ring (appearance, approximate)\",6,12,0,0,0,X,cut,\"C-NARTR6 Inner ring (appearance, approximate)\",Bore,15,11,0.5,0,0,X,cut,C-NARTR6 Roller,\"Internal clearance (appearance, approximate)\",C-NARTR6,C-NARTR6,\"MISUMI Economy C-NARTR6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTR6,\"MISUMI Economy C-NARTR6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTR8,XY,Roller profile,0.5,4,14.5,4,14.5,11.950997598764673,14.5,11.950997598764673,7.5,12,0.5,11.950997598764673,0.5,11.950997598764673,0.5,4,x,Roller R500,C-NARTR8 Roller,19,15,0,0,0,X,new,\"C-NARTR8 Inner ring (appearance, approximate)\",\"C-NARTR8 Inner ring (appearance, approximate)\",8,15,0,0,0,X,cut,\"C-NARTR8 Inner ring (appearance, approximate)\",Bore,19,14,0.5,0,0,X,cut,C-NARTR8 Roller,\"Internal clearance (appearance, approximate)\",C-NARTR8,C-NARTR8,\"MISUMI Economy C-NARTR8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTR8,\"MISUMI Economy C-NARTR8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTR10,XY,Roller profile,0.5,5,14.5,5,14.5,14.950997598764673,14.5,14.950997598764673,7.5,15,0.5,14.950997598764673,0.5,14.950997598764673,0.5,5,x,Roller R500,C-NARTR10 Roller,23,15,0,0,0,X,new,\"C-NARTR10 Inner ring (appearance, approximate)\",\"C-NARTR10 Inner ring (appearance, approximate)\",10,15,0,0,0,X,cut,\"C-NARTR10 Inner ring (appearance, approximate)\",Bore,23,14,0.5,0,0,X,cut,C-NARTR10 Roller,\"Internal clearance (appearance, approximate)\",C-NARTR10,C-NARTR10,\"MISUMI Economy C-NARTR10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTR10,\"MISUMI Economy C-NARTR10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NARTR12,XY,Roller profile,0.5,6,14.5,6,14.5,15.950997598764673,14.5,15.950997598764673,7.5,16,0.5,15.950997598764673,0.5,15.950997598764673,0.5,6,x,Roller R500,C-NARTR12 Roller,25,15,0,0,0,X,new,\"C-NARTR12 Inner ring (appearance, approximate)\",\"C-NARTR12 Inner ring (appearance, approximate)\",12,15,0,0,0,X,cut,\"C-NARTR12 Inner ring (appearance, approximate)\",Bore,25,14,0.5,0,0,X,cut,C-NARTR12 Roller,\"Internal clearance (appearance, approximate)\",C-NARTR12,C-NARTR12,\"MISUMI Economy C-NARTR12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NARTR12,\"MISUMI Economy C-NARTR12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a1.g0v0}",
+    "name": "${a1.g0v1}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v2}",
+      "${a1.g0v3}"
+     ],
+     [
+      "${a1.g0v4}",
+      "${a1.g0v5}"
+     ],
+     [
+      "${a1.g0v6}",
+      "${a1.g0v7}"
+     ]
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${a1.g0v8}",
+     "${a1.g0v9}"
+    ],
+    "through": [
+     "${a1.g0v10}",
+     "${a1.g0v11}"
+    ],
+    "end": [
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v14}",
+      "${a1.g0v15}"
+     ],
+     [
+      "${a1.g0v16}",
+      "${a1.g0v17}"
+     ]
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "${a1.g0v18}",
+    "name": "${a1.g0v19}",
+    "body_name": "${a1.g0v20}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v21}",
+    "height": "${a1.g0v22}",
+    "base": [
+     "${a1.g0v23}",
+     "${a1.g0v24}",
+     "${a1.g0v25}"
+    ],
+    "axis": "${a1.g0v26}",
+    "operation": "${a1.g0v27}",
+    "body_name": "${a1.g0v28}",
+    "name": "${a1.g0v29}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v30}",
+    "height": "${a1.g0v31}",
+    "base": [
+     "${a1.g0v32}",
+     "${a1.g0v33}",
+     "${a1.g0v34}"
+    ],
+    "axis": "${a1.g0v35}",
+    "operation": "${a1.g0v36}",
+    "targets": [
+     "${a1.g0v37}"
+    ],
+    "name": "${a1.g0v38}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v39}",
+    "height": "${a1.g0v40}",
+    "base": [
+     "${a1.g0v41}",
+     "${a1.g0v42}",
+     "${a1.g0v43}"
+    ],
+    "axis": "${a1.g0v44}",
+    "operation": "${a1.g0v45}",
+    "targets": [
+     "${a1.g0v46}"
+    ],
+    "name": "${a1.g0v47}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a1.g0v48}",
+    "part_number": "${a1.g0v49}",
+    "description": "${a1.g0v50}",
+    "material": "${a1.g0v51}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a1.g0v52}",
+     "description": "${a1.g0v53}"
+    }
+   },
+   "when": "s.topology == 0"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-NARTU5",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU15",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU17",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU20",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV5",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV15",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV17",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTV20",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTR5",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTR6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTR8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTR10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTR12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NARTU5-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NARTU999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.nonseparable-bearing",
+  "version": "0.1.1",
+  "sources_hash": "sha256:b654e1e06686b3852f6b1d4c752792b47a565112097cd83767e9de302f7a25a8",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
