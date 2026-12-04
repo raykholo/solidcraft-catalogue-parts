@@ -93,6 +93,50 @@ class HarnessContracts(unittest.TestCase):
                 wrong = face(length/2, 19)
                 self.assertEqual(checker.groove_bottom_faces(seats+[wrong], radius, length), [wrong])
 
+    def test_cylinder_parameter_dependencies(self):
+        import importlib.util
+        import re
+        from runtime.parametric import kit
+        for path in sorted((ROOT / 'vendors/misumi/cylinder').glob('*/parametric/build.py')):
+            with self.subTest(generator=path.parents[1].name), patch.dict(sys.modules), \
+                 patch.object(sys, 'path', list(sys.path)), tempfile.TemporaryDirectory() as temporary:
+                sys.modules.pop('cylinder', None)
+                spec = importlib.util.spec_from_file_location('dependency_builder', path)
+                builder = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(builder)
+                captured = []
+                with patch.object(builder, 'PKG', Path(temporary)), \
+                     patch.object(kit, 'build_model', side_effect=lambda *args: captured.append(args)), \
+                     patch('subprocess.run', side_effect=AssertionError('host execution forbidden')):
+                    builder.build()
+                self.assertEqual(len(captured), 1)
+                if (Path(temporary) / 'tables/order_ids.csv').exists():
+                    import csv
+                    with (Path(temporary) / 'tables/order_ids.csv').open() as source:
+                        inverse = {row['key']: row['code'] for row in csv.DictReader(source)}
+                    with (Path(temporary) / 'tables/orders.csv').open() as source:
+                        orders = list(csv.DictReader(source))
+                    self.assertEqual(len(inverse), len(orders))
+                    for order in orders:
+                        self.assertEqual(inverse[order['order_id']], order['key'])
+                    for code, values in captured[0][5]:
+                        self.assertEqual(inverse[values['param:order_code']], code)
+                known = set()
+                for command in captured[0][2]:
+                    if command['command'] not in ('parameters.add', 'parameters.change'):
+                        continue
+                    params = command['params']
+                    expression = params['expression']
+                    # Numeric expressions accept units and functions, but no text literals.
+                    self.assertNotIn('"', expression, expression)
+                    tokens = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*',
+                        re.sub(r'\b\d+(?:\.\d*)?(?:[eE][+-]?\d+)?', '', expression)))
+                    self.assertFalse(tokens - known - {'mm', 'deg', 'rad', 'sin', 'cos', 'tan', 'sqrt', 'pi'},
+                                     (params['name'], expression, known))
+                    if command['command'] == 'parameters.change':
+                        self.assertIn(params['name'], known)
+                    known.add(params['name'])
+
     def test_economy_cylinder_hole_direction_units(self):
         import importlib.util
         import re

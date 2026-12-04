@@ -71,7 +71,7 @@ def build(package_only=False):
         rows.append((code,values))
     parameters, rows, rules = factor_options(PKG, parts, rows, parameters, features, D)
     lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }']
-    lines.append('order_code = { type = "text", min = 1, max = 128, escape = "[ -~]" }')
+    lines.append('order_code = { type = "int", min = 0, max = 10000 }')
     lines.extend(p['params']['name']+' = { type = "float", unit = "'+p['params']['unit']+'", min = -3000, max = 3000 }' for p in parameters if p['params']['name'] != 'order_code')
     lines.extend(['[[template]]',"pattern = '{raw}'"])
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')

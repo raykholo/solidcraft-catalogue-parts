@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "cylinder.sc"
 [parameters]
 raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
-order_code = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+order_code = { type = "int", min = 0, max = 10000 }
 dim_0 = { type = "float", unit = "mm", min = -3000, max = 3000 }
 dim_1 = { type = "float", unit = "mm", min = -3000, max = 3000 }
 dim_2 = { type = "float", unit = "mm", min = -3000, max = 3000 }
