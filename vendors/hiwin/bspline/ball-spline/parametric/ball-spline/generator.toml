@@ -9,8 +9,8 @@ count = { type = "text", min = 1, max = 8, escape = "[0-9]" }
 groove = { type = "text", min = 1, max = 12, escape = "[0-9]" }
 length = { type = "text", min = 1, max = 12, escape = "[0-9]" }
 raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
-shaft_length = { type = "int", min = 1, unit = "mm" }
-groove_length = { type = "int", min = 1, unit = "mm" }
+shaft_length = { type = "int", min = 1, max = 999999999999, unit = "mm" }
+groove_length = { type = "int", min = 1, max = 999999999999, unit = "mm" }
 kind = { type = "choice", values = ["RS", "FS"] }
 accuracy = { type = "choice", values = ["C", "H", "P"] }
 [[template]]

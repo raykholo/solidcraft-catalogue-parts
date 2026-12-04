@@ -39,8 +39,8 @@ name = "HIWIN RS and FS linear ball splines"
 license = "CC0-1.0"
 model = "ball-spline.sc"
 [parameters]
-shaft_length = { type = "int", min = 1, unit = "mm" }
-groove_length = { type = "int", min = 1, unit = "mm" }
+shaft_length = { type = "int", min = 1, max = 999999999999, unit = "mm" }
+groove_length = { type = "int", min = 1, max = 999999999999, unit = "mm" }
 kind = { type = "choice", values = ["RS", "FS"] }
 accuracy = { type = "choice", values = ["C", "H", "P"] }
 [[template]]

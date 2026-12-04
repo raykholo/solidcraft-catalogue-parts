@@ -6,8 +6,8 @@ model = "fsw-ballscrew.sc"
 
 [parameters]
 raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
-length = { type = "decimal", unit = "mm", min = 1 }
-deviation = { type = "decimal", min = 0 }
+length = { type = "decimal", unit = "mm", min = 1, max = 1000000 }
+deviation = { type = "decimal", min = 0, max = 1000000 }
 
 [[template]]
 pattern = '{raw}'
