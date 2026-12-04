@@ -20,7 +20,7 @@ def write_package():
            '[parameters]','length = { type = "decimal", unit = "mm", min = 1 }', 'deviation = { type = "decimal", min = 0 }','', '[[template]]',"pattern = '{raw}'",'']
     for r in rows:
         lines += [f'[rows."{r["key"]}"]','source = "S1: HIWIN S99TE22-2009"',f'page = "{r["page"]}"','status = "verified"','']
-    write_manifest(PKG/'generator.toml','\n'.join(lines),{'raw':{'type':'text','min':1,'max':256,'escape':'[ -~]'}})
+    write_manifest(PKG/'generator.toml','\n'.join(lines),{'raw':{'type':'text','min':1,'max':128,'escape':'[ -~]'}})
 
 
 def build():
