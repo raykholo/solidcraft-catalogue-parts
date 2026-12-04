@@ -18,7 +18,7 @@ def factor_options(pkg, parts, expanded, parameters, features, dimensions):
     # A column depends on an axis iff changing only that axis can change it.
     # This exact finite-product test also retains coupled stroke/fold effects.
     cells = []
-    expressions = []
+    selectors = []
     for parameter in parameters:
         key = parameter['params']['name']
         dependencies = []
@@ -38,10 +38,11 @@ def factor_options(pkg, parts, expanded, parameters, features, dimensions):
             unique[lookup] = value
         cells.extend([lookup, value, 'S2', dimensions['page'], 'needs_review']
                      for lookup, value in unique.items())
-        lookup = '"' + key + '"'
-        for i in dependencies:
-            lookup += ' + "|" + row.' + axes[i] + '.to_string()'
-        expressions.append('    params.' + key + ' = table("values", ' + lookup + ', "value").to_string();')
+        selectors.append([str(len(selectors)), key,
+                          '|'.join(axes[i] for i in dependencies),
+                          'S2', dimensions['page'], 'needs_review'])
+    pk.write_csv(pkg / 'tables/selectors.csv',
+                 ['key', 'parameter', 'axes', 'source', 'page', 'status'], selectors)
     pk.write_csv(pkg / 'tables/values.csv', ['key', 'value', 'source', 'page', 'status'], cells)
     representatives = {}
     for code, part in parts.items():
@@ -72,9 +73,22 @@ fn resolve(fields) {
     if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
     let params = #{};
 '''
-    script += '\n'.join(expressions)
+    script += f"    for i in 0..{len(selectors)} {{\n"
+    script += '''        let selector = table("selectors", i.to_string());
+        let key = selector.parameter.to_string();
+        let lookup = key;
+        let axes = selector.axes.to_string();
+        if axes != "" {
+            for axis in axes.split("|") {
+                lookup += "|" + row[axis].to_string();
+            }
+        }
+        params[key] = table("values", lookup, "value").to_string();
+    }
+'''
     script += '''
-    #{ configuration: row.configuration.to_string(), parameters: params, properties: #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, sensors: row.sensors, direction: row.direction, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" } }
+    let properties = #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, sensors: row.sensors, direction: row.direction, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" };
+    #{ configuration: row.configuration.to_string(), parameters: params, properties: properties }
 }
 fn fields(configuration, parameters) {
     let row = table("codes", configuration);

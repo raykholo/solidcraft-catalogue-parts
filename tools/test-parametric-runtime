@@ -161,16 +161,20 @@ class HarnessContracts(unittest.TestCase):
                         factored = {r['key']: r['value'] for r in csv.DictReader(source)}
                     with (package / 'tables/orders.csv').open() as source:
                         orders = list(csv.DictReader(source))
-                    resolver = (package / 'generator.rhai').read_text()
+                    with (package / 'tables/selectors.csv').open() as source:
+                        selectors = list(csv.DictReader(source))
                 self.assertEqual(len(captured[0][5]), len(builder.L))
                 self.assertEqual(captured[0][4], [c["params"]["name"] for c in captured[0][2]
                                                 if c["command"] not in ("parameters.add", "component.create")])
-                assignments = re.findall(r'params\.(\w+) = table\("values", (.*?), "value"\)', resolver)
+                self.assertEqual({s['parameter'] for s in selectors},
+                                 {c['params']['name'] for c in captured[0][2]
+                                  if c['command'] == 'parameters.add'} - {'order_code'})
                 expanded = []
                 for order in orders:
                     values = {}
-                    for key, expression in assignments:
-                        axes = re.findall(r'row\.(\w+)\.to_string\(\)', expression)
+                    for selector in selectors:
+                        key = selector['parameter']
+                        axes = selector['axes'].split('|') if selector['axes'] else []
                         lookup = '|'.join([key] + [order[axis] for axis in axes])
                         values['param:' + key] = factored[lookup]
                     expanded.append((order['key'], values))
