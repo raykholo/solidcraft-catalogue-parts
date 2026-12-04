@@ -1,0 +1,34 @@
+id = "misumi.pin.tip-selectable-fully-threaded"
+name = "MISUMI Economy locating pins: tip selectable fully threaded"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-BJPNGA3-P4-B2-R3"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "tip selectable fully threaded"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "tip-selectable-fully-threaded"
+generator = "tip-selectable-fully-threaded"
+pattern = '^(?:E-BJPNGA|E-BJPNGB|E-BJPNGC|E-GJPNGA|E-GJPNGB|E-GJPNGC|E-JPNGA|E-JPNGB|E-JPNGC|E-SJPNGA|E-SJPNGB|E-SJPNGC)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-BJPNGA3-P4-B2-R3"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [] }
+shape = { choices = ["round"] }
+mounting = { choices = ["threaded"] }
+tolerance = { choices = ["g7"] }
+B = { min = 1.0, max = 30.0 }
+G = { min = 0.0, max = 30.0 }
+P = { min = 3.5, max = 30.0 }
+
+[guarantee]
+not_guaranteed = ["Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]

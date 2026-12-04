@@ -55,6 +55,20 @@ def guideway_model_at(commit):
     return source
 
 
+class LocatingPinContracts(unittest.TestCase):
+    def test_catalogue_parametric_registration(self):
+        import importlib.util
+        for folder in (ROOT / "vendors/misumi/pin").glob("*/generator.toml"):
+            package = folder.parent / "parametric/pin"
+            self.assertTrue((package / "generator.rhai").is_file())
+            self.assertTrue((folder.parent / "parametric/ci.sh").is_file())
+            name = "runtime.package_export.misumi_pin_" + folder.parent.name.replace("-", "_")
+            self.assertIsNotNone(importlib.util.find_spec(name))
+            from runtime.parametric.package import Package
+            manifest = Package(package)
+            self.assertIsNotNone(manifest.templates.match("UNKNOWN1"))
+
+
 class HarnessContracts(unittest.TestCase):
     def test_lead_screw_catalogue_families_and_package(self):
         import importlib

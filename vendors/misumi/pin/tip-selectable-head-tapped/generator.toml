@@ -1,0 +1,35 @@
+id = "misumi.pin.tip-selectable-head-tapped"
+name = "MISUMI Economy locating pins: tip selectable head tapped"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LPDGA6-P7-B2-R200-L6"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "tip selectable head tapped"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "tip-selectable-head-tapped"
+generator = "tip-selectable-head-tapped"
+pattern = '^(?:E-LPDGA|E-LPDGB|E-LPDGC|E-LPDGCA|E-LPDGCB|E-LPDGCC|E-LPDGGA|E-LPDGGB|E-LPDGGC|E-LPDGJA|E-LPDGJB|E-LPDGJC|E-LPDGSA|E-LPDGSB|E-LPDGSC|E-LPGA|E-LPGB|E-LPGBA|E-LPGBB|E-LPGBC|E-LPGC|E-LPGCA|E-LPGCB|E-LPGCC|E-LPGDA|E-LPGDB|E-LPGDC|E-LPGGA|E-LPGGB|E-LPGGC|E-LPGJA|E-LPGJB|E-LPGJC|E-LPGRA|E-LPGRB|E-LPGRC|E-LPGSA|E-LPGSB|E-LPGSC)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-LPDGA6-P7-B2-R200-L6"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [6.0, 8.0, 10.0, 12.0, 16.0, 20.0] }
+shape = { choices = ["diamond", "round"] }
+mounting = { choices = ["tapped"] }
+tolerance = { choices = ["g7"] }
+B = { min = 2.0, max = 50.0 }
+G = { min = 0.0, max = 35.0 }
+L = { min = 6.0, max = 40.0 }
+P = { min = 6.5, max = 35.0 }
+
+[guarantee]
+not_guaranteed = ["Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]

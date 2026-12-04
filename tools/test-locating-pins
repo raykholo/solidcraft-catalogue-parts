@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Offline coverage of every pin ordering row and its packaged resolver contract."""
+from pathlib import Path
+import csv
+import importlib
+import sys
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from runtime import registry
+from runtime.fieldtemplate import load
+from vendors.misumi.pin.shared.pin import Catalogue, commands
+from vendors.misumi.pin.shared.parametric import sample
+
+class CatalogueContracts(unittest.TestCase):
+    def test_every_cited_size_row_has_a_valid_fixture_and_model_commands(self):
+        for folder in sorted((ROOT/'vendors/misumi/pin').glob('*/generator.toml')):
+            cat=Catalogue(folder.parent)
+            raw=list(csv.DictReader((folder.parent/'data/sizes.csv').open()))
+            self.assertEqual(len(raw),len(cat.rows),str(folder))
+            generator=registry.Generator(folder.parent)
+            accepted=set()
+            for line in generator.codes():
+                with self.subTest(family=folder.parent.name,code=line.code):
+                    if line.valid:
+                        part=cat.parse(line.code);accepted.add(part.row['key'])
+                        self.assertTrue(commands(part))
+                    else:
+                        with self.assertRaisesRegex(ValueError,'.+'):
+                            cat.parse(line.code)
+            self.assertEqual(set(cat.rows),accepted,str(folder))
+    def test_parametric_tables_and_field_template_are_complete(self):
+        for manifest in (ROOT/'vendors/misumi/pin').glob('*/generator.toml'):
+            folder=manifest.parent;pkg=folder/'parametric/pin'
+            templates=load(pkg)
+            for table in (folder/'data').glob('*.csv'):
+                self.assertEqual(table.read_bytes(),(pkg/'tables'/table.name).read_bytes())
+            cat=Catalogue(folder)
+            for row in cat.rows.values():self.assertIsNotNone(templates.match(sample(row)))
+            module='runtime.package_export.misumi_pin_'+folder.name.replace('-','_')
+            self.assertTrue(callable(importlib.import_module(module).describe))
+
+if __name__=='__main__':unittest.main()

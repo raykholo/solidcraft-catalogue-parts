@@ -1,0 +1,31 @@
+id = "misumi.pin.large-round-tapered-press-fit"
+name = "MISUMI Economy locating pins: large round tapered press fit"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-CJPRBB2-3"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "large round tapered press fit"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "large-round-tapered-press-fit"
+generator = "large-round-tapered-press-fit"
+pattern = '^(?:E-CJPRBB|E-CJPRBPB|E-GJPRBB|E-GJPRBPB|E-JPRBB|E-JPRBPB|E-MCJPRBB|E-MCJPRBPB|E-MGJPRBB|E-MGJPRBPB|E-MJPRBB|E-MJPRBPB|E-SJPRBB|E-SJPRBPB)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-CJPRBB2-3"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 13.0, 16.0, 20.0] }
+shape = { choices = ["round"] }
+mounting = { choices = ["press-fit"] }
+tolerance = { choices = ["m7", "p7"] }
+
+[guarantee]
+not_guaranteed = ["Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]

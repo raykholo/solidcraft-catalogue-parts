@@ -1,0 +1,35 @@
+id = "misumi.pin.shouldered-tapered-tapped"
+name = "MISUMI Economy locating pins: shouldered tapered tapped"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-FPUAT5-P3-L7-B2-T1"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin", "shouldered tapered tapped"]
+keywords = ["locating", "pin", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "shouldered-tapered-tapped"
+generator = "shouldered-tapered-tapped"
+pattern = '^(?:E-CFPUAT|E-CFPUDT|E-FPUAT|E-FPUDT|E-GFPUAT|E-GFPUDT|E-HFPUDT|E-SFPUAT|E-SFPUDT)\d+T?(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["E-FPUAT5-P3-L7-B2-T1"]
+negative_examples = ["UNKNOWN1", "E-PIN"]
+[inputs]
+code = { type = "string", description = "Catalogue ordering code" }
+diameter_mm = { choices = [5.0, 6.0, 8.0, 10.0, 12.0, 13.0, 16.0, 20.0] }
+shape = { choices = ["diamond", "round"] }
+mounting = { choices = ["tapped"] }
+tolerance = { choices = ["g7"] }
+B = { min = 2.0, max = 20.0 }
+L = { min = 6.0, max = 40.0 }
+P = { min = 3.0, max = 20.0 }
+T = { min = 1.0, max = 10.0 }
+
+[guarantee]
+not_guaranteed = ["Relief grooves and centering holes omitted (appearance, approximate)", "Diamond reference width and flank transitions (appearance, approximate)", "Tap drill termination (appearance, approximate)", "Nominal geometry uses catalogue nominal dimensions; manufacturing deviations are metadata", "Identification grooves omitted (appearance, approximate)"]
