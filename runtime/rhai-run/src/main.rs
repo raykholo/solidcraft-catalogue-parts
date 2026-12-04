@@ -5,10 +5,25 @@
 //   code_template(fields)        the printed code: asks `python3 runtime/fieldtemplate.py print` (the template printer stand-in)
 // usage: rhai-run <generator dir> <function> ['<json argument>' ...]   (no argument on the command line: one JSON argument is read from stdin)
 // prints {"ok": true, "value": ...} or {"ok": false, "reason": "invalid" | "not_modelled" | ..., "message": ...} (reason script_error for a script fault)
-// Shared by every generator's harness (MISUMI HFS, HIWIN MG). Limits as the document: operations 100_000, call levels 16, expression depth 32
-// (functions 16), string 4096, array 1024, map 256. Table cells are typed: whole numbers, decimals, else text.
+// Shared by every generator's harness (MISUMI HFS, HIWIN MG). Limits as SolidCraft's generator engine (Limits::generator()): operations
+// 100_000, call levels 16, expression depth 32 (functions 16), string 4096 bytes, array 1024, map 256, variables 256, no modules, strict
+// variables, source 32 KiB, output 16 KiB, 10_000 host calls, and 100 ms of run time. SolidCraft counts wall time; here the
+// process's own CPU time is counted instead, so a busy build machine does not stop a script that SolidCraft would finish, and
+// the code_template stand-in (a child process; native in SolidCraft) is not counted. Table cells are typed: whole numbers, decimals, else text.
 use rhai::{serde::{from_dynamic, to_dynamic}, Dynamic, Engine, EvalAltResult, Map, Position, Scope};
-use std::{collections::HashMap, io::Read, path::Path, process::Command, rc::Rc};
+use std::{cell::Cell, collections::HashMap, io::Read, path::Path, process::Command, rc::Rc, time::Duration};
+
+const SOURCE_BYTES: usize = 32 * 1024;
+const OUTPUT_BYTES: usize = 16 * 1024;
+const HOST_CALLS: u64 = 10_000;
+const RUN_TIME: Duration = Duration::from_millis(100);
+
+fn cpu_time() -> Duration {   // user + system CPU time of this process (children excluded)
+    let mut u: libc::rusage = unsafe { std::mem::zeroed() };
+    unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut u) };
+    let t = |v: libc::timeval| Duration::from_secs(v.tv_sec as u64) + Duration::from_micros(v.tv_usec as u64);
+    t(u.ru_utime) + t(u.ru_stime)
+}
 
 type Tables = Rc<HashMap<String, Vec<(String, Map)>>>;
 
@@ -65,22 +80,41 @@ fn main() {
     engine.set_max_string_size(4096);
     engine.set_max_array_size(1024);
     engine.set_max_map_size(256);
+    engine.set_max_variables(256);
+    engine.set_max_modules(0);
+    engine.set_strict_variables(true);
     engine.disable_symbol("eval");
     engine.set_module_resolver(rhai::module_resolvers::DummyModuleResolver::new());
+    let calls = Rc::new(Cell::new(0u64));
+    let start = cpu_time();
+    { let c = calls.clone();
+      engine.on_progress(move |_| {
+          if c.get() > HOST_CALLS { return Some(Dynamic::from(format!("more than {HOST_CALLS} host calls"))); }
+          if cpu_time().saturating_sub(start) > RUN_TIME { return Some(Dynamic::from(format!("ran longer than {} ms", RUN_TIME.as_millis()))); }
+          None
+      }); }
     let t1 = tables.clone();
+    let c_t1 = calls.clone();
     engine.register_fn("table", move |name: &str, key: &str| -> Dynamic {
+        c_t1.set(c_t1.get() + 1);
         find(&t1, name, key).map(Dynamic::from_map).unwrap_or(Dynamic::UNIT)
     });
     let t2 = tables.clone();
+    let c_t2 = calls.clone();
     engine.register_fn("table", move |name: &str, key: &str, col: &str| -> Dynamic {
+        c_t2.set(c_t2.get() + 1);
         find(&t2, name, key).and_then(|m| m.get(col).cloned()).unwrap_or(Dynamic::UNIT)
     });
     let t3 = tables.clone();
+    let c_t3 = calls.clone();
     engine.register_fn("table", move |name: &str, key: i64| -> Dynamic {
+        c_t3.set(c_t3.get() + 1);
         find(&t3, name, &key.to_string()).map(Dynamic::from_map).unwrap_or(Dynamic::UNIT)
     });
     let t4 = tables.clone();
+    let c_t4 = calls.clone();
     engine.register_fn("table", move |name: &str, key: i64, col: &str| -> Dynamic {
+        c_t4.set(c_t4.get() + 1);
         find(&t4, name, &key.to_string()).and_then(|m| m.get(col).cloned()).unwrap_or(Dynamic::UNIT)
     });
     engine.register_fn("refuse", |kind: &str, msg: &str| -> Result<Dynamic, Box<EvalAltResult>> {
@@ -90,7 +124,9 @@ fn main() {
         Err(Box::new(EvalAltResult::ErrorRuntime(Dynamic::from_map(m), Position::NONE)))
     });
     let printer_dir = dir.clone();
+    let c_print = calls.clone();
     engine.register_fn("code_template", move |fields: Map| -> Result<String, Box<EvalAltResult>> {
+        c_print.set(c_print.get() + 1);
         let json: serde_json::Value = from_dynamic(&Dynamic::from_map(fields))?;
         let root = std::env::var("FT_ROOT").unwrap_or_else(|_| ".".into());
         let out = Command::new("python3").args(["-I", &format!("{root}/runtime/fieldtemplate.py"), "print", printer_dir.to_str().unwrap(), &json.to_string()]).output()
@@ -98,13 +134,19 @@ fn main() {
         Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
     });
     let src = std::fs::read_to_string(dir.join("generator.rhai")).unwrap();
+    if src.len() > SOURCE_BYTES { fail("script_error", format!("generator.rhai is {} bytes; the limit is {SOURCE_BYTES}", src.len())); }
     let ast = match engine.compile(src) { Ok(x) => x, Err(e) => fail("script_error", e.to_string()) };
     let args: Vec<Dynamic> = json_args.iter().map(|s| to_dynamic(serde_json::from_str::<serde_json::Value>(s).unwrap()).unwrap()).collect();
     let mut scope = Scope::new();
     #[allow(deprecated)]
     let r: Result<Dynamic, Box<EvalAltResult>> = engine.call_fn_raw(&mut scope, &ast, true, true, &func, None, args);
     match r {
-        Ok(v) => { let j: serde_json::Value = from_dynamic(&v).unwrap(); println!("{}", serde_json::json!({"ok": true, "value": j})); }
+        Ok(v) => {
+            let j: serde_json::Value = from_dynamic(&v).unwrap();
+            let text = j.to_string();
+            if text.len() > OUTPUT_BYTES { fail("script_error", format!("result is {} bytes; the limit is {OUTPUT_BYTES}", text.len())); }
+            println!("{}", serde_json::json!({"ok": true, "value": j}));
+        }
         Err(mut e) => loop {
             match *e {
                 EvalAltResult::ErrorInFunctionCall(_, _, inner, _) => e = inner,
@@ -112,6 +154,7 @@ fn main() {
                     let j: serde_json::Value = from_dynamic(&d).unwrap();
                     fail(j["kind"].as_str().unwrap_or("invalid"), j["message"].as_str().unwrap_or("").to_string());
                 }
+                EvalAltResult::ErrorTerminated(token, _) => fail("script_error", format!("stopped by a limit: {}", token)),
                 other => fail("script_error", other.to_string()),
             }
         },
