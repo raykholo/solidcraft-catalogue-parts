@@ -25,3 +25,4 @@ jobs:
       - run: tools/build-index --check
       - run: tools/export-package --check
       - run: tools/package-equiv
+      - run: tools/test-parametric-runtime
