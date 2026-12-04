@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Targeted offline harness contracts; real-Rhai cases run when RHAI_RUN is set."""
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -332,6 +333,30 @@ class HarnessContracts(unittest.TestCase):
             export_name = generator.id.replace(".", "_").replace("-", "_")
             self.assertIsNotNone(importlib.util.find_spec("runtime.package_export." + export_name))
 
+    def test_camcar_hex_catalogue_arms_and_extrusion_direction(self):
+        generator = registry.Generator(ROOT / "vendors/camcar/key/hex-key")
+        key = generator.module("key")
+        for line in generator.codes():
+            if not line.valid:
+                with self.assertRaisesRegex(ValueError, ".+"):
+                    generator.build(line.code)
+                continue
+            part, commands = generator.build(line.code)
+            if part.bit:
+                continue
+            row = key.TABLE[line.code]
+            # B/C start at the inside faces in S1 p.38 and S2 p.60.
+            self.assertAlmostEqual(part.arm, float(row["arm"]) + part.w)
+            self.assertAlmostEqual(part.length, float(row["length"]) + part.w)
+            for emitted in (commands, key.commands(part, parametric=True)):
+                for name, expected in (("Short arm", part.arm), ("Long arm", part.length)):
+                    distance = next(c["params"]["distance"] for c in emitted
+                                    if c["params"].get("name") == name)
+                    if isinstance(distance, str):
+                        distance = eval(distance, {"__builtins__": {}}, vars(part))
+                    self.assertLess(distance, 0)
+                    self.assertAlmostEqual(part.radius + part.w - distance, expected)
+
     def test_thread_capability_requires_rebuilt_designation(self):
         from runtime.parametric.capabilities import supports_thread_parameter
         before = {"threads": [{"designation": "M5"}]}
@@ -603,6 +628,8 @@ class HarnessContracts(unittest.TestCase):
                     self.assertEqual(len(captured_plans), len(folders))
                     for folder, plan in zip(folders, captured_plans if RHAI_AVAILABLE else ()):  # fixtures resolve codes through Rhai
                         package = next(p.parent for p in (folder / "parametric").glob("*/generator.toml"))
+                        if not shutil.which("rhai-run"):
+                            continue  # Fixture resolution requires the optional Rhai executable.
                         fixtures = thread_fixtures(registry.Generator(folder), package, plan)
                         self.assertTrue(fixtures, str(folder))
                         for fixture in fixtures:
