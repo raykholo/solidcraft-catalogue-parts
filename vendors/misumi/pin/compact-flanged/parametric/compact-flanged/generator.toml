@@ -1,0 +1,218 @@
+format = "solidcraft-generator/2"
+id = "compact-flanged"
+name = "MISUMI Economy compact flanged"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-JBNF|E-JBNFB|E-JBNFM|E-JBNFS|E-JBNFC}{size}\-P{bore}\-L{len}'
+[[template]]
+pattern = '{raw}'
+[rows."E-JBNF-10"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-12"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-15"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-18"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-20"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-22"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-25"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-26"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-30"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNF-35"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-10"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-12"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-15"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-18"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-20"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-22"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-25"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-26"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-30"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFB-35"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-10"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-12"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-15"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-18"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-20"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-22"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-25"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-26"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-30"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFM-35"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-10"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-12"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-15"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-18"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-20"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-22"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-25"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-26"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-30"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFS-35"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-10"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-12"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-15"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-18"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-20"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-22"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-25"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-26"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-30"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"
+[rows."E-JBNFC-35"]
+source = "S1 p.1071"
+page = "p.1071"
+status = "needs_review"

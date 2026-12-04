@@ -4901,6 +4901,820 @@
    "sources_hash": "sha256:49d9f0dc0b0ced4c374d963ec51ecf2a793700856d41eddbd8a213195cad4940"
   },
   {
+   "id": "misumi.pin.adhesive-shouldered",
+   "name": "MISUMI Economy adhesive shouldered",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "adhesive-shouldered",
+     "generator": "adhesive-shouldered",
+     "pattern": "^(?:C-JBHG)(?P<d>\\d+)-(?P<l>\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-JBHG4-5",
+      "C-JBHG6-6"
+     ],
+     "negative_examples": [
+      "C-JBHG4-5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/adhesive-shouldered",
+   "level": "Checked",
+   "sources_hash": "sha256:eb306e0c5cb3ada1272cef9d030930f2888ce6af7d36612245ac2fcfebcbfd5d"
+  },
+  {
+   "id": "misumi.pin.adhesive-straight",
+   "name": "MISUMI Economy adhesive straight",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "adhesive-straight",
+     "generator": "adhesive-straight",
+     "pattern": "^(?:C-JBAG)(?P<d>\\d+)-(?P<l>\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-JBAG4-5",
+      "C-JBAG6-8"
+     ],
+     "negative_examples": [
+      "C-JBAG4-5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/adhesive-straight",
+   "level": "Checked",
+   "sources_hash": "sha256:39d5aa86cc41c087920758120b7881ee24009d4a64bf53e40eeb10f73789e543"
+  },
+  {
+   "id": "misumi.pin.compact-flanged",
+   "name": "MISUMI Economy compact flanged",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "compact-flanged",
+     "generator": "compact-flanged",
+     "pattern": "^(?:E-JBNF|E-JBNFB|E-JBNFM|E-JBNFS|E-JBNFC)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBNF10-P4-L5"
+     ],
+     "negative_examples": [
+      "E-JBNF10-P4-L5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/compact-flanged",
+   "level": "Checked",
+   "sources_hash": "sha256:80898177f398f6d31f6f30af7db69d4543d0a0a16b59d94d43a9a79d7e170184"
+  },
+  {
+   "id": "misumi.pin.locating-bushing",
+   "name": "MISUMI Economy locating bushing",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "locating-bushing",
+     "generator": "locating-bushing",
+     "pattern": "^(?:C-JBHM)(?P<d>\\d+)-(?P<l>\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-JBHM4-5",
+      "C-JBHM10-8"
+     ],
+     "negative_examples": [
+      "C-JBHM4-5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/locating-bushing",
+   "level": "Checked",
+   "sources_hash": "sha256:960f0e5a5c067a32271e6a64ca2621d7cd2711fc260de0d3d37da1f7aa044195"
+  },
+  {
+   "id": "misumi.pin.pusher-small-tapped-flat",
+   "name": "MISUMI Economy pusher small tapped",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-small-tapped-flat",
+     "generator": "pusher-small-tapped-flat",
+     "pattern": "^(?:E-PSHEH|E-PSHES)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-PSHEH6"
+     ],
+     "negative_examples": [
+      "E-PSHEH6-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-small-tapped-flat",
+   "level": "Checked",
+   "sources_hash": "sha256:1e8d5f42f44b292b55d83d0080296fb4a63cf80c3efb4cbe8ff6dca789b465dd"
+  },
+  {
+   "id": "misumi.pin.pusher-small-tapped-round",
+   "name": "MISUMI Economy pusher small tapped",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-small-tapped-round",
+     "generator": "pusher-small-tapped-round",
+     "pattern": "^(?:E-RSHEH|E-RSHES)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-RSHEH6"
+     ],
+     "negative_examples": [
+      "E-PSHEH6-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-small-tapped-round",
+   "level": "Checked",
+   "sources_hash": "sha256:49c455d5b6442777edb01994043977d994994f2fd8b4de21e440332d6fa23333"
+  },
+  {
+   "id": "misumi.pin.pusher-small-threaded-flat",
+   "name": "MISUMI Economy pusher small threaded",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-small-threaded-flat",
+     "generator": "pusher-small-threaded-flat",
+     "pattern": "^(?:E-PSHEMH|E-PSHEMS)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-PSHEMH8"
+     ],
+     "negative_examples": [
+      "E-PSHEMH8-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-small-threaded-flat",
+   "level": "Checked",
+   "sources_hash": "sha256:b159bad0e6284a6336ef217e0ea9952ac8cc8e4df8b2512a2d7253ebb8e48940"
+  },
+  {
+   "id": "misumi.pin.pusher-small-threaded-round",
+   "name": "MISUMI Economy pusher small threaded",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-small-threaded-round",
+     "generator": "pusher-small-threaded-round",
+     "pattern": "^(?:E-RSHEMH|E-RSHEMS)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-RSHEMH8"
+     ],
+     "negative_examples": [
+      "E-PSHEMH8-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-small-threaded-round",
+   "level": "Checked",
+   "sources_hash": "sha256:7412f82b74b0158b0573825e2b1a5772f7f4a552114227f295d14921616952c0"
+  },
+  {
+   "id": "misumi.pin.pusher-tapped-flat",
+   "name": "MISUMI Economy pusher tapped",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-tapped-flat",
+     "generator": "pusher-tapped-flat",
+     "pattern": "^(?:E-URLH|E-URLM|E-URLL)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-URLH8"
+     ],
+     "negative_examples": [
+      "E-URLH8-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-tapped-flat",
+   "level": "Checked",
+   "sources_hash": "sha256:3015318290b113f9ca577329c35ed4871c2425eea814dc1e8d060b4a68144a32"
+  },
+  {
+   "id": "misumi.pin.pusher-tapped-round",
+   "name": "MISUMI Economy pusher tapped",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-tapped-round",
+     "generator": "pusher-tapped-round",
+     "pattern": "^(?:E-URSH|E-URSM|E-URSL)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-URSH8"
+     ],
+     "negative_examples": [
+      "E-URLH8-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-tapped-round",
+   "level": "Checked",
+   "sources_hash": "sha256:0927709403ebf8d1f1abd8f371f7a644c8e17c507aa95ea0968d0e7d0ed5e0b8"
+  },
+  {
+   "id": "misumi.pin.pusher-threaded-flat",
+   "name": "MISUMI Economy pusher threaded",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-threaded-flat",
+     "generator": "pusher-threaded-flat",
+     "pattern": "^(?:E-USLH|E-USLM|E-USLL)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-USLH6"
+     ],
+     "negative_examples": [
+      "E-USLH6-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-threaded-flat",
+   "level": "Checked",
+   "sources_hash": "sha256:6ad2660c99d5322204efc76194f9990e2474e89117f1495dad6330edf5228d13"
+  },
+  {
+   "id": "misumi.pin.pusher-threaded-round",
+   "name": "MISUMI Economy pusher threaded",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Polyurethane pusher"
+   ],
+   "keywords": [
+    "pusher",
+    "polyurethane",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "pusher-threaded-round",
+     "generator": "pusher-threaded-round",
+     "pattern": "^(?:E-USSH|E-USSM|E-USSL)(?P<size>\\d+A?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-USSH6"
+     ],
+     "negative_examples": [
+      "E-USLH6-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pusher-threaded-round",
+   "level": "Checked",
+   "sources_hash": "sha256:6fc0e0978b771e6b3138f56404ab83835c882b035aa0ddba3b3f786837ca81ca"
+  },
+  {
+   "id": "misumi.pin.round-flanged",
+   "name": "MISUMI Economy round flanged",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "round-flanged",
+     "generator": "round-flanged",
+     "pattern": "^(?:E-JBYF|E-JBYFB|E-JBYFM|E-JBYFS|E-JBYFC)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBYF10-P4-L5",
+      "E-JBYF10-P6-L5"
+     ],
+     "negative_examples": [
+      "E-JBYF10-P4-L5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/round-flanged",
+   "level": "Checked",
+   "sources_hash": "sha256:e653f0608c3f220fdbae4cb35823b2f7c0f183587319f2e2b88570711173b818"
+  },
+  {
+   "id": "misumi.pin.shouldered-configurable",
+   "name": "MISUMI Economy shouldered configurable",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "shouldered-configurable",
+     "generator": "shouldered-configurable",
+     "pattern": "^(?:E-JBHF|E-JBHFP|E-JBHFB|E-JBHFBP|E-JBHFM|E-JBHFMP|E-JBHFS|E-JBHFSP|E-JBHFC|E-JBHFCP)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBHF5-P2.2-L3",
+      "E-JBHF12-P6-L10"
+     ],
+     "negative_examples": [
+      "E-JBHF5-P2-L3-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/shouldered-configurable",
+   "level": "Checked",
+   "sources_hash": "sha256:849d9c7a2d6aa5e7ccce7e13027dbf10979b1e88c3a25d06f0956ae123a246aa"
+  },
+  {
+   "id": "misumi.pin.shouldered-fixing-groove",
+   "name": "MISUMI Economy shouldered fixing groove",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "shouldered-fixing-groove",
+     "generator": "shouldered-fixing-groove",
+     "pattern": "^(?:E-JBHFPG|E-JBHFMPG|E-JBHFCPG|E-JBHFG|E-JBHFMG|E-JBHFCG|E-JBHG|E-JBHMG)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBHFPG8-P4-L8",
+      "E-JBHFCG8-P4-L8"
+     ],
+     "negative_examples": [
+      "E-JBHFPG8-P4-L8-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/shouldered-fixing-groove",
+   "level": "Checked",
+   "sources_hash": "sha256:af24e8cf2b46a25fa9e8e47f43b4b15a9671c46b94306cb8ee574cce21b4d8cf"
+  },
+  {
+   "id": "misumi.pin.shouldered-thin",
+   "name": "MISUMI Economy shouldered thin",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "shouldered-thin",
+     "generator": "shouldered-thin",
+     "pattern": "^(?:E-JBHUF|E-JBHUFP|E-JBHUFB|E-JBHUFBP|E-JBHUFM|E-JBHUFMP|E-JBHUFC|E-JBHUFCP)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBHUF5-P2.2-L3"
+     ],
+     "negative_examples": [
+      "E-JBHUF5-P2.2-L3-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/shouldered-thin",
+   "level": "Checked",
+   "sources_hash": "sha256:47736ecc4b20451163f0e5ede21f9b2248e2efd498e1e39e93d8665522522a40"
+  },
+  {
+   "id": "misumi.pin.slotted-compact",
+   "name": "MISUMI Economy slotted compact",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "slotted-compact",
+     "generator": "slotted-compact",
+     "pattern": "^(?:E-JBEH|E-JBEMH)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-W(?P<w>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBEH10-P4.34-W3-L8",
+      "E-JBEH10-P5-W3-L10"
+     ],
+     "negative_examples": [
+      "E-JBEH10-P4-W3-L8-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/slotted-compact",
+   "level": "Checked",
+   "sources_hash": "sha256:e2d3951d63d174fbd560bc7929d143c2e5ad83df589d47212abe2d104d10a7c3"
+  },
+  {
+   "id": "misumi.pin.slotted-shouldered",
+   "name": "MISUMI Economy slotted shouldered",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "slotted-shouldered",
+     "generator": "slotted-shouldered",
+     "pattern": "^(?:E-JBPE|E-JBPEM|E-JBE|E-JBEM)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-W(?P<w>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBPE10-P4-W3-L8",
+      "E-JBE10-P4-W3-L8"
+     ],
+     "negative_examples": [
+      "E-JBPE10-P4-W3-L8-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/slotted-shouldered",
+   "level": "Checked",
+   "sources_hash": "sha256:acea4042e4a66a58ff4c5a6c425765bb5b4d9de94f2e4777825e7be592d1db4d"
+  },
+  {
+   "id": "misumi.pin.slotted-through",
+   "name": "MISUMI Economy slotted through",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "slotted-through",
+     "generator": "slotted-through",
+     "pattern": "^(?:E-JBFR|E-JBFM|E-JBFK|E-JBFN)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-W(?P<w>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBFR10-P4.1-W4-L5"
+     ],
+     "negative_examples": [
+      "E-JBFR10-P4-W4-L5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/slotted-through",
+   "level": "Checked",
+   "sources_hash": "sha256:a6a29ae6a92ff7baf3adb5d433a1167d7e7e1468d25c8745f50a2f8ddc6473ed"
+  },
+  {
+   "id": "misumi.pin.straight-configurable",
+   "name": "MISUMI Economy straight configurable",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "straight-configurable",
+     "generator": "straight-configurable",
+     "pattern": "^(?:E-JBAF|E-JBAFP|E-JBAFB|E-JBAFBP|E-JBAFM|E-JBAFMP|E-JBAFS|E-JBAFSP|E-JBAFC|E-JBAFCP)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBAF5-P2-L5"
+     ],
+     "negative_examples": [
+      "E-JBAF5-P2-L5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/straight-configurable",
+   "level": "Checked",
+   "sources_hash": "sha256:f500081aa455e636ff6b6b7964a10c13fd5056901ad95eb63f08ef4dfe32f136"
+  },
+  {
+   "id": "misumi.pin.straight-fixing-groove",
+   "name": "MISUMI Economy straight fixing groove",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "straight-fixing-groove",
+     "generator": "straight-fixing-groove",
+     "pattern": "^(?:E-JBAFG|E-JBAFPG|E-JBAFBG|E-JBAFBPG|E-JBAFMG|E-JBAFMPG|E-JBAFSG|E-JBAFSPG|E-JBAFCG|E-JBAFCPG)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBAFG8-P4-L10",
+      "E-JBAFBG8-P4-L10"
+     ],
+     "negative_examples": [
+      "E-JBAFG8-P4-L10-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/straight-fixing-groove",
+   "level": "Checked",
+   "sources_hash": "sha256:8ae28fcd3e5d5c3972e9113ec38c3214d0006c8876ebf0ff87aaf54800da93c2"
+  },
+  {
+   "id": "misumi.pin.straight-thin",
+   "name": "MISUMI Economy straight thin",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "straight-thin",
+     "generator": "straight-thin",
+     "pattern": "^(?:E-JBAUF|E-JBAUFP|E-JBAUFB|E-JBAUFBP|E-JBAUFM|E-JBAUFMP|E-JBAUFC|E-JBAUFCP)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBAUF5-P2.2-L5"
+     ],
+     "negative_examples": [
+      "E-JBAUF5-P2.2-L5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/straight-thin",
+   "level": "Checked",
+   "sources_hash": "sha256:9a72703849afc87d9468d39ac7b561e3603e1a19df3150d00f3eb5efa2a999c2"
+  },
+  {
+   "id": "misumi.pin.three-hole-flanged",
+   "name": "MISUMI Economy three hole flanged",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Locating pin bushing"
+   ],
+   "keywords": [
+    "locating pin",
+    "bushing",
+    "MISUMI"
+   ],
+   "matches": [
+    {
+     "id": "three-hole-flanged",
+     "generator": "three-hole-flanged",
+     "pattern": "^(?:E-JBTF|E-JBTFM)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-JBTF10-P4-L5"
+     ],
+     "negative_examples": [
+      "E-JBTF10-P4-L5-X",
+      "UNKNOWN10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/three-hole-flanged",
+   "level": "Checked",
+   "sources_hash": "sha256:88294a84504699208e4d3f51b4fc07bc22933d6eee647da814a6384d59a25889"
+  },
+  {
    "id": "misumi.robot.mche10",
    "name": "MISUMI Economy E-MCHE10 screw drive robot",
    "version": "0.2.1",

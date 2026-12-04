@@ -1,0 +1,19 @@
+[meta]
+clean_room = "Only the supplied manufacturer catalogue; no vendor CAD."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1083.html (page image files/mobile/1083.jpg)"
+pages = "p.1083, printed 12-071 / 12-072"
+[[dimension]]
+id = 1
+item = "Pusher sizes and thread dimensions"
+value = "data/sizes.csv"
+source = ["S1"]
+source_text = "Published table and drawing"
+page = "p.1083"
+status = "published"
+note = "25A and 40A are distinct ordering choices"
+
+[[note]]
+text = "Tapped depth for the standard series is derived from the printed M x 1.5 callout. For the small series the printed l column is used. SR is the printed spherical radius, not a second diameter. Internal core geometry is not dimensioned."

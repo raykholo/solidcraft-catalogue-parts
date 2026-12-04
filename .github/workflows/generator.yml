@@ -42,6 +42,11 @@ jobs:
       - name: Version bump (a pull request that changes a generator's files raises its generator.toml version)
         if: github.event_name == 'pull_request'
         run: tools/versions check "origin/${{ github.base_ref }}"
+      - name: Parametric runtime contracts
+        run: |
+          mkdir -p .lane/pycache
+          PYTHONPYCACHEPREFIX="$PWD/.lane/pycache" python3 -m compileall -q runtime vendors
+          python3 tools/test-parametric-runtime
       - run: tools/check ${{ steps.changed.outputs.dirs }}
       - name: Spec check reports
         if: always()

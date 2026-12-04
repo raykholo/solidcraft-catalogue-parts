@@ -1,0 +1,2120 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-slotted-compact",
+ "name": "MISUMI Economy slotted compact",
+ "description": "MISUMI Economy slotted compact. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.slotted-compact 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Chamfers, lead-in relief, edge radii and adhesive grooves (appearance, approximate): omitted; Nominal dimensions only; tolerance deviations and surface finish are not modelled",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1070.html (page image files/mobile/1070.jpg)",
+   "pages": "p.1070; printed 12-059 / 12-060"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Locating pin bushing"
+  ],
+  "keywords": [
+   "locating pin",
+   "bushing",
+   "MISUMI"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "slotted-compact",
+    "generator": "slotted-compact",
+    "pattern": "^(?:E-JBEH|E-JBEMH)(?P<d>\\d+)-P(?P<p>\\d+(?:\\.\\d+)?)-W(?P<w>\\d+(?:\\.\\d+)?)-L(?P<l>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "examples": [
+     "E-JBEH10-P4.34-W3-L8",
+     "E-JBEH10-P5-W3-L10"
+    ],
+    "negative": [
+     "E-JBEH10-P4-W3-L8-X",
+     "UNKNOWN10"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "typ",
+     "enum": [
+      "E-JBEH",
+      "E-JBEMH"
+     ]
+    },
+    {
+     "field": "size",
+     "enum": [
+      "10",
+      "12",
+      "16",
+      "20",
+      "25",
+      "30",
+      "35"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "lit": "P"
+    },
+    {
+     "field": "P",
+     "decimal": {
+      "min": 0,
+      "max": 100,
+      "digits": 2
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "lit": "W"
+    },
+    {
+     "field": "W",
+     "decimal": {
+      "min": 0,
+      "max": 100,
+      "digits": 2
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "lit": "L"
+    },
+    {
+     "field": "L",
+     "decimal": {
+      "min": 0,
+      "max": 100,
+      "digits": 2
+     }
+    }
+   ]
+  ],
+  "refuse": "Unsupported type, option or ordering syntax; use a catalogue code without alterations"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "D": "number",
+    "pmin": "number",
+    "pmax": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "H": "number",
+    "T": "number",
+    "B": "number",
+    "A": "number",
+    "hd": "number",
+    "cb": "number",
+    "dep": "number",
+    "n": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "pstep": "number",
+    "lstep": "number",
+    "wmin": "number",
+    "wstep": "number",
+    "ratio_small": "number",
+    "ratio_large": "number",
+    "ratio_break": "number",
+    "key": "text"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "D,pmin,pmax,lmin,lmax,H,T,B,A,hd,cb,dep,n,source,page,status,pstep,lstep,wmin,wstep,ratio_small,ratio_large,ratio_break,key\n10,4,8,8,40,25,5,12,17,3.3,6.5,3.5,2,S1,p.1070,published,0.01,1,3,0.01,2.5,3,3.59,10\n12,4,10,8,40,28,5,15,20,3.3,6.5,3.5,2,S1,p.1070,published,0.01,1,3,0.01,2.5,3,3.59,12\n16,8,14,8,40,36,6,22,26,4.5,8,4.5,2,S1,p.1070,published,0.01,1,3,0.01,2.5,3,3.59,16\n20,10,18,8,40,40,6,25,30,4.5,8,4.5,2,S1,p.1070,published,0.01,1,3,0.01,2.5,3,3.59,20\n25,13,22,8,40,44,6,30,34,4.5,8,4.5,2,S1,p.1070,published,0.01,1,3,0.01,2.5,3,3.59,25\n30,16,25,8,40,56,8,35,42,6.6,11,6.5,2,S1,p.1070,published,0.01,1,3,0.01,2.5,3,3.59,30\n35,18,25,8,40,60,8,40,46,6.6,11,6.5,2,S1,p.1070,published,0.01,1,3,0.01,2.5,3,3.59,35\n"
+  },
+  "types": {
+   "columns": {
+    "type": "text",
+    "material": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "surface": "text"
+   },
+   "key": [
+    "type"
+   ],
+   "csv": "type,material,source,page,status,surface\nE-JBEH,Alloy tool steel or bearing steel; hardness 56-60HRC,S1,p.1070,published,None\nE-JBEMH,Alloy tool steel or bearing steel; hardness 56-60HRC,S1,p.1070,published,Electroless nickel plating\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "key": "size"
+   },
+   "missing": "Unsupported catalogue size"
+  },
+  {
+   "table": "types",
+   "as": "t",
+   "key": {
+    "type": "typ"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "D",
+   "expr": "s.D"
+  },
+  {
+   "name": "pmin",
+   "expr": "s.pmin"
+  },
+  {
+   "name": "pmax",
+   "expr": "s.pmax"
+  },
+  {
+   "name": "lmin",
+   "expr": "s.lmin"
+  },
+  {
+   "name": "lmax",
+   "expr": "s.lmax"
+  },
+  {
+   "name": "H",
+   "expr": "s.H"
+  },
+  {
+   "name": "T",
+   "expr": "s.T"
+  },
+  {
+   "name": "B",
+   "expr": "s.B"
+  },
+  {
+   "name": "A",
+   "expr": "s.A"
+  },
+  {
+   "name": "hd",
+   "expr": "s.hd"
+  },
+  {
+   "name": "cb",
+   "expr": "s.cb"
+  },
+  {
+   "name": "dep",
+   "expr": "s.dep"
+  },
+  {
+   "name": "n",
+   "expr": "s.n"
+  },
+  {
+   "name": "pstep",
+   "expr": "s.pstep"
+  },
+  {
+   "name": "lstep",
+   "expr": "s.lstep"
+  },
+  {
+   "name": "wmin",
+   "expr": "s.wmin"
+  },
+  {
+   "name": "wstep",
+   "expr": "s.wstep"
+  },
+  {
+   "name": "ratio_small",
+   "expr": "s.ratio_small"
+  },
+  {
+   "name": "ratio_large",
+   "expr": "s.ratio_large"
+  },
+  {
+   "name": "ratio_break",
+   "expr": "s.ratio_break"
+  },
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "mat",
+   "expr": "concat(t.material, \"; \", t.surface)"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \": nominal catalogue dimensions (\", s.source, \" \", s.page, \"); \", mat, \". Chamfers, relief and adhesive grooves (appearance, approximate): omitted.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "P < s.pmin || P > s.pmax || abs(P / s.pstep - round(P / s.pstep)) > 0.0000001",
+   "refuse": "P is outside the printed range or increment"
+  },
+  {
+   "when": "L < s.lmin || L > s.lmax || abs(L / s.lstep - round(L / s.lstep)) > 0.0000001",
+   "refuse": "L is outside the printed range or increment"
+  },
+  {
+   "when": "L + T > P * (P <= s.ratio_break ? s.ratio_small : s.ratio_large) + 0.00000001",
+   "refuse": "L plus T exceeds the catalogue bore-dependent length limit"
+  },
+  {
+   "when": "W < s.wmin || W >= P || abs(W / s.wstep - round(W / s.wstep)) > 0.0000001",
+   "refuse": "W must satisfy the printed minimum, W < P and increment"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${L + T}",
+      0
+     ],
+     [
+      "${L + T}",
+      "${D / 2}"
+     ],
+     [
+      0,
+      "${D / 2}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Body",
+    "body_name": "${code}"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Flange"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${B / 2}",
+      "${-sqrt(H*H/4-B*B/4)}"
+     ],
+     [
+      "${B / 2}",
+      "${sqrt(H*H/4-B*B/4)}"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${B / 2}",
+     "${sqrt(H*H/4-B*B/4)}"
+    ],
+    "through": [
+     0,
+     "${H / 2}"
+    ],
+    "end": [
+     "${-B / 2}",
+     "${sqrt(H*H/4-B*B/4)}"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${-B / 2}",
+      "${sqrt(H*H/4-B*B/4)}"
+     ],
+     [
+      "${-B / 2}",
+      "${-sqrt(H*H/4-B*B/4)}"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${-B / 2}",
+     "${-sqrt(H*H/4-B*B/4)}"
+    ],
+    "through": [
+     0,
+     "${-H / 2}"
+    ],
+    "end": [
+     "${B / 2}",
+     "${-sqrt(H*H/4-B*B/4)}"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${T}",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Flange body"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "Bore profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${W / 2}",
+      "${-(P-W)/2}"
+     ],
+     [
+      "${W / 2}",
+      "${(P-W)/2}"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${W / 2}",
+     "${(P-W)/2}"
+    ],
+    "through": [
+     0,
+     "${P / 2}"
+    ],
+    "end": [
+     "${-W / 2}",
+     "${(P-W)/2}"
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${-W / 2}",
+      "${(P-W)/2}"
+     ],
+     [
+      "${-W / 2}",
+      "${-(P-W)/2}"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${-W / 2}",
+     "${-(P-W)/2}"
+    ],
+    "through": [
+     0,
+     "${-P / 2}"
+    ],
+    "end": [
+     "${W / 2}",
+     "${-(P-W)/2}"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${L + T}",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${hd}",
+    "height": "${T}",
+    "base": [
+     0,
+     "${A*(3.061616997868383e-17)}",
+     "${A*(0.5)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Mounting hole 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${cb}",
+    "height": "${dep}",
+    "base": [
+     "${T-dep}",
+     "${A*(3.061616997868383e-17)}",
+     "${A*(0.5)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Counterbore 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${hd}",
+    "height": "${T}",
+    "base": [
+     0,
+     "${A*(-9.184850993605148e-17)}",
+     "${A*(-0.5)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Mounting hole 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${cb}",
+    "height": "${dep}",
+    "base": [
+     "${T-dep}",
+     "${A*(-9.184850993605148e-17)}",
+     "${A*(-0.5)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Counterbore 2"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-JBEH10-P5-W3-L10",
+   "dimensions": {
+    "D": 10.0,
+    "pmin": 4.0,
+    "pmax": 8.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 25.0,
+    "T": 5.0,
+    "B": 12.0,
+    "A": 17.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 5.0,
+    "L": 10.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH10-P4.34-W3-L8",
+   "dimensions": {
+    "D": 10.0,
+    "pmin": 4.0,
+    "pmax": 8.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 25.0,
+    "T": 5.0,
+    "B": 12.0,
+    "A": 17.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 4.34,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH10-P8-W3-L8",
+   "dimensions": {
+    "D": 10.0,
+    "pmin": 4.0,
+    "pmax": 8.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 25.0,
+    "T": 5.0,
+    "B": 12.0,
+    "A": 17.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH10-P8-W3-L19",
+   "dimensions": {
+    "D": 10.0,
+    "pmin": 4.0,
+    "pmax": 8.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 25.0,
+    "T": 5.0,
+    "B": 12.0,
+    "A": 17.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 19.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH12-P4.34-W3-L8",
+   "dimensions": {
+    "D": 12.0,
+    "pmin": 4.0,
+    "pmax": 10.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 28.0,
+    "T": 5.0,
+    "B": 15.0,
+    "A": 20.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 4.34,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH12-P10-W3-L8",
+   "dimensions": {
+    "D": 12.0,
+    "pmin": 4.0,
+    "pmax": 10.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 28.0,
+    "T": 5.0,
+    "B": 15.0,
+    "A": 20.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH12-P10-W3-L25",
+   "dimensions": {
+    "D": 12.0,
+    "pmin": 4.0,
+    "pmax": 10.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 28.0,
+    "T": 5.0,
+    "B": 15.0,
+    "A": 20.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 25.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH16-P8-W3-L8",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH16-P8-W3-L18",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 18.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH16-P14-W3-L8",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 14.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH16-P14-W3-L36",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 14.0,
+    "L": 36.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH20-P10-W3-L8",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH20-P10-W3-L24",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 24.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH20-P18-W3-L8",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH20-P18-W3-L40",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH25-P13-W3-L8",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 13.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH25-P13-W3-L33",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 13.0,
+    "L": 33.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH25-P22-W3-L8",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 22.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH25-P22-W3-L40",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 22.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH30-P16-W3-L8",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 16.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH30-P16-W3-L40",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 16.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH30-P25-W3-L8",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH30-P25-W3-L40",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH35-P18-W3-L8",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH35-P18-W3-L40",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH35-P25-W3-L8",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH35-P25-W3-L40",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH10-P4.34-W3-L8",
+   "dimensions": {
+    "D": 10.0,
+    "pmin": 4.0,
+    "pmax": 8.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 25.0,
+    "T": 5.0,
+    "B": 12.0,
+    "A": 17.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 4.34,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH10-P8-W3-L8",
+   "dimensions": {
+    "D": 10.0,
+    "pmin": 4.0,
+    "pmax": 8.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 25.0,
+    "T": 5.0,
+    "B": 12.0,
+    "A": 17.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH10-P8-W3-L19",
+   "dimensions": {
+    "D": 10.0,
+    "pmin": 4.0,
+    "pmax": 8.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 25.0,
+    "T": 5.0,
+    "B": 12.0,
+    "A": 17.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 19.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH12-P4.34-W3-L8",
+   "dimensions": {
+    "D": 12.0,
+    "pmin": 4.0,
+    "pmax": 10.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 28.0,
+    "T": 5.0,
+    "B": 15.0,
+    "A": 20.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 4.34,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH12-P10-W3-L8",
+   "dimensions": {
+    "D": 12.0,
+    "pmin": 4.0,
+    "pmax": 10.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 28.0,
+    "T": 5.0,
+    "B": 15.0,
+    "A": 20.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH12-P10-W3-L25",
+   "dimensions": {
+    "D": 12.0,
+    "pmin": 4.0,
+    "pmax": 10.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 28.0,
+    "T": 5.0,
+    "B": 15.0,
+    "A": 20.0,
+    "hd": 3.3,
+    "cb": 6.5,
+    "dep": 3.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 25.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH16-P8-W3-L8",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH16-P8-W3-L18",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 8.0,
+    "L": 18.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH16-P14-W3-L8",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 14.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH16-P14-W3-L36",
+   "dimensions": {
+    "D": 16.0,
+    "pmin": 8.0,
+    "pmax": 14.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 36.0,
+    "T": 6.0,
+    "B": 22.0,
+    "A": 26.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 14.0,
+    "L": 36.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH20-P10-W3-L8",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH20-P10-W3-L24",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 10.0,
+    "L": 24.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH20-P18-W3-L8",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH20-P18-W3-L40",
+   "dimensions": {
+    "D": 20.0,
+    "pmin": 10.0,
+    "pmax": 18.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 40.0,
+    "T": 6.0,
+    "B": 25.0,
+    "A": 30.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH25-P13-W3-L8",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 13.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH25-P13-W3-L33",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 13.0,
+    "L": 33.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH25-P22-W3-L8",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 22.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH25-P22-W3-L40",
+   "dimensions": {
+    "D": 25.0,
+    "pmin": 13.0,
+    "pmax": 22.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 44.0,
+    "T": 6.0,
+    "B": 30.0,
+    "A": 34.0,
+    "hd": 4.5,
+    "cb": 8.0,
+    "dep": 4.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 22.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH30-P16-W3-L8",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 16.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH30-P16-W3-L40",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 16.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH30-P25-W3-L8",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH30-P25-W3-L40",
+   "dimensions": {
+    "D": 30.0,
+    "pmin": 16.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 56.0,
+    "T": 8.0,
+    "B": 35.0,
+    "A": 42.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH35-P18-W3-L8",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH35-P18-W3-L40",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 18.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH35-P25-W3-L8",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 8.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEMH35-P25-W3-L40",
+   "dimensions": {
+    "D": 35.0,
+    "pmin": 18.0,
+    "pmax": 25.0,
+    "lmin": 8.0,
+    "lmax": 40.0,
+    "H": 60.0,
+    "T": 8.0,
+    "B": 40.0,
+    "A": 46.0,
+    "hd": 6.6,
+    "cb": 11.0,
+    "dep": 6.5,
+    "n": 2.0,
+    "pstep": 0.01,
+    "lstep": 1.0,
+    "wmin": 3.0,
+    "wstep": 0.01,
+    "ratio_small": 2.5,
+    "ratio_large": 3.0,
+    "ratio_break": 3.59,
+    "P": 25.0,
+    "L": 40.0,
+    "W": 3.0
+   }
+  },
+  {
+   "code": "E-JBEH10-P4.34-W3-L8-X",
+   "invalid": true,
+   "message_contains": "Unsupported type, option or ordering syntax; use a catalogue code without alterations"
+  },
+  {
+   "code": "E-JBEH999-P4-W3-L8",
+   "invalid": true,
+   "message_contains": "Unsupported type, option or ordering syntax; use a catalogue code without alterations"
+  },
+  {
+   "code": "E-JBEH10-P0-W3-L8",
+   "invalid": true,
+   "message_contains": "P is outside the printed range or increment"
+  },
+  {
+   "code": "E-JBEH10-P8-W3-L999",
+   "invalid": true,
+   "message_contains": "Unsupported type, option or ordering syntax; use a catalogue code without alterations"
+  },
+  {
+   "code": "E-JBEH10-P8-W8-L8",
+   "invalid": true,
+   "message_contains": "W must satisfy the printed minimum, W < P and increment"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.slotted-compact",
+  "version": "0.1.1",
+  "sources_hash": "sha256:e2d3951d63d174fbd560bc7929d143c2e5ad83df589d47212abe2d104d10a7c3",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

@@ -1,0 +1,458 @@
+format = "solidcraft-generator/2"
+id = "straight-fixing-groove"
+name = "MISUMI Economy straight fixing groove"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-JBAFG|E-JBAFPG|E-JBAFBG|E-JBAFBPG|E-JBAFMG|E-JBAFMPG|E-JBAFSG|E-JBAFSPG|E-JBAFCG|E-JBAFCPG}{size}\-P{bore}\-L{len}'
+[[template]]
+pattern = '{raw}'
+[rows."E-JBAFG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFPG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFBPG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFMPG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFSPG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-8"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-10"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-12"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-15"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-18"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-20"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-22"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-25"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-26"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-30"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"
+[rows."E-JBAFCPG-35"]
+source = "S1 p.1068"
+page = "p.1068"
+status = "needs_review"

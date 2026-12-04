@@ -1,0 +1,74 @@
+format = "solidcraft-generator/2"
+id = "slotted-compact"
+name = "MISUMI Economy slotted compact"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-JBEH|E-JBEMH}{size}\-P{bore}\-W{width}\-L{len}'
+[[template]]
+pattern = '{raw}'
+[rows."E-JBEH-10"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEH-12"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEH-16"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEH-20"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEH-25"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEH-30"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEH-35"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEMH-10"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEMH-12"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEMH-16"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEMH-20"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEMH-25"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEMH-30"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"
+[rows."E-JBEMH-35"]
+source = "S1 p.1070"
+page = "p.1070"
+status = "needs_review"

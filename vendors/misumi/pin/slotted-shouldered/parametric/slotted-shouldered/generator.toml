@@ -1,0 +1,130 @@
+format = "solidcraft-generator/2"
+id = "slotted-shouldered"
+name = "MISUMI Economy slotted shouldered"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-JBPE|E-JBPEM|E-JBE|E-JBEM}{size}\-P{bore}\-W{width}\-L{len}'
+[[template]]
+pattern = '{raw}'
+[rows."E-JBPE-10"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPE-12"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPE-16"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPE-20"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPE-25"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPE-30"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPE-35"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPEM-10"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPEM-12"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPEM-16"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPEM-20"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPEM-25"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPEM-30"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBPEM-35"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBE-10"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBE-12"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBE-16"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBE-20"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBE-25"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBE-30"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBE-35"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBEM-10"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBEM-12"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBEM-16"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBEM-20"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBEM-25"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBEM-30"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"
+[rows."E-JBEM-35"]
+source = "S1 p.1069"
+page = "p.1069"
+status = "needs_review"

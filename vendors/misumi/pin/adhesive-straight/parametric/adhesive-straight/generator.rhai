@@ -1,0 +1,31 @@
+// Catalogue-backed resolver; all physical dimensions and limits come from tables.
+fn cat(values) { let out=""; for value in values { out+=value.to_string(); } out }
+fn step(v,s) { ((v/s)-(v/s).round()).abs()<0.0000001 }
+fn g(v) { let n=v.to_float(); if n==n.floor() { n.to_int().to_string() } else { n.to_string() } }
+fn no_match(raw) { refuse("invalid", "Unsupported type, option or ordering syntax; use a catalogue code without alterations") }
+fn resolve(f) {
+ if !f.contains("typ") { no_match(f.raw); }
+ let t=table("types",f.typ); if t==() { no_match(""); }
+ let r=table("sizes",f.size); if r==() { refuse("invalid","Unsupported catalogue size"); }
+ let code=f.typ+f.size;
+ let params=#{};
+ let P=r.pmin.to_float(); let L=f.len.to_float(); let W=0.0;
+ if P<r.pmin || P>r.pmax || !step(P,r.pstep) { refuse("invalid","P is outside the printed range or increment"); }
+ if L<r.lmin || L>r.lmax || !step(L,r.lstep) { refuse("invalid","L is outside the printed range or increment"); }
+ let found=false; for x in r.lengths.to_string().split(" ") { if parse_float(x)==L {found=true;} } if !found {refuse("invalid","Length is not a catalogue selection");}
+ code+="-";
+ code+=g(L);
+ params=#{P:g(P)+" mm",L:g(L)+" mm",W:g(W)+" mm"};
+ let mat=t.material+"; "+t.surface;
+ let description=code+": nominal catalogue dimensions ("+r.source+" "+r.page+"); "+mat+". Chamfers, relief and adhesive grooves (appearance, approximate): omitted.";
+ let facts=#{code:code,typ:f.typ,row:r,P:P,L:L,W:W};
+ #{configuration:f.typ+"-"+f.size, parameters:params, properties:#{part_number:code,description:description,material:mat,surface:"Nominal catalogue geometry",facts:facts}}
+}
+
+// Inverse mapping for code printing from a configured model.
+fn fields(configuration, parameters) {
+ let bits=configuration.split("-");
+ let f=#{typ:bits[0]+"-"+bits[1],size:bits[2]};
+ f.len=parse_float(parameters.L.to_string().split(" ")[0]);
+ f
+}

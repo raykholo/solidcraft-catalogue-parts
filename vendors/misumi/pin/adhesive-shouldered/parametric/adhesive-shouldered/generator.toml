@@ -1,0 +1,42 @@
+format = "solidcraft-generator/2"
+id = "adhesive-shouldered"
+name = "MISUMI Economy adhesive shouldered"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: C-JBHG}{size}\-{len}'
+[[template]]
+pattern = '{raw}'
+[rows."C-JBHG-4"]
+source = "S1 p.1066"
+page = "p.1066"
+status = "needs_review"
+[rows."C-JBHG-5"]
+source = "S1 p.1066"
+page = "p.1066"
+status = "needs_review"
+[rows."C-JBHG-6"]
+source = "S1 p.1066"
+page = "p.1066"
+status = "needs_review"
+[rows."C-JBHG-8"]
+source = "S1 p.1066"
+page = "p.1066"
+status = "needs_review"
+[rows."C-JBHG-10"]
+source = "S1 p.1066"
+page = "p.1066"
+status = "needs_review"
+[rows."C-JBHG-12"]
+source = "S1 p.1066"
+page = "p.1066"
+status = "needs_review"

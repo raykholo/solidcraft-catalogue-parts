@@ -1,0 +1,30 @@
+id = "misumi.pin.slotted-compact"
+name = "MISUMI Economy slotted compact"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-JBEH10-P4.34-W3-L8"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Locating pin bushing"]
+keywords = ["locating pin", "bushing", "MISUMI"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "slotted-compact"
+generator = "slotted-compact"
+pattern = '^(?:E-JBEH|E-JBEMH)(?P<d>\d+)-P(?P<p>\d+(?:\.\d+)?)-W(?P<w>\d+(?:\.\d+)?)-L(?P<l>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+examples = ["E-JBEH10-P4.34-W3-L8", "E-JBEH10-P5-W3-L10"]
+negative_examples = ["E-JBEH10-P4-W3-L8-X", "UNKNOWN10"]
+[inputs]
+type = { choices = ["E-JBEH", "E-JBEMH"] }
+length_mm = { min = 3, max = 60 }
+diameter_mm = { choices = [10, 12, 16, 20, 25, 30, 35] }
+bore_mm = { min = 2, max = 29 }
+slot_width_mm = { min = 3, max = 25 }
+[guarantee]
+not_guaranteed = ["Chamfers, lead-in relief, edge radii and adhesive grooves (appearance, approximate): omitted", "Nominal dimensions only; tolerance deviations and surface finish are not modelled"]

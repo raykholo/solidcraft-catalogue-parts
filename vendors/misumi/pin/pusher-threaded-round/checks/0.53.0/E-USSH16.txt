@@ -1,0 +1,15 @@
+== E-USSH16
+PASS  one closed body                                   spec         1  got          1           [S1 p.1083]
+PASS  nominal envelope 0                                spec        32  got    32.0000  +-0.005  [S1 p.1083]
+PASS  nominal envelope 1                                spec        16  got    16.0000  +-0.005  [S1 p.1083]
+PASS  nominal envelope 2                                spec        16  got    16.0000  +-0.005  [S1 p.1083]
+PASS  nose datum                                        spec         0  got     0.0000  +-0.005  [S1 p.1083]
+PASS  body length L / mounting face                     spec       yes  got        yes           [S1 p.1083 L]
+PASS  flat axial start L-l2                             spec       yes  got        yes           [S1 p.1083 l2]
+PASS  wrench flat -1 at W/2                             spec       yes  got        yes           [S1 p.1083 W/l2]
+PASS  wrench flat 1 at W/2                              spec       yes  got        yes           [S1 p.1083 W/l2]
+PASS  nominal thread diameter M                         spec       yes  got        yes           [S1 p.1083 M]
+PASS  stud end L+m                                      spec       yes  got        yes           [S1 p.1083 m]
+PASS  spherical nose SR and independent nominal volume  spec      4362  got  4361.7623  +-0.0436176 [S1 p.1083 D/L/R/SR/W/l2/M/depth/m]
+PASS  part number                                       spec  E-USSH16  got   E-USSH16           [-]
+13/13 passed

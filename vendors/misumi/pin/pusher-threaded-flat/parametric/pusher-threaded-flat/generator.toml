@@ -1,0 +1,126 @@
+format = "solidcraft-generator/2"
+id = "pusher-threaded-flat"
+name = "MISUMI Economy pusher threaded"
+license = "CC0-1.0"
+model = "model.sc"
+[parameters]
+size = { type = "text", min = 1, max = 8, escape = "[0-9A]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9 _./-]" }
+len = { type = "decimal", min = 0, max = 999999, digits = 6 }
+bore = { type = "decimal", min = 0, max = 999999, digits = 6 }
+width = { type = "decimal", min = 0, max = 999999, digits = 6 }
+P = { type = "decimal", min = 0, max = 999999, digits = 6 }
+L = { type = "decimal", min = 0, max = 999999, digits = 6 }
+W = { type = "decimal", min = 0, max = 999999, digits = 6 }
+[[template]]
+pattern = '{typ: E-USLH|E-USLM|E-USLL}{size}'
+[[template]]
+pattern = '{raw}'
+[rows."E-USLH-6"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-8"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-10"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-12"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-16"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-20"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-25"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-32"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLH-36"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-6"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-8"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-10"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-12"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-16"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-20"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-25"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-32"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLM-36"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-6"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-8"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-10"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-12"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-16"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-20"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-25"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-32"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"
+[rows."E-USLL-36"]
+source = "S1 p.1083"
+page = "p.1083"
+status = "needs_review"

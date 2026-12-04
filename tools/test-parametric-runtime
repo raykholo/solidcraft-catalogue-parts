@@ -1765,6 +1765,75 @@ class HarnessContracts(unittest.TestCase):
                      if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
         self.assertEqual(offenders, [])
 
+    def test_misumi_pin_catalogue_rows_and_portable_models(self):
+        """Every cited ordering row reaches all three independent representations."""
+        import importlib
+        import tomllib
+        from runtime.parametric.pin import catalogue, model_plan
+        from runtime.package import Package
+        from runtime.package_export.misumi_pin import describe
+        from runtime.schema import validate
+        schema = json.loads((ROOT / 'schema/generator.schema.json').read_text())
+        package_schema = json.loads((ROOT / 'schema/generator-package.schema.json').read_text())
+        folders = sorted((ROOT / 'vendors/misumi/pin').glob('*/generator.toml'))
+        self.assertEqual(len(folders), 23)
+        for manifest in folders:
+            gen = registry.Generator(manifest.parent)
+            with self.subTest(generator=gen.id):
+                self.assertEqual(validate(gen.manifest,schema), [])
+                module = gen.module('part')
+                pkg = gen.dir / 'parametric' / gen.dir.name
+                templates = fieldtemplate.load(pkg)
+                model_commands, columns, rows, rules = model_plan(gen.dir)
+                expected = len(catalogue(gen.dir))*len(module.TYPES)
+                self.assertEqual(len(rows),expected)
+                self.assertTrue(rules)
+                self.assertLess(len(rules),2049)
+                definition = describe(gen)['package']
+                definition.update(format='solidcraft-generator/1',id=gen.id.replace('.','-'),name=gen.manifest['name'])
+                exported = Package(definition)
+                self.assertEqual(exported.validate(package_schema),[])
+                for fixture in gen.codes():
+                    if not fixture.valid:
+                        with self.assertRaises(ValueError):module.parse(fixture.code)
+                        with self.assertRaises(ValueError):exported.run(fixture.code)
+                        continue
+                    self.assertEqual(registry.find(fixture.code).id,gen.id)
+                    part, direct = module.parse_build(fixture.code)
+                    match = templates.match(fixture.code)
+                    self.assertIsNotNone(match,fixture.code)
+                    self.assertEqual(templates.print(match[1],match[0]),fixture.code)
+                    env, commands = exported.run(fixture.code)
+                    # A strict command comparison catches data-only geometry drift before SolidCraft runs.
+                    from runtime.package import diff
+                    self.assertEqual(diff(direct,commands),[],fixture.code)
+                self.assertEqual(set(name for name, values in rows),set(tomllib.loads((pkg/'generator.toml').read_text())['rows']))
+
+    def test_misumi_pin_refusals_and_rhai_facts(self):
+        import os
+        import shutil
+        if not shutil.which(os.environ.get('RHAI_RUN','rhai-run')):
+            self.skipTest('RHAI_RUN is not available')
+        from runtime.parametric.harness import Harness
+        import importlib
+        for manifest in sorted((ROOT/'vendors/misumi/pin').glob('*/generator.toml')):
+            gen = registry.Generator(manifest.parent)
+            module = gen.module('part')
+            runner = importlib.import_module(gen.pkg.rsplit('.src',1)[0]+'.parametric.run_codes')
+            for fixture in gen.codes():
+                with self.subTest(generator=gen.id,code=fixture.code):
+                    result, fields = runner.h.resolve(fixture.code)
+                    if fixture.valid:
+                        self.assertEqual(result[0],'ok',result)
+                        facts = runner.support(runner.h,result[1],fixture.code)
+                        self.assertEqual(facts.description,module.parse(fixture.code).description)
+                        inverse=runner.h.rhai('fields',result[1]['configuration'],result[1]['parameters'])
+                        self.assertTrue(inverse['ok'],inverse)
+                        self.assertEqual(runner.h.templates.print(inverse['value'],0),fixture.code)
+                    else:
+                        self.assertEqual(result[0],'refused',result)
+                        self.assertEqual(result[2],runner.h.python_message(fixture.code))
+
     def test_a_killed_process_is_an_error_never_a_pass_or_a_refusal(self):
         # A memory cap or OOM kill leaves no output; the harness must name it, not read silence as success or a refusal.
         import os, stat, tempfile
