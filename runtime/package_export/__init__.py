@@ -112,7 +112,7 @@ def export(gen) -> dict:
         pkg["x-generator"]["review"] = {k: r[k] for k in ("reviewer_kind", "reviewer", "author", "date", "sources_hash") if k in r}
     return pkg
 
-def export_parametric(gen, *, build_model=False):
+def export_parametric(gen, *, build_model=False, pkg=None, model_builder=None):
     """Author the gear v2 package; v1 publication still requires real Checked evidence.
 
     This separate entry point never promotes an unverified generator or changes
@@ -123,5 +123,6 @@ def export_parametric(gen, *, build_model=False):
     from runtime.parametric.catalogue_gear import prepare, build
     family = gen.id.rsplit('.', 1)[1]
     if build_model:
-        build(family)
-    return prepare(family)[0]
+        options = {} if model_builder is None else {"model_builder": model_builder}
+        return build(family, pkg, **options)
+    return prepare(family, pkg)[0]
