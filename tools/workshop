@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import sys
 import tomllib
 import zipfile
@@ -33,13 +34,18 @@ def keys(obj, allowed):
     require(all(k in allowed or k.startswith('x-') for k in obj), 'unknown manifest field')
 
 
-def validate(folder):
-    """Port of upstream-package.rs file/manifest limits; never executes a model or script."""
-    def read(name, limit=None):
+def validate(folder, built_at_release=False):
+    """Port of upstream-package.rs file/manifest limits; never executes a model or script.
+
+    built_at_release: the package's model is not committed and parametric/build.py builds it when a release is packed
+    (it needs SolidCraft); the model may then be absent, and every other file is still checked."""
+    def read(name, limit=None, optional=False):
         p = Path(name)
         require(name and not p.is_absolute() and '\\' not in name and
                 all(x not in ('', '.', '..') for x in name.split('/')), 'unsafe package path')
         f = folder / p
+        if optional and not f.exists():
+            return None
         require(f.is_file() and f.resolve().is_relative_to(folder.resolve()), 'missing or escaping package file: ' + name)
         data = f.read_bytes()
         require(limit is None or len(data) <= limit, 'file size limit: ' + name)
@@ -51,7 +57,10 @@ def validate(folder):
     require(re.fullmatch('[a-z0-9-]{3,64}', m['id']), 'invalid id')
     require(m['name'].strip() and len(m['name']) <= 128, 'invalid name')
     require(Path(m['model']).suffix in ('.sc', '.json'), 'invalid model extension')
-    files = {'generator.toml': raw, m['model']: read(m['model'])}
+    model = read(m['model'], optional=built_at_release)
+    files = {'generator.toml': raw}
+    if model is not None:
+        files[m['model']] = model
     if 'min_solidcraft' in m:
         require(re.fullmatch(r'\d+\.\d+\.\d+', m['min_solidcraft']), 'invalid minimum version')
     script = m.get('script', 'generator.rhai' if (folder / 'generator.rhai').exists() else None)
@@ -142,6 +151,33 @@ def build(g, folder, out, lib, epoch):
     return listing
 
 
+def builder(g):
+    """The part of the generator's parametric/ci.sh that builds its package models with SolidCraft: every line up to and
+    including the first one that runs a build script (parametric/build.py, build_<name>.py or the shared gw_build.py).
+    None when ci.sh builds nothing."""
+    ci = g.dir / 'parametric' / 'ci.sh'
+    if not ci.is_file():
+        return None
+    lines = ci.read_text().splitlines()
+    for i, line in enumerate(lines):
+        if re.search(r'/(?:gw_)?build[\w-]*\.py\b', line) and not line.lstrip().startswith('#'):
+            return '\n'.join(lines[:i + 1])
+    return None
+
+
+def build_model(g, folder):
+    """Build a package's model for a release with the generator's own ci.sh build step; refuse when it is still missing."""
+    m = tomllib.loads((folder / 'generator.toml').read_text())
+    if (folder / m['model']).is_file():
+        return
+    script = builder(g)
+    require(script is not None, f"{m['id']}: no model and no build step in parametric/ci.sh")
+    with tempfile.TemporaryDirectory() as out:
+        r = subprocess.run(['bash', '-c', script, 'ci.sh', out], cwd=ROOT, capture_output=True, text=True)
+    require(r.returncode == 0, f"{m['id']}: building the model failed ({r.returncode}): " + (r.stderr or r.stdout)[-800:])
+    require((folder / m['model']).is_file(), f"{m['id']}: the build step did not write {m['model']}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--check', action='store_true', help='validate all eligible packages without writing assets')
@@ -151,12 +187,17 @@ def main():
     lib = tomllib.loads((ROOT/'library.toml').read_text())
     require(not a.tag or a.tag == 'v'+lib['version'], 'tag does not match library version')
     epoch = int(os.environ.get('SOURCE_DATE_EPOCH') or subprocess.check_output(['git','log','-1','--format=%ct'], cwd=ROOT))
-    listings, seen = [], set()
+    listings, seen, pending = [], set(), 0
     for g in registry.generators():
         if provenance.badge(g)[0] is None:
             continue
         for path in sorted(g.dir.glob('parametric/*/generator.toml')):
-            m, _ = validate(path.parent)
+            if a.check:
+                m, files = validate(path.parent, built_at_release=builder(g) is not None)
+                pending += m['model'] not in files
+            else:
+                build_model(g, path.parent)
+                m, _ = validate(path.parent)
             require(m['id'] not in seen, 'duplicate package id')
             seen.add(m['id'])
             if not a.check:
@@ -164,7 +205,7 @@ def main():
     require(seen, 'no eligible packages')
     if not a.check:
         (a.out/'index.json').write_text(json.dumps({'manifest_version':1,'generators':listings}, indent=2)+'\n')
-    print(f'{len(seen)} Workshop packages validated' + ('' if a.check else f' and written to {a.out}'))
+    print(f'{len(seen)} Workshop packages validated' + (f' ({pending} models are built when a release is packed)' if a.check else f' and written to {a.out}'))
 
 
 if __name__ == '__main__':
