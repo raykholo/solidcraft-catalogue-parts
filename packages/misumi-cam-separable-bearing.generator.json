@@ -1,0 +1,654 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-separable-bearing",
+ "name": "MISUMI Economy separable bearing",
+ "description": "MISUMI Economy separable bearing. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.separable-bearing 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S1001",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1001.html (page image files/mobile/1001.jpg)",
+   "pages": "11-118 (electronic page 1001)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "separable-bearing",
+    "generator": "separable-bearing",
+    "pattern": "^(?:C-NASTF|C-NASTFZ|C-NASTR|C-NASTZ)(?P<size>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "bore_mm": "{size}"
+    },
+    "examples": [
+     "C-NASTZ6",
+     "C-NASTF12"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "C-NASTZ6-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-NASTZ6",
+      "C-NASTZ8",
+      "C-NASTZ10",
+      "C-NASTZ12",
+      "C-NASTFZ6",
+      "C-NASTFZ8",
+      "C-NASTFZ10",
+      "C-NASTFZ12",
+      "C-NASTFZ15",
+      "C-NASTFZ17",
+      "C-NASTFZ20",
+      "C-NASTR6",
+      "C-NASTR8",
+      "C-NASTR10",
+      "C-NASTR12",
+      "C-NASTR15",
+      "C-NASTR17",
+      "C-NASTR20",
+      "C-NASTF6",
+      "C-NASTF8",
+      "C-NASTF10",
+      "C-NASTF12"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nC-NASTZ6,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTZ8,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTZ10,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTZ12,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTR6,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTR8,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTR10,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTR12,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTR15,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTR17,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTR20,0,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTFZ6,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTFZ8,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTFZ10,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTFZ12,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTFZ15,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTFZ17,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTFZ20,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTF6,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTF8,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTF10,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-NASTF12,1,S1001,11-118,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "text",
+    "g0v1": "text",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "number",
+    "g0v6": "number",
+    "g0v7": "number",
+    "g0v8": "number",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "number",
+    "g0v15": "number",
+    "g0v16": "number",
+    "g0v17": "number",
+    "g0v18": "text",
+    "g0v19": "text",
+    "g0v20": "text",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "number",
+    "g0v24": "number",
+    "g0v25": "number",
+    "g0v26": "text",
+    "g0v27": "text",
+    "g0v28": "text",
+    "g0v29": "text",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "number",
+    "g0v33": "number",
+    "g0v34": "number",
+    "g0v35": "text",
+    "g0v36": "text",
+    "g0v37": "text",
+    "g0v38": "text",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "number",
+    "g0v42": "number",
+    "g0v43": "number",
+    "g0v44": "text",
+    "g0v45": "text",
+    "g0v46": "text",
+    "g0v47": "text",
+    "g0v48": "text",
+    "g0v49": "text",
+    "g0v50": "text",
+    "g0v51": "text",
+    "g0v52": "text",
+    "g0v53": "text",
+    "g1v0": "number",
+    "g1v1": "number",
+    "g1v2": "number",
+    "g1v3": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50,g0v51,g0v52,g0v53,g1v0,g1v1,g1v2,g1v3\nC-NASTZ6,XY,Roller profile,0.09999999999999964,3,13.9,3,13.9,9.452387733072044,13.9,9.452387733072044,7,9.5,0.09999999999999964,9.452387733072044,0.09999999999999964,9.452387733072044,0.09999999999999964,3,x,Roller R500,C-NASTZ6 Roller,15,14,0,0,0,X,new,\"C-NASTZ6 Inner ring (appearance, approximate)\",\"C-NASTZ6 Inner ring (appearance, approximate)\",6,14,0,0,0,X,cut,\"C-NASTZ6 Inner ring (appearance, approximate)\",Bore,15,13.8,0.09999999999999964,0,0,X,cut,C-NASTZ6 Roller,\"Internal clearance (appearance, approximate)\",C-NASTZ6,C-NASTZ6,\"MISUMI Economy C-NASTZ6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTZ6,\"MISUMI Economy C-NASTZ6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTZ8,XY,Roller profile,0.09999999999999964,4,13.9,4,13.9,11.952387733072044,13.9,11.952387733072044,7,12,0.09999999999999964,11.952387733072044,0.09999999999999964,11.952387733072044,0.09999999999999964,4,x,Roller R500,C-NASTZ8 Roller,18,14,0,0,0,X,new,\"C-NASTZ8 Inner ring (appearance, approximate)\",\"C-NASTZ8 Inner ring (appearance, approximate)\",8,14,0,0,0,X,cut,\"C-NASTZ8 Inner ring (appearance, approximate)\",Bore,18,13.8,0.09999999999999964,0,0,X,cut,C-NASTZ8 Roller,\"Internal clearance (appearance, approximate)\",C-NASTZ8,C-NASTZ8,\"MISUMI Economy C-NASTZ8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTZ8,\"MISUMI Economy C-NASTZ8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTZ10,XY,Roller profile,0.09999999999999964,5,15.9,5,15.9,14.93758610450567,15.9,14.93758610450567,8,15,0.09999999999999964,14.93758610450567,0.09999999999999964,14.93758610450567,0.09999999999999964,5,x,Roller R500,C-NASTZ10 Roller,23,16,0,0,0,X,new,\"C-NASTZ10 Inner ring (appearance, approximate)\",\"C-NASTZ10 Inner ring (appearance, approximate)\",10,16,0,0,0,X,cut,\"C-NASTZ10 Inner ring (appearance, approximate)\",Bore,23,15.8,0.09999999999999964,0,0,X,cut,C-NASTZ10 Roller,\"Internal clearance (appearance, approximate)\",C-NASTZ10,C-NASTZ10,\"MISUMI Economy C-NASTZ10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTZ10,\"MISUMI Economy C-NASTZ10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTZ12,XY,Roller profile,0.09999999999999964,6,15.9,6,15.9,15.93758610450567,15.9,15.93758610450567,8,16,0.09999999999999964,15.93758610450567,0.09999999999999964,15.93758610450567,0.09999999999999964,6,x,Roller R500,C-NASTZ12 Roller,25,16,0,0,0,X,new,\"C-NASTZ12 Inner ring (appearance, approximate)\",\"C-NASTZ12 Inner ring (appearance, approximate)\",12,16,0,0,0,X,cut,\"C-NASTZ12 Inner ring (appearance, approximate)\",Bore,25,15.8,0.09999999999999964,0,0,X,cut,C-NASTZ12 Roller,\"Internal clearance (appearance, approximate)\",C-NASTZ12,C-NASTZ12,\"MISUMI Economy C-NASTZ12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTZ12,\"MISUMI Economy C-NASTZ12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTR6,XY,Roller profile,0.09999999999999964,3,9.9,3,9.9,9.475989423492194,9.9,9.475989423492194,5,9.5,0.09999999999999964,9.475989423492194,0.09999999999999964,9.475989423492194,0.09999999999999964,3,x,Roller R500,C-NASTR6 Roller,10,10,0,0,0,X,new,\"C-NASTR6 Inner ring (appearance, approximate)\",\"C-NASTR6 Inner ring (appearance, approximate)\",6,10,0,0,0,X,cut,\"C-NASTR6 Inner ring (appearance, approximate)\",Bore,10,9.8,0.09999999999999964,0,0,X,cut,C-NASTR6 Roller,\"Internal clearance (appearance, approximate)\",C-NASTR6,C-NASTR6,\"MISUMI Economy C-NASTR6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTR6,\"MISUMI Economy C-NASTR6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTR8,XY,Roller profile,0.09999999999999964,4,9.9,4,9.9,11.975989423492194,9.9,11.975989423492194,5,12,0.09999999999999964,11.975989423492194,0.09999999999999964,11.975989423492194,0.09999999999999964,4,x,Roller R500,C-NASTR8 Roller,12,10,0,0,0,X,new,\"C-NASTR8 Inner ring (appearance, approximate)\",\"C-NASTR8 Inner ring (appearance, approximate)\",8,10,0,0,0,X,cut,\"C-NASTR8 Inner ring (appearance, approximate)\",Bore,12,9.8,0.09999999999999964,0,0,X,cut,C-NASTR8 Roller,\"Internal clearance (appearance, approximate)\",C-NASTR8,C-NASTR8,\"MISUMI Economy C-NASTR8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTR8,\"MISUMI Economy C-NASTR8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTR10,XY,Roller profile,0.09999999999999964,5,11.9,5,11.9,14.965188788179546,11.9,14.965188788179546,6,15,0.09999999999999964,14.965188788179546,0.09999999999999964,14.965188788179546,0.09999999999999964,5,x,Roller R500,C-NASTR10 Roller,14,12,0,0,0,X,new,\"C-NASTR10 Inner ring (appearance, approximate)\",\"C-NASTR10 Inner ring (appearance, approximate)\",10,12,0,0,0,X,cut,\"C-NASTR10 Inner ring (appearance, approximate)\",Bore,14,11.8,0.09999999999999964,0,0,X,cut,C-NASTR10 Roller,\"Internal clearance (appearance, approximate)\",C-NASTR10,C-NASTR10,\"MISUMI Economy C-NASTR10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTR10,\"MISUMI Economy C-NASTR10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTR12,XY,Roller profile,0.09999999999999964,6,11.9,6,11.9,15.965188788179546,11.9,15.965188788179546,6,16,0.09999999999999964,15.965188788179546,0.09999999999999964,15.965188788179546,0.09999999999999964,6,x,Roller R500,C-NASTR12 Roller,16,12,0,0,0,X,new,\"C-NASTR12 Inner ring (appearance, approximate)\",\"C-NASTR12 Inner ring (appearance, approximate)\",12,12,0,0,0,X,cut,\"C-NASTR12 Inner ring (appearance, approximate)\",Bore,16,11.8,0.09999999999999964,0,0,X,cut,C-NASTR12 Roller,\"Internal clearance (appearance, approximate)\",C-NASTR12,C-NASTR12,\"MISUMI Economy C-NASTR12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTR12,\"MISUMI Economy C-NASTR12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTR15,XY,Roller profile,0.09999999999999964,7.5,11.9,7.5,11.9,17.465188788179546,11.9,17.465188788179546,6,17.5,0.09999999999999964,17.465188788179546,0.09999999999999964,17.465188788179546,0.09999999999999964,7.5,x,Roller R500,C-NASTR15 Roller,20,12,0,0,0,X,new,\"C-NASTR15 Inner ring (appearance, approximate)\",\"C-NASTR15 Inner ring (appearance, approximate)\",15,12,0,0,0,X,cut,\"C-NASTR15 Inner ring (appearance, approximate)\",Bore,20,11.8,0.09999999999999964,0,0,X,cut,C-NASTR15 Roller,\"Internal clearance (appearance, approximate)\",C-NASTR15,C-NASTR15,\"MISUMI Economy C-NASTR15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTR15,\"MISUMI Economy C-NASTR15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTR17,XY,Roller profile,0.09999999999999964,8.5,15.9,8.5,15.9,19.93758610450567,15.9,19.93758610450567,8,20,0.09999999999999964,19.93758610450567,0.09999999999999964,19.93758610450567,0.09999999999999964,8.5,x,Roller R500,C-NASTR17 Roller,22,16,0,0,0,X,new,\"C-NASTR17 Inner ring (appearance, approximate)\",\"C-NASTR17 Inner ring (appearance, approximate)\",17,16,0,0,0,X,cut,\"C-NASTR17 Inner ring (appearance, approximate)\",Bore,22,15.8,0.09999999999999964,0,0,X,cut,C-NASTR17 Roller,\"Internal clearance (appearance, approximate)\",C-NASTR17,C-NASTR17,\"MISUMI Economy C-NASTR17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTR17,\"MISUMI Economy C-NASTR17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTR20,XY,Roller profile,0.09999999999999964,10,15.9,10,15.9,23.43758610450567,15.9,23.43758610450567,8,23.5,0.09999999999999964,23.43758610450567,0.09999999999999964,23.43758610450567,0.09999999999999964,10,x,Roller R500,C-NASTR20 Roller,25,16,0,0,0,X,new,\"C-NASTR20 Inner ring (appearance, approximate)\",\"C-NASTR20 Inner ring (appearance, approximate)\",20,16,0,0,0,X,cut,\"C-NASTR20 Inner ring (appearance, approximate)\",Bore,25,15.8,0.09999999999999964,0,0,X,cut,C-NASTR20 Roller,\"Internal clearance (appearance, approximate)\",C-NASTR20,C-NASTR20,\"MISUMI Economy C-NASTR20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTR20,\"MISUMI Economy C-NASTR20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",0,0,0,0\nC-NASTFZ6,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,19,13.8,0.09999999999999964,0\nC-NASTFZ8,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,24,13.8,0.09999999999999964,0\nC-NASTFZ10,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,30,15.8,0.09999999999999964,0\nC-NASTFZ12,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,32,15.8,0.09999999999999964,0\nC-NASTFZ15,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,35,15.8,0.09999999999999964,0\nC-NASTFZ17,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,40,19.8,0.09999999999999964,0\nC-NASTFZ20,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,47,19.8,0.09999999999999964,0\nC-NASTF6,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,19,9.8,0.09999999999999964,0\nC-NASTF8,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,24,9.8,0.09999999999999964,0\nC-NASTF10,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,30,11.8,0.09999999999999964,0\nC-NASTF12,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,32,11.8,0.09999999999999964,0\n"
+  },
+  "arguments2": {
+   "columns": {
+    "code": "text",
+    "g1v4": "number",
+    "g1v5": "text",
+    "g1v6": "text",
+    "g1v7": "text",
+    "g1v8": "text",
+    "g1v9": "number",
+    "g1v10": "number",
+    "g1v11": "number",
+    "g1v12": "number",
+    "g1v13": "number",
+    "g1v14": "text",
+    "g1v15": "text",
+    "g1v16": "text",
+    "g1v17": "text",
+    "g1v18": "number",
+    "g1v19": "number",
+    "g1v20": "number",
+    "g1v21": "number",
+    "g1v22": "number",
+    "g1v23": "text",
+    "g1v24": "text",
+    "g1v25": "text",
+    "g1v26": "text",
+    "g1v27": "number",
+    "g1v28": "number",
+    "g1v29": "number",
+    "g1v30": "number",
+    "g1v31": "number",
+    "g1v32": "text",
+    "g1v33": "text",
+    "g1v34": "text",
+    "g1v35": "text",
+    "g1v36": "number",
+    "g1v37": "number",
+    "g1v38": "number",
+    "g1v39": "number",
+    "g1v40": "number",
+    "g1v41": "text",
+    "g1v42": "text",
+    "g1v43": "text",
+    "g1v44": "text",
+    "g1v45": "text",
+    "g1v46": "text",
+    "g1v47": "text",
+    "g1v48": "text",
+    "g1v49": "text",
+    "g1v50": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g1v4,g1v5,g1v6,g1v7,g1v8,g1v9,g1v10,g1v11,g1v12,g1v13,g1v14,g1v15,g1v16,g1v17,g1v18,g1v19,g1v20,g1v21,g1v22,g1v23,g1v24,g1v25,g1v26,g1v27,g1v28,g1v29,g1v30,g1v31,g1v32,g1v33,g1v34,g1v35,g1v36,g1v37,g1v38,g1v39,g1v40,g1v41,g1v42,g1v43,g1v44,g1v45,g1v46,g1v47,g1v48,g1v49,g1v50\nC-NASTZ6,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTZ8,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTZ10,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTZ12,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTR6,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTR8,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTR10,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTR12,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTR15,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTR17,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTR20,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-NASTFZ6,0,X,new,C-NASTFZ6 Roller,Roller,6,13.8,0.09999999999999964,0,0,X,cut,C-NASTFZ6 Roller,Roller bore,15,14,0,0,0,X,new,\"C-NASTFZ6 Inner ring (appearance, approximate)\",\"C-NASTFZ6 Inner ring (appearance, approximate)\",6,14,0,0,0,X,cut,\"C-NASTFZ6 Inner ring (appearance, approximate)\",Bore,15,13.8,0.09999999999999964,0,0,X,cut,C-NASTFZ6 Roller,\"Internal clearance (appearance, approximate)\",C-NASTFZ6,C-NASTFZ6,\"MISUMI Economy C-NASTFZ6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTFZ6,\"MISUMI Economy C-NASTFZ6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTFZ8,0,X,new,C-NASTFZ8 Roller,Roller,8,13.8,0.09999999999999964,0,0,X,cut,C-NASTFZ8 Roller,Roller bore,18,14,0,0,0,X,new,\"C-NASTFZ8 Inner ring (appearance, approximate)\",\"C-NASTFZ8 Inner ring (appearance, approximate)\",8,14,0,0,0,X,cut,\"C-NASTFZ8 Inner ring (appearance, approximate)\",Bore,18,13.8,0.09999999999999964,0,0,X,cut,C-NASTFZ8 Roller,\"Internal clearance (appearance, approximate)\",C-NASTFZ8,C-NASTFZ8,\"MISUMI Economy C-NASTFZ8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTFZ8,\"MISUMI Economy C-NASTFZ8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTFZ10,0,X,new,C-NASTFZ10 Roller,Roller,10,15.8,0.09999999999999964,0,0,X,cut,C-NASTFZ10 Roller,Roller bore,23,16,0,0,0,X,new,\"C-NASTFZ10 Inner ring (appearance, approximate)\",\"C-NASTFZ10 Inner ring (appearance, approximate)\",10,16,0,0,0,X,cut,\"C-NASTFZ10 Inner ring (appearance, approximate)\",Bore,23,15.8,0.09999999999999964,0,0,X,cut,C-NASTFZ10 Roller,\"Internal clearance (appearance, approximate)\",C-NASTFZ10,C-NASTFZ10,\"MISUMI Economy C-NASTFZ10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTFZ10,\"MISUMI Economy C-NASTFZ10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTFZ12,0,X,new,C-NASTFZ12 Roller,Roller,12,15.8,0.09999999999999964,0,0,X,cut,C-NASTFZ12 Roller,Roller bore,25,16,0,0,0,X,new,\"C-NASTFZ12 Inner ring (appearance, approximate)\",\"C-NASTFZ12 Inner ring (appearance, approximate)\",12,16,0,0,0,X,cut,\"C-NASTFZ12 Inner ring (appearance, approximate)\",Bore,25,15.8,0.09999999999999964,0,0,X,cut,C-NASTFZ12 Roller,\"Internal clearance (appearance, approximate)\",C-NASTFZ12,C-NASTFZ12,\"MISUMI Economy C-NASTFZ12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTFZ12,\"MISUMI Economy C-NASTFZ12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTFZ15,0,X,new,C-NASTFZ15 Roller,Roller,15,15.8,0.09999999999999964,0,0,X,cut,C-NASTFZ15 Roller,Roller bore,30,16,0,0,0,X,new,\"C-NASTFZ15 Inner ring (appearance, approximate)\",\"C-NASTFZ15 Inner ring (appearance, approximate)\",15,16,0,0,0,X,cut,\"C-NASTFZ15 Inner ring (appearance, approximate)\",Bore,30,15.8,0.09999999999999964,0,0,X,cut,C-NASTFZ15 Roller,\"Internal clearance (appearance, approximate)\",C-NASTFZ15,C-NASTFZ15,\"MISUMI Economy C-NASTFZ15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTFZ15,\"MISUMI Economy C-NASTFZ15; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTFZ17,0,X,new,C-NASTFZ17 Roller,Roller,17,19.8,0.09999999999999964,0,0,X,cut,C-NASTFZ17 Roller,Roller bore,33,20,0,0,0,X,new,\"C-NASTFZ17 Inner ring (appearance, approximate)\",\"C-NASTFZ17 Inner ring (appearance, approximate)\",17,20,0,0,0,X,cut,\"C-NASTFZ17 Inner ring (appearance, approximate)\",Bore,33,19.8,0.09999999999999964,0,0,X,cut,C-NASTFZ17 Roller,\"Internal clearance (appearance, approximate)\",C-NASTFZ17,C-NASTFZ17,\"MISUMI Economy C-NASTFZ17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTFZ17,\"MISUMI Economy C-NASTFZ17; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTFZ20,0,X,new,C-NASTFZ20 Roller,Roller,20,19.8,0.09999999999999964,0,0,X,cut,C-NASTFZ20 Roller,Roller bore,37,20,0,0,0,X,new,\"C-NASTFZ20 Inner ring (appearance, approximate)\",\"C-NASTFZ20 Inner ring (appearance, approximate)\",20,20,0,0,0,X,cut,\"C-NASTFZ20 Inner ring (appearance, approximate)\",Bore,37,19.8,0.09999999999999964,0,0,X,cut,C-NASTFZ20 Roller,\"Internal clearance (appearance, approximate)\",C-NASTFZ20,C-NASTFZ20,\"MISUMI Economy C-NASTFZ20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTFZ20,\"MISUMI Economy C-NASTFZ20; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTF6,0,X,new,C-NASTF6 Roller,Roller,6,9.8,0.09999999999999964,0,0,X,cut,C-NASTF6 Roller,Roller bore,10,10,0,0,0,X,new,\"C-NASTF6 Inner ring (appearance, approximate)\",\"C-NASTF6 Inner ring (appearance, approximate)\",6,10,0,0,0,X,cut,\"C-NASTF6 Inner ring (appearance, approximate)\",Bore,10,9.8,0.09999999999999964,0,0,X,cut,C-NASTF6 Roller,\"Internal clearance (appearance, approximate)\",C-NASTF6,C-NASTF6,\"MISUMI Economy C-NASTF6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTF6,\"MISUMI Economy C-NASTF6; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTF8,0,X,new,C-NASTF8 Roller,Roller,8,9.8,0.09999999999999964,0,0,X,cut,C-NASTF8 Roller,Roller bore,12,10,0,0,0,X,new,\"C-NASTF8 Inner ring (appearance, approximate)\",\"C-NASTF8 Inner ring (appearance, approximate)\",8,10,0,0,0,X,cut,\"C-NASTF8 Inner ring (appearance, approximate)\",Bore,12,9.8,0.09999999999999964,0,0,X,cut,C-NASTF8 Roller,\"Internal clearance (appearance, approximate)\",C-NASTF8,C-NASTF8,\"MISUMI Economy C-NASTF8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTF8,\"MISUMI Economy C-NASTF8; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTF10,0,X,new,C-NASTF10 Roller,Roller,10,11.8,0.09999999999999964,0,0,X,cut,C-NASTF10 Roller,Roller bore,14,12,0,0,0,X,new,\"C-NASTF10 Inner ring (appearance, approximate)\",\"C-NASTF10 Inner ring (appearance, approximate)\",10,12,0,0,0,X,cut,\"C-NASTF10 Inner ring (appearance, approximate)\",Bore,14,11.8,0.09999999999999964,0,0,X,cut,C-NASTF10 Roller,\"Internal clearance (appearance, approximate)\",C-NASTF10,C-NASTF10,\"MISUMI Economy C-NASTF10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTF10,\"MISUMI Economy C-NASTF10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-NASTF12,0,X,new,C-NASTF12 Roller,Roller,12,11.8,0.09999999999999964,0,0,X,cut,C-NASTF12 Roller,Roller bore,16,12,0,0,0,X,new,\"C-NASTF12 Inner ring (appearance, approximate)\",\"C-NASTF12 Inner ring (appearance, approximate)\",12,12,0,0,0,X,cut,\"C-NASTF12 Inner ring (appearance, approximate)\",Bore,16,11.8,0.09999999999999964,0,0,X,cut,C-NASTF12 Roller,\"Internal clearance (appearance, approximate)\",C-NASTF12,C-NASTF12,\"MISUMI Economy C-NASTF12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUJ2 equivalent,C-NASTF12,\"MISUMI Economy C-NASTF12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments2",
+   "as": "a2",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a1.g0v0}",
+    "name": "${a1.g0v1}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v2}",
+      "${a1.g0v3}"
+     ],
+     [
+      "${a1.g0v4}",
+      "${a1.g0v5}"
+     ],
+     [
+      "${a1.g0v6}",
+      "${a1.g0v7}"
+     ]
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${a1.g0v8}",
+     "${a1.g0v9}"
+    ],
+    "through": [
+     "${a1.g0v10}",
+     "${a1.g0v11}"
+    ],
+    "end": [
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v14}",
+      "${a1.g0v15}"
+     ],
+     [
+      "${a1.g0v16}",
+      "${a1.g0v17}"
+     ]
+    ]
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "${a1.g0v18}",
+    "name": "${a1.g0v19}",
+    "body_name": "${a1.g0v20}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v21}",
+    "height": "${a1.g0v22}",
+    "base": [
+     "${a1.g0v23}",
+     "${a1.g0v24}",
+     "${a1.g0v25}"
+    ],
+    "axis": "${a1.g0v26}",
+    "operation": "${a1.g0v27}",
+    "body_name": "${a1.g0v28}",
+    "name": "${a1.g0v29}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v30}",
+    "height": "${a1.g0v31}",
+    "base": [
+     "${a1.g0v32}",
+     "${a1.g0v33}",
+     "${a1.g0v34}"
+    ],
+    "axis": "${a1.g0v35}",
+    "operation": "${a1.g0v36}",
+    "targets": [
+     "${a1.g0v37}"
+    ],
+    "name": "${a1.g0v38}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v39}",
+    "height": "${a1.g0v40}",
+    "base": [
+     "${a1.g0v41}",
+     "${a1.g0v42}",
+     "${a1.g0v43}"
+    ],
+    "axis": "${a1.g0v44}",
+    "operation": "${a1.g0v45}",
+    "targets": [
+     "${a1.g0v46}"
+    ],
+    "name": "${a1.g0v47}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a1.g0v48}",
+    "part_number": "${a1.g0v49}",
+    "description": "${a1.g0v50}",
+    "material": "${a1.g0v51}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a1.g0v52}",
+     "description": "${a1.g0v53}"
+    }
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g1v0}",
+    "height": "${a1.g1v1}",
+    "base": [
+     "${a1.g1v2}",
+     "${a1.g1v3}",
+     "${a2.g1v4}"
+    ],
+    "axis": "${a2.g1v5}",
+    "operation": "${a2.g1v6}",
+    "body_name": "${a2.g1v7}",
+    "name": "${a2.g1v8}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a2.g1v9}",
+    "height": "${a2.g1v10}",
+    "base": [
+     "${a2.g1v11}",
+     "${a2.g1v12}",
+     "${a2.g1v13}"
+    ],
+    "axis": "${a2.g1v14}",
+    "operation": "${a2.g1v15}",
+    "targets": [
+     "${a2.g1v16}"
+    ],
+    "name": "${a2.g1v17}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a2.g1v18}",
+    "height": "${a2.g1v19}",
+    "base": [
+     "${a2.g1v20}",
+     "${a2.g1v21}",
+     "${a2.g1v22}"
+    ],
+    "axis": "${a2.g1v23}",
+    "operation": "${a2.g1v24}",
+    "body_name": "${a2.g1v25}",
+    "name": "${a2.g1v26}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a2.g1v27}",
+    "height": "${a2.g1v28}",
+    "base": [
+     "${a2.g1v29}",
+     "${a2.g1v30}",
+     "${a2.g1v31}"
+    ],
+    "axis": "${a2.g1v32}",
+    "operation": "${a2.g1v33}",
+    "targets": [
+     "${a2.g1v34}"
+    ],
+    "name": "${a2.g1v35}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a2.g1v36}",
+    "height": "${a2.g1v37}",
+    "base": [
+     "${a2.g1v38}",
+     "${a2.g1v39}",
+     "${a2.g1v40}"
+    ],
+    "axis": "${a2.g1v41}",
+    "operation": "${a2.g1v42}",
+    "targets": [
+     "${a2.g1v43}"
+    ],
+    "name": "${a2.g1v44}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a2.g1v45}",
+    "part_number": "${a2.g1v46}",
+    "description": "${a2.g1v47}",
+    "material": "${a2.g1v48}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a2.g1v49}",
+     "description": "${a2.g1v50}"
+    }
+   },
+   "when": "s.topology == 1"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-NASTZ6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTZ8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTZ10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTZ12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTFZ6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTFZ8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTFZ10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTFZ12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTFZ15",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTFZ17",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTFZ20",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTR6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTR8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTR10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTR12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTR15",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTR17",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTR20",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTF6",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTF8",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTF10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTF12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-NASTZ15",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NASTZ17",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NASTZ20",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NASTF15",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NASTF17",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NASTF20",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NASTZ6-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-NASTZ999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.separable-bearing",
+  "version": "0.1.1",
+  "sources_hash": "sha256:ad5183c9f5877ee3f30d44145e597ac641d1c7663bc3913d98c4412c40cc6f6a",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

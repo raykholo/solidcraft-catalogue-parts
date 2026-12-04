@@ -1,0 +1,39 @@
+format = "solidcraft-generator/2"
+id = "silicon-bearing"
+name = "MISUMI Economy silicon-bearing"
+license = "CC0-1.0"
+model = "silicon-bearing.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.\\-]" }
+[[template]]
+pattern = '{raw}'
+
+[rows."E-SUMBB4-13"]
+source = "S1003"
+page = "11-120"
+status = "verified"
+
+[rows."E-SUMBB4-16"]
+source = "S1003"
+page = "11-120"
+status = "verified"
+
+[rows."E-SUMBB5-16"]
+source = "S1003"
+page = "11-120"
+status = "verified"
+
+[rows."E-SUMBB5-20"]
+source = "S1003"
+page = "11-120"
+status = "verified"
+
+[rows."E-SUMBB6-20"]
+source = "S1003"
+page = "11-120"
+status = "verified"
+
+[rows."E-SUMBB6-28"]
+source = "S1003"
+page = "11-120"
+status = "verified"

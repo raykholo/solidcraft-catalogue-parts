@@ -1,0 +1,741 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-cam-stainless-cam-follower",
+ "name": "MISUMI Economy stainless cam follower",
+ "description": "MISUMI Economy stainless cam follower. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cam.stainless-cam-follower 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Needles, balls, retainers, shields and seals (appearance, approximate); internals omitted; Accessory nut (appearance, approximate); omitted because its dimensions are not published; Drive recess depth and slot width (appearance, approximate); Chamfers, edge radii and colours (appearance, approximate); Thread runout and screw-head protrusion (appearance, approximate); Unpublished socket width (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S998",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page998.html (page image files/mobile/998.jpg)",
+   "pages": "11-115 (electronic page 998)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Cam follower",
+   "Bearing"
+  ],
+  "keywords": [
+   "roller",
+   "cam follower",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "stainless-cam-follower",
+    "generator": "stainless-cam-follower",
+    "pattern": "^(?:C-CFMAS|C-CFMRS)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "stud_diameter_mm": "{size}",
+     "roller_diameter_mm": "{selection}"
+    },
+    "examples": [
+     "C-CFMAS3-10",
+     "C-CFMRS18-40"
+    ],
+    "negative": [
+     "UNKNOWN8-19",
+     "C-CFMAS3-10-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-CFMAS3-10",
+      "C-CFMAS4-12",
+      "C-CFMAS5-13",
+      "C-CFMAS6-16",
+      "C-CFMAS8-19",
+      "C-CFMAS10-22",
+      "C-CFMAS10-26",
+      "C-CFMAS12-30",
+      "C-CFMAS12-32",
+      "C-CFMAS16-35",
+      "C-CFMAS18-40",
+      "C-CFMRS3-10",
+      "C-CFMRS4-12",
+      "C-CFMRS5-13",
+      "C-CFMRS6-16",
+      "C-CFMRS8-19",
+      "C-CFMRS10-22",
+      "C-CFMRS10-26",
+      "C-CFMRS12-30",
+      "C-CFMRS12-32",
+      "C-CFMRS16-35",
+      "C-CFMRS18-40"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "topology": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,topology,source,page,status,note\nC-CFMAS3-10,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS4-12,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS5-13,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS6-16,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS8-19,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS10-22,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS10-26,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS12-30,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS12-32,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS16-35,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMAS18-40,0,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS3-10,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS4-12,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS5-13,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS6-16,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS8-19,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS10-22,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS10-26,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS12-30,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS12-32,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS16-35,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\nC-CFMRS18-40,1,S998,11-115,published,Command arguments derived from the cited dimensions and appearance table by tools/export-package\n"
+  },
+  "arguments1": {
+   "columns": {
+    "code": "text",
+    "g0v0": "number",
+    "g0v1": "number",
+    "g0v2": "number",
+    "g0v3": "number",
+    "g0v4": "number",
+    "g0v5": "text",
+    "g0v6": "text",
+    "g0v7": "text",
+    "g0v8": "text",
+    "g0v9": "number",
+    "g0v10": "number",
+    "g0v11": "number",
+    "g0v12": "number",
+    "g0v13": "number",
+    "g0v14": "text",
+    "g0v15": "text",
+    "g0v16": "text",
+    "g0v17": "text",
+    "g0v18": "number",
+    "g0v19": "number",
+    "g0v20": "number",
+    "g0v21": "number",
+    "g0v22": "number",
+    "g0v23": "text",
+    "g0v24": "text",
+    "g0v25": "text",
+    "g0v26": "text",
+    "g0v27": "text",
+    "g0v28": "text",
+    "g0v29": "number",
+    "g0v30": "number",
+    "g0v31": "number",
+    "g0v32": "number",
+    "g0v33": "number",
+    "g0v34": "number",
+    "g0v35": "number",
+    "g0v36": "number",
+    "g0v37": "number",
+    "g0v38": "number",
+    "g0v39": "number",
+    "g0v40": "number",
+    "g0v41": "number",
+    "g0v42": "text",
+    "g0v43": "text",
+    "g0v44": "text",
+    "g0v45": "number",
+    "g0v46": "number",
+    "g0v47": "number",
+    "g0v48": "text",
+    "g0v49": "text",
+    "g0v50": "number",
+    "g0v51": "number",
+    "g0v52": "number",
+    "g0v53": "number",
+    "g0v54": "text",
+    "g0v55": "text",
+    "g0v56": "text",
+    "g0v57": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v0,g0v1,g0v2,g0v3,g0v4,g0v5,g0v6,g0v7,g0v8,g0v9,g0v10,g0v11,g0v12,g0v13,g0v14,g0v15,g0v16,g0v17,g0v18,g0v19,g0v20,g0v21,g0v22,g0v23,g0v24,g0v25,g0v26,g0v27,g0v28,g0v29,g0v30,g0v31,g0v32,g0v33,g0v34,g0v35,g0v36,g0v37,g0v38,g0v39,g0v40,g0v41,g0v42,g0v43,g0v44,g0v45,g0v46,g0v47,g0v48,g0v49,g0v50,g0v51,g0v52,g0v53,g0v54,g0v55,g0v56,g0v57\nC-CFMAS3-10,10,7,0.5,0,0,X,new,C-CFMAS3-10 Roller,Roller,3,7,0.5,0,0,X,cut,C-CFMAS3-10 Roller,Roller bore,3,17.5,0,0,0,X,new,C-CFMAS3-10 Stud,Stud,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,C-CFMAS3-10 Stud,\"Hex socket depth (appearance, approximate)\",15,1.5,0,M3,length,5,17.5,1.5,0,Stud cosmetic thread,C-CFMAS3-10,C-CFMAS3-10,\"MISUMI Economy C-CFMAS3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS4-12,12,8,0.5,0,0,X,new,C-CFMAS4-12 Roller,Roller,4,8,0.5,0,0,X,cut,C-CFMAS4-12 Roller,Roller bore,4,20.5,0,0,0,X,new,C-CFMAS4-12 Stud,Stud,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,C-CFMAS4-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,2,0,M4,length,6,20.5,2,0,Stud cosmetic thread,C-CFMAS4-12,C-CFMAS4-12,\"MISUMI Economy C-CFMAS4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS5-13,13,9,0.5,0,0,X,new,C-CFMAS5-13 Roller,Roller,5,9,0.5,0,0,X,cut,C-CFMAS5-13 Roller,Roller bore,5,23.5,0,0,0,X,new,C-CFMAS5-13 Stud,Stud,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,C-CFMAS5-13 Stud,\"Hex socket depth (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5,2.5,0,Stud cosmetic thread,C-CFMAS5-13,C-CFMAS5-13,\"MISUMI Economy C-CFMAS5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS6-16,16,11,0.5,0,0,X,new,C-CFMAS6-16 Roller,Roller,6,11,0.5,0,0,X,cut,C-CFMAS6-16 Roller,Roller bore,6,28.5,0,0,0,X,new,C-CFMAS6-16 Stud,Stud,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,C-CFMAS6-16 Stud,\"Hex socket depth (appearance, approximate)\",24,3,0,M6,length,9,28.5,3,0,Stud cosmetic thread,C-CFMAS6-16,C-CFMAS6-16,\"MISUMI Economy C-CFMAS6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS8-19,19,11,0.5,0,0,X,new,C-CFMAS8-19 Roller,Roller,8,11,0.5,0,0,X,cut,C-CFMAS8-19 Roller,Roller bore,8,32.5,0,0,0,X,new,C-CFMAS8-19 Stud,Stud,YZ,Drive socket,2.3094010767585034,0,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,C-CFMAS8-19 Stud,\"Hex socket depth (appearance, approximate)\",27,4,0,M8,length,11,32.5,4,0,Stud cosmetic thread,C-CFMAS8-19,C-CFMAS8-19,\"MISUMI Economy C-CFMAS8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS10-22,22,12,0.5,0,0,X,new,C-CFMAS10-22 Roller,Roller,10,12,0.5,0,0,X,cut,C-CFMAS10-22 Roller,Roller bore,10,36.5,0,0,0,X,new,C-CFMAS10-22 Stud,Stud,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFMAS10-22 Stud,\"Hex socket depth (appearance, approximate)\",30,5,0,M10x1.25,length,13,36.5,5,0,Stud cosmetic thread,C-CFMAS10-22,C-CFMAS10-22,\"MISUMI Economy C-CFMAS10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS10-26,26,12,0.5,0,0,X,new,C-CFMAS10-26 Roller,Roller,10,12,0.5,0,0,X,cut,C-CFMAS10-26 Roller,Roller bore,10,36.5,0,0,0,X,new,C-CFMAS10-26 Stud,Stud,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFMAS10-26 Stud,\"Hex socket depth (appearance, approximate)\",30,5,0,M10x1.25,length,13,36.5,5,0,Stud cosmetic thread,C-CFMAS10-26,C-CFMAS10-26,\"MISUMI Economy C-CFMAS10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS12-30,30,14,0.5,0,0,X,new,C-CFMAS12-30 Roller,Roller,12,14,0.5,0,0,X,cut,C-CFMAS12-30 Roller,Roller bore,12,40.5,0,0,0,X,new,C-CFMAS12-30 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMAS12-30 Stud,\"Hex socket depth (appearance, approximate)\",33.5,6,0,M12x1.5,length,14,40.5,6,0,Stud cosmetic thread,C-CFMAS12-30,C-CFMAS12-30,\"MISUMI Economy C-CFMAS12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS12-32,32,14,0.5,0,0,X,new,C-CFMAS12-32 Roller,Roller,12,14,0.5,0,0,X,cut,C-CFMAS12-32 Roller,Roller bore,12,40.5,0,0,0,X,new,C-CFMAS12-32 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMAS12-32 Stud,\"Hex socket depth (appearance, approximate)\",33.5,6,0,M12x1.5,length,14,40.5,6,0,Stud cosmetic thread,C-CFMAS12-32,C-CFMAS12-32,\"MISUMI Economy C-CFMAS12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS16-35,35,18,0.75,0,0,X,new,C-CFMAS16-35 Roller,Roller,16,18,0.75,0,0,X,cut,C-CFMAS16-35 Roller,Roller bore,16,52.75,0,0,0,X,new,C-CFMAS16-35 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMAS16-35 Stud,\"Hex socket depth (appearance, approximate)\",43.75,8,0,M16x1.5,length,18,52.75,8,0,Stud cosmetic thread,C-CFMAS16-35,C-CFMAS16-35,\"MISUMI Economy C-CFMAS16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMAS18-40,40,20,0.75,0,0,X,new,C-CFMAS18-40 Roller,Roller,18,20,0.75,0,0,X,cut,C-CFMAS18-40 Roller,Roller bore,18,58.75,0,0,0,X,new,C-CFMAS18-40 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMAS18-40 Stud,\"Hex socket depth (appearance, approximate)\",48.75,9,0,M18x1.5,length,20,58.75,9,0,Stud cosmetic thread,C-CFMAS18-40,C-CFMAS18-40,\"MISUMI Economy C-CFMAS18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS3-10,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS4-12,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS5-13,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS6-16,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS8-19,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS10-22,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS10-26,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS12-30,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS12-32,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS16-35,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\nC-CFMRS18-40,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0,0,0,,,,\n"
+  },
+  "arguments2": {
+   "columns": {
+    "code": "text",
+    "g0v58": "text",
+    "g0v59": "text",
+    "g0v60": "text",
+    "g1v0": "text",
+    "g1v1": "text",
+    "g1v2": "number",
+    "g1v3": "number",
+    "g1v4": "number",
+    "g1v5": "number",
+    "g1v6": "number",
+    "g1v7": "number",
+    "g1v8": "number",
+    "g1v9": "number",
+    "g1v10": "number",
+    "g1v11": "number",
+    "g1v12": "number",
+    "g1v13": "number",
+    "g1v14": "number",
+    "g1v15": "number",
+    "g1v16": "number",
+    "g1v17": "number",
+    "g1v18": "text",
+    "g1v19": "text",
+    "g1v20": "text",
+    "g1v21": "number",
+    "g1v22": "number",
+    "g1v23": "number",
+    "g1v24": "number",
+    "g1v25": "number",
+    "g1v26": "text",
+    "g1v27": "text",
+    "g1v28": "text",
+    "g1v29": "text",
+    "g1v30": "text",
+    "g1v31": "text",
+    "g1v32": "number",
+    "g1v33": "number",
+    "g1v34": "number",
+    "g1v35": "number",
+    "g1v36": "number",
+    "g1v37": "number",
+    "g1v38": "number",
+    "g1v39": "number",
+    "g1v40": "number",
+    "g1v41": "number",
+    "g1v42": "number",
+    "g1v43": "number",
+    "g1v44": "number",
+    "g1v45": "text",
+    "g1v46": "text",
+    "g1v47": "text",
+    "g1v48": "number",
+    "g1v49": "number",
+    "g1v50": "number",
+    "g1v51": "text",
+    "g1v52": "text",
+    "g1v53": "number",
+    "g1v54": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g0v58,g0v59,g0v60,g1v0,g1v1,g1v2,g1v3,g1v4,g1v5,g1v6,g1v7,g1v8,g1v9,g1v10,g1v11,g1v12,g1v13,g1v14,g1v15,g1v16,g1v17,g1v18,g1v19,g1v20,g1v21,g1v22,g1v23,g1v24,g1v25,g1v26,g1v27,g1v28,g1v29,g1v30,g1v31,g1v32,g1v33,g1v34,g1v35,g1v36,g1v37,g1v38,g1v39,g1v40,g1v41,g1v42,g1v43,g1v44,g1v45,g1v46,g1v47,g1v48,g1v49,g1v50,g1v51,g1v52,g1v53,g1v54\nC-CFMAS3-10,SUS440 equivalent,C-CFMAS3-10,\"MISUMI Economy C-CFMAS3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS4-12,SUS440 equivalent,C-CFMAS4-12,\"MISUMI Economy C-CFMAS4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS5-13,SUS440 equivalent,C-CFMAS5-13,\"MISUMI Economy C-CFMAS5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS6-16,SUS440 equivalent,C-CFMAS6-16,\"MISUMI Economy C-CFMAS6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS8-19,SUS440 equivalent,C-CFMAS8-19,\"MISUMI Economy C-CFMAS8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS10-22,SUS440 equivalent,C-CFMAS10-22,\"MISUMI Economy C-CFMAS10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS10-26,SUS440 equivalent,C-CFMAS10-26,\"MISUMI Economy C-CFMAS10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS12-30,SUS440 equivalent,C-CFMAS12-30,\"MISUMI Economy C-CFMAS12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS12-32,SUS440 equivalent,C-CFMAS12-32,\"MISUMI Economy C-CFMAS12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS16-35,SUS440 equivalent,C-CFMAS16-35,\"MISUMI Economy C-CFMAS16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMAS18-40,SUS440 equivalent,C-CFMAS18-40,\"MISUMI Economy C-CFMAS18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,,0,0\nC-CFMRS3-10,,,,XY,Roller profile,0.5,1.5,7.5,1.5,7.5,4.987749849933834,7.5,4.987749849933834,4,5,0.5,4.987749849933834,0.5,4.987749849933834,0.5,1.5,x,Roller R500,C-CFMRS3-10 Roller,3,17.5,0,0,0,X,new,C-CFMRS3-10 Stud,Stud,YZ,Drive socket,1.1547005383792517,0,0.577350269189626,1,-0.5773502691896256,1.0000000000000002,-1.1547005383792517,1.414100318299876e-16,-0.5773502691896264,-0.9999999999999998,0.577350269189626,-1,1,cut,C-CFMRS3-10 Stud,\"Hex socket depth (appearance, approximate)\",15,1.5,0,M3,length,5,17.5\nC-CFMRS4-12,,,,XY,Roller profile,0.5,2,8.5,2,8.5,5.983999743991831,8.5,5.983999743991831,4.5,6,0.5,5.983999743991831,0.5,5.983999743991831,0.5,2,x,Roller R500,C-CFMRS4-12 Roller,4,20.5,0,0,0,X,new,C-CFMRS4-12 Stud,Stud,YZ,Drive socket,1.4433756729740645,0,0.7216878364870324,1.25,-0.7216878364870319,1.2500000000000002,-1.4433756729740645,1.767625397874845e-16,-0.7216878364870329,-1.2499999999999998,0.7216878364870324,-1.25,1.25,cut,C-CFMRS4-12 Stud,\"Hex socket depth (appearance, approximate)\",17.5,2,0,M4,length,6,20.5\nC-CFMRS5-13,,,,XY,Roller profile,0.5,2.5,9.5,2.5,9.5,6.479749589920914,9.5,6.479749589920914,5,6.5,0.5,6.479749589920914,0.5,6.479749589920914,0.5,2.5,x,Roller R500,C-CFMRS5-13 Roller,5,23.5,0,0,0,X,new,C-CFMRS5-13 Stud,Stud,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,C-CFMRS5-13 Stud,\"Hex socket depth (appearance, approximate)\",19.75,2.5,0,M5,length,7.5,23.5\nC-CFMRS6-16,,,,XY,Roller profile,0.5,3,11.5,3,11.5,7.969749084882153,11.5,7.969749084882153,6,8,0.5,7.969749084882153,0.5,7.969749084882153,0.5,3,x,Roller R500,C-CFMRS6-16 Roller,6,28.5,0,0,0,X,new,C-CFMRS6-16 Stud,Stud,YZ,Drive socket,1.7320508075688774,0,0.8660254037844389,1.5,-0.8660254037844384,1.5000000000000002,-1.7320508075688774,2.1211504774498138e-16,-0.8660254037844395,-1.4999999999999996,0.8660254037844389,-1.5,1.5,cut,C-CFMRS6-16 Stud,\"Hex socket depth (appearance, approximate)\",24,3,0,M6,length,9,28.5\nC-CFMRS8-19,,,,XY,Roller profile,0.5,4,11.5,4,11.5,9.469749084882153,11.5,9.469749084882153,6,9.5,0.5,9.469749084882153,0.5,9.469749084882153,0.5,4,x,Roller R500,C-CFMRS8-19 Roller,8,32.5,0,0,0,X,new,C-CFMRS8-19 Stud,Stud,YZ,Drive socket,2.3094010767585034,0,1.154700538379252,2,-1.1547005383792512,2.0000000000000004,-2.3094010767585034,2.828200636599752e-16,-1.1547005383792528,-1.9999999999999996,1.154700538379252,-2,2,cut,C-CFMRS8-19 Stud,\"Hex socket depth (appearance, approximate)\",27,4,0,M8,length,11,32.5\nC-CFMRS10-22,,,,XY,Roller profile,0.5,5,12.5,5,12.5,10.963998703906668,12.5,10.963998703906668,6.5,11,0.5,10.963998703906668,0.5,10.963998703906668,0.5,5,x,Roller R500,C-CFMRS10-22 Roller,10,36.5,0,0,0,X,new,C-CFMRS10-22 Stud,Stud,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFMRS10-22 Stud,\"Hex socket depth (appearance, approximate)\",30,5,0,M10x1.25,length,13,36.5\nC-CFMRS10-26,,,,XY,Roller profile,0.5,5,12.5,5,12.5,12.963998703906668,12.5,12.963998703906668,6.5,13,0.5,12.963998703906668,0.5,12.963998703906668,0.5,5,x,Roller R500,C-CFMRS10-26 Roller,10,36.5,0,0,0,X,new,C-CFMRS10-26 Stud,Stud,YZ,Drive socket,2.886751345948129,0,1.4433756729740648,2.5,-1.4433756729740639,2.5000000000000004,-2.886751345948129,3.53525079574969e-16,-1.4433756729740659,-2.4999999999999996,1.4433756729740648,-2.5,2.5,cut,C-CFMRS10-26 Stud,\"Hex socket depth (appearance, approximate)\",30,5,0,M10x1.25,length,13,36.5\nC-CFMRS12-30,,,,XY,Roller profile,0.5,6,14.5,6,14.5,14.950997598764673,14.5,14.950997598764673,7.5,15,0.5,14.950997598764673,0.5,14.950997598764673,0.5,6,x,Roller R500,C-CFMRS12-30 Roller,12,40.5,0,0,0,X,new,C-CFMRS12-30 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMRS12-30 Stud,\"Hex socket depth (appearance, approximate)\",33.5,6,0,M12x1.5,length,14,40.5\nC-CFMRS12-32,,,,XY,Roller profile,0.5,6,14.5,6,14.5,15.950997598764673,14.5,15.950997598764673,7.5,16,0.5,15.950997598764673,0.5,15.950997598764673,0.5,6,x,Roller R500,C-CFMRS12-32 Roller,12,40.5,0,0,0,X,new,C-CFMRS12-32 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMRS12-32 Stud,\"Hex socket depth (appearance, approximate)\",33.5,6,0,M12x1.5,length,14,40.5\nC-CFMRS16-35,,,,XY,Roller profile,0.75,8,18.75,8,18.75,17.418993437936876,18.75,17.418993437936876,9.75,17.5,0.75,17.418993437936876,0.75,17.418993437936876,0.75,8,x,Roller R500,C-CFMRS16-35 Roller,16,52.75,0,0,0,X,new,C-CFMRS16-35 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMRS16-35 Stud,\"Hex socket depth (appearance, approximate)\",43.75,8,0,M16x1.5,length,18,52.75\nC-CFMRS18-40,,,,XY,Roller profile,0.75,9,20.75,9,20.75,19.899989997999512,20.75,19.899989997999512,10.75,20,0.75,19.899989997999512,0.75,19.899989997999512,0.75,9,x,Roller R500,C-CFMRS18-40 Roller,18,58.75,0,0,0,X,new,C-CFMRS18-40 Stud,Stud,YZ,Drive socket,3.464101615137755,0,1.7320508075688779,3,-1.7320508075688767,3.0000000000000004,-3.464101615137755,4.2423009548996277e-16,-1.732050807568879,-2.999999999999999,1.7320508075688779,-3,3,cut,C-CFMRS18-40 Stud,\"Hex socket depth (appearance, approximate)\",48.75,9,0,M18x1.5,length,20,58.75\n"
+  },
+  "arguments3": {
+   "columns": {
+    "code": "text",
+    "g1v55": "number",
+    "g1v56": "number",
+    "g1v57": "text",
+    "g1v58": "text",
+    "g1v59": "text",
+    "g1v60": "text",
+    "g1v61": "text",
+    "g1v62": "text",
+    "g1v63": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,g1v55,g1v56,g1v57,g1v58,g1v59,g1v60,g1v61,g1v62,g1v63\nC-CFMAS3-10,0,0,,,,,,,\nC-CFMAS4-12,0,0,,,,,,,\nC-CFMAS5-13,0,0,,,,,,,\nC-CFMAS6-16,0,0,,,,,,,\nC-CFMAS8-19,0,0,,,,,,,\nC-CFMAS10-22,0,0,,,,,,,\nC-CFMAS10-26,0,0,,,,,,,\nC-CFMAS12-30,0,0,,,,,,,\nC-CFMAS12-32,0,0,,,,,,,\nC-CFMAS16-35,0,0,,,,,,,\nC-CFMAS18-40,0,0,,,,,,,\nC-CFMRS3-10,1.5,0,Stud cosmetic thread,C-CFMRS3-10,C-CFMRS3-10,\"MISUMI Economy C-CFMRS3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS3-10,\"MISUMI Economy C-CFMRS3-10; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS4-12,2,0,Stud cosmetic thread,C-CFMRS4-12,C-CFMRS4-12,\"MISUMI Economy C-CFMRS4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS4-12,\"MISUMI Economy C-CFMRS4-12; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS5-13,2.5,0,Stud cosmetic thread,C-CFMRS5-13,C-CFMRS5-13,\"MISUMI Economy C-CFMRS5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS5-13,\"MISUMI Economy C-CFMRS5-13; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS6-16,3,0,Stud cosmetic thread,C-CFMRS6-16,C-CFMRS6-16,\"MISUMI Economy C-CFMRS6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS6-16,\"MISUMI Economy C-CFMRS6-16; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS8-19,4,0,Stud cosmetic thread,C-CFMRS8-19,C-CFMRS8-19,\"MISUMI Economy C-CFMRS8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS8-19,\"MISUMI Economy C-CFMRS8-19; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS10-22,5,0,Stud cosmetic thread,C-CFMRS10-22,C-CFMRS10-22,\"MISUMI Economy C-CFMRS10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS10-22,\"MISUMI Economy C-CFMRS10-22; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS10-26,5,0,Stud cosmetic thread,C-CFMRS10-26,C-CFMRS10-26,\"MISUMI Economy C-CFMRS10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS10-26,\"MISUMI Economy C-CFMRS10-26; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS12-30,6,0,Stud cosmetic thread,C-CFMRS12-30,C-CFMRS12-30,\"MISUMI Economy C-CFMRS12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS12-30,\"MISUMI Economy C-CFMRS12-30; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS12-32,6,0,Stud cosmetic thread,C-CFMRS12-32,C-CFMRS12-32,\"MISUMI Economy C-CFMRS12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS12-32,\"MISUMI Economy C-CFMRS12-32; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS16-35,8,0,Stud cosmetic thread,C-CFMRS16-35,C-CFMRS16-35,\"MISUMI Economy C-CFMRS16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS16-35,\"MISUMI Economy C-CFMRS16-35; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\nC-CFMRS18-40,9,0,Stud cosmetic thread,C-CFMRS18-40,C-CFMRS18-40,\"MISUMI Economy C-CFMRS18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\",SUS440 equivalent,C-CFMRS18-40,\"MISUMI Economy C-CFMRS18-40; nominal catalogue geometry. Internals and edge details (appearance, approximate).\"\n"
+  }
+ },
+ "defaults": {},
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments1",
+   "as": "a1",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments2",
+   "as": "a2",
+   "key": {
+    "code": "code"
+   }
+  },
+  {
+   "table": "arguments3",
+   "as": "a3",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v0}",
+    "height": "${a1.g0v1}",
+    "base": [
+     "${a1.g0v2}",
+     "${a1.g0v3}",
+     "${a1.g0v4}"
+    ],
+    "axis": "${a1.g0v5}",
+    "operation": "${a1.g0v6}",
+    "body_name": "${a1.g0v7}",
+    "name": "${a1.g0v8}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v9}",
+    "height": "${a1.g0v10}",
+    "base": [
+     "${a1.g0v11}",
+     "${a1.g0v12}",
+     "${a1.g0v13}"
+    ],
+    "axis": "${a1.g0v14}",
+    "operation": "${a1.g0v15}",
+    "targets": [
+     "${a1.g0v16}"
+    ],
+    "name": "${a1.g0v17}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a1.g0v18}",
+    "height": "${a1.g0v19}",
+    "base": [
+     "${a1.g0v20}",
+     "${a1.g0v21}",
+     "${a1.g0v22}"
+    ],
+    "axis": "${a1.g0v23}",
+    "operation": "${a1.g0v24}",
+    "body_name": "${a1.g0v25}",
+    "name": "${a1.g0v26}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a1.g0v27}",
+    "name": "${a1.g0v28}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a1.g0v29}",
+      "${a1.g0v30}"
+     ],
+     [
+      "${a1.g0v31}",
+      "${a1.g0v32}"
+     ],
+     [
+      "${a1.g0v33}",
+      "${a1.g0v34}"
+     ],
+     [
+      "${a1.g0v35}",
+      "${a1.g0v36}"
+     ],
+     [
+      "${a1.g0v37}",
+      "${a1.g0v38}"
+     ],
+     [
+      "${a1.g0v39}",
+      "${a1.g0v40}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${a1.g0v41}",
+    "operation": "${a1.g0v42}",
+    "targets": [
+     "${a1.g0v43}"
+    ],
+    "name": "${a1.g0v44}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${a1.g0v45}",
+     "${a1.g0v46}",
+     "${a1.g0v47}"
+    ],
+    "designation": "${a1.g0v48}",
+    "extent": "${a1.g0v49}",
+    "length": "${a1.g0v50}",
+    "from": [
+     "${a1.g0v51}",
+     "${a1.g0v52}",
+     "${a1.g0v53}"
+    ],
+    "name": "${a1.g0v54}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a1.g0v55}",
+    "part_number": "${a1.g0v56}",
+    "description": "${a1.g0v57}",
+    "material": "${a2.g0v58}"
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a2.g0v59}",
+     "description": "${a2.g0v60}"
+    }
+   },
+   "when": "s.topology == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a2.g1v0}",
+    "name": "${a2.g1v1}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a2.g1v2}",
+      "${a2.g1v3}"
+     ],
+     [
+      "${a2.g1v4}",
+      "${a2.g1v5}"
+     ],
+     [
+      "${a2.g1v6}",
+      "${a2.g1v7}"
+     ]
+    ]
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "${a2.g1v8}",
+     "${a2.g1v9}"
+    ],
+    "through": [
+     "${a2.g1v10}",
+     "${a2.g1v11}"
+    ],
+    "end": [
+     "${a2.g1v12}",
+     "${a2.g1v13}"
+    ]
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a2.g1v14}",
+      "${a2.g1v15}"
+     ],
+     [
+      "${a2.g1v16}",
+      "${a2.g1v17}"
+     ]
+    ]
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "${a2.g1v18}",
+    "name": "${a2.g1v19}",
+    "body_name": "${a2.g1v20}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${a2.g1v21}",
+    "height": "${a2.g1v22}",
+    "base": [
+     "${a2.g1v23}",
+     "${a2.g1v24}",
+     "${a2.g1v25}"
+    ],
+    "axis": "${a2.g1v26}",
+    "operation": "${a2.g1v27}",
+    "body_name": "${a2.g1v28}",
+    "name": "${a2.g1v29}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "${a2.g1v30}",
+    "name": "${a2.g1v31}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${a2.g1v32}",
+      "${a2.g1v33}"
+     ],
+     [
+      "${a2.g1v34}",
+      "${a2.g1v35}"
+     ],
+     [
+      "${a2.g1v36}",
+      "${a2.g1v37}"
+     ],
+     [
+      "${a2.g1v38}",
+      "${a2.g1v39}"
+     ],
+     [
+      "${a2.g1v40}",
+      "${a2.g1v41}"
+     ],
+     [
+      "${a2.g1v42}",
+      "${a2.g1v43}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${a2.g1v44}",
+    "operation": "${a2.g1v45}",
+    "targets": [
+     "${a2.g1v46}"
+    ],
+    "name": "${a2.g1v47}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${a2.g1v48}",
+     "${a2.g1v49}",
+     "${a2.g1v50}"
+    ],
+    "designation": "${a2.g1v51}",
+    "extent": "${a2.g1v52}",
+    "length": "${a2.g1v53}",
+    "from": [
+     "${a2.g1v54}",
+     "${a3.g1v55}",
+     "${a3.g1v56}"
+    ],
+    "name": "${a3.g1v57}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${a3.g1v58}",
+    "part_number": "${a3.g1v59}",
+    "description": "${a3.g1v60}",
+    "material": "${a3.g1v61}"
+   },
+   "when": "s.topology == 1"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${a3.g1v62}",
+     "description": "${a3.g1v63}"
+    }
+   },
+   "when": "s.topology == 1"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-CFMAS3-10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS4-12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS3-10",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS4-12",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS5-13",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS6-16",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS8-19",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS10-22",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS10-26",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS12-30",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS12-32",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS16-35",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMRS18-40",
+   "dimensions": {}
+  },
+  {
+   "code": "C-CFMAS3-10-X",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  },
+  {
+   "code": "C-CFMAS999-999",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue selection or option; choose an available code from data/sizes.csv"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cam.stainless-cam-follower",
+  "version": "0.1.1",
+  "sources_hash": "sha256:5256ffbd9135d7afdf100fc6b16c498ad77273432cf9426f51d86d0cdc3572e5",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

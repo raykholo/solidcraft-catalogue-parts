@@ -2107,6 +2107,414 @@
    "sources_hash": "sha256:d0c7006a98320c572f257727877cb8f7c4e723cd76c6a687c991422479fe6b48"
   },
   {
+   "id": "misumi.cam.cam-follower",
+   "name": "MISUMI Economy cam follower",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "cam-follower",
+     "generator": "cam-follower",
+     "pattern": "^(?:C-CFFR|C-CFR|C-CFU|C-CFUG|C-CFUR|C-CFURG)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stud_diameter_mm": "{size}",
+      "roller_diameter_mm": "{selection}"
+     },
+     "examples": [
+      "C-CFU5-13",
+      "C-CFFR20-52"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "C-CFU5-13-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/cam-follower",
+   "level": "Checked",
+   "sources_hash": "sha256:6fab81b7ef5d13a7c99ffdf389d8d7875cf02c47ee009e83e808ed1b1fbabca0"
+  },
+  {
+   "id": "misumi.cam.coated-cam-follower",
+   "name": "MISUMI Economy coated cam follower",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "coated-cam-follower",
+     "generator": "coated-cam-follower",
+     "pattern": "^(?:C-CFFRUA|C-CFFRUCS)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stud_diameter_mm": "{size}",
+      "roller_diameter_mm": "{selection}"
+     },
+     "examples": [
+      "C-CFFRUA3-10",
+      "C-CFFRUCS20-52"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "C-CFFRUA3-10-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/coated-cam-follower",
+   "level": "Checked",
+   "sources_hash": "sha256:e59ddb69a1e2076c91125ea2f8b9021d032b5f312f7265456fca5f740b36c25b"
+  },
+  {
+   "id": "misumi.cam.hex-cam-follower",
+   "name": "MISUMI Economy hex cam follower",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "hex-cam-follower",
+     "generator": "hex-cam-follower",
+     "pattern": "^(?:C-CFA|C-CFAG|C-CFFA|C-CFFAG|C-CFUA|C-CFUAG|C-CUA|C-CUAG)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stud_diameter_mm": "{size}",
+      "roller_diameter_mm": "{selection}"
+     },
+     "examples": [
+      "C-CUA3-10",
+      "C-CFFAG30-90"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "C-CUA3-10-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/hex-cam-follower",
+   "level": "Checked",
+   "sources_hash": "sha256:8d966ab4549625eef728b0f6d7e499b10269b3acbec3b3e2f07aaef0e546a1a5"
+  },
+  {
+   "id": "misumi.cam.miniature-cam-follower",
+   "name": "MISUMI Economy miniature cam follower",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "miniature-cam-follower",
+     "generator": "miniature-cam-follower",
+     "pattern": "^(?:C-CF|C-CFS)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stud_diameter_mm": "{size}",
+      "roller_diameter_mm": "{selection}"
+     },
+     "examples": [
+      "C-CF2-4.5",
+      "C-CFS6-12"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "C-CF2-4.5-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/miniature-cam-follower",
+   "level": "Checked",
+   "sources_hash": "sha256:6e7f3ec8ffaf6f4a9f87e16cd33a3194d2fbf0b72daff3e9528aa8e733f25bdd"
+  },
+  {
+   "id": "misumi.cam.nonseparable-bearing",
+   "name": "MISUMI Economy nonseparable bearing",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "nonseparable-bearing",
+     "generator": "nonseparable-bearing",
+     "pattern": "^(?:C-NARTR|C-NARTU|C-NARTV)(?P<size>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-NARTU5",
+      "C-NARTR12"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "C-NARTU5-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/nonseparable-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:b654e1e06686b3852f6b1d4c752792b47a565112097cd83767e9de302f7a25a8"
+  },
+  {
+   "id": "misumi.cam.screw-bearing",
+   "name": "MISUMI Economy screw bearing",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "screw-bearing",
+     "generator": "screw-bearing",
+     "pattern": "^(?:E-NTBG|E-NTBGT|E-NTSBG|E-NTSBGT)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "outer_diameter_mm": "{size}",
+      "thread_length_mm": "{selection}"
+     },
+     "examples": [
+      "E-NTBG6-4",
+      "E-NTSBGT37-20"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "E-NTBG3-4-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/screw-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:dd5ce6d39cb6bc0e2c968299bf94e009ff485c1e78581419b50ddb34014646e9"
+  },
+  {
+   "id": "misumi.cam.separable-bearing",
+   "name": "MISUMI Economy separable bearing",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "separable-bearing",
+     "generator": "separable-bearing",
+     "pattern": "^(?:C-NASTF|C-NASTFZ|C-NASTR|C-NASTZ)(?P<size>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-NASTZ6",
+      "C-NASTF12"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "C-NASTZ6-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/separable-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:ad5183c9f5877ee3f30d44145e597ac641d1c7663bc3913d98c4412c40cc6f6a"
+  },
+  {
+   "id": "misumi.cam.silicon-bearing",
+   "name": "MISUMI Economy silicon bearing",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "silicon-bearing",
+     "generator": "silicon-bearing",
+     "pattern": "^(?:E-SUMBB)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}",
+      "roller_diameter_mm": "{selection}"
+     },
+     "examples": [
+      "E-SUMBB4-13",
+      "E-SUMBB6-28"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "E-SUMBB4-13-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/silicon-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:7464d39a1c433646ec7c97f22ca527e4bab8cec2570ead02caf2297b4482c94c"
+  },
+  {
+   "id": "misumi.cam.silicon-screw-bearing",
+   "name": "MISUMI Economy silicon screw bearing",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "silicon-screw-bearing",
+     "generator": "silicon-screw-bearing",
+     "pattern": "^(?:E-SUMBH)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stud_diameter_mm": "{size}",
+      "roller_diameter_mm": "{selection}"
+     },
+     "examples": [
+      "E-SUMBH4-13",
+      "E-SUMBH6-28"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "E-SUMBH4-13-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/silicon-screw-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:32a4905687e5aa93f3c963ae89b3471ea27e64abbba554891082e9f48407790b"
+  },
+  {
+   "id": "misumi.cam.stainless-cam-follower",
+   "name": "MISUMI Economy stainless cam follower",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cam follower",
+    "Bearing"
+   ],
+   "keywords": [
+    "roller",
+    "cam follower",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "stainless-cam-follower",
+     "generator": "stainless-cam-follower",
+     "pattern": "^(?:C-CFMAS|C-CFMRS)(?P<size>\\d+(?:\\.\\d+)?)-(?P<selection>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stud_diameter_mm": "{size}",
+      "roller_diameter_mm": "{selection}"
+     },
+     "examples": [
+      "C-CFMAS3-10",
+      "C-CFMRS18-40"
+     ],
+     "negative_examples": [
+      "UNKNOWN8-19",
+      "C-CFMAS3-10-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cam/stainless-cam-follower",
+   "level": "Checked",
+   "sources_hash": "sha256:5256ffbd9135d7afdf100fc6b16c498ad77273432cf9426f51d86d0cdc3572e5"
+  },
+  {
    "id": "misumi.conveyor.backlit-center",
    "name": "MISUMI Economy flat belt conveyor: backlit-center",
    "version": "0.1.4",

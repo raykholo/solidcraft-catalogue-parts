@@ -1,0 +1,69 @@
+format = "solidcraft-generator/2"
+id = "miniature-cam-follower"
+name = "MISUMI Economy miniature-cam-follower"
+license = "CC0-1.0"
+model = "miniature-cam-follower.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9.\\-]" }
+[[template]]
+pattern = '{raw}'
+
+[rows."C-CF2-4.5"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CF2.5-5"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CF3-6"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CF4-8"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CF5-10"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CF6-12"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CFS2-4.5"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CFS2.5-5"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CFS3-6"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CFS4-8"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CFS5-10"]
+source = "S999"
+page = "11-116"
+status = "verified"
+
+[rows."C-CFS6-12"]
+source = "S999"
+page = "11-116"
+status = "verified"
