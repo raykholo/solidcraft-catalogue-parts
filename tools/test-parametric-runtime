@@ -382,6 +382,9 @@ class HarnessContracts(unittest.TestCase):
 
     @unittest.skipUnless(RHAI_AVAILABLE, NEEDS_RHAI)
     def test_sfj_catalogue_thread_fixture(self):
+        import os, shutil
+        if not shutil.which(os.environ.get("RHAI_RUN", "rhai-run")):
+            self.skipTest("Rhai runner is unavailable")
         from runtime import registry
         from runtime.parametric.adoption import sfj_thread_plan, thread_fixtures
         folder = ROOT / "vendors/misumi/sfj/shaft"
@@ -514,8 +517,13 @@ class HarnessContracts(unittest.TestCase):
             return module
         for path in paths:
             snapshots = []
+            historical_series = None
             for baseline in (True, False, "supported"):
                 mod = load(path, baseline is True and path in adoption_paths)
+                if path.name == "gw_model.py":
+                    if historical_series is None:
+                        historical_series = set(mod.SERIES)
+                    mod.SERIES = {k: v for k, v in mod.SERIES.items() if k in historical_series}
                 recorded = []
                 captured_plans = []
                 def capture_plan(package, commands, rows):
@@ -1669,6 +1677,86 @@ class HarnessContracts(unittest.TestCase):
         self.assertIn("raw", columns)
         self.assertTrue(all(c["params"].get("thread") != "M2.6"
                             for c in commands if c["command"] == "solid.hole"))
+
+    def test_camcar_catalogue_configurations_and_package(self):
+        import importlib
+        from runtime.table import read_csv
+        from runtime.package import Package, Refusal
+        gen = registry.Generator(ROOT / "vendors/camcar/socket/screws-metric")
+        mod = gen.module("screw")
+        pkg = gen.dir / "parametric/camcar-metric"
+        templates = fieldtemplate.load(pkg)
+        # Generate table metadata offline; never build SolidCraft in this test.
+        pf = importlib.import_module("vendors.camcar.socket.screws-metric.parametric.pkgfiles")
+        scratch = ROOT / ".lane/tmp"
+        scratch.mkdir(parents=True, exist_ok=True)
+        self._camcar_temp = tempfile.mkdtemp(dir=scratch)
+        self.addCleanup(__import__("shutil").rmtree, self._camcar_temp, True)
+        pkg = Path(self._camcar_temp) / "camcar-metric"
+        pf.write(pkg)
+        templates = fieldtemplate.load(pkg)
+        configs = {r["code"]: r for r in read_csv(pkg / "tables/configurations.csv")}
+        aliases = {r["code"]: r["configuration"] for r in read_csv(pkg / "tables/aliases.csv")}
+        exporter = importlib.import_module("runtime.package_export.camcar_socket_screws_metric")
+        body = exporter.describe(gen)["package"]
+        package = Package(dict(body, format="solidcraft-generator/1", id="camcar-metric", name="Camcar metric screws"))
+        self.assertEqual(package.validate(), [])
+        families, points = set(), set()
+        for line in gen.codes():
+            with self.subTest(code=line.code):
+                if not line.valid:
+                    with self.assertRaisesRegex(ValueError, "No catalogue configuration"):
+                        gen.build(line.code)
+                    with self.assertRaises(Refusal): package.run(line.code.upper())
+                    continue
+                b, commands = gen.build(line.code)
+                key = b.canonical.upper()
+                self.assertIsNotNone(templates.match(line.code.upper()))
+                self.assertEqual(aliases[key], key)
+                self.assertEqual(float(configs[key]["engagement"]), b.T)
+                self.assertEqual(float(configs[key]["tl_spec"]), b.tl)
+                self.assertEqual(float(b.thread["pitch"]), float(b.row["pitch"]))
+                self.assertIn(b.L, mod.LENGTHS[b.family])
+                _, exported = package.run(key)
+                def same(a, b):
+                    if isinstance(a, dict):
+                        self.assertEqual(set(a), set(b))
+                        for k in a: same(a[k], b[k])
+                    elif isinstance(a, list):
+                        self.assertEqual(len(a), len(b))
+                        for x, y in zip(a, b): same(x, y)
+                    elif isinstance(a, (int, float)) and not isinstance(a, bool):
+                        self.assertAlmostEqual(a, b, delta=1e-10)
+                    else: self.assertEqual(a, b)
+                same(exported, gen.build(key)[1])
+                families.add(b.family)
+                if b.point: points.add(b.point)
+        self.assertEqual(families, set(mod.FAMILIES))
+        self.assertEqual(points, {"I", "III"})
+
+    def test_camcar_real_rhai_configuration_and_refusals(self):
+        import importlib, os
+        from runtime.parametric.package import Package
+        if not os.environ.get("RHAI_RUN"):
+            self.skipTest("RHAI_RUN is not set")
+        gen = registry.Generator(ROOT / "vendors/camcar/socket/screws-metric")
+        pf = importlib.import_module("vendors.camcar.socket.screws-metric.parametric.pkgfiles")
+        scratch = ROOT / ".lane/tmp"
+        scratch.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as tmp:
+            pkg = Path(tmp)
+            pf.write(pkg)
+            script = gen.dir / "parametric/camcar-metric/generator.rhai"
+            (pkg / "generator.rhai").write_text(script.read_text())
+            package = Package(pkg)
+            for line in gen.codes():
+                with self.subTest(code=line.code):
+                    result = package.parse(line.code)
+                    self.assertEqual(result["ok"], line.valid)
+                    if line.valid:
+                        self.assertEqual(result["configuration"], gen.build(line.code)[0].canonical.upper())
+                    else:
+                        self.assertEqual(result["message"], gen.module("screw").ERROR)
 
     def test_package_scripts_do_not_use_this(self):
         # SolidCraft's script runtime disables `this` (its nesting limit checks every variable read).

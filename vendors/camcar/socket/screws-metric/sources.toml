@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Only the manufacturer's supplied technical manual and extracted text were consulted. No vendor CAD, logos, photographs, third-party dimensions or CAD comparisons."
+
+[[source]]
+id = "S9100"
+catalogue = "STANLEY Engineered Fastening (Camcar), Camcar Socket Screws Technical Manual, Rev 2024"
+url = "https://www.stanleyengineeredfastening.com/-/media/Web/SEF/Resources/Docs/Other/Socket_Screw_Tech_Manual_Rev2024.pdf"
+pages = "Printed pp.45-58; PDF page N equals printed page N in this section"
+
+[[dimension]]
+id = 1
+item = "M-profile external thread limits and coarse pitches"
+value = "See data/threads.csv"
+source = ["S9100"]
+page = "p.45 Table M-2"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "Socket-head body, head and drive dimensions"
+value = "See data/socket-head.csv"
+source = ["S9100"]
+page = "p.46 Table M-4"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "Button-head head, drive, fillet and maximum length dimensions"
+value = "See data/button-head.csv"
+source = ["S9100"]
+page = "p.51 Table M-11"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "Flat-head body, head and drive dimensions"
+value = "See data/flat-head.csv"
+source = ["S9100"]
+page = "p.53 Table M-13"
+status = "published"
+
+[[dimension]]
+id = 5
+item = "Standard lengths"
+value = "See data/lengths.csv"
+source = ["S9100"]
+page = "pp.47,52,54,58 standard-length notes"
+status = "published"
+
+[[dimension]]
+id = 6
+item = "Reference thread and total thread lengths"
+value = "See data/thread-lengths.csv"
+source = ["S9100"]
+page = "p.49 Table M-8; p.55 Table M-15"
+status = "published"
+
+[[dimension]]
+id = 7
+item = "Cup-point set-screw drives, engagement and point diameter"
+value = "See data/set.csv"
+source = ["S9100"]
+page = "p.57 Table M-18; p.58 Table M-19"
+status = "published"
+
+[[dimension]]
+id = 8
+item = "Body and grip limits keyed by family, diameter and length"
+value = "See data/body-grip.csv"
+source = ["S9100"]
+page = "p.48 Table M-6; p.54 Table M-14"
+status = "published"
+
+[[dimension]]
+id = 9
+item = "Socket-head underhead fillet bounds"
+value = "See data/fillets.csv"
+source = ["S9100"]
+page = "p.47 Table M-5"
+status = "published"
+
+[[dimension]]
+id = 10
+item = "Approximate crown, cup rim and floor, lobe contour and bevel choices"
+value = "See data/appearance.csv"
+source = ["S9100"]
+page = "pp.46-58 drawings and notes"
+status = "approximate"
+note = "Illustration choices, never dimension checked"

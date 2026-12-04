@@ -1,0 +1,11 @@
+format = "solidcraft-generator/2"
+id = "camcar-metric"
+name = "Camcar metric socket screws"
+license = "CC0-1.0"
+model = "camcar-metric.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = '{raw}'

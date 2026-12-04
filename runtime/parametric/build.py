@@ -56,7 +56,9 @@ def run(cli, cmds, workdir, src=None, save=None):
         sys.exit(f"solidcraft-cli failed: {r.stderr[-1500:]}\n{json.dumps(err)[:2500]}")
     return out if isinstance(out, list) else out["results"]
 
-def build_model(spec: Spec, pkg: Path, cli: str):
+def build_model(spec: Spec, pkg: Path, cli: str, runner=None):
+    """runner replaces run() (same arguments); a builder passes its own so a command capture can stub it."""
+    run_ = runner or run
     from runtime.parametric.capabilities import supports_thread_parameter
     from runtime.parametric.thread_units import collapse_thread_units
     if supports_thread_parameter():
@@ -89,7 +91,7 @@ def build_model(spec: Spec, pkg: Path, cli: str):
                 add("timeline.suppress", feature=n, suppressed=False)
             elif not u.temp and n in first.suppress:
                 add("timeline.suppress", feature=n, suppressed=True)
-    res = run(cli, cmds, wd, save=wd / "stage1.sc")
+    res = run_(cli, cmds, wd, save=wd / "stage1.sc")
     ids = {}
     for c, r in zip(cmds, res):
         nm = c["params"].get("name")
@@ -106,7 +108,7 @@ def build_model(spec: Spec, pkg: Path, cli: str):
     if spec.rules:
         cfg.append({"command": "config.rule", "params": {"rules": limit_rules(spec.rules(ids))}})
     cfg.append({"command": "config.activate", "params": {"row": next(iter(spec.rows))}})
-    run(cli, cfg, wd, src=wd / "stage1.sc", save=pkg / f"{spec.name}.sc")
+    run_(cli, cfg, wd, src=wd / "stage1.sc", save=pkg / f"{spec.name}.sc")
     if supports_thread_parameter():
         from runtime.parametric.thread_table import write_plan
         write_plan(pkg, cmds, [(key, {**{"param:" + n: str(v) for n, v in row.cells.items()},
