@@ -1,9 +1,10 @@
 // Catalogue orders select stroke configurations and factored option parameters.
 fn resolve(fields) {
-    let code = fields.raw.trim().to_upper();
+    let code = fields.raw.trim();
+    code = code.to_upper();
     let row = table("orders", code);
-    if row == () { refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
-    let params = #{ order_code: "\"" + code + "\"" };
+    if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
+    let params = #{ order_code: table("orders", code, "order_id").to_string() };
     params.dim_0 = table("values", "dim_0", "value").to_string();
     params.dim_1 = table("values", "dim_1", "value").to_string();
     params.dim_2 = table("values", "dim_2", "value").to_string();
@@ -403,5 +404,5 @@ fn resolve(fields) {
 fn fields(configuration, parameters) {
     let row = table("codes", configuration);
     // Find the exact order through the selector parameters retained by resolve.
-    #{ raw: parameters.order_code.replace("\"", "") }
+    #{ raw: table("order_ids", parameters.order_code.to_string(), "code") }
 }

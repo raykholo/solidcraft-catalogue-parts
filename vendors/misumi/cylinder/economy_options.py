@@ -63,9 +63,10 @@ def factor_options(pkg, parts, expanded, parameters, features, dimensions):
     pk.write_csv(orders_path, header, [[row[key] for key in header] for row in orders])
     script = '''// Catalogue orders select stroke configurations and factored option parameters.
 fn resolve(fields) {
-    let code = fields.raw.trim().to_upper();
+    let code = fields.raw.trim();
+    code = code.to_upper();
     let row = table("orders", code);
-    if row == () { refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
+    if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
     let params = #{};
 '''
     script += '\n'.join(expressions)
@@ -78,13 +79,23 @@ fn fields(configuration, parameters) {
     #{ raw: parameters.order_code }
 }
 '''
-    # Keep the selected order in the saved model for inverse code printing.
+    # Model parameters are numeric expressions: a quoted E-ECRL code is parsed
+    # as a reference to E, not as text. Keep a dimensionless catalogue index
+    # in the saved model and recover the order through the inverse table.
+    order_ids = {code: str(i) for i, code in enumerate(parts)}
+    pk.write_csv(pkg / 'tables/order_ids.csv', ['key', 'code', 'source', 'page', 'status'],
+                 [[index, code, 'S2', dimensions['page'], 'needs_review']
+                  for code, index in order_ids.items()])
     parameters.append(dict(command='parameters.add', params=dict(
-        name='order_code', expression='"' + rows[0][0] + '"', unit='')))
-    script = script.replace('let params = #{};', 'let params = #{ order_code: "\\\"" + code + "\\\"" };')
-    script = script.replace('parameters.order_code }', 'parameters.order_code.replace("\\\"", "") }')
+        name='order_code', expression=order_ids[rows[0][0]], unit='')))
+    script = script.replace('let params = #{};',
+                            'let params = #{ order_code: table("orders", code, "order_id").to_string() };')
+    script = script.replace('parameters.order_code }',
+                            'table("order_ids", parameters.order_code.to_string(), "code") }')
+    pk.write_csv(orders_path, header + ['order_id'],
+                 [[row[key] for key in header] + [order_ids[row['key']]] for row in orders])
     for code, row in rows:
-        row['param:order_code'] = '"' + code + '"'
+        row['param:order_code'] = order_ids[code]
     (pkg / 'generator.rhai').write_text(script)
 
     def rules(ids):
