@@ -1,0 +1,32 @@
+[meta]
+clean_room = "Only the supplied manufacturer catalogue pages; no vendor CAD."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page556.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/556.jpg)"
+pages = "05-009"
+[[dimension]]
+id = 556
+item = "Link inner and outer envelope, pitch, radius options, link count and separator availability"
+value = "data/links.csv"
+source = ["S1"]
+source_text = "S1 table and sectional drawing"
+page = "05-009"
+status = "published"
+note = "Straight pose; length is pitch times link count."
+
+[[source]]
+id = "S3"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, separator variations"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page587.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/587.jpg)"
+pages = "05-040"
+[[dimension]]
+id = 587
+item = "C-M15.1S, C-M20.1S and C-M32.1S compatibility with C-MPU and C-MPD of matching height"
+value = "data/accessories.csv"
+source = ["S3"]
+source_text = "S3 compatibility table"
+page = "05-040"
+status = "published"
+note = "No separator dimensions are printed; all C-series separator geometry is appearance, approximate."

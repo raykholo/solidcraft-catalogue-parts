@@ -1,0 +1,12 @@
+format = "solidcraft-generator/2"
+id = "slit-carrier"
+name = "MISUMI cable carrier"
+license = "CC0-1.0"
+model = "slit-carrier.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9-]" }
+length = { type = "decimal", min = 1, max = 3060, unit = "mm" }
+separators = { type = "int", min = 0, max = 65 }
+combs = { type = "int", min = 0, max = 10 }
+[[template]]
+pattern = '{raw}'

@@ -1,0 +1,17 @@
+[meta]
+clean_room = "Only the supplied manufacturer catalogue pages; no vendor CAD."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page557.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/557.jpg)"
+pages = "05-010"
+[[dimension]]
+id = 557
+item = "Link inner and outer envelope, pitch, radius options, link count and separator availability"
+value = "data/links.csv"
+source = ["S1"]
+source_text = "S1 table and sectional drawing"
+page = "05-010"
+status = "published"
+note = "Straight pose; length is pitch times link count."
