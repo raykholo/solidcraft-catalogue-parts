@@ -1,0 +1,13 @@
+format = "solidcraft-generator/2"
+id = "ball-bushing"
+name = "MISUMI Economy non-circulating ball bushings"
+license = "CC0-1.0"
+model = "ball-bushing.sc"
+[parameters]
+double = { type = "int", min = 0, max = 1 }
+dr = { type = "int", min = 0, max = 99 }
+raw = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9 _./-]" }
+[[template]]
+pattern = 'E-LBB[{shape: F|K|H}][0:zero]{dr}[{length: L}]'
+[[template]]
+pattern = '{raw}'

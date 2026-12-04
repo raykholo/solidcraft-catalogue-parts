@@ -1,0 +1,32 @@
+[meta]
+clean_room = "Only the manufacturer published catalogue pages; no vendor CAD or external dimensions used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Linear Ball Bushings Straight / Round Flanged"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page482.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/482.jpg)"
+pages = "p.482 (04-097)"
+[[dimension]]
+id = 482
+item = "Every size: nominal bore and tolerance, D and tolerance, L and tolerance, single/double retainer lengths, stroke and ball rows; groove B W D1 or flange H T d d1 t and PCD W or A F width"
+value = "data/dimensions.csv"
+source = ["S1"]
+source_text = "S1 printed 04-097 dimension and ordering tables"
+page = "p.482 (04-097)"
+status = "published"
+note = "L is the same case length for single and double; L suffix changes retainer and permitted stroke. Retainer not drawn."
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Linear Ball Bushings Square Flanged / Compact Flanged"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page483.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/483.jpg)"
+pages = "p.483 (04-098)"
+[[dimension]]
+id = 483
+item = "Every size: nominal bore and tolerance, D and tolerance, L and tolerance, single/double retainer lengths, stroke and ball rows; groove B W D1 or flange H T d d1 t and PCD W or A F width"
+value = "data/dimensions.csv"
+source = ["S2"]
+source_text = "S2 printed 04-098 dimension and ordering tables"
+page = "p.483 (04-098)"
+status = "published"
+note = "L is the same case length for single and double; L suffix changes retainer and permitted stroke. Retainer not drawn."

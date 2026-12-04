@@ -1,0 +1,16 @@
+== E-LBB30L
+PASS  one closed body                             spec         1  got          1           [S1]
+PASS  overall length L (X)                        spec        64  got    64.0000  +-0.005  [S1 p.482 (04-097) L]
+PASS  outer extent (bbox Y)                       spec        45  got    45.0000  +-0.005  [S1 p.482 (04-097) D]
+PASS  outer extent (bbox Z)                       spec        45  got    45.0000  +-0.005  [S1 p.482 (04-097) D]
+PASS  outside cylinder D 45                       spec       yes  got        yes           [S1 p.482 (04-097) D]
+PASS  bore cylinder dr 30                         spec       yes  got        yes           [S1 p.482 (04-097) dr]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S1 p.482 (04-097)] echoed, not drawn
+PASS  ring grooves: cylinder faces at D1          spec         2  got          2           [S1 p.482 (04-097) D1]
+PASS  ring groove walls                           spec         4  got          4           [S1 p.482 (04-097) W B]
+PASS  groove width W (first)                      spec      1.85  got     1.8500  +-0.005  [S1 p.482 (04-097) W]
+PASS  groove width W (second)                     spec      1.85  got     1.8500  +-0.005  [S1 p.482 (04-097) W]
+PASS  distance between the grooves B              spec      40.8  got    40.8000  +-0.005  [S1 p.482 (04-097) B]
+PASS  part number metadata                        spec  E-LBB30L  got   E-LBB30L           [-]
+PASS  design part number                          spec  E-LBB30L  got   E-LBB30L           [-]
+14/14 passed
