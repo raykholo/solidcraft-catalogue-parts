@@ -54,8 +54,9 @@ def catalogue_codes(family):
 
 def row_key(r):return f"{r['kind']}/{r['module']:g}/{r['model']}"
 
-def prepare(family):
- folder,gen,mod,model=context(family);pkg=folder/'parametric'/f'gear-{family}'
+def prepare(family, pkg=None):
+ folder,gen,mod,model=context(family)
+ pkg=Path(pkg) if pkg is not None else folder/'parametric'/f'gear-{family}'
  tables=pkg/'tables';tables.mkdir(parents=True,exist_ok=True)
  for f in (folder/'data').glob('*.csv'):
   rows=read_csv(f)
@@ -68,7 +69,7 @@ def prepare(family):
  if family=='bevel':
   for code in catalogue_codes(family):
    s=mod.parse(code);values=model.values(s)
-   rows.append(dict(code=code,row=row_key(s.row),description=s.description,material=mod.TYPES['E-'+''.join(ch for ch in code.split('-')[1] if ch.isalpha())]['material']+'; '+mod.TYPES['E-'+''.join(ch for ch in code.split('-')[1] if ch.isalpha())]['surface'],**values,source=s.row['source'],page=s.row['page'],status='derived'))
+   rows.append(dict(code=code,row=row_key(s.row),description=s.description,material=mod.TYPES['E-'+''.join(ch for ch in code.split('-')[1] if ch.isalpha())]['material']+'; '+mod.TYPES['E-'+''.join(ch for ch in code.split('-')[1] if ch.isalpha())]['surface'],**values,source=s.row['source'],page=s.row['page'],status='needs_review'))
    configs.append((code,values))
   write_table(tables/'codes.csv',rows)
   refused=[]
@@ -87,13 +88,13 @@ def prepare(family):
  shutil.copy(folder/'parametric/generator.rhai',pkg/'generator.rhai')
  text=f'format = "solidcraft-generator/2"\nid = "gear-{family}"\nname = "MISUMI Economy {family} gears"\nlicense = "CC0-1.0"\nmodel = "gear-{family}.sc"\n\n[parameters]\nraw = {{ type = "text", min = 1, max = 128, escape = "[A-Za-z0-9./ -]" }}\n\n[[template]]\npattern = \'{{raw}}\'\n'
  for name,_ in configs:
-  text+=f'\n[rows."{name}"]\nsource = "MISUMI FA Economy series catalogue 2025; see sources.toml"\npage = "'+('08-027 to 08-028' if family=='bevel' else '08-029 to 08-036')+'"\nstatus = "derived"\nnote = "Nominal dimensions; tooth root and bevel surface appearance are approximate."\n'
+  text+=f'\n[rows."{name}"]\nsource = "MISUMI FA Economy series catalogue 2025; see sources.toml"\npage = "'+('08-027 to 08-028' if family=='bevel' else '08-029 to 08-036')+'"\nstatus = "needs_review"\nnote = "Nominal dimensions; tooth root and bevel surface appearance are approximate."\n'
  (pkg/'generator.toml').write_text(text)
  (pkg/'configurations.json').write_text(json.dumps(configs,indent=1)+'\n')
  return pkg,configs
 
-def build(family):
- folder,gen,mod,model=context(family);pkg,configs=prepare(family)
+def build(family, pkg=None, model_builder=build_model):
+ folder,gen,mod,model=context(family);pkg,configs=prepare(family,pkg)
  seed=next(v for n,v in configs if family!='bevel' or v['teeth']==40)
  if family=='rack':seed=dict(seed,L=mod.LIMIT['length_max'],holes=0,**{f'x{i+1}':mod.LIMIT['length_max']*(i+1)/(mod.LIMIT['K_max']+1) for i in range(mod.LIMIT['K_max'])})
  commands,conditions=model.geometry(seed,'Gear',True)
@@ -109,8 +110,9 @@ def build(family):
    for on in (True,False):
     out.append(dict(id=f'f{i}-{on}',name=feature+str(on),condition=condition if on else dict(type='not',condition=condition),effect=dict(type='drive_suppression',feature=ids[feature],value=not on)))
   return out
- build_model(pkg,f'gear-{family}.sc',commands,list(seed),features,rows,rules,configs[0][0])
- package_files_json(pkg,folder/'parametric'/f'gear-{family}.files.json')
+ model_builder(pkg,f'gear-{family}.sc',commands,list(seed),features,rows,rules,configs[0][0])
+ package_files_json(pkg,pkg.parent/f'gear-{family}.files.json')
+ return pkg
 
 def support(h,res,code,family):
  _,_,mod,_=context(family);s=res['support']
