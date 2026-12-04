@@ -40,7 +40,10 @@ OWN_GEOMETRY_SERIES = {"WE", "QW", "CG", "CRG"}
 def guideway_model_at(commit):
     """gw_model.py at an older commit, plus only the key aliases that let the QE, QH and QR series (added later)
     reuse the EG, HG and RG geometry, so the old model can be compared with the current one for every series."""
-    source = subprocess.check_output(["git", "show", commit + ":vendors/hiwin/guideway-parametric/gw_model.py"], cwd=ROOT, text=True)
+    # A baseline whose commit is not in this repository's history is kept as a fixture file.
+    fixture = ROOT / "tools/fixtures" / f"gw_model-{commit}.py"
+    source = fixture.read_text() if fixture.is_file() else subprocess.check_output(
+        ["git", "show", commit + ":vendors/hiwin/guideway-parametric/gw_model.py"], cwd=ROOT, text=True)
     for old, new, count in (
             ('S.key == "EG"', 'S.key in ("EG", "QE")', 2),
             ('S.key == "HG"', 'S.key in ("HG", "QH")', 1),
