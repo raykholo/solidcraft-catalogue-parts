@@ -1,0 +1,33 @@
+[meta]
+clean_room = "Only the manufacturer catalogue extracts were consulted; no vendor CAD or images."
+[[source]]
+id = "S1"
+catalogue = "SPIROL Threaded Inserts for Plastics Design Guide, UK, 04/26"
+url = "https://uk.spirol.com/assets/files/ins-threaded-inserts-design-guide-uk.pdf"
+pages = "Printed pp.5,8-10; PDF page = printed page + 2"
+[[dimension]]
+id = 1
+item = "Thread, overknurl A, pilot P, length L, head H and T, recommended hole D (and E for tapered inserts)"
+source = ["S1"]
+page = "8-10"
+status = "published"
+[[dimension]]
+id = 2
+item = "Minimum hole depth L + 2 thread pitches; straight taper maximum 1 degree; tapered hole included angle 8 degrees; optimum boss diameter 2-3 insert diameters"
+source = ["S1"]
+page = "5"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "hole_depth = L + 2 pitch, optimum boss low = 2A and high = 3A; Unified pitch = 25.4/TPI"
+source = ["S1"]
+page = "5,8-9"
+status = "derived"
+[[dimension]]
+id = 4
+item = "Illustrative internal bore: nominal thread major diameter minus pitch; axial band positions and groove diameters"
+source = []
+page = ""
+status = "approximate"
+note = "Appearance only; never dimension checked. Bore uses the listed thread size and pitch (metric nominal diameter, Unified numbered major diameter (0.060 + 0.013N) inches, or fractional inch diameter), minus one pitch; not a published minor diameter or fit. The CSV status describes the published envelope columns; derived and appearance columns are identified here."

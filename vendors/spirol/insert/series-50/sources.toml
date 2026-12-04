@@ -1,0 +1,46 @@
+[meta]
+clean_room = "Only SPIROL manufacturer catalogue pages; no vendor CAD, logos or photos. PDF page = printed page + 2 in both guides."
+[[source]]
+id = "S1"
+catalogue = "SPIROL Threaded Inserts for Plastics Design Guide, UK, 04/26"
+url = "https://uk.spirol.com/assets/files/ins-threaded-inserts-design-guide-uk.pdf"
+pages = "Printed pp.5,11-12 (PDF pp.7,13-14)"
+[[source]]
+id = "S2"
+catalogue = "SPIROL Inserts for Plastics, US"
+url = "https://shop.spirol.com/Asset/Inserts-for-Plastics.pdf"
+pages = "Printed pp.5,11-12 (PDF pp.7,13-14); self-tapping on p.11, press-in on p.12"
+[[dimension]]
+id = 1
+item = "Listed threads, A, P (press-in only), L, H and T (headed only), D and F (self-tapping only); material and finish choices"
+source = ["S1", "S2"]
+page = "UK pp.11-12; US pp.12-11 respectively"
+status = "published"
+note = "sizes.csv uses UK printed metric conversion columns and the printed inch ordering-length tokens. P=A for Series 10 is an unused compatibility field, not a claimed pilot dimension."
+[[dimension]]
+id = 2
+item = "Press-in hole minimum depth L + 2 thread pitches; self-tapping minimum depth 1.2L; straight-hole taper maximum 1 degree included"
+source = ["S1", "S2"]
+page = "5"
+status = "derived"
+[[dimension]]
+id = 3
+item = "Headed counterbore diameter H + 0.5 to H + 1.3 mm and minimum depth T; self-tapping counterbore diameter at least A, reference mean depth F"
+source = ["S1", "S2"]
+page = "5; UK pp.11-12; US pp.12-11"
+status = "derived"
+note = "cb_d_max=0 and cb_depth_min=0 mean unspecified for self-tapping, not zero allowed depth. cb_depth_mean is the published reference F. All counterbore outputs zero for Series 50 mean no counterbore recommendation."
+[[dimension]]
+id = 4
+item = "Optimum boss range 2A to 3A; Unified pitch from 25.4/TPI"
+source = ["S1", "S2"]
+page = "5"
+status = "derived"
+note = "Optimum guidance, not minimum boss/wall guarantee; press-in needs larger walls to withstand installation stresses (p.6)."
+[[dimension]]
+id = 5
+item = "Illustrative internal bore: nominal thread major diameter minus pitch; axial retention bands, ring illustration of Series 10 external threads, root diameter and edge details"
+source = []
+page = ""
+status = "approximate"
+note = "Appearance only; never dimension checked. Bore uses the listed thread size and pitch (metric nominal diameter, Unified numbered major diameter (0.060 + 0.013N) inches, or fractional inch diameter), minus one pitch; not a published minor diameter or fit. CSV status applies to published envelope columns; derived and approximate columns are identified here."

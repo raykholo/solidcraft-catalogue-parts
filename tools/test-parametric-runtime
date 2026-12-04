@@ -570,7 +570,9 @@ class HarnessContracts(unittest.TestCase):
                                 self.assertIn(fixture["parameter"], fixture["forward"])
                 snapshots.append(json.dumps(recorded, sort_keys=True))
             self.assertEqual(snapshots[0], snapshots[1], str(path.relative_to(root)))
-            adopted = path in adoption_paths
+            # The explicit list adopted thread parameters later (compared with its git baseline); a builder written since
+            # adopts them itself (imports thread_table.adopt) and may also change its stream when they are supported.
+            adopted = path in adoption_paths or "thread_table import adopt" in path.read_text()
             if adopted:
                 self.assertNotEqual(snapshots[1], snapshots[2], str(path.relative_to(root)))
             else:
@@ -590,7 +592,8 @@ class HarnessContracts(unittest.TestCase):
                         for c in walk(json.loads(snapshots[0]))
                         if c["command"] in {"solid.hole", "solid.thread"}}
             literals = {value for value in literals if isinstance(value, str)
-                        and __import__("re").fullmatch(r"M[0-9]+(?:\.[0-9]+)?(?:x[0-9]+(?:\.[0-9]+)?)?", value)}
+                        and __import__("re").fullmatch(r"M[0-9]+(?:\.[0-9]+)?(?:x[0-9]+(?:\.[0-9]+)?)?"  # ISO metric
+                                               r"|(?:#[0-9]+|[0-9]+(?:/[0-9]+)?)-[0-9]+ UN[CF]", value)}  # unified inch
             for snapshot_index, snapshot in enumerate(snapshots):
                 commands = list(walk(json.loads(snapshot)))
                 text = {c["params"]["name"] for c in commands if c["command"] == "parameters.add"

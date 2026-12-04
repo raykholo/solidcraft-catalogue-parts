@@ -1,0 +1,9 @@
+format = "solidcraft-generator/2"
+id = "series-50"
+name = "SPIROL series-50"
+license = "CC0-1.0"
+model = "series-50.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9 _./-]" }
+[[template]]
+pattern = '{raw}'

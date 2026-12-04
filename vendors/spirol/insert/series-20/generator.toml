@@ -1,0 +1,26 @@
+id = "spirol.insert.series-20"
+name = "SPIROL Series 20 threaded inserts for plastics"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "INS20/M5/.250SEK"
+[entry]
+build = "insert:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "SPIROL"
+labels = ["Threaded insert", "Heat-set insert"]
+keywords = ["heat", "ultrasonic", "plastic", "recommended hole"]
+[[declares.matches]]
+id = "spirol-20"
+generator = "series-20"
+pattern = '^INS\s*20/.+/\s*[0-9]*\.\d+[SL]\s*[AE]K$'
+flags = "i"
+confidence = "exact"
+examples = ["INS20/M5/.250SEK"]
+negative_examples = ["INS 99/M5/.250SEK", "M5", "INS20/M5/.250SEZ"]
+[inputs]
+code = { type = "text" }
+[guarantee]
+not_guaranteed = ["Knurl teeth, groove diameters, axial band positions and edge breaks (appearance, approximate)", "Pilot bore diameter (appearance, approximate); cosmetic thread carries the catalogue designation", "Nominal dimensions only; manufacturing tolerances are not modelled", "Hole recommendations apply to unfilled thermoplastics; filler adjustments and installation qualification require engineering review", "Boss range is optimum guidance, not a guaranteed minimum wall thickness"]
