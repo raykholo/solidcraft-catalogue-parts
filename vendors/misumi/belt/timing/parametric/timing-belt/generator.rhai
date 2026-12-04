@@ -1,47 +1,52 @@
-// All catalogue values and descriptions come from cited package tables.
+// All catalogue values come from cited package tables: profiles, belt numbers (lengths) and nominal widths.
+// Every listed belt number of a profile is offered in every listed width of that profile.
 fn digits(s) {
     if s == "" { return false; }
     for c in s.chars() { if !"0123456789".contains(c) { return false; } }
     true
 }
-fn no_match(raw) {
+fn g(x) { let f = x.to_float(); if f == f.floor() { f.to_int().to_string() } else { f.to_string() } }
+fn no_match() {
     "Expected catalogue endless belt code; open-ended belts and additional options are unsupported"
 }
+fn prefix_of(code) {
+    for p in ["C-HTBN", "C-TTBN", "C-TBN"] { if code.starts_with(p) { return p; } }
+    ""
+}
+fn leading_digits(s) {
+    let n = 0;
+    for c in s.chars() { if !"0123456789".contains(c) { break; } n += 1; }
+    n
+}
+fn profile_of(rest) {
+    for p in ["S2M","S3M","S5M","S8M","H3M","H5M","H8M","MXL","XL","L","H","T5","T10"] { if rest.starts_with(p) { return p; } }
+    ""
+}
 fn resolve(fields) {
-    let code = fields.raw.to_upper();
-    let row = table("codes", code);
-    if row == () {
-        // Classify valid grammar independently of table membership.
-        let prefixes = ["C-HTBN", "C-TTBN", "C-TBN"];
-        let profiles = ["S2M","S3M","S5M","S8M","H3M","H5M","H8M","MXL","XL","L","H","T5","T10"];
-        for prefix in prefixes {
-            if !code.starts_with(prefix) { continue; }
-            let tail = code.sub_string(prefix.len());
-            for profile in profiles {
-                if classify_profile(tail, profile, prefix) { return; }
-            }
-        }
-        return refuse("invalid", no_match(code));
-    }
+    let code = fields.raw; code.trim(); code = code.to_upper();
+    let prefix = prefix_of(code);
+    if prefix == "" { return refuse("invalid", no_match()); }
+    let tail = code.sub_string(prefix.len());
+    let n = leading_digits(tail);
+    if n == 0 { return refuse("invalid", no_match()); }
+    let number = tail.sub_string(0, n);
+    let rest = tail.sub_string(n);
+    let profile = profile_of(rest);
+    if profile == "" { return refuse("invalid", no_match()); }
+    let suffix = rest.sub_string(profile.len());
+    let sep = "";
+    if suffix.starts_with("-") { sep = "-"; suffix = suffix.sub_string(1); }
+    if !digits(suffix) { return refuse("invalid", no_match()); }
+    let row = table("profiles", profile);
+    let want = if prefix == "C-TBN" { "" } else { "-" };
+    if prefix != row.prefix || sep != want { return refuse("invalid", "Incorrect type prefix or width separator for profile"); }
+    let length = table("lengths", profile + ":" + number);
+    if length == () { return refuse("invalid", "Belt number not listed in cited catalogue pages"); }
+    let width = table("widths", profile + ":" + suffix);
+    if width == () { return refuse("invalid", "Nominal width not listed for profile"); }
+    let description = "MISUMI Economy " + profile + " endless timing belt, " + g(length.teeth) + " teeth, ";
+    description += g(width.width) + " mm wide; tooth contour and circular layout (appearance, approximate)";
     #{configuration: code, parameters: #{}, properties: #{part_number: code,
-      description: row.description, material: "Chloroprene rubber; glass fiber core", surface: ""}}
+      description: description, material: "Chloroprene rubber; glass fiber core", surface: ""}}
 }
 fn fields(configuration, parameters) { #{raw: configuration} }
-
-fn classify_profile(tail, profile, prefix) {
-                let pos = tail.index_of(profile);
-                if pos < 1 { return false; }
-                let number = tail.sub_string(0, pos);
-                let suffix = tail.sub_string(pos + profile.len());
-                let sep = ""; if suffix.starts_with("-") { sep = "-"; suffix = suffix.sub_string(1); }
-                if !digits(number) || !digits(suffix) { return false; }
-                let expected = "C-HTBN";
-                if ["MXL","XL","L","H"].contains(profile) { expected = "C-TBN"; }
-                if ["T5","T10"].contains(profile) { expected = "C-TTBN"; }
-                if prefix != expected || (prefix == "C-TBN" && sep != "") || (prefix != "C-TBN" && sep != "-") {
-                    return refuse("invalid", "Incorrect type prefix or width separator for profile");
-                }
-                if table("lengths", profile + ":" + number) == () { return refuse("invalid", "Belt number not listed in cited catalogue pages"); }
-                return refuse("invalid", "Nominal width not listed for profile");
-    false
-}

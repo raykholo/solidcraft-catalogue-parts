@@ -12,7 +12,7 @@ def main(package_only=False):
     rows=list(robot.TABLE.values()); cols=[k for k in rows[0] if k not in ('key','source','page','status')]
     for name in ('sizes.csv','options.csv','appearance.csv'):
         data=robot.rows(name); pk.write_csv(PKG/'tables'/name,list(data[0]),[list(r.values()) for r in data])
-    text='format = "solidcraft-generator/2"\nid = "actuator"\nname = "MISUMI built-in guide actuator"\nlicense = "CC0-1.0"\nmodel = "actuator.sc"\n\n[[template]]\npattern = "{raw}"\n'
+    text='format = "solidcraft-generator/2"\nid = "mgt12-actuator"\nname = "MISUMI built-in guide actuator"\nlicense = "CC0-1.0"\nmodel = "actuator.sc"\n\n[[template]]\npattern = "{raw}"\n'
     for r in rows: text+=f'\n[rows."{r["key"]}"]\nsource = "S1"\npage = "{r["page"]}"\nstatus = "verified"\n'
     write_manifest(PKG/'generator.toml',text,{'raw':{'type':'text','min':1,'max':128,'escape':'[ -~]'}})
     if package_only: return
