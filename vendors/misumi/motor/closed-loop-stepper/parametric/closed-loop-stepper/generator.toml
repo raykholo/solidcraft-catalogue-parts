@@ -1,0 +1,71 @@
+format = "solidcraft-generator/2"
+id = "closed-loop-stepper"
+name = "MISUMI Economy motors"
+license = "CC0-1.0"
+model = "closed-loop-stepper.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = "{raw}"
+
+[rows."E-42ESTM01"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-42ESTM01+EDR42A+3"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-42ESTM01+EDR42A+5"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-42ESTM02"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-42ESTM02+EDR42A+3"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-42ESTM02+EDR42A+5"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-57ESTM01"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-57ESTM01+EDR57A+3"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-57ESTM01+EDR57A+5"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-57ESTM02"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-57ESTM02+EDR57A+3"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"
+
+[rows."E-57ESTM02+EDR57A+5"]
+source = "S1"
+page = "p.600 (06-013)"
+status = "verified"

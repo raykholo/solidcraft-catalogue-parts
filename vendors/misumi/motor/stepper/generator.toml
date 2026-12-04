@@ -1,0 +1,27 @@
+id = "misumi.motor.stepper"
+name = "MISUMI Economy stepper motors"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-35STM01"
+[entry]
+build = "motor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Motor", "stepper"]
+keywords = ["motor", "MISUMI Economy", "stepper"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "stepper"
+generator = "stepper"
+pattern = '^C-(?P<size>35|42|57)STM(?P<variant>0[1-4])(?:\+DR(?:42|57)A)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["C-35STM01", "C-57STM04+DR57A"]
+negative_examples = ["C-35STM01-UNSUPPORTED", "UNKNOWN"]
+[inputs]
+code = { choices = ["C-35STM01", "C-35STM01+DR42A", "C-35STM02", "C-35STM02+DR42A", "C-35STM03", "C-35STM03+DR42A", "C-42STM01", "C-42STM01+DR42A", "C-42STM02", "C-42STM02+DR42A", "C-42STM03", "C-42STM03+DR42A", "C-57STM01", "C-57STM01+DR57A", "C-57STM02", "C-57STM02+DR57A", "C-57STM03", "C-57STM03+DR57A", "C-57STM04", "C-57STM04+DR57A"] }
+[guarantee]
+not_guaranteed = ["Internals, connectors, cables, drivers and brakes (appearance, approximate) omitted; package options describe the motor only", "Corner radii, edge breaks, end-cap seams and finishes (appearance, approximate) omitted", "Nominal dimensions only; tolerances, fits, loads and electrical performance are not simulated", "Servo keyway end shape (appearance, approximate) is rectangular; no loose key is drawn", "Tapped hole depth uses the published minimum; drill point shape (appearance, approximate) omitted"]

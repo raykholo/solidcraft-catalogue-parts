@@ -1,0 +1,111 @@
+format = "solidcraft-generator/2"
+id = "stepper"
+name = "MISUMI Economy motors"
+license = "CC0-1.0"
+model = "stepper.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = "{raw}"
+
+[rows."C-35STM01"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-35STM01+DR42A"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-35STM02"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-35STM02+DR42A"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-35STM03"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-35STM03+DR42A"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-42STM01"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-42STM01+DR42A"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-42STM02"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-42STM02+DR42A"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-42STM03"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-42STM03+DR42A"]
+source = "S1"
+page = "p.594 (06-007)"
+status = "verified"
+
+[rows."C-57STM01"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"
+
+[rows."C-57STM01+DR57A"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"
+
+[rows."C-57STM02"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"
+
+[rows."C-57STM02+DR57A"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"
+
+[rows."C-57STM03"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"
+
+[rows."C-57STM03+DR57A"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"
+
+[rows."C-57STM04"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"
+
+[rows."C-57STM04+DR57A"]
+source = "S1"
+page = "p.595 (06-008)"
+status = "verified"

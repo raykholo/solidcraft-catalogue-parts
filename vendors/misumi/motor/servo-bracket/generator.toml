@@ -1,0 +1,29 @@
+id = "misumi.motor.servo-bracket"
+name = "MISUMI Economy servo brackets"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-TSMP40-22"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Motor bracket", "servo bracket"]
+keywords = ["motor bracket", "motor mounting plate", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "servo-bracket"
+generator = "servo-bracket"
+pattern = '^E-TSM(?P<type>P|A)(?P<flange>40|60)-(?P<height>22|25|30)$'
+flags = "i"
+confidence = "exact"
+params = { motor_flange_mm = "{flange}", shaft_height_mm = "{height}" }
+examples = ["E-TSMP40-22", "E-TSMP40-25", "E-TSMP60-30", "E-TSMA40-22", "E-TSMA40-25", "E-TSMA60-30"]
+negative_examples = ["E-TSMP40-22-S", "E-TSMP40-22-SET", "E-TSMP40-22-P", "E-TSMP40-22X", "UNKNOWN"]
+[inputs]
+type = { choices = ["E-TSMP", "E-TSMA"] }
+motor_flange_mm = { choices = [40, 60] }
+shaft_height_mm = { choices = [22, 25, 30] }
+[guarantee]
+not_guaranteed = ["Edge breaks and corner chamfers (appearance, approximate) are omitted: the catalogue does not dimension them", "Only the nominal D H8 pilot and nominal shaft height are modelled; tolerances are echoed in metadata, not simulated", "The bracket only is modelled; -S and -SET support-unit bundles are rejected because their included support models are unspecified", "Material finish appearance, stiffness, loads and compatibility recommendations are not simulated"]

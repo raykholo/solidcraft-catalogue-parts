@@ -1,0 +1,27 @@
+id = "misumi.motor.ac-servo"
+name = "MISUMI Economy ac-servo motors"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-MASH1-0401"
+[entry]
+build = "motor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Motor", "ac-servo"]
+keywords = ["motor", "MISUMI Economy", "ac-servo"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "ac-servo"
+generator = "ac-servo"
+pattern = '^E-MAS(?:H1|H2|S2)-(?P<size>0401|0602|0604|0808|0810)B?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["E-MASH1-0401", "E-MASS2-0810B"]
+negative_examples = ["E-MASH1-0401-UNSUPPORTED", "UNKNOWN"]
+[inputs]
+code = { choices = ["E-MASH1-0401", "E-MASH1-0401B", "E-MASH1-0602", "E-MASH1-0602B", "E-MASH1-0604", "E-MASH1-0604B", "E-MASH1-0808", "E-MASH1-0808B", "E-MASH1-0810", "E-MASH1-0810B", "E-MASH2-0401", "E-MASH2-0401B", "E-MASH2-0602", "E-MASH2-0602B", "E-MASH2-0604", "E-MASH2-0604B", "E-MASH2-0808", "E-MASH2-0808B", "E-MASH2-0810", "E-MASH2-0810B", "E-MASS2-0401", "E-MASS2-0401B", "E-MASS2-0602", "E-MASS2-0602B", "E-MASS2-0604", "E-MASS2-0604B", "E-MASS2-0808", "E-MASS2-0808B", "E-MASS2-0810", "E-MASS2-0810B"] }
+[guarantee]
+not_guaranteed = ["Servo rear housing width and outline (appearance, approximate) use 80 percent of the flange width","Internals, connectors, cables, drivers and brakes (appearance, approximate) omitted; package options describe the motor only", "Corner radii, edge breaks, end-cap seams and finishes (appearance, approximate) omitted", "Nominal dimensions only; tolerances, fits, loads and electrical performance are not simulated", "Servo keyway end shape (appearance, approximate) is rectangular; no loose key is drawn", "Tapped hole depth uses the published minimum; drill point shape (appearance, approximate) omitted"]

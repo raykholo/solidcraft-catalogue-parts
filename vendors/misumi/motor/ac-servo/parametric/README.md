@@ -1,0 +1,1 @@
+Build with `python3 build.py`, then run `python3 run_codes.py --out OUTPUT`. These commands require SolidCraft and must run on a worker. The same geometry function drives Python literals and native parameters; configuration rows suppress the absent shaft flat and choose tapped or through holes. No identical verdict is claimed until the checker runs.
