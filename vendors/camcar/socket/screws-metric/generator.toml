@@ -1,0 +1,43 @@
+id = "camcar.socket.screws-metric"
+name = "Camcar metric socket head, button head, flat countersunk and cup-point set screws"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "CC-socket-head-M6x20-HEX"
+
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Socket screw", "Socket head cap screw", "Button head cap screw", "Flat countersunk head cap screw", "Cup point set screw"]
+keywords = ["metric screw", "hex socket", "TORX PLUS", "cup point", "Camcar"]
+vendor = "STANLEY Engineered Fastening (Camcar)"
+
+[[declares.matches]]
+id = "camcar-metric-compact"
+generator = "screws-metric"
+pattern = '^CC-(?P<family>socket-head|button-head|flat-head|set)-M(?P<d>\d+(?:\.\d+)?)x(?P<length>\d+(?:\.\d+)?)-(HEX|TORXPLUS)(?:-(I|III))?$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{d}", length_mm = "{length}" }
+examples = ["CC-socket-head-M6x20-HEX", "CC-button-head-M4x12-TORXPLUS", "CC-flat-head-M5x16-HEX", "CC-set-M6x8-HEX-I", "CC-set-M6x12-TORXPLUS-III"]
+negative_examples = ["CC-shoulder-M6x20-HEX", "CC-socket-head-M6x-HEX", "CC-set-M6x8-HEX-CONE", "M6"]
+
+[[declares.matches]]
+id = "camcar-metric-descriptive"
+generator = "screws-metric"
+pattern = '^M(?P<d>\d+(?:\.\d+)?) x (?P<length>\d+(?:\.\d+)?) (Hex|TORX PLUS Drive) Socket (Head Cap Screw|Button Head Cap Screw|Flat Countersunk Head Cap Screw|Set Screw)(?:, Cup Point Type (I|III))?$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{d}", length_mm = "{length}" }
+examples = ["M6 x 20 Hex Socket Head Cap Screw", "M4 x 12 TORX PLUS Drive Socket Button Head Cap Screw", "M6 x 8 Hex Socket Set Screw, Cup Point Type I"]
+negative_examples = ["#6 x 0.75 Hex Socket Head Cap Screw", "M6 x 20 Shoulder Screw", "M6 x 20 Hex Socket Set Screw, Cone Point"]
+
+[inputs]
+diameter_mm = { min = 1.6, max = 24 }
+length_mm = { min = 2, max = 150 }
+
+[guarantee]
+not_guaranteed = ["Button crown shape and flat at its top (appearance, approximate)", "TORX PLUS lobe contour (appearance, approximate): only published recess span and reference engagement are represented", "Set-screw Type I / III interior floor shape and exterior rim bevel (appearance, approximate)", "Point and face bevel depth, edge breaks and flat-head underhead fillet (appearance, approximate)", "Short TORX PLUS set-screw drive depth where p.57 note 2 says as deep as practicable (appearance, approximate)", "Cosmetic thread representation: root, pitch flanks, runout, coatings and manufacturing tolerances are not physical geometry", "Flat-head theoretical sharp envelope follows the 90–92 degree drawing at 90 degrees; p.53 notes instead mention an 82 degree seat", "Stock availability, strength, hardness, seating torque, surface finish and fit are not certified"]
