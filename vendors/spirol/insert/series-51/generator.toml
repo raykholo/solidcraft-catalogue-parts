@@ -1,0 +1,26 @@
+id = "spirol.insert.series-51"
+name = "SPIROL Series 51 threaded inserts for plastics"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "INS51/M4/.185EK"
+[entry]
+build = "insert:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "SPIROL"
+labels = ["Threaded insert", "Press-in insert"]
+keywords = ["plastic", "recommended hole", "press in"]
+[[declares.matches]]
+id = "spirol-51"
+generator = "series-51"
+pattern = '^INS\s*51/.+/\s*\.\d{3}\s*[AE]K$'
+flags = "i"
+confidence = "exact"
+examples = ["INS51/M4/.185EK"]
+negative_examples = ["INS 99/M5/.250SEK", "M5", "INS51/M5/.250SEZ"]
+[inputs]
+code = { type = "text" }
+[guarantee]
+not_guaranteed = ["External retention detail, knurl teeth, groove diameters, axial band positions and edge breaks (appearance, approximate); Series 10 external thread pitch and root diameter are not printed and its ring illustration is not a functional thread", "Pilot bore diameter (appearance, approximate); cosmetic thread carries the catalogue designation", "Nominal dimensions only; manufacturing tolerances are not modelled", "Hole sizing, plastic and filler selection, and installation qualification require engineering review", "Boss range is optimum guidance, not a guaranteed minimum wall thickness"]

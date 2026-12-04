@@ -6403,6 +6403,308 @@
    "path": "vendors/misumi/tube/heat-shrink",
    "level": "Checked",
    "sources_hash": "sha256:6569f1d22b6af215321138d9d8b218b1010c872ad4f39bc05a944d4452339850"
+  },
+  {
+   "id": "spirol.insert.series-10",
+   "name": "SPIROL Series 10 threaded inserts for plastics",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Self-tapping insert"
+   ],
+   "keywords": [
+    "plastic",
+    "recommended hole",
+    "self tapping"
+   ],
+   "matches": [
+    {
+     "id": "spirol-10",
+     "generator": "series-10",
+     "pattern": "^INS\\s*10/.+/\\s*\\.\\d{3}\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS10/M4/.312EK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS10/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-10",
+   "level": "Checked",
+   "sources_hash": "sha256:a44374ed66211ee187972141a92f5fb1deda9a9940e9683b423f534107544c1a"
+  },
+  {
+   "id": "spirol.insert.series-14",
+   "name": "SPIROL Series 14 threaded inserts for plastics",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Heat-set insert"
+   ],
+   "keywords": [
+    "heat",
+    "ultrasonic",
+    "plastic",
+    "recommended hole"
+   ],
+   "matches": [
+    {
+     "id": "spirol-14",
+     "generator": "series-14",
+     "pattern": "^INS\\s*14/.+/\\s*[0-9]*\\.\\d+[SL]\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS14/M5/6.73SEK",
+      "INS14/M5/11.13LEK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS14/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-14",
+   "level": "Checked",
+   "sources_hash": "sha256:62f42cff9f2e1c94ad04fa78f3fcc1b74352020a73a84ee108b727d23eaf7990"
+  },
+  {
+   "id": "spirol.insert.series-19",
+   "name": "SPIROL Series 19 threaded inserts for plastics",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Heat-set insert"
+   ],
+   "keywords": [
+    "heat",
+    "ultrasonic",
+    "plastic",
+    "recommended hole"
+   ],
+   "matches": [
+    {
+     "id": "spirol-19",
+     "generator": "series-19",
+     "pattern": "^INS\\s*19/.+/\\s*[0-9]*\\.\\d+[SL]\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS19/M5/.250SEK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS19/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-19",
+   "level": "Checked",
+   "sources_hash": "sha256:2b78a5033f954e9761efdb61bcd0881a616e6606f5a839ba0042ddf7f03ab8f4"
+  },
+  {
+   "id": "spirol.insert.series-20",
+   "name": "SPIROL Series 20 threaded inserts for plastics",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Heat-set insert"
+   ],
+   "keywords": [
+    "heat",
+    "ultrasonic",
+    "plastic",
+    "recommended hole"
+   ],
+   "matches": [
+    {
+     "id": "spirol-20",
+     "generator": "series-20",
+     "pattern": "^INS\\s*20/.+/\\s*[0-9]*\\.\\d+[SL]\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS20/M5/.250SEK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS20/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-20",
+   "level": "Checked",
+   "sources_hash": "sha256:c7aacab916a83c27fff6d9bb717a9b1420a768b3120144d01004b8c3c98e390a"
+  },
+  {
+   "id": "spirol.insert.series-29",
+   "name": "SPIROL Series 29 threaded inserts for plastics",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Heat-set insert"
+   ],
+   "keywords": [
+    "heat",
+    "ultrasonic",
+    "plastic",
+    "recommended hole"
+   ],
+   "matches": [
+    {
+     "id": "spirol-29",
+     "generator": "series-29",
+     "pattern": "^INS\\s*29/.+/\\s*[0-9]*\\.\\d+[SL]\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS29/M5/.250SEK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS29/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-29",
+   "level": "Checked",
+   "sources_hash": "sha256:d6a2c6887adf36cb20cff37785ce2a401b700bad37fd1205ec7720a1cb91a00d"
+  },
+  {
+   "id": "spirol.insert.series-30",
+   "name": "SPIROL Series 30 threaded inserts for plastics",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Heat-set insert"
+   ],
+   "keywords": [
+    "heat",
+    "ultrasonic",
+    "plastic",
+    "recommended hole"
+   ],
+   "matches": [
+    {
+     "id": "spirol-30",
+     "generator": "series-30",
+     "pattern": "^INS\\s*30/.+/\\s*[0-9]*\\.\\d+[SL]\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS30/M5/.250SEK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS30/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-30",
+   "level": "Checked",
+   "sources_hash": "sha256:c9a7c9066c77825238f8c5bc3d9636f3c49974d2220120892b8f6155e65730b3"
+  },
+  {
+   "id": "spirol.insert.series-50",
+   "name": "SPIROL Series 50 threaded inserts for plastics",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Press-in insert"
+   ],
+   "keywords": [
+    "plastic",
+    "recommended hole",
+    "press in"
+   ],
+   "matches": [
+    {
+     "id": "spirol-50",
+     "generator": "series-50",
+     "pattern": "^INS\\s*50/.+/\\s*\\.\\d{3}\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS50/M4/.185EK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS50/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-50",
+   "level": "Checked",
+   "sources_hash": "sha256:38db4a51fce4e555232a57437ac77633d4f7ea022d57bcb84812133b7b3358d6"
+  },
+  {
+   "id": "spirol.insert.series-51",
+   "name": "SPIROL Series 51 threaded inserts for plastics",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "SPIROL",
+   "labels": [
+    "Threaded insert",
+    "Press-in insert"
+   ],
+   "keywords": [
+    "plastic",
+    "recommended hole",
+    "press in"
+   ],
+   "matches": [
+    {
+     "id": "spirol-51",
+     "generator": "series-51",
+     "pattern": "^INS\\s*51/.+/\\s*\\.\\d{3}\\s*[AE]K$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "INS51/M4/.185EK"
+     ],
+     "negative_examples": [
+      "INS 99/M5/.250SEK",
+      "M5",
+      "INS51/M5/.250SEZ"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/insert/series-51",
+   "level": "Checked",
+   "sources_hash": "sha256:d996eb5caf7f6c7d43ed06e1f55b3c5762b25725aa0a2612791452e2eb874b38"
   }
  ]
 }
