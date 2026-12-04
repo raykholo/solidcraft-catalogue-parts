@@ -28,7 +28,7 @@ def build(package_only=False):
     for stroke,lead,motor,sensors,direction in itertools.product(L,D['leads'].split('|'),MOTOR,range(4),directions):
         code=f"{D['model']}-{lead}-S{stroke}-{direction}-"+('' if radial else 'RA0-')+motor+('' if radial else '-FA')+f'-C{sensors}'
         s=parse(code); parts[code]=s
-        codes.append([code,code,s.description,stroke,int(lead),motor,sensors,direction,'S2',f"p.{int(D['page'].split()[0][2:])+1}",'published'])
+        codes.append([code,code,s.description,stroke,int(lead),motor,sensors,direction,'S2',f"p.{int(D['page'].split()[0][2:])+1}",'needs_review'])
     PKG.mkdir(exist_ok=True)
     pk.write_csv(PKG/'tables/orders.csv',['key','configuration','description','stroke','lead','motor','sensors','direction','source','page','status'],codes)
     seed=next(s for s in parts.values() if s.stroke==max(L) and s.sensors==3 and s.direction==directions[1])
@@ -76,6 +76,6 @@ def build(package_only=False):
     lines.extend(['[[template]]',"pattern = '{raw}'"])
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')
     if not package_only:
-        pk.build_model(PKG,'cylinder.sc',parameters+model,[p['params']['name'] for p in parameters],[],rows,rules,rows[0][0])
+        pk.build_model(PKG,'cylinder.sc',parameters+model,[p['params']['name'] for p in parameters],features,rows,rules,rows[0][0])
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--package-only',action='store_true'); args=ap.parse_args(); build(args.package_only)

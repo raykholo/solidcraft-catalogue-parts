@@ -123,7 +123,8 @@ class HarnessContracts(unittest.TestCase):
                         orders = list(csv.DictReader(source))
                     resolver = (package / 'generator.rhai').read_text()
                 self.assertEqual(len(captured[0][5]), len(builder.L))
-                self.assertEqual(captured[0][4], [])
+                self.assertEqual(captured[0][4], [c["params"]["name"] for c in captured[0][2]
+                                                if c["command"] not in ("parameters.add", "component.create")])
                 assignments = re.findall(r'params\.(\w+) = table\("values", (.*?), "value"\)', resolver)
                 expanded = []
                 for order in orders:

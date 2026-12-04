@@ -36,7 +36,7 @@ def factor_options(pkg, parts, expanded, parameters, features, dimensions):
             if lookup in unique:
                 assert unique[lookup] == value
             unique[lookup] = value
-        cells.extend([lookup, value, 'S2', dimensions['page'], 'published']
+        cells.extend([lookup, value, 'S2', dimensions['page'], 'needs_review']
                      for lookup, value in unique.items())
         lookup = '"' + key + '"'
         for i in dependencies:
@@ -46,10 +46,13 @@ def factor_options(pkg, parts, expanded, parameters, features, dimensions):
     representatives = {}
     for code, part in parts.items():
         representatives.setdefault(part.stroke, code)
-    rows = [(code, {'param:' + key: value for key, value in values[code].items()})
+    # Keep configuration suppression cells aligned with the option rules below.
+    rows = [(code, {**{'param:' + key: value for key, value in values[code].items()},
+                    **{'suppress:' + feature: values[code]['off_' + str(i)] == '1'
+                       for i, feature in enumerate(features)}})
             for code in representatives.values()]
     pk.write_csv(pkg / 'tables/codes.csv', ['key', 'stroke', 'source', 'page', 'status'],
-                 [[code, stroke, 'S2', dimensions['page'], 'published']
+                 [[code, stroke, 'S2', dimensions['page'], 'needs_review']
                   for stroke, code in representatives.items()])
     # The order catalogue is metadata only, never a SolidCraft configuration table.
     import csv
