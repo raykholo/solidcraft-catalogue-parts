@@ -1,0 +1,13 @@
+# MISUMI Economy bevel gears
+
+Source: MISUMI Thailand FA Economy series Products Catalog 2025, pages 760–761 (printed 08-027–08-028). The supplied catalogue text and drawings are the only source. `sources.toml` links the HTML pages and page images; every CSV row carries a source, page and status.
+
+Ordering example: `E-KGEASH1.0-2020-6`. Straight bore and straight bore with tap variants cover bare, black oxide, nickel-plated and stainless types. Spiral examples add `-L` or `-R`, such as `E-KGEAPT1.0-2020-8-L`. Each gear is one piece, not a mating set. Module 1.0 stainless straight bore is unavailable.
+
+Keyway variants are recognized but rejected because keyway widths and depths are not printed. The straight module 1.0 models 3030 and 4020 print M4(M5) without explaining the choice; tapped versions of those rows are explicitly rejected rather than selecting a size arbitrarily. Their straight bores remain supported. The parenthesized S=12.1 value for the stainless module 1.5 model 1836 is preserved separately.
+
+The axial section uses the catalogue L, G, H, D and S stations. E, B, d, l1, L1 and A are retained in the dimension table as reference cone and bore specification data; they are not independently imposed on the approximate envelope. The sketch cuts sampled standard transverse involute spaces, derived from module, tooth count and the published 20 degree pressure angle: base radius `rb = mz cos(alpha)/2`, `inv(alpha) = tan(alpha)-alpha`. The root depth factor is a named appearance parameter because the catalogue does not state a root standard. No native bevel or involute feature is documented in the command capability tables consulted in this repository.
+
+**Not guaranteed:** the root shape and fillets, polygon discretization, bevel tooth surface, spiral sweep, keyways, edge breaks, set screws, manufactured tolerances, finish, backlash, strength and meshing performance. All generated bevel tooth surfaces are named `(appearance, approximate)` and excluded from dimension certification. Spiral ordering and catalogue cone dimensions are supported; the transverse cut approximation does not reproduce a spiral sweep.
+
+The Python and parametric forms use the same expression-driven geometry. `parametric/build.py --prepare` exports the source package; CI builds the model and compares each checked code through the unchanged parametric verdict. The row sweep covers every supported dimension row and type, including explicit refusals for unsupported options. See `LANE-TESTS.md` for pending engine verification. No Checked guarantee or publication is claimed until real results exist.

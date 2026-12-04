@@ -1,0 +1,29 @@
+id = "misumi.gear.bevel"
+name = "MISUMI Economy bevel gears"
+version = "0.2.2"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-KGEASH1.0-2020-6"
+[entry]
+build = "bevel:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Bevel gear"]
+keywords = ["gear", "MISUMI Economy", "pressure angle 20 degrees"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "bevel"
+generator = "bevel"
+pattern = '^E-(?:KGEA(?:SH|ST|SK|PT|PK)[BG]?|KG[HTK]S)\d+\.\d+-\d{4}-\d+(?:-[LR])?$'
+flags = "i"
+confidence = "exact"
+examples = ["E-KGEASH1.0-2020-6", "E-KGEAPT1.0-2020-8-L", "E-KGHS2.0-3618-12"]
+negative_examples = ["E-UNKNOWN1.0-100-N", "E-RGSA", "E-KGEASH"]
+[inputs]
+module = { choices = [1, 1.5, 2] }
+bore_mm = { min = 6, max = 18 }
+tooth_count = { choices = [18, 20, 25, 30, 36, 40] }
+spiral_direction = { choices = ["L", "R"] }
+[guarantee]
+not_guaranteed = ['Tooth root form (appearance, approximate): root depth and root fillets are not specified; no root dimension checks.', 'Nominal dimensions only; manufacturing tolerances, backlash, surface finish, hardness and strength are not simulated.', 'Cone and tooth surface (appearance, approximate): sampled transverse involute flanks cut through a cone envelope; not a generated bevel tooth surface.', 'Set screws are omitted; keyway types are explicitly rejected because keyway dimensions are absent. Spiral tooth surfaces use the transverse approximation; spiral sweep is not guaranteed.']

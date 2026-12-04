@@ -111,3 +111,17 @@ def export(gen) -> dict:
         r = tomllib.loads(rv.read_text())
         pkg["x-generator"]["review"] = {k: r[k] for k in ("reviewer_kind", "reviewer", "author", "date", "sources_hash") if k in r}
     return pkg
+
+def export_parametric(gen, *, build_model=False):
+    """Author the gear v2 package; v1 publication still requires real Checked evidence.
+
+    This separate entry point never promotes an unverified generator or changes
+    the v1 guarantee gate. CI builds and packages the .sc model after preparation.
+    """
+    if gen.id not in ('misumi.gear.bevel', 'misumi.gear.rack'):
+        raise ValueError(f'No parametric gear exporter for {gen.id}')
+    from runtime.parametric.catalogue_gear import prepare, build
+    family = gen.id.rsplit('.', 1)[1]
+    if build_model:
+        build(family)
+    return prepare(family)[0]

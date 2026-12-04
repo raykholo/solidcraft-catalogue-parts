@@ -1508,5 +1508,57 @@ class HarnessContracts(unittest.TestCase):
                      if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
         self.assertEqual(offenders, [])
 
+class CatalogueGearContracts(unittest.TestCase):
+    def test_catalogue_rows_have_code_coverage_and_bounded_geometry(self):
+        from runtime.parametric.catalogue_gear import context, catalogue_codes
+        for family in ('bevel','rack'):
+            folder,gen,mod,model=context(family)
+            codes=list(catalogue_codes(family))
+            self.assertTrue(codes)
+            for code in codes:
+                part=mod.parse(code)
+                values=model.values(part)
+                self.assertGreater(values['L'],0)
+                if family=='rack':
+                    self.assertLessEqual(len(part.holes),mod.LIMIT['K_max'])
+                    self.assertTrue(all(0<x<part.L for x in part.holes))
+            if family=='bevel':
+                got={(mod.parse(c).row['kind'],mod.parse(c).row['module'],mod.parse(c).row['model']) for c in codes}
+                self.assertEqual(got,{(r['kind'],r['module'],r['model']) for r in mod.SIZES})
+            else:
+                got={(mod.parse(c).row['type'],mod.parse(c).section['module']) for c in codes}
+                self.assertEqual(len(got),len(mod.TYPES)*5)
+
+    def test_gear_catalogue_example_constraints(self):
+        from runtime.parametric.catalogue_gear import context
+        rack=context('rack')[2]
+        self.assertEqual(rack.parse('E-SRGSA1.0-300-HT-A30-B50-C70').holes,[30,80,150])
+        self.assertEqual(rack.parse('E-LRGSA1.5-ST-400-K5-B50').holes,[100,150,200,250,300])
+        for code in ('E-LRGSA1.5-ST-400-K5-B30','E-RGSA1.0-100-HT','E-SRGSA1.0-300-HT-A100-B100-C100'):
+            with self.assertRaises(ValueError):rack.parse(code)
+        bevel=context('bevel')[2]
+        self.assertEqual(bevel.parse('E-KGEASH1.0-2020-6').row['D'],21.41)
+        with self.assertRaises(ValueError):bevel.parse('E-KGHS1.0-2020-6')
+
+    def test_gear_rhai_parity_when_available(self):
+        import os
+        if not os.environ.get('RHAI_RUN'):self.skipTest('RHAI_RUN not set')
+        from runtime.parametric.catalogue_gear import context
+        from runtime.parametric import rhai
+        from runtime import fieldtemplate
+        for family in ('bevel','rack'):
+            folder,gen,mod,model=context(family);pkg=folder/'parametric'/f'gear-{family}'
+            templates=fieldtemplate.load(pkg)
+            for cl in gen.codes():
+                match=templates.match(cl.code)
+                self.assertIsNotNone(match,cl.code)
+                result=rhai(pkg,'resolve',match[1])
+                self.assertEqual(result.get('ok'),cl.valid,(cl.code,result))
+                if cl.valid:
+                    self.assertEqual(result['value']['properties']['description'],mod.parse(cl.code).description)
+                else:
+                    with self.assertRaises(ValueError) as caught:mod.parse(cl.code)
+                    self.assertEqual(result['message'],str(caught.exception))
+
 if __name__ == "__main__":
     unittest.main()
