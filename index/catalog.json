@@ -2179,6 +2179,129 @@
    "sources_hash": "sha256:d0c7006a98320c572f257727877cb8f7c4e723cd76c6a687c991422479fe6b48"
   },
   {
+   "id": "misumi.bs.ball-screw",
+   "name": "MISUMI Economy ball screw",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball screw"
+   ],
+   "keywords": [
+    "ball screw",
+    "shaft",
+    "nut",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "ball-screw",
+     "generator": "screw",
+     "pattern": "^C-TBS[EB](?P<size>\\d{2})(?P<lead>\\d{2})-(?P<length>\\d+)(?P<options>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{size}",
+      "lead_mm": "{lead}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "C-TBSE1204-150"
+     ],
+     "negative_examples": [
+      "XYZ1204-150",
+      "C-TBSE1204-150X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bs/ball-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:99d5f1a256cb8fb80f86155390d053e0c1ce4246c30b56806c5f48d90fa55343"
+  },
+  {
+   "id": "misumi.bs.left-right-ball-screw",
+   "name": "MISUMI Economy left right ball screw",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball screw"
+   ],
+   "keywords": [
+    "ball screw",
+    "shaft",
+    "nut",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "left-right-ball-screw",
+     "generator": "screw",
+     "pattern": "^E-KLR(?P<size>\\d{2})(?P<lead>\\d{2})-(?P<length>\\d+)(?P<options>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{size}",
+      "lead_mm": "{lead}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-KLR0401-90"
+     ],
+     "negative_examples": [
+      "XYZ1204-150",
+      "E-KLR0401-90X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bs/left-right-ball-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:a2373fbcfa79834708cf33509cc63062c13d835c27f540f19979da9ce4faab53"
+  },
+  {
+   "id": "misumi.bs.precision-ball-screw",
+   "name": "MISUMI Economy precision ball screw",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball screw"
+   ],
+   "keywords": [
+    "ball screw",
+    "shaft",
+    "nut",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "precision-ball-screw",
+     "generator": "screw",
+     "pattern": "^[CE]-KBS(?P<size>\\d{2})(?P<lead>\\d{2})-(?P<length>\\d+)(?P<options>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{size}",
+      "lead_mm": "{lead}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "C-KBS1204-150"
+     ],
+     "negative_examples": [
+      "XYZ1204-150",
+      "C-KBS1204-150X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bs/precision-ball-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:c0b5ec93c7490ea7ac039cf72dae3fdc04241415422eaf1d26fb8ba25c646f95"
+  },
+  {
    "id": "misumi.cam.cam-follower",
    "name": "MISUMI Economy cam follower",
    "version": "0.1.1",
