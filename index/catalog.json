@@ -1878,6 +1878,111 @@
    "sources_hash": "sha256:97b9b180594c4358b07adf4a7bfdeb6c42fdc6151ad601586979bd47933c02d2"
   },
   {
+   "id": "misumi.belt.clamp-plate",
+   "name": "MISUMI Economy clamp plate",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt"
+   ],
+   "keywords": [
+    "MISUMI",
+    "Economy",
+    "belt",
+    "clamp-plate"
+   ],
+   "matches": [
+    {
+     "id": "catalogue",
+     "generator": "clamp-plate",
+     "pattern": "^C-TBCR-(?:S3M|S5M|S8M|T5|T10)[0-9]{3}$",
+     "confidence": "exact",
+     "examples": [
+      "C-TBCR-S5M100"
+     ],
+     "negative_examples": [
+      "C-TBCR-S5M100-OPTION",
+      "C-TBN154L050"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/belt/clamp-plate",
+   "level": "Checked",
+   "sources_hash": "sha256:b51352c386081c6098a1a0934f008843908870a51731dee2c5f73c7c2e215680"
+  },
+  {
+   "id": "misumi.belt.closed-end",
+   "name": "MISUMI Economy closed end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt"
+   ],
+   "keywords": [
+    "MISUMI",
+    "Economy",
+    "belt",
+    "closed-end"
+   ],
+   "matches": [
+    {
+     "id": "catalogue",
+     "generator": "closed-end",
+     "pattern": "^E-LLTB[JHNR]-(?:T10|T5|XL|L|H|H3M|H5M|H8M|S3M|S5M|S8M)[0-9]{3}-[0-9]+$",
+     "confidence": "exact",
+     "examples": [
+      "E-LLTBJ-T5100-96"
+     ],
+     "negative_examples": [
+      "E-LLTBJ-T5100-96-OPTION",
+      "C-TBN154L050"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/belt/closed-end",
+   "level": "Checked",
+   "sources_hash": "sha256:ec7e3f53e586743bd61f104b2854f7954891ee7d4d5bbf7f04082aef0b6c3dab"
+  },
+  {
+   "id": "misumi.belt.open-end",
+   "name": "MISUMI Economy open end",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Timing belt"
+   ],
+   "keywords": [
+    "MISUMI",
+    "Economy",
+    "belt",
+    "open-end"
+   ],
+   "matches": [
+    {
+     "id": "catalogue",
+     "generator": "open-end",
+     "pattern": "^E-L(?:TTBO|HTBO|TBOHA|TBONA|TBORA)-(?:T10|T5|XL|L|H|H3M|H5M|H8M|S3M|S5M|S8M)[0-9]{3}-[0-9]+$",
+     "confidence": "exact",
+     "examples": [
+      "E-LTTBO-T5100-60"
+     ],
+     "negative_examples": [
+      "E-LTTBO-T5100-60-OPTION",
+      "C-TBN154L050"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/belt/open-end",
+   "level": "Checked",
+   "sources_hash": "sha256:7ed38ce6cfcbedf031b6e3d75b0bd979f860b012fcc08dc79012893e562f770d"
+  },
+  {
    "id": "misumi.belt.timing",
    "name": "MISUMI Economy timing belts",
    "version": "0.2.2",
