@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "rotary-shaft.sc"
 
 [parameters]
-raw = { type = "text", min = 1, max = 256, escape = "[A-Za-z0-9. /_-]" }
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9. /_-]" }
 
 [[template]]
 pattern = '{raw}'
