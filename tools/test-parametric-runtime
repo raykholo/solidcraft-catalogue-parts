@@ -1508,6 +1508,29 @@ class HarnessContracts(unittest.TestCase):
                      if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
         self.assertEqual(offenders, [])
 
+    def test_a_killed_process_is_an_error_never_a_pass_or_a_refusal(self):
+        # A memory cap or OOM kill leaves no output; the harness must name it, not read silence as success or a refusal.
+        import os, stat, tempfile
+        import runtime.parametric as P
+        with tempfile.TemporaryDirectory() as d:
+            dead = Path(d) / "dead"
+            dead.write_text("#!/bin/sh\nkill -9 $$\n")
+            dead.chmod(dead.stat().st_mode | stat.S_IEXEC)
+            old_cli, old_rhai = P.scrun.CLI, P.RHAI
+            P.scrun.CLI, P.RHAI = str(dead), str(dead)
+            try:
+                for style in ("legacy", "kit"):
+                    res, err = P.cli([], workdir=Path(d) / style, error_style=style)
+                    self.assertTrue(err, style)
+                    self.assertIn("signal 9", err)
+                reply = P.rhai(ROOT, "resolve", {})
+                self.assertFalse(reply["ok"])
+                self.assertEqual(reply["reason"], "script_error")
+                self.assertIn("signal 9", reply["message"])
+            finally:
+                P.scrun.CLI, P.RHAI = old_cli, old_rhai
+
+
 class CatalogueGearContracts(unittest.TestCase):
     def test_catalogue_rows_have_code_coverage_and_bounded_geometry(self):
         from runtime.parametric.catalogue_gear import context, catalogue_codes
