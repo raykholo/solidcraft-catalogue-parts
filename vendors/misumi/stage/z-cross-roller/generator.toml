@@ -1,0 +1,28 @@
+id = "misumi.stage.z-cross-roller"
+name = "MISUMI Economy ZPG manual positioning stages"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-ZPG40"
+[entry]
+build = "stage:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Manual positioning stage", "ZPG", "Z axis"]
+keywords = ["manual stage", "positioning", "ZPG"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "z-cross-roller"
+generator = "z-cross-roller"
+pattern = '^E-ZPG(?P<size>\d+)(?:-(?P<option>[A-Z]+))?$'
+flags = "i"
+confidence = "exact"
+params = { size_mm = "{size}" }
+examples = ["E-ZPG40", "E-ZPG80", "E-ZPG40-AZR"]
+negative_examples = ["E-ZPG", "E-ZPG40-A-CR", "OTHER40"]
+[inputs]
+size_mm = { choices = [40, 60, 80] }
+alteration = { choices = ["default", "AZR", "C", "CR", "CU"] }
+[guarantee]
+not_guaranteed = ["Guide and feed internals omitted (appearance, approximate)", "Plate thickness split, guide gap, support foot thickness, webs and unlabelled Z base edge offsets (appearance, approximate)", "Feed and clamp silhouette lengths, axial segmentation, alteration envelope and orientation heights (appearance, approximate); this is not a standalone micrometer model", "Thread forms are cosmetic; the host chooses the pilot bore from the catalogue thread designation", "Colours, chamfers, fasteners and edge breaks omitted (appearance, approximate)", "Loads, travel performance, accuracy and mass are not simulated"]

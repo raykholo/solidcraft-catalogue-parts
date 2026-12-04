@@ -1,0 +1,28 @@
+id = "misumi.stage.xy-cross-roller"
+name = "MISUMI Economy XYPG manual positioning stages"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-XYPG40"
+[entry]
+build = "stage:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Manual positioning stage", "XYPG", "XY axis"]
+keywords = ["manual stage", "positioning", "XYPG"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "xy-cross-roller"
+generator = "xy-cross-roller"
+pattern = '^E-XYPG(?P<size>\d+)(?:-(?P<option>[A-Z]+))?$'
+flags = "i"
+confidence = "exact"
+params = { size_mm = "{size}" }
+examples = ["E-XYPG40", "E-XYPG80", "E-XYPG40-A"]
+negative_examples = ["E-XYPG", "E-XYPG40-A-CR", "OTHER40"]
+[inputs]
+size_mm = { choices = [40, 60, 80] }
+alteration = { choices = ["default", "A", "AR", "CR", "CZ", "CZR", "H", "P", "MN"] }
+[guarantee]
+not_guaranteed = ["Guide and feed internals omitted (appearance, approximate)", "Plate thickness split, guide gap, support foot thickness, webs and unlabelled Z base edge offsets (appearance, approximate)", "Feed and clamp silhouette lengths, axial segmentation, alteration envelope and orientation heights (appearance, approximate); this is not a standalone micrometer model", "Thread forms are cosmetic; the host chooses the pilot bore from the catalogue thread designation", "Colours, chamfers, fasteners and edge breaks omitted (appearance, approximate)", "Loads, travel performance, accuracy and mass are not simulated"]

@@ -5601,6 +5601,306 @@
    "sources_hash": "sha256:9b0d83bfdb4f1edf0591264b248ff55bdf38a938af634ba84cad0252c2d74e41"
   },
   {
+   "id": "misumi.stage.x-cross-roller",
+   "name": "MISUMI Economy XPG manual positioning stages",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Manual positioning stage",
+    "XPG",
+    "X axis"
+   ],
+   "keywords": [
+    "manual stage",
+    "positioning",
+    "XPG"
+   ],
+   "matches": [
+    {
+     "id": "x-cross-roller",
+     "generator": "x-cross-roller",
+     "pattern": "^E-XPG(?P<size>\\d+)(?:-(?P<option>[A-Z]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_mm": "{size}"
+     },
+     "examples": [
+      "E-XPG40",
+      "E-XPG80",
+      "E-XPG40-A"
+     ],
+     "negative_examples": [
+      "E-XPG",
+      "E-XPG40-A-CR",
+      "OTHER40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stage/x-cross-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:66da791b6ef64a8f7f7e1ec884dad79a72032e68af6a81087c5aecea0985e6ac"
+  },
+  {
+   "id": "misumi.stage.x-linear-ball",
+   "name": "MISUMI Economy XSG manual positioning stages",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Manual positioning stage",
+    "XSG",
+    "X axis"
+   ],
+   "keywords": [
+    "manual stage",
+    "positioning",
+    "XSG"
+   ],
+   "matches": [
+    {
+     "id": "x-linear-ball",
+     "generator": "x-linear-ball",
+     "pattern": "^E-XSG(?P<size>\\d+)(?:-(?P<option>[A-Z]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_mm": "{size}"
+     },
+     "examples": [
+      "E-XSG25",
+      "E-XSG100",
+      "E-XSG25-A"
+     ],
+     "negative_examples": [
+      "E-XSG",
+      "E-XSG40-A-CR",
+      "OTHER40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stage/x-linear-ball",
+   "level": "Checked",
+   "sources_hash": "sha256:84a4f50531193b34ddbe1dc76cf6ba854adfb663fe3ba0947fcfd39ef8cd5a8c"
+  },
+  {
+   "id": "misumi.stage.xy-cross-roller",
+   "name": "MISUMI Economy XYPG manual positioning stages",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Manual positioning stage",
+    "XYPG",
+    "XY axis"
+   ],
+   "keywords": [
+    "manual stage",
+    "positioning",
+    "XYPG"
+   ],
+   "matches": [
+    {
+     "id": "xy-cross-roller",
+     "generator": "xy-cross-roller",
+     "pattern": "^E-XYPG(?P<size>\\d+)(?:-(?P<option>[A-Z]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_mm": "{size}"
+     },
+     "examples": [
+      "E-XYPG40",
+      "E-XYPG80",
+      "E-XYPG40-A"
+     ],
+     "negative_examples": [
+      "E-XYPG",
+      "E-XYPG40-A-CR",
+      "OTHER40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stage/xy-cross-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:2fd0672947ac689cd58bfe57977d96fee6cc777fefc3997ff5af333a68ea0104"
+  },
+  {
+   "id": "misumi.stage.xy-linear-ball",
+   "name": "MISUMI Economy XYSG manual positioning stages",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Manual positioning stage",
+    "XYSG",
+    "XY axis"
+   ],
+   "keywords": [
+    "manual stage",
+    "positioning",
+    "XYSG"
+   ],
+   "matches": [
+    {
+     "id": "xy-linear-ball",
+     "generator": "xy-linear-ball",
+     "pattern": "^E-XYSG(?P<size>\\d+)(?:-(?P<option>[A-Z]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_mm": "{size}"
+     },
+     "examples": [
+      "E-XYSG25",
+      "E-XYSG100",
+      "E-XYSG25-A"
+     ],
+     "negative_examples": [
+      "E-XYSG",
+      "E-XYSG40-A-CR",
+      "OTHER40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stage/xy-linear-ball",
+   "level": "Checked",
+   "sources_hash": "sha256:1449883275a067c15557a4b0e62170b47710faeee0827c6517caa32de0f0bd4f"
+  },
+  {
+   "id": "misumi.stage.xy-thin-linear-ball",
+   "name": "MISUMI Economy XYSSG manual positioning stages",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Manual positioning stage",
+    "XYSSG",
+    "XY axis"
+   ],
+   "keywords": [
+    "manual stage",
+    "positioning",
+    "XYSSG"
+   ],
+   "matches": [
+    {
+     "id": "xy-thin-linear-ball",
+     "generator": "xy-thin-linear-ball",
+     "pattern": "^E-XYSSG(?P<size>\\d+)(?:-(?P<option>[A-Z]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_mm": "{size}"
+     },
+     "examples": [
+      "E-XYSSG40",
+      "E-XYSSG100",
+      "E-XYSSG40-A"
+     ],
+     "negative_examples": [
+      "E-XYSSG",
+      "E-XYSSG40-A-CR",
+      "OTHER40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stage/xy-thin-linear-ball",
+   "level": "Checked",
+   "sources_hash": "sha256:a6ac21115385a603a66298786aef432e254017d4b02f94f3b73b7b56c4541f34"
+  },
+  {
+   "id": "misumi.stage.z-cross-roller",
+   "name": "MISUMI Economy ZPG manual positioning stages",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Manual positioning stage",
+    "ZPG",
+    "Z axis"
+   ],
+   "keywords": [
+    "manual stage",
+    "positioning",
+    "ZPG"
+   ],
+   "matches": [
+    {
+     "id": "z-cross-roller",
+     "generator": "z-cross-roller",
+     "pattern": "^E-ZPG(?P<size>\\d+)(?:-(?P<option>[A-Z]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_mm": "{size}"
+     },
+     "examples": [
+      "E-ZPG40",
+      "E-ZPG80",
+      "E-ZPG40-AZR"
+     ],
+     "negative_examples": [
+      "E-ZPG",
+      "E-ZPG40-A-CR",
+      "OTHER40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stage/z-cross-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:a59fec0ef83966f30cd16fa1f6f18d151bbcc52c86f0b5c5d58545428b278710"
+  },
+  {
+   "id": "misumi.stage.z-linear-ball",
+   "name": "MISUMI Economy ZSG manual positioning stages",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Manual positioning stage",
+    "ZSG",
+    "Z axis"
+   ],
+   "keywords": [
+    "manual stage",
+    "positioning",
+    "ZSG"
+   ],
+   "matches": [
+    {
+     "id": "z-linear-ball",
+     "generator": "z-linear-ball",
+     "pattern": "^E-ZSG(?P<size>\\d+)(?:-(?P<option>[A-Z]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size_mm": "{size}"
+     },
+     "examples": [
+      "E-ZSG25",
+      "E-ZSG80"
+     ],
+     "negative_examples": [
+      "E-ZSG",
+      "E-ZSG40-A-CR",
+      "OTHER40"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stage/z-linear-ball",
+   "level": "Checked",
+   "sources_hash": "sha256:549fa3cc62df9b8bad6ac4dc7db0ac90cf1aa9c2410d0b91a4ee34c0418ec8b0"
+  },
+  {
    "id": "misumi.sth.dowel-flanged-shaft-support",
    "name": "MISUMI Economy flanged shaft supports with slit and positioning holes, steel: round (E-STHWRBK, E-STHWRK, E-SSTHWRK) and compact (E-STHWCBK, E-SSTHWCK), with 2 dowel holes and clamp screw",
    "version": "0.1.5",
