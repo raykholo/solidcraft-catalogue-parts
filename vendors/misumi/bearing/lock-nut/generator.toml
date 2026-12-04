@@ -1,0 +1,27 @@
+id = "misumi.bearing.lock-nut"
+name = "MISUMI Economy AN, F and eccentric bearing lock nuts"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-AN04"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["AN, F and eccentric bearing lock nuts"]
+keywords = ["bearing", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "bearing-lock-nut"
+generator = "lock-nut"
+pattern = '^(?:C-AN(?:AW)?\d{2}|C-FM\d{2}(?:-1)?|E-ELNS?\d{2})$'
+flags = "i"
+confidence = "exact"
+examples = ["C-AN04", "C-ANAW04", "C-FM17", "C-FM20-1", "E-ELN10", "E-ELNS50"]
+negative_examples = ["INVALID", "C-AN04-OPTION"]
+[inputs]
+type = { choices = ["C-AN", "C-ANAW", "C-FM", "E-ELN", "E-ELNS"] }
+size = { min = 0, max = 60 }
+[guarantee]
+not_guaranteed = ["Nominal geometry does not simulate manufacturing tolerances. Unspecified edge treatment and the nominal cosmetic-thread pilot are appearance, approximate.", "Eccentric nut offset a and the exact conical seating/contact contour are appearance, approximate; the neutral drawing is concentric, with separate lower and upper bodies at the printed minimum L. No locking-force or interference guarantee.", "ANAW washer outer-tab root outline, placement around the circumference and bend transitions are appearance, approximate. Washer mounting-groove reference dimensions describe the mating shaft, which is not modelled.", "F locking-hole entry radius and drilling depth, screw/pin solids and phosphor-bronze contact contours are appearance, approximate. Locking threads and their printed angles are retained."]

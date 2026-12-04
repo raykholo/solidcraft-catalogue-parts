@@ -1,0 +1,27 @@
+id = "misumi.bearing.outer-ring-spacer"
+name = "MISUMI Economy Bearing spacers for outer rings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-CLBS11-5"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Bearing spacers for outer rings"]
+keywords = ["bearing", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "bearing-outer-ring-spacer"
+generator = "outer-ring-spacer"
+pattern = '^E-CLB[ST][BMS]?(?P<size>\d+A?)-(?P<length>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+examples = ["E-CLBS11-5"]
+negative_examples = ["INVALID", "E-CLBS11-5-OPTION"]
+[inputs]
+type = { choices = ["E-CLBS", "E-CLBSB", "E-CLBSM", "E-CLBSS", "E-CLBT", "E-CLBTB", "E-CLBTM", "E-CLBTS"] }
+length_mm = { min = 1, max = 100, step = 0.1 }
+[guarantee]
+not_guaranteed = ["Nominal geometry does not simulate manufacturing tolerances. Unspecified edge treatment and the nominal cosmetic-thread pilot are appearance, approximate.", "Chamfering is called out without a size; no chamfer is drawn. Reference Dh and applicable-bearing references describe the mating bearing and do not add geometry."]

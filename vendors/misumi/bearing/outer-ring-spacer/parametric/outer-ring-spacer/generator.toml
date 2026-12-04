@@ -1,0 +1,1646 @@
+format = "solidcraft-generator/2"
+id = "outer-ring-spacer"
+name = "MISUMI bearing outer-ring-spacer"
+license = "CC0-1.0"
+model = "outer-ring-spacer.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{type: E-CLBSB|E-CLBSM|E-CLBSS|E-CLBTB|E-CLBTM|E-CLBTS|E-CLBS|E-CLBT}{diameter: int 0..99}[{variant: A}]\-{length: decimal 0..1000 digits 6}'
+
+[[template]]
+pattern = '{raw}'
+
+[rows."E-CLBS6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBS70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSB70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSM70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBSS70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBT70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTB70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTM70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS6"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS19A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS24A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS26A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS30"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS32"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS32A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS37"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS37A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS42A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS47"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS47A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS52A"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS62"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."
+
+[rows."E-CLBTS70"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.861 (09-088)"
+status = "needs_review"
+note = "Published catalogue row; see guarantee for approximate appearance."

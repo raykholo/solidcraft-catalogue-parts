@@ -210,6 +210,88 @@ class HarnessContracts(unittest.TestCase):
                 self.assertTrue(inverse['ok'])
                 self.assertEqual(templates.print(inverse['value']), line.code)
 
+    def test_bearing_catalogue_rows_and_rejection_batteries(self):
+        counts = {'lock-nut': 58, 'outer-ring-spacer': 272}
+        for family, count in counts.items():
+            generator = registry.Generator(ROOT / 'vendors/misumi/bearing' / family)
+            part = generator.module('part')
+            self.assertEqual(len(part.ROWS), count, family)
+            visited = set()
+            for line in generator.codes():
+                with self.subTest(family=family, code=line.code):
+                    if not line.valid:
+                        with self.assertRaisesRegex(ValueError, 'Unsupported|Length must'):
+                            generator.build(line.code)
+                        continue
+                    support, commands = generator.build(line.code)
+                    self.assertTrue(generator.matches(line.code))
+                    visited.add(support.row['code'])
+                    self.assertEqual(support.row['source'], 'S1')
+                    self.assertIn('09-', support.row['page'])
+                    self.assertTrue(commands)
+                    self.assertEqual(commands[-1]['params']['values']['part_number'], support.code)
+            self.assertEqual(visited, set(part.ROWS))
+        nut = registry.Generator(ROOT / 'vendors/misumi/bearing/lock-nut').module('part')
+        self.assertEqual(nut.parse('C-FM20').row['thread'], 'M20x1')
+        self.assertEqual(nut.parse('C-FM20-1').row['thread'], 'M20x1.5')
+        for r in nut.ROWS.values():
+            if r['kind'] == 'eccentric':
+                self.assertEqual(2*r['B']-r['e1'], r['Lmin'])
+                self.assertEqual(r['B']-r['e1'], r['b'])
+        spacer = registry.Generator(ROOT / 'vendors/misumi/bearing/outer-ring-spacer').module('part')
+        self.assertNotEqual(spacer.parse('E-CLBS19-5').row['d'], spacer.parse('E-CLBS19A-5').row['d'])
+        self.assertEqual(spacer.parse('E-CLBTM32A-99.9').row['material'], 'General structural steel')
+
+    def test_bearing_package_export_is_catalogue_complete(self):
+        import importlib.util
+        from runtime.parametric.kit import tables_of
+        for family in ('lock-nut', 'outer-ring-spacer'):
+            folder = ROOT / 'vendors/misumi/bearing' / family
+            generator = registry.Generator(folder)
+            path = folder / 'parametric/pkgfiles.py'
+            spec = importlib.util.spec_from_file_location('bearing_export_' + family.replace('-', '_'), path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            with tempfile.TemporaryDirectory() as temporary:
+                package = Path(temporary) / family
+                module.write(package, folder)
+                self.assertEqual(set(tables_of(package)['sizes']), set(generator.module('part').ROWS))
+                templates = fieldtemplate.load(package)
+                for line in generator.codes():
+                    if line.valid:
+                        fields = templates.match(line.code)[1]
+                        self.assertNotIn('raw', fields, line.code)
+                        self.assertEqual(templates.match(templates.print(fields))[1], fields)
+
+    @unittest.skipUnless(__import__('os').environ.get('RHAI_RUN'), 'requires the real Rhai host')
+    def test_bearing_rhai_parity_and_inverse_for_every_code(self):
+        import importlib.util
+        from runtime.parametric import rhai
+        for family in ('lock-nut', 'outer-ring-spacer'):
+            folder = ROOT / 'vendors/misumi/bearing' / family
+            generator = registry.Generator(folder)
+            package = folder / 'parametric' / family
+            templates = fieldtemplate.load(package)
+            for line in generator.codes():
+                with self.subTest(family=family, code=line.code):
+                    match = templates.match(line.code)
+                    self.assertIsNotNone(match)
+                    reply = rhai(package, 'resolve', match[1])
+                    if not line.valid:
+                        self.assertFalse(reply['ok'], reply)
+                        with self.assertRaises(ValueError) as error:
+                            generator.build(line.code)
+                        self.assertEqual(reply['message'], str(error.exception))
+                        continue
+                    self.assertTrue(reply['ok'], reply)
+                    value = reply['value']
+                    self.assertEqual(value['properties']['description'], generator.build(line.code)[0].description)
+                    inverse = rhai(package, 'fields', value['configuration'], value['parameters'])
+                    self.assertTrue(inverse['ok'], inverse)
+                    printed = templates.print(inverse['value'])
+                    again = rhai(package, 'resolve', templates.match(printed)[1])
+                    self.assertEqual(again, reply)
+
     def test_thread_capability_requires_rebuilt_designation(self):
         from runtime.parametric.capabilities import supports_thread_parameter
         before = {"threads": [{"designation": "M5"}]}
@@ -1103,6 +1185,8 @@ class HarnessContracts(unittest.TestCase):
             "hbl.bracket": ("HBLTS5", "base"),
             "hnt.t-nut": ("HNTT5-4", "type"),
             "lb.linear-bushing": ("E-LBF20UU", "dr"),
+            "bearing.lock-nut": ("C-ANAW04", "type"),
+            "bearing.outer-ring-spacer": ("E-CLBS19A-5", "diameter"),
             "scs.collar": ("E-SCD12", "d"),
             "sfj.shaft": ("E-PSFJT12-60-M6", "type"),
             "shf.shaft-holder": ("E-SHSTM8-25", "h"),

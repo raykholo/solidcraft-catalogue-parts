@@ -1,0 +1,28 @@
+[meta]
+clean_room = "Only supplied MISUMI catalogue pages; no vendor CAD or other sources."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page861.html (page image files/mobile/861.jpg)"
+pages = "p.861, printed 09-088"
+
+[[dimension]]
+id = 1
+item = "All D codes including A bore variants, d, reference Dh, length limits and 0.1 mm step"
+source = ["S1"]
+page = "p.861 (09-088)"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "D -0.1/-0.2, d +0.3/+0.1 and negative or positive L tolerance; all eight material/finish types"
+source = ["S1"]
+page = "p.861 (09-088)"
+status = "published"
+
+[[dimension]]
+id = 99
+item = "Unspecified offsets, tab roots, locking hole depth, edge treatment and thread pilot representation (appearance, approximate)"
+source = []
+page = "not printed"
+status = "approximate"
