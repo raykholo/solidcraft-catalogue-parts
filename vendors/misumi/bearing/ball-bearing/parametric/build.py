@@ -12,12 +12,28 @@ PKG = HERE / 'ball-bearing'
 DATA = HERE.parent / 'data' / 'sizes.csv'
 
 
-def build():
-    PKG.mkdir(parents=True, exist_ok=True)
-    (PKG / 'tables').mkdir(exist_ok=True)
-    rows = read_csv(DATA)
+def unique_rows(rows):
+    """The first row of each code. The catalogue prints some codes on two pages with identical dimensions (C-E6000 on 09-019 and
+    09-020); the package table key must be unique, so the repeat is dropped here while data/sizes.csv keeps both rows."""
+    seen, out = set(), []
+    for r in rows:
+        if r['code'] not in seen:
+            seen.add(r['code']); out.append(r)
+    return out
+
+
+def write_table(rows=None):
+    """Write the package table offline (no SolidCraft involved)."""
+    (PKG / 'tables').mkdir(parents=True, exist_ok=True)
+    rows = unique_rows(read_csv(DATA) if rows is None else rows)
     with (PKG / 'tables/sizes.csv').open('w') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
+    return rows
+
+
+def build():
+    PKG.mkdir(parents=True, exist_ok=True)
+    rows = write_table()
     seed = next(r for r in rows if r['C'])
     params = {'bore': seed['d'], 'od': seed['D'], 'width': seed['B'], 'flange_d': seed['D1'], 'flange_c': seed['C'], 'flanged': '1'}
     cmds = [dict(command='parameters.add', params=dict(name=k, expression=v, unit='' if k=='flanged' else 'mm')) for k,v in params.items()]

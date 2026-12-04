@@ -17,7 +17,7 @@ def write_package():
     rows=list(h.ROWS.values())
     pk.write_csv(PKG/'tables/nuts.csv',list(rows[0]),[[r[k] if r[k] is not None else '' for k in rows[0]] for r in rows])
     lines=['format = "solidcraft-generator/2"','id = "fsw-ballscrew"','name = "HIWIN FSW ballscrew"','license = "CC0-1.0"',f'model = "{MODEL}"','',
-           '[parameters]','length = { type = "decimal", unit = "mm", min = 1 }', 'deviation = { type = "decimal", min = 0 }','', '[[template]]',"pattern = '{raw}'",'']
+           '[parameters]','length = { type = "decimal", unit = "mm", min = 1, max = 1000000 }', 'deviation = { type = "decimal", min = 0, max = 1000000 }','', '[[template]]',"pattern = '{raw}'",'']
     for r in rows:
         lines += [f'[rows."{r["key"]}"]','source = "S1: HIWIN S99TE22-2009"',f'page = "{r["page"]}"','status = "verified"','']
     write_manifest(PKG/'generator.toml','\n'.join(lines),{'raw':{'type':'text','min':1,'max':128,'escape':'[ -~]'}})
