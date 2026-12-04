@@ -14,7 +14,11 @@ fn resolve(fields) {
     if !(a[8] in ["C0","C1","C2","C3"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
     if !(a[5] in ["RA0","RA3","RA5"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
     if !(a[7] in ["NA","FA","HA","GD"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
-    if !(motor=="Z" || (motor.len()>2 && (motor.starts_with("P") || motor.starts_with("M")) && motor.ends_with("W") && digits(motor.sub_string(1,motor.len()-2)))) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
+    // Split into steps: as one expression this nests past SolidCraft's in-function depth limit (16).
+    let motor_ok = motor=="Z";
+    let motor_pm = motor.starts_with("P") || motor.starts_with("M");
+    if !motor_ok && motor.len()>2 && motor_pm && motor.ends_with("W") { motor_ok = digits(motor.sub_string(1,motor.len()-2)); }
+    if !motor_ok { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-reducer-motor-mount-Csensors"); }
     if a[5]!="RA0" { refuse("invalid", "Reducer geometry is unsupported; select RA0 (no reducer)"); }
     if !(a[2] in d.leads.to_string().split("|")) { refuse("invalid", "Lead is not offered for this model"); }
     if table("strokes", parse_int(a[3].sub_string(1)).to_string())==() { refuse("invalid", "Stroke must be a listed 50 mm increment"); }

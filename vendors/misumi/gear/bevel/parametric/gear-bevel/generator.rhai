@@ -8,11 +8,12 @@ fn key(code) {
  let mt=head.sub_string(cut);let parts=mt.split(".");
  if parts.len()!=2 || !digits(parts[0]) || !digits(parts[1]) {return code;}
  let m=parse_float(mt);let ms=g(m)+(if m.to_float()==m.to_float().floor() {".0"} else {""});
- let out="E-"+head.sub_string(0,cut)+ms+"-"+a[2]+"-"+g(parse_int(a[3]));
+ // Built in steps: one long + chain nests past the in-function expression depth limit.
+ let out="E-"+head.sub_string(0,cut); out+=ms; out+="-"+a[2]; out+="-"+g(parse_int(a[3]));
  if a.len()==5 {out+="-"+a[4];} out
 }
 fn resolve(fields) {
- let code=fields.raw.trim().to_upper();let canonical=key(code);let r=table("codes",canonical);
+ let code = fields.raw; code.trim(); code = code.to_upper();let canonical=key(code);let r=table("codes",canonical);
  if r==() {
   let e=table("refusals",code);
   if e!=() {refuse("invalid",e.message);}

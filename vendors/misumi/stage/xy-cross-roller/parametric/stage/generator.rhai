@@ -1,6 +1,6 @@
 // Configurations and provenance come entirely from the source catalogue tables.
 fn resolve(fields) {
-    let code = fields.raw.trim().to_upper();
+    let code = fields.raw; code.trim(); code = code.to_upper();
     let cfg = table("configurations", code);
     if cfg == () {
         let bits = code.split("-");
