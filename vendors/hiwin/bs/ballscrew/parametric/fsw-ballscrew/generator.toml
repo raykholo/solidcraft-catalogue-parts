@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "fsw-ballscrew.sc"
 
 [parameters]
-raw = { type = "text", min = 1, max = 256, escape = "[ -~]" }
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
 length = { type = "decimal", unit = "mm", min = 1 }
 deviation = { type = "decimal", min = 0 }
 

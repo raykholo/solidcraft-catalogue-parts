@@ -79,13 +79,14 @@ def commands(fids=None):
     cm += [c("sketch.point", point=[f"x0 + L1/2 + ({sx}) * C/2", f"({sy}) * B/2"]) for sx in ("-1", "1") for sy in ("-1", "1")] + [c("sketch.finish")]
     cm += [c("sketch.create", plane={"origin": [0,0,"H"], "x_dir": [1,0,0], "y_dir": [0,1,0]}, name="Block center holes")]
     cm += [c("sketch.point", point=[f"x0 + L1/2 + ({sx}) * C/2", 0]) for sx in ("-1", "1")] + [c("sketch.finish")]
-    cm.append(c("solid.hole", sketch="Block center holes", thread="M2", depth="Mdepth", name="Block center threads"))
-    cm.append(c("solid.hole", sketch="Block center holes", thread="M3", depth="Mdepth", name="Block center threads M3"))
+    # Through mounting holes must stop at the block channel, without cutting the rail.
+    cm.append(c("solid.hole", sketch="Block center holes", thread="M2", depth="Mdepth", targets=["Block"], name="Block center threads"))
+    cm.append(c("solid.hole", sketch="Block center holes", thread="M3", depth="Mdepth", targets=["Block"], name="Block center threads M3"))
     cm += [c("sketch.create", plane={"origin": [0,0,"H"], "x_dir": [1,0,0], "y_dir": [0,1,0]}, name="Block transverse holes")]
     cm += [c("sketch.point", point=["x0 + L1/2", f"({sy}) * B/2"]) for sy in ("-1", "1")] + [c("sketch.finish")]
-    cm.append(c("solid.hole", sketch="Block transverse holes", thread="M2.5", depth="Mdepth", name="Block transverse threads"))
+    cm.append(c("solid.hole", sketch="Block transverse holes", thread="M2.5", depth="Mdepth", targets=["Block"], name="Block transverse threads"))
     for m in ("M2", "M3", "M4"):
-        cm.append(c("solid.hole", sketch="Block holes", thread=m, depth="Mdepth", name=f"Block threads {m}"))
+        cm.append(c("solid.hole", sketch="Block holes", thread=m, depth="Mdepth", targets=["Block"], name=f"Block threads {m}"))
     cm.append(c("solid.pattern.rectangular", features=["Block", "Block threads M2", "Block threads M3", "Block threads M4", "Block center threads", "Block center threads M3", "Block transverse threads"], dir1=[1, 0, 0], count1="blocks", spacing1="L + gap", name="Blocks"))
     cm.append(c("browser.visibility", items=["Rail hole", "Block holes", "Block profile"], visible=False))
     # --- configuration table: one row per size and block type

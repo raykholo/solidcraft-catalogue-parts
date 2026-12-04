@@ -58,7 +58,7 @@ def write_package():
     nuts=['C-MTS'+key+hand+'C' for key in sh.SHAPES for hand in ('R','L')]
     write_manifest(PKG/'generator.toml','\n'.join(lines),{
         'type':{'type':'choice','values':types},'nut':{'type':'choice','values':nuts},
-        'raw':{'type':'text','min':1,'max':256,'escape':'[ -~]'}})
+        'raw':{'type':'text','min':1,'max':128,'escape':'[ -~]'}})
 
 def build():
     p=defaults(); c=[]

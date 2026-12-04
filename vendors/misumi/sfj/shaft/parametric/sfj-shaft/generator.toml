@@ -8,7 +8,7 @@ model = "sfj-shaft.sc"
 unknown_type = { type = "text", min = 1, max = 128, escape = "[A-Z]" }
 type = { type = "choice", values = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "PSFG", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "PSFGC", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "PSFGZ", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "PSFGW", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "PSFGT"] }
 raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9._ /-]" }
-part_type = { type = "text", default = "E-PSFJ" }
+part_type = { type = "text", min = 1, max = 128, default = "E-PSFJ" }
 d = { type = "int", min = 0, max = 99 }
 length = { type = "decimal", min = 10, max = 1500, step = 0.1, unit = "mm" }
 

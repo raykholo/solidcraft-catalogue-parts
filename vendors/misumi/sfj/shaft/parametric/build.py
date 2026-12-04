@@ -179,7 +179,7 @@ def write_toml(pkg: Path):
     type_names = [r["type"][2:] for r in types]
     type_names += [r["type"][2:] + "T" for r in types if r["family"] == "straight"]
     lines = ['format = "solidcraft-generator/2"', f'id = "{PKG}"', 'name = "MISUMI Economy Series linear shafts (E- prefix): plain, tapped, stepped, flats"', 'license = "CC0-1.0"',
-             f'model = "{PKG}.sc"', "", "[parameters]", 'part_type = { type = "text", default = "E-PSFJ" }',
+             f'model = "{PKG}.sc"', "", "[parameters]", 'part_type = { type = "text", min = 1, max = 128, default = "E-PSFJ" }',
              'd = { type = "int", min = 0, max = 99 }', 'length = { type = "decimal", min = 10, max = 1500, step = 0.1, unit = "mm" }', "",
              "# one template for the ordering code, a catch-all behind it so that the script gives the 'expected ...' refusal of the Python generator"]
     for p in TEMPLATES: lines += ["[[template]]", f"pattern = '{p}'", ""]
