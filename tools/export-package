@@ -18,7 +18,46 @@ ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("dirs", nargs="*", help="generator folders (default: every generator with an export description)")
 ap.add_argument("--out", default=str(ROOT / "packages"))
 ap.add_argument("--check", action="store_true")
+ap.add_argument("--parametric", action="store_true", help="export native parametric source tables/manifests for explicit generator folders; building the .sc remains a SolidCraft job")
 a = ap.parse_args()
+
+if a.parametric:
+    # This exports source data, not a Checked library publication. The legacy
+    # package and index publication gates below remain unchanged.
+    import tempfile
+    from runtime import fieldtemplate
+    if not a.dirs:
+        raise SystemExit("--parametric requires explicit generator folders")
+    scratch = ROOT / ".lane"
+    scratch.mkdir(exist_ok=True)
+    errors = 0
+    for directory in a.dirs:
+        folder = Path(directory).resolve()
+        gen = registry.Generator(folder)
+        path = folder / "parametric/pkgfiles.py"
+        spec = importlib.util.spec_from_file_location("native_export_" + gen.id.replace(".", "_").replace("-", "_"), path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        if not hasattr(module, "write"):
+            raise SystemExit(f"{gen.id}: no native source-export entry point")
+        target = folder / "parametric" / folder.name
+        with tempfile.TemporaryDirectory(dir=scratch) as temporary:
+            generated = Path(temporary) / folder.name
+            module.write(generated, folder)
+            fieldtemplate.load(generated)
+            for source in sorted(generated.rglob("*")):
+                if not source.is_file():
+                    continue
+                destination = target / source.relative_to(generated)
+                if a.check:
+                    if not destination.is_file() or destination.read_bytes() != source.read_bytes():
+                        print(f"STALE  {destination.relative_to(ROOT)}")
+                        errors += 1
+                else:
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(source.read_bytes())
+        print(f"{'checked' if a.check else 'exported'} native sources  {gen.id}")
+    sys.exit(bool(errors))
 
 def has_description(g):
     return importlib.util.find_spec("runtime.package_export." + g.id.replace(".", "_").replace("-", "_")) is not None

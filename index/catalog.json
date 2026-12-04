@@ -1767,6 +1767,79 @@
    "sources_hash": "sha256:0bb244759b8a61b8c8134a03950f56003a7477684c282184e1e8660d873c7c41"
   },
   {
+   "id": "misumi.bearing.lock-nut",
+   "name": "MISUMI Economy AN, F and eccentric bearing lock nuts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "AN, F and eccentric bearing lock nuts"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "bearing-lock-nut",
+     "generator": "lock-nut",
+     "pattern": "^(?:C-AN(?:AW)?\\d{2}|C-FM\\d{2}(?:-1)?|E-ELNS?\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-AN04",
+      "C-ANAW04",
+      "C-FM17",
+      "C-FM20-1",
+      "E-ELN10",
+      "E-ELNS50"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "C-AN04-OPTION"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/lock-nut",
+   "level": "Checked",
+   "sources_hash": "sha256:2cd265b4d6c428a052544e9e0f5048b5d6aeb7f4f7d682f126f3b90ce1678628"
+  },
+  {
+   "id": "misumi.bearing.outer-ring-spacer",
+   "name": "MISUMI Economy Bearing spacers for outer rings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing spacers for outer rings"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "bearing-outer-ring-spacer",
+     "generator": "outer-ring-spacer",
+     "pattern": "^E-CLB[ST][BMS]?(?P<size>\\d+A?)-(?P<length>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CLBS11-5"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "E-CLBS11-5-OPTION"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/outer-ring-spacer",
+   "level": "Checked",
+   "sources_hash": "sha256:f3f7c2e48a100b90e4ad2c65835eb26165ec27fe8a2e959954c8db87d9b409d6"
+  },
+  {
    "id": "misumi.bearing.shaft-screw",
    "name": "MISUMI Economy Bearing shaft screws",
    "version": "0.1.2",

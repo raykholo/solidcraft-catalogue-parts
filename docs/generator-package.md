@@ -148,3 +148,18 @@ most 261 of the 512 commands), 7 (the order the lookups need), 8 (the allow-list
     (`"concat(\"...\n...\")"`, JSON-escaped). Wanted: `\n` in string literals, or say that a raw newline is allowed. (Unlisted before: NEW.)
 20. **512 characters per expression.** The part description is about 2,000 characters; it is built as 6 variables of at most 460 characters and one
     `concat` of them. Wanted: raise the limit for `concat`, or a `text` var type that is a list of parts. (NEW, workaround in the format.)
+
+## Native parametric source export
+
+`tools/export-package --parametric <generator-folder> ...` exports the bearing
+accessory generators' native `solidcraft-generator/2` manifests, per-row source
+metadata and CSV tables. Add `--check` to compare these source artifacts without
+changing them. Each generator provides `parametric/pkgfiles.py:write(package,
+folder)`; the exporter validates its field templates and uses repository-local
+scratch space. Building the configured `.sc` model remains the job of
+`parametric/build.py` on a SolidCraft worker.
+
+This source export does not assign a Checked badge or publish an index entry.
+The existing legacy JSON export and catalogue index retain their check-result
+requirements. After SolidCraft checks are available, regenerate provenance and
+the index with the usual tools.
