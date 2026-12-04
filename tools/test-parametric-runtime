@@ -40,7 +40,10 @@ OWN_GEOMETRY_SERIES = {"WE", "QW", "CG", "CRG"}
 def guideway_model_at(commit):
     """gw_model.py at an older commit, plus only the key aliases that let the QE, QH and QR series (added later)
     reuse the EG, HG and RG geometry, so the old model can be compared with the current one for every series."""
-    source = subprocess.check_output(["git", "show", commit + ":vendors/hiwin/guideway-parametric/gw_model.py"], cwd=ROOT, text=True)
+    # A baseline whose commit is not in this repository's history is kept as a fixture file.
+    fixture = ROOT / "tools/fixtures" / f"gw_model-{commit}.py"
+    source = fixture.read_text() if fixture.is_file() else subprocess.check_output(
+        ["git", "show", commit + ":vendors/hiwin/guideway-parametric/gw_model.py"], cwd=ROOT, text=True)
     for old, new, count in (
             ('S.key == "EG"', 'S.key in ("EG", "QE")', 2),
             ('S.key == "HG"', 'S.key in ("HG", "QH")', 1),
@@ -1655,11 +1658,144 @@ class HarnessContracts(unittest.TestCase):
         kept = convert(unmeasured, "g", [record], "extrusion")["blocked"]
         self.assertEqual(kept[0]["what"], record["what"])
 
+    def test_rotary_catalogue_rows_and_model_bindings(self):
+        import importlib
+        from runtime.table import read_csv
+        folder = ROOT / "vendors/misumi/shaft/rotary-shaft"
+        generator = registry.Generator(folder)
+        shaft = generator.module("shaft")
+        harness = importlib.import_module("vendors.misumi.shaft.rotary-shaft.parametric.run_codes")
+        seen = set()
+        for fixture in generator.codes():
+            if not fixture.valid:
+                with self.assertRaisesRegex(ValueError, ".+"):
+                    generator.build(fixture.code)
+                continue
+            part, commands = generator.build(fixture.code)
+            seen.add(shaft.key(part.row["type"], part.D))
+            self.assertTrue(commands)
+            bindings = harness.parameters(part)
+            self.assertEqual(float(bindings['segments0_x'].split()[0]), part.xmin)
+            self.assertEqual(bindings['raw'], "'" + part.code + "'")
+        self.assertEqual(seen, set(shaft.FAMILIES))
+        for table in (folder / "data").glob("*.csv"):
+            for row in read_csv(table):
+                self.assertEqual(row["source"], "S40")
+                self.assertTrue(row["page"])
+
+    def test_rotary_parametric_model_contract(self):
+        import importlib
+        builder = importlib.import_module("vendors.misumi.shaft.rotary-shaft.parametric.build")
+        commands, columns, features, conditions = builder.commands()
+        self.assertEqual(set(features), set(conditions))
+        self.assertEqual(len(columns), len(set(columns)))
+        self.assertLess(len(columns), 256)
+        self.assertEqual(sum(c["command"] == "solid.cylinder" for c in commands), 5)
+        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 16)
+        self.assertIn("segments0_n", columns)
+        self.assertIn("raw", columns)
+        self.assertTrue(all(c["params"].get("thread") != "M2.6"
+                            for c in commands if c["command"] == "solid.hole"))
+
     def test_package_scripts_do_not_use_this(self):
         # SolidCraft's script runtime disables `this` (its nesting limit checks every variable read).
         import re
         offenders = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("vendors/*/*/*/parametric/*/*.rhai"))
                      if re.search(r"\bthis\s*\.", re.sub(r"//[^\n]*", "", f.read_text()))]
+        self.assertEqual(offenders, [])
+
+    def test_a_killed_process_is_an_error_never_a_pass_or_a_refusal(self):
+        # A memory cap or OOM kill leaves no output; the harness must name it, not read silence as success or a refusal.
+        import os, stat, tempfile
+        import runtime.parametric as P
+        with tempfile.TemporaryDirectory() as d:
+            dead = Path(d) / "dead"
+            dead.write_text("#!/bin/sh\nkill -9 $$\n")
+            dead.chmod(dead.stat().st_mode | stat.S_IEXEC)
+            old_cli, old_rhai = P.scrun.CLI, P.RHAI
+            P.scrun.CLI, P.RHAI = str(dead), str(dead)
+            try:
+                for style in ("legacy", "kit"):
+                    res, err = P.cli([], workdir=Path(d) / style, error_style=style)
+                    self.assertTrue(err, style)
+                    self.assertIn("signal 9", err)
+                reply = P.rhai(ROOT, "resolve", {})
+                self.assertFalse(reply["ok"])
+                self.assertEqual(reply["reason"], "script_error")
+                self.assertIn("signal 9", reply["message"])
+            finally:
+                P.scrun.CLI, P.RHAI = old_cli, old_rhai
+
+
+class CatalogueGearContracts(unittest.TestCase):
+    def test_catalogue_rows_have_code_coverage_and_bounded_geometry(self):
+        from runtime.parametric.catalogue_gear import context, catalogue_codes
+        for family in ('bevel','rack'):
+            folder,gen,mod,model=context(family)
+            codes=list(catalogue_codes(family))
+            self.assertTrue(codes)
+            for code in codes:
+                part=mod.parse(code)
+                values=model.values(part)
+                self.assertGreater(values['L'],0)
+                if family=='rack':
+                    self.assertLessEqual(len(part.holes),mod.LIMIT['K_max'])
+                    self.assertTrue(all(0<x<part.L for x in part.holes))
+            if family=='bevel':
+                got={(mod.parse(c).row['kind'],mod.parse(c).row['module'],mod.parse(c).row['model']) for c in codes}
+                self.assertEqual(got,{(r['kind'],r['module'],r['model']) for r in mod.SIZES})
+            else:
+                got={(mod.parse(c).row['type'],mod.parse(c).section['module']) for c in codes}
+                self.assertEqual(len(got),len(mod.TYPES)*5)
+
+    def test_gear_catalogue_example_constraints(self):
+        from runtime.parametric.catalogue_gear import context
+        rack=context('rack')[2]
+        self.assertEqual(rack.parse('E-SRGSA1.0-300-HT-A30-B50-C70').holes,[30,80,150])
+        self.assertEqual(rack.parse('E-LRGSA1.5-ST-400-K5-B50').holes,[100,150,200,250,300])
+        for code in ('E-LRGSA1.5-ST-400-K5-B30','E-RGSA1.0-100-HT','E-SRGSA1.0-300-HT-A100-B100-C100'):
+            with self.assertRaises(ValueError):rack.parse(code)
+        bevel=context('bevel')[2]
+        self.assertEqual(bevel.parse('E-KGEASH1.0-2020-6').row['D'],21.41)
+        with self.assertRaises(ValueError):bevel.parse('E-KGHS1.0-2020-6')
+
+    def test_gear_rhai_parity_when_available(self):
+        import os
+        if not os.environ.get('RHAI_RUN'):self.skipTest('RHAI_RUN not set')
+        from runtime.parametric.catalogue_gear import context
+        from runtime.parametric import rhai
+        from runtime import fieldtemplate
+        for family in ('bevel','rack'):
+            folder,gen,mod,model=context(family);pkg=folder/'parametric'/f'gear-{family}'
+            templates=fieldtemplate.load(pkg)
+            for cl in gen.codes():
+                match=templates.match(cl.code)
+                self.assertIsNotNone(match,cl.code)
+                result=rhai(pkg,'resolve',match[1])
+                self.assertEqual(result.get('ok'),cl.valid,(cl.code,result))
+                if cl.valid:
+                    self.assertEqual(result['value']['properties']['description'],mod.parse(cl.code).description)
+                else:
+                    with self.assertRaises(ValueError) as caught:mod.parse(cl.code)
+                    self.assertEqual(result['message'],str(caught.exception))
+
+    def test_package_scripts_do_not_chain_trim(self):
+        # Rhai's trim() changes the string in place and returns (), so `x.trim().f()` calls f on ().
+        import re
+        offenders = []
+        for f in sorted(ROOT.glob("vendors/**/*.rhai")):
+            text = re.sub(r"//[^\n]*", "", f.read_text())
+            if re.search(r"\.trim\(\)\s*\.", text):
+                offenders.append(str(f.relative_to(ROOT)))
+        self.assertEqual(offenders, [])
+
+    def test_package_scripts_fit_the_source_limit(self):
+        # SolidCraft's generator engine refuses a script over 32 KiB.
+        offenders = []
+        for f in sorted(ROOT.glob("vendors/**/*.rhai")):
+            n = len(f.read_bytes())
+            if n > 32 * 1024:
+                offenders.append(f"{f.relative_to(ROOT)}: {n} bytes")
         self.assertEqual(offenders, [])
 
 if __name__ == "__main__":

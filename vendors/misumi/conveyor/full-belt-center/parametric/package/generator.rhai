@@ -1,6 +1,6 @@
 // Dimension and option validation uses only the cited package tables.
 fn resolve(fields) {
-    let code=fields.raw.trim().to_upper();
+    let code = fields.raw; code.trim(); code = code.to_upper();
     let a=code.split("-");
     if a.len()<4 { refuse("invalid", "Unsupported ordering configuration: incomplete ordering code"); }
     let b=parse_int(a[2]); let l=parse_int(a[3]);
@@ -15,7 +15,9 @@ fn resolve(fields) {
     if row.ribs>0 && row.ribs>(2*l+160)/50 { refuse("invalid", "Number of ribs exceeds the catalogue limit (2L+160)/50"); }
     let x=if row.drive_x==row.L/2.0 { l/2.0 } else { row.drive_x };
     let my=if row.reverse==1 { -b/2.0-60 } else { b/2.0 };
-    #{configuration:row.configuration,parameters:#{B:`${b} mm`,L:`${l} mm`,motor_x:if row.drive_x==row.L/2.0 { "L / 2 - motor_length / 2" } else { `${row.drive_x} mm - motor_length / 2` },motor_y:if row.reverse==1 { "-B / 2 - motor_span" } else { "B / 2" }},properties:#{part_number:code,configuration:row.configuration,B:b,L:l,drive_x:x}}
+    let motor_x = if row.drive_x==row.L/2.0 { "L / 2 - motor_length / 2" } else { `${row.drive_x} mm - motor_length / 2` };
+    let motor_y = if row.reverse==1 { "-B / 2 - motor_span" } else { "B / 2" };
+    #{configuration:row.configuration,parameters:#{B:`${b} mm`,L:`${l} mm`,motor_x:motor_x,motor_y:motor_y},properties:#{part_number:code,configuration:row.configuration,B:b,L:l,drive_x:x}}
 }
 fn fields(configuration, parameters) {
     let a=configuration.split("-");

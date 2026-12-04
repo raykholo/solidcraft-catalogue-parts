@@ -1,6 +1,30 @@
 // Catalogue selection only; dimensions are read from generated tables.
+// The alteration fields (after the ninth), in their own function: inside resolve() the loop nests past
+// SolidCraft's in-function expression depth limit (16).
+fn alterations(a, l, ar) {
+    let reverse=0; let position=0; let bracket=0; let seen=[];
+    for i in 9..a.len() {
+        let token=a[i]; let key=alteration_key(token);
+        if key in seen { refuse("invalid","Duplicate alteration"); }
+        seen.push(key);
+        // One flat step per alteration: an else-if chain nests a level per branch (SolidCraft's in-function depth limit is 16).
+        if token=="MK" && ar.MK==1 { reverse=1; continue; }
+        if token=="SCB" {
+            if a[5]!="SCM" { refuse("invalid","SCB requires a variable speed motor"); }
+            bracket=1; continue;
+        }
+        if token.starts_with("MP") && ar.MP_min>0 {
+            position=parse_int(token.sub_string(2));
+            if l<ar.L_min || position<ar.MP_min || position>l-ar.MP_end { refuse("invalid","MP is outside the catalogue position range"); }
+            continue;
+        }
+        refuse("invalid","Unsupported alteration for this family");
+    }
+    #{reverse: reverse, position: position, bracket: bracket}
+}
+
 fn resolve(fields) {
-    let code=fields.raw.trim().to_upper(); let a=code.split("-");
+    let code = fields.raw; code.trim(); code = code.to_upper(); let a=code.split("-");
 
     if a.len()<9 { refuse("invalid", "Expected type-B-L-power-specification-ratio-belt-motor; voltage fields are unsupported"); }
     let o=table("options","0");
@@ -22,25 +46,19 @@ fn resolve(fields) {
     }
     let cfg=if o.single==1 && b==20 { "1" } else { "0" };
     let ar=table("alterations","0");
-    let reverse=0; let position=0; let bracket=0; let seen=[];
-    if a.len()>9 {
-        for i in 9..a.len() {
-            let token=a[i]; let key=if token.starts_with("MP") { "MP" } else { token };
-            if key in seen { refuse("invalid","Duplicate alteration"); }
-            seen.push(key);
-            if token=="MK" && ar.MK==1 { reverse=1; }
-            else if token=="SCB" {
-                if a[5]!="SCM" { refuse("invalid","SCB requires a variable speed motor"); }
-                bracket=1;
-            } else if token.starts_with("MP") && ar.MP_min>0 {
-                position=parse_int(token.sub_string(2));
-                if l<ar.L_min || position<ar.MP_min || position>l-ar.MP_end { refuse("invalid","MP is outside the catalogue position range"); }
-            } else { refuse("invalid","Unsupported alteration for this family"); }
-        }
-    }
+    let alt=alterations(a, l, ar);
+    let reverse=alt.reverse; let position=alt.position; let bracket=alt.bracket;
     let g=table("geometry",cfg);
     let dx=if position>0 { position.to_float() } else { g.end*2.0 };
-    #{configuration:cfg,parameters:#{length:`${l} mm`,spacing:`${b} mm`,drive_x:`${dx} mm`,side:if reverse==1 { "-1" } else { "1" },motor_on:if a[5]=="NM" { "0" } else { "1" },belt_on:if a[7]=="J" { "0" } else { "1" },bracket_on:bracket.to_string(),ordering:"\""+code+"\""},properties:#{part_number:code,B:b,L:l,belt:a[7],geometry:cfg,description:code+"; catalogue frame and pulley envelopes; belt, drive, housings, grooves, beams, supports and hardware (appearance, approximate)."}}
+    let side = if reverse==1 { "-1" } else { "1" };
+    let motor_on = if a[5]=="NM" { "0" } else { "1" };
+    let belt_on = if a[7]=="J" { "0" } else { "1" };
+    let ordering = "\""+code+"\"";
+    let parameters = #{length:`${l} mm`,spacing:`${b} mm`,drive_x:`${dx} mm`,side:side,motor_on:motor_on,belt_on:belt_on,bracket_on:bracket.to_string(),ordering:ordering};
+    let properties = #{part_number:code,B:b,L:l,belt:a[7],geometry:cfg,description:code+"; catalogue frame and pulley envelopes; belt, drive, housings, grooves, beams, supports and hardware (appearance, approximate)."};
+    #{configuration:cfg, parameters:parameters, properties:properties}
 }
 
 fn fields(configuration, parameters) { #{raw:parameters.ordering.to_string().replace("\"", "")} }
+
+fn alteration_key(token) { if token.starts_with("MP") { "MP" } else { token } }

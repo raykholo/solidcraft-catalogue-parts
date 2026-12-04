@@ -4,7 +4,7 @@ name = "MISUMI Economy conveyor"
 license = "CC0-1.0"
 model = "conveyor.sc"
 [parameters]
-raw = { type = "text", min = 1, max = 160, escape = "[ -~]" }
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
 [[template]]
 pattern = '{raw}'
 [rows."E-CVBTA-100-1000-90-100-25-SCM-25-K9-G-H"]

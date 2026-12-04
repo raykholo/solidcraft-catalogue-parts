@@ -9,6 +9,12 @@ from runtime.parametric import kit as pk
 PKG=HERE/'package'
 def build(package_only=False):
     PKG.mkdir(exist_ok=True)
+    for name in ('dimensions', 'strokes'):
+        with (HERE.parent / 'data' / (name + '.csv')).open() as source:
+            records = list(csv.DictReader(source))
+        pk.write_csv(PKG / 'tables' / (name + '.csv'), ['key'] + list(records[0]),
+                     [[str(i) if name == 'dimensions' else row['stroke']] + list(row.values())
+                      for i, row in enumerate(records)])
     sample=(HERE.parent/'codes.txt').read_text().splitlines()[0]
     seed=parse(sample)
     rows=[]; codes=[]

@@ -1,0 +1,23 @@
+== E-LBHS8-P
+PASS  one closed body                                   spec         1  got          1           [S14]
+PASS  overall length L (bbox Y)                         spec        32  got    32.0000  +-0.005  [S14 p.488 L]
+PASS  width W (bbox X)                                  spec        20  got    20.0000  +-0.005  [S14 p.488 W]
+PASS  height H (bbox Z)                                 spec        26  got    26.0000  +-0.005  [S14 p.488 H]
+PASS  shaft bore dr 8 (axis along Y)                    spec       yes  got        yes           [S14 p.488 dr] nominal, tolerance echoed in the description
+PASS  bore axis h = 16 above the base                   spec       yes  got        yes           [S14 p.488 h] h +-0.05
+PASS  2 vertical threads M5 (M1)                        spec         2  got          2           [S14 p.488 2-M1]
+PASS  M1 holes L1 = 20 apart                            spec       yes  got        yes           [S14 p.488 L1] x offset is appearance
+PASS  M1 effective length 8.5 from the top face         spec       yes  got        yes           [S14 p.488 M1 (effective length)]
+PASS  2 horizontal threads M4 (M2)                      spec         2  got          2           [S14 p.488 2-M2]
+PASS  M2 holes L2 = 10 apart                            spec       yes  got        yes           [S14 p.488 L2] middle hole of the long type at mid-length is appearance
+PASS  M2 effective length 15, l = 5 below the top face  spec       yes  got        yes           [S14 p.488 M2, l] drawn from the +X face (appearance)
+PASS  2 counterbores d1 = 6                             spec       yes  got        yes           [S14 p.488 d1 x t] side and coaxial placement are appearance
+PASS  counterbore depth t = 5                           spec       yes  got        yes           [S14 p.488 d1 x t]
+PASS  2 dowel holes P 3                                 spec         2  got          2           [S14 p.488 dowel table] positions are appearance
+PASS  dowel hole depth l2 = 4                           spec       yes  got        yes           [S14 p.488 dowel table]
+PASS  dowel holes E = 22 apart along L                  spec       yes  got        yes           [S14 p.488 dowel table E]
+PASS  dowel holes F = 12 apart across W                 spec       yes  got        yes           [S14 p.488 dowel table F]
+PASS  tolerances written in the part description        spec       yes  got        yes           [S14 p.488] echoed, not drawn
+PASS  part number metadata                              spec E-LBHS8-P  got  E-LBHS8-P           [-]
+PASS  design part number                                spec E-LBHS8-P  got  E-LBHS8-P           [-]
+21/21 passed

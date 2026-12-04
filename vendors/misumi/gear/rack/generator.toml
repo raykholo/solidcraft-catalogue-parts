@@ -1,0 +1,30 @@
+id = "misumi.gear.rack"
+name = "MISUMI Economy rack gears"
+version = "0.2.3"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-RGSA1.0-100-N"
+[entry]
+build = "rack:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Rack gear"]
+keywords = ["gear", "MISUMI Economy", "pressure angle 20 degrees"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "rack"
+generator = "rack"
+pattern = '^E-(?:RGSA[SHL]*|SRGSA[SH]*|LRGSA[SH]*)\d+\.\d+-.+$'
+flags = "i"
+confidence = "exact"
+examples = ["E-RGSA1.0-100-N", "E-SRGSA1.0-300-HT-A30-B50-C70", "E-RGSAHL1.5-ST-374-A23-B38-C100-D78", "E-LRGSAH1.5-ST-400-K5-B50"]
+negative_examples = ["E-UNKNOWN1.0-100-N", "E-RGSA", "E-KGEASH"]
+[inputs]
+module = { choices = [1, 1.5, 2, 2.5, 3] }
+length_mm = { min = 20, max = 999.02 }
+hole_machining = { choices = ["N", "HT", "ST", "Z"] }
+hole_count = { min = 0, max = 12 }
+hole_pitch_mm = { min = 50, max = 500 }
+[guarantee]
+not_guaranteed = ['Tooth root form (appearance, approximate): root depth and root fillets are not specified; no root dimension checks.', 'Nominal dimensions only; manufacturing tolerances, backlash, surface finish, hardness and strength are not simulated.']

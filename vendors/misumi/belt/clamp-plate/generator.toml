@@ -1,0 +1,27 @@
+id = "misumi.belt.clamp-plate"
+name = "MISUMI Economy clamp plate"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-TBCR-S5M100"
+[entry]
+build = "belt:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Timing belt"]
+keywords = ["MISUMI", "Economy", "belt", "clamp-plate"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "catalogue"
+generator = "clamp-plate"
+pattern = '^C-TBCR-(?:S3M|S5M|S8M|T5|T10)[0-9]{3}$'
+confidence = "exact"
+examples = ["C-TBCR-S5M100"]
+negative_examples = ["C-TBCR-S5M100-OPTION", "C-TBN154L050"]
+[inputs]
+profile = { description = "Catalogue profile, validated against tables" }
+nominal_width = { description = "Three digit catalogue width code" }
+length = { description = "Belt length in mm equals integer tooth count times pitch; ordering code uses tooth count" }
+[guarantee]
+not_guaranteed = ["Tooth flank contour and phase (appearance, approximate)", "Relaxed belt layout and pitch-line depth (appearance, approximate)", "Fabric, steel wires, bonded seam, markings and material performance (appearance, approximate)"]

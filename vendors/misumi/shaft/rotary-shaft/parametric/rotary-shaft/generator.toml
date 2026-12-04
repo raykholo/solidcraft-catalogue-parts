@@ -1,0 +1,17 @@
+format = "solidcraft-generator/2"
+id = "rotary-shaft"
+name = "MISUMI Economy rotary shafts"
+license = "CC0-1.0"
+model = "rotary-shaft.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9. /_-]" }
+
+[[template]]
+pattern = '{raw}'
+
+[rows.base]
+source = "S40 MISUMI FA Economy series Products Catalog 2025"
+page = "06-039 to 06-052"
+status = "verified"
+note = "Nominal model; code-specific geometry is supplied as parameter overrides."

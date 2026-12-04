@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Focused, CLI-free Workshop archive and hostile-input checks."""
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import shutil
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+loader = importlib.machinery.SourceFileLoader('workshop', str(ROOT/'tools/workshop'))
+spec = importlib.util.spec_from_loader(loader.name, loader)
+w = importlib.util.module_from_spec(spec)
+loader.exec_module(w)
+
+
+class WorkshopTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(dir=ROOT/'.lane')
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.g = w.registry.Generator(ROOT/'vendors/hiwin/mg/rail-set')
+        self.folder = self.base/'mg-rail-set'
+        shutil.copytree(self.g.dir/'parametric/mg-rail-set', self.folder)
+
+    def test_archive(self):
+        lib = w.tomllib.loads((ROOT/'library.toml').read_text())
+        a = w.build(self.g, self.folder, self.base/'a', lib, 1700000000)
+        b = w.build(self.g, self.folder, self.base/'b', lib, 1700000000)
+        self.assertEqual(a, b)
+        asset = a['release']['asset']
+        data = (self.base/'a'/asset).read_bytes()
+        self.assertEqual(data, (self.base/'b'/asset).read_bytes())
+        self.assertEqual(hashlib.sha256(data).hexdigest(), a['release']['sha256'])
+        self.assertNotIn('!', ''.join(a['code']['examples']))
+        with zipfile.ZipFile(self.base/'a'/asset) as z:
+            self.assertEqual(z.namelist(), sorted(z.namelist()))
+            z.extractall(self.base/'extract')
+        m, files = w.validate(self.base/'extract/mg-rail-set')
+        self.assertEqual(m['id'], 'mg-rail-set')
+        self.assertIn('tables/blocks.csv', files)
+        self.assertTrue(m['rows'])
+        self.assertTrue((self.base/'extract/mg-rail-set/sources.toml').is_file())
+
+    def test_rejections(self):
+        manifest = self.folder/'generator.toml'
+        original = manifest.read_text()
+        for old, new in [('id = "mg-rail-set"', 'id = "INVALID"'),
+                         ('model = "mg-rail-set.sc"', 'model = "../outside.sc"')]:
+            manifest.write_text(original.replace(old, new))
+            with self.assertRaises(ValueError):
+                w.validate(self.folder)
+        manifest.write_text(original)
+        (self.folder/'generator.rhai').write_bytes(b' ' * (32768+1))
+        with self.assertRaisesRegex(ValueError, 'size limit'):
+            w.validate(self.folder)
+
+    def test_model_built_at_release(self):
+        # A package whose model parametric/build.py builds at release time passes the check without it; any other
+        # package must commit its model.
+        (self.folder/'mg-rail-set.sc').unlink()
+        m, files = w.validate(self.folder, built_at_release=True)
+        self.assertNotIn('mg-rail-set.sc', files)
+        self.assertIn('generator.toml', files)
+        with self.assertRaisesRegex(ValueError, 'missing or escaping package file'):
+            w.validate(self.folder)
+        manifest = self.folder/'generator.toml'
+        manifest.write_text(manifest.read_text().replace('model = "mg-rail-set.sc"', 'model = "../outside.sc"'))
+        with self.assertRaisesRegex(ValueError, 'unsafe package path'):
+            w.validate(self.folder, built_at_release=True)
+
+    def test_every_package_has_a_build_step(self):
+        # A release builds each package's model with the generator's own ci.sh build step, so every packaged generator needs one.
+        missing = [g.id for g in w.registry.generators()
+                   if list(g.dir.glob('parametric/*/generator.toml')) and w.builder(g) is None]
+        self.assertEqual(missing, [])
+        self.assertRegex(w.builder(self.g).splitlines()[-1], r'build[\w-]*\.py')
+
+
+if __name__ == '__main__':
+    unittest.main()

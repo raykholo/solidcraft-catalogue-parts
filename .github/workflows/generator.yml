@@ -53,6 +53,8 @@ jobs:
       - run: tools/provenance --check
       - run: tools/lint
       - run: tools/build-index --check
+      - run: tools/workshop --check
+      - run: tools/test-workshop
       # Generator packages (docs/generator-package.md): the committed packages must be what tools/export-package writes, and each must give the
       # Python generator's commands for every code (no SolidCraft needed); changed generators that have a package are also built both ways.
       - run: tools/export-package --check

@@ -1,0 +1,47 @@
+[meta]
+clean_room = "Only the supplied manufacturer catalogue pages were consulted. No vendor CAD, logo or photo is included."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand; MISUMI Economy XPG manual positioning stages"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1089.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/1089.jpg)"
+pages = "p.1089, printed 12-078"
+
+[[dimension]]
+id = 1
+item = "Envelope, table, support, mounting pitches, hole diameters and counterbores in dimensions.csv"
+value = "See data/*.csv"
+source = ["S1"]
+source_text = "Manufacturer dimension drawings and ordering tables"
+page = "p.1089"
+status = "labelled"
+note = "Derived rows explicitly identify their arithmetic. No measured dimensions."
+
+[[dimension]]
+id = 2
+item = "Table hole positions, thread designations and depths in table-holes.csv"
+value = "See data/*.csv"
+source = ["S1"]
+source_text = "Manufacturer dimension drawings and ordering tables"
+page = "p.1089"
+status = "derived"
+note = "Square corner and axial positions transcribed from mounting-hole detail; coordinates relative to table centre."
+
+[[dimension]]
+id = 3
+item = "Family-specific single alteration codes in alterations.csv"
+value = "See data/*.csv"
+source = ["S1"]
+source_text = "Manufacturer dimension drawings and ordering tables"
+page = "p.1089"
+status = "published"
+note = "Only the supplied option table is supported; ZSG has only its standard code."
+
+[[dimension]]
+id = 4
+item = "Appearance values in appearance.csv"
+value = "See data/*.csv"
+source = ["S1"]
+source_text = "Manufacturer dimension drawings and ordering tables"
+page = "p.1089"
+status = "approximate"
+note = "No appearance value is dimension-checked. Includes safe inactive tools used by the configuration model."

@@ -49,11 +49,19 @@ def build():
         values.update({'suppress:'+f: f not in (f'Section {b.teeth}', f'Belt {b.teeth}') for f in features})
         rows.append((b.code, values))
     build_model(PKG, 'timing-belt.sc', cmds, NAMES, features, rows, lambda ids: [], seed.code)
+    write_tables()
+
+def write_tables():
+    parts = list(catalogue())
     write_csv(PKG/'tables'/'lengths.csv', ['key','teeth','source','page','status'],
               [[profile+':'+number,r['teeth'],r['source'],r['page'],r['status']] for (profile,number),r in belt.LENGTHS.items()])
-    # Tables are produced from the same cited catalogue data, with unique keys.
-    write_csv(PKG/'tables'/'codes.csv', ['key','description','profile','number','nominal','teeth',*NAMES,'source','page','status'],
-              [[b.code,b.description,b.profile,b.number,b.nominal,b.teeth,*[getattr(b,n) for n in NAMES],b.source,b.page,'published'] for b in parts])
+    # The package resolves codes from these three cited tables (one row per profile, belt number and width), not a
+    # row per code: the code table would exceed the package table size limit.
+    write_csv(PKG/'tables'/'profiles.csv', ['key','prefix','pitch','thickness','tooth_height','source','page','status'],
+              [[p,r['prefix'],r['pitch'],r['thickness'],r['tooth_height'],r['source'],r['page'],r['status']] for p,r in belt.PROFILES.items()])
+    write_csv(PKG/'tables'/'widths.csv', ['key','width','source','page','status'],
+              [[profile+':'+nominal,r['width'],r['source'],r['page'],r['status']] for (profile,nominal),r in belt.WIDTHS.items()])
+    (PKG/'tables'/'codes.csv').unlink(missing_ok=True)
 
 if __name__ == '__main__':
     build()
