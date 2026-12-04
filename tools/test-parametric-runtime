@@ -1504,6 +1504,45 @@ class HarnessContracts(unittest.TestCase):
         kept = convert(unmeasured, "g", [record], "extrusion")["blocked"]
         self.assertEqual(kept[0]["what"], record["what"])
 
+    def test_rotary_catalogue_rows_and_model_bindings(self):
+        import importlib
+        from runtime.table import read_csv
+        folder = ROOT / "vendors/misumi/shaft/rotary-shaft"
+        generator = registry.Generator(folder)
+        shaft = generator.module("shaft")
+        harness = importlib.import_module("vendors.misumi.shaft.rotary-shaft.parametric.run_codes")
+        seen = set()
+        for fixture in generator.codes():
+            if not fixture.valid:
+                with self.assertRaisesRegex(ValueError, ".+"):
+                    generator.build(fixture.code)
+                continue
+            part, commands = generator.build(fixture.code)
+            seen.add(shaft.key(part.row["type"], part.D))
+            self.assertTrue(commands)
+            bindings = harness.parameters(part)
+            self.assertEqual(float(bindings['segments0_x'].split()[0]), part.xmin)
+            self.assertEqual(bindings['raw'], "'" + part.code + "'")
+        self.assertEqual(seen, set(shaft.FAMILIES))
+        for table in (folder / "data").glob("*.csv"):
+            for row in read_csv(table):
+                self.assertEqual(row["source"], "S40")
+                self.assertTrue(row["page"])
+
+    def test_rotary_parametric_model_contract(self):
+        import importlib
+        builder = importlib.import_module("vendors.misumi.shaft.rotary-shaft.parametric.build")
+        commands, columns, features, conditions = builder.commands()
+        self.assertEqual(set(features), set(conditions))
+        self.assertEqual(len(columns), len(set(columns)))
+        self.assertLess(len(columns), 256)
+        self.assertEqual(sum(c["command"] == "solid.cylinder" for c in commands), 5)
+        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 16)
+        self.assertIn("segments0_n", columns)
+        self.assertIn("raw", columns)
+        self.assertTrue(all(c["params"].get("thread") != "M2.6"
+                            for c in commands if c["command"] == "solid.hole"))
+
     def test_package_scripts_do_not_use_this(self):
         # SolidCraft's script runtime disables `this` (its nesting limit checks every variable read).
         import re

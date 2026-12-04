@@ -1,0 +1,34 @@
+id = "misumi.shaft.rotary-shaft"
+name = "MISUMI Economy rotary shafts"
+version = "0.1.2"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-SFRHQ6-30-F2-P3-T2-Q3"
+
+[entry]
+build = "shaft:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Rotary shaft", "MISUMI Economy shaft"]
+keywords = ["stepped shaft", "tapped shaft", "retaining ring groove"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "economy-rotary-shaft"
+generator = "rotary-shaft"
+pattern = '^E-(?:(?:P?S|SS)F(?:HR(?:TS?|WS?|RA?)?|R(?:TS?|WS?|HQ|Q|R(?:GA|A)?)?|(?:HK|GK)RRA?)|S{1,2}FRJ)(?P<d>\d+(?:\.\d+)?)-(?P<length>\d+(?:\.\d+)?)(?:-[A-Z0-9.]+)*$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{d}", length_mm = "{length}" }
+examples = ["E-SFHR6-30", "E-SFHRT6-30-M4", "E-SFRHQ6-30-F2-P3-T2-Q3"]
+negative_examples = ["E-SFJ6-30", "E-XYZ6-30", "E-SFHR6"]
+
+[inputs]
+type = { choices = ["E-PSFGKRR", "E-PSFGKRRA", "E-PSFHKRR", "E-PSFHKRRA", "E-PSFHR", "E-PSFHRR", "E-PSFHRRA", "E-PSFHRT", "E-PSFHRTS", "E-PSFHRW", "E-PSFHRWS", "E-PSFR", "E-PSFRHQ", "E-PSFRQ", "E-PSFRR", "E-PSFRRA", "E-PSFRRGA", "E-PSFRT", "E-PSFRTS", "E-PSFRW", "E-PSFRWS", "E-SFGKRR", "E-SFGKRRA", "E-SFHKRR", "E-SFHKRRA", "E-SFHR", "E-SFHRR", "E-SFHRRA", "E-SFHRT", "E-SFHRTS", "E-SFHRW", "E-SFHRWS", "E-SFR", "E-SFRHQ", "E-SFRJ", "E-SFRQ", "E-SFRR", "E-SFRRA", "E-SFRRGA", "E-SFRT", "E-SFRTS", "E-SFRW", "E-SFRWS", "E-SSFGKRR", "E-SSFGKRRA", "E-SSFHKRR", "E-SSFHKRRA", "E-SSFHR", "E-SSFHRR", "E-SSFHRRA", "E-SSFHRT", "E-SSFHRTS", "E-SSFHRW", "E-SSFHRWS", "E-SSFR", "E-SSFRHQ", "E-SSFRJ", "E-SSFRQ", "E-SSFRR", "E-SSFRRA", "E-SSFRRGA", "E-SSFRT", "E-SSFRTS", "E-SSFRW", "E-SSFRWS"] }
+diameter_mm = { min = 2, max = 50 }
+length_mm = { min = 15, max = 1000 }
+
+[guarantee]
+not_guaranteed = ["Edge breaks (appearance, approximate) omitted", "Keyway end radii (appearance, approximate): rectangular ends", "Included retaining rings (appearance, approximate) omitted", "Surface appearance and nominal tolerance envelope (appearance, approximate)", "WFC second-flat orientation (appearance, approximate): 90 degrees"]

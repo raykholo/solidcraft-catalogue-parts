@@ -1,0 +1,88 @@
+"""Build one reusable native model, controlled by catalogue resolver parameters."""
+from pathlib import Path
+import argparse
+import importlib
+import shutil
+import sys
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[4]
+sys.path.insert(0,str(ROOT))
+from runtime.table import read_csv
+from runtime.parametric import cli
+from runtime.parametric.kit import build_model
+sh=importlib.import_module('vendors.misumi.shaft.rotary-shaft.src.shaft')
+PKG=HERE/'rotary-shaft'
+MODEL=read_csv(HERE.parent/'data/model.csv')
+
+def commands():
+    cmds=[];columns=[];features=[];conditions={}
+    def add(command,**params):cmds.append({'command':command,'params':params})
+    def param(name,value,unit='mm'):
+        columns.append(name);add('parameters.add',name=name,expression=str(value),unit=unit)
+    def unit(name,condition,body):
+        body(name);features.append(name);conditions[name]=condition
+        add('timeline.suppress',feature=name,suppressed=True)
+    add('component.create',name='Rotary shaft')
+    param('raw',"'E-SFHR6-100'",'text')
+    for row in MODEL:
+        tag=row['key']
+        for i in range(int(row['count'])):
+            p=f'{tag}{i}_'
+            param(p+'on',1 if tag=='segments' and i==0 else 0,'')
+            for col in row['columns'].split('|'):
+                value={'x':0,'n':100 if tag=='segments' else 1,'d':50,'outer':50,'b':2,'t':1.2,'m':3,'depth':6,'c':2}[col]
+                param(p+col,value)
+            if tag=='slots':param(p+'co',1,'');param(p+'si',0,'')
+    def on(p):return {'type':'parameter','parameter':p+'on','operator':'eq','expression':'1'}
+    # The first cylinder is permanent; every valid code contains at least one section.
+    add('solid.cylinder',diameter='segments0_d',height='segments0_n',base=['segments0_x',0,0],axis='X',operation='new',body_name='Shaft',name='Section 0')
+    for i in range(1,5):
+        p=f'segments{i}_';name=f'Section {i}'
+        unit(name,on(p),lambda name,p=p:add('solid.cylinder',diameter=p+'d',height=p+'n',base=[p+'x',0,0],axis='X',operation='join',targets=['Shaft'],name=name))
+    for i in range(8):
+        p=f'grooves{i}_';name=f'Groove {i}'
+        add('sketch.create',plane='XY',name=name+' sketch')
+        add('sketch.line',points=[[p+'x',p+'d / 2'],[p+'x + '+p+'n',p+'d / 2'],[p+'x + '+p+'n',p+'outer'],[p+'x',p+'outer']],closed=True)
+        add('sketch.finish')
+        unit(name,on(p),lambda name:add('solid.revolve',axis='x',operation='cut',targets=['Shaft'],name=name))
+    for i in range(16):
+        p=f'slots{i}_';name=f'Slot {i}'
+        add('sketch.create',plane={'origin':[p+'x',0,0],'x_dir':[0,p+'co',p+'si'],'y_dir':[0,'-'+p+'si',p+'co']},name=name+' sketch')
+        z=p+'d / 2 - '+p+'t'
+        add('sketch.line',points=[['-'+p+'b / 2',z],[p+'b / 2',z],[p+'b / 2',p+'d'],['-'+p+'b / 2',p+'d']],closed=True)
+        add('sketch.finish')
+        unit(name,on(p),lambda name,p=p:add('solid.extrude',distance=p+'n',operation='cut',targets=['Shaft'],name=name))
+    sizes=sorted({float(m) for r in sh.FAMILIES.values() for m in r['tap_choices'].split('|') if m and m!='2.6'})
+    for i in range(2):
+        p=f'taps{i}_'
+        for m in sizes:
+            name=f'Tap {i} M{m:g}'
+            cond={'type':'all','conditions':[on(p),{'type':'parameter','parameter':p+'m','operator':'eq','expression':f'{m:g} mm'}]}
+            unit(name,cond,lambda name,p=p,m=m:add('solid.hole',position=[p+'x',0,0],thread=f'M{m:g}',depth=p+'depth',targets=['Shaft'],name=name))
+    for i in range(2):
+        p=f'chamfers{i}_';name=f'Chamfer {i}'
+        add('sketch.create',plane='XY',name=name+' sketch')
+        add('sketch.line',points=[[p+'x - '+p+'c',p+'d / 2 - abs('+p+'c)'],[p+'x',p+'d / 2 - abs('+p+'c)'],[p+'x + '+p+'c',p+'d / 2'],[p+'x + '+p+'c',p+'d / 2 + abs('+p+'c)'],[p+'x - '+p+'c',p+'d / 2 + abs('+p+'c)']],closed=True)
+        add('sketch.finish')
+        unit(name,on(p),lambda name:add('solid.revolve',axis='x',operation='cut',targets=['Shaft'],name=name))
+    return cmds,columns,features,conditions
+
+def build(out=None):
+    if out is None:
+        ap=argparse.ArgumentParser();ap.add_argument('--out',default=str(HERE));out=ap.parse_args().out
+    pkg=Path(out)/PKG.name;pkg.mkdir(parents=True,exist_ok=True)
+    if pkg.resolve()!=PKG.resolve():
+        for name in ('generator.toml','generator.rhai'):shutil.copyfile(PKG/name,pkg/name)
+    (pkg/'tables').mkdir(exist_ok=True)
+    for path in (HERE.parent/'data').glob('*.csv'):shutil.copyfile(path,pkg/'tables'/path.name)
+    cmds,columns,features,conditions=commands()
+    def rules(ids):
+        r=[]
+        for name,cond in conditions.items():
+            for enable in (True,False):
+                r.append({'id':name+str(enable),'name':name+(' on' if enable else ' off'),'condition':cond if enable else {'type':'not','condition':cond},'effect':{'type':'drive_suppression','feature':ids[name],'value':not enable}})
+        return r
+    build_model(pkg,'rotary-shaft.sc',cmds,columns,features,[('base',{})],rules,'base')
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('--out',default=str(HERE));a=ap.parse_args();build(Path(a.out))
