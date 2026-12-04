@@ -1,0 +1,43 @@
+[meta]
+clean_room = "Only supplied MISUMI catalogue text and page images; no vendor CAD or other geometry libraries."
+
+[[source]]
+id = "S760"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page760.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/760.jpg)"
+pages = "760, printed 08-027"
+
+[[source]]
+id = "S761"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page761.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/761.jpg)"
+pages = "761, printed 08-028"
+
+[[dimension]]
+id = 1
+item = "Catalogue type selections, sections, lengths, bores and hole dimensions in data tables"
+value = "See data/*.csv"
+source = ["S760", "S761"]
+source_text = "Published drawings and dimension tables"
+page = "08-027 to 08-028"
+status = "published"
+note = "Nominal geometry only; unprinted root shapes are appearance."
+[[dimension]]
+id = 2
+item = "Involute flanks derived from module, tooth count and 20 degree pressure angle"
+value = "inv(a) = tan(a) - a; base radius = pitch radius cos(a)"
+source = ["S760", "S761"]
+source_text = "Module and pressure angle in the cited dimension tables"
+page = "08-027 to 08-028"
+status = "derived"
+note = "Rack is the infinite pitch radius limit; bevel tooth surface remains approximate."
+
+[[dimension]]
+id = 3
+item = "Tooth root depth factor, discretization and undimensioned root transitions (appearance, approximate)"
+value = "See data/profile.csv"
+source = []
+source_text = "No root standard is printed"
+page = "not printed"
+status = "approximate"
+note = "Appearance only; never dimension-checked."

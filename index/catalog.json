@@ -3408,6 +3408,83 @@
    "sources_hash": "sha256:35c2185aca3ba6f903cb8c8160404171e4e1b06ce1e23cfbdc3e42b01aede6e1"
   },
   {
+   "id": "misumi.gear.bevel",
+   "name": "MISUMI Economy bevel gears",
+   "version": "0.2.2",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bevel gear"
+   ],
+   "keywords": [
+    "gear",
+    "MISUMI Economy",
+    "pressure angle 20 degrees"
+   ],
+   "matches": [
+    {
+     "id": "bevel",
+     "generator": "bevel",
+     "pattern": "^E-(?:KGEA(?:SH|ST|SK|PT|PK)[BG]?|KG[HTK]S)\\d+\\.\\d+-\\d{4}-\\d+(?:-[LR])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-KGEASH1.0-2020-6",
+      "E-KGEAPT1.0-2020-8-L",
+      "E-KGHS2.0-3618-12"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN1.0-100-N",
+      "E-RGSA",
+      "E-KGEASH"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gear/bevel",
+   "level": "Checked",
+   "sources_hash": "sha256:ca7fd69b1603cab7cbaed39e1b0153eef359a83f3f9253d97ff937e50cd373db"
+  },
+  {
+   "id": "misumi.gear.rack",
+   "name": "MISUMI Economy rack gears",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rack gear"
+   ],
+   "keywords": [
+    "gear",
+    "MISUMI Economy",
+    "pressure angle 20 degrees"
+   ],
+   "matches": [
+    {
+     "id": "rack",
+     "generator": "rack",
+     "pattern": "^E-(?:RGSA[SHL]*|SRGSA[SH]*|LRGSA[SH]*)\\d+\\.\\d+-.+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-RGSA1.0-100-N",
+      "E-SRGSA1.0-300-HT-A30-B50-C70",
+      "E-RGSAHL1.5-ST-374-A23-B38-C100-D78",
+      "E-LRGSAH1.5-ST-400-K5-B50"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN1.0-100-N",
+      "E-RGSA",
+      "E-KGEASH"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gear/rack",
+   "level": "Checked",
+   "sources_hash": "sha256:277f7e680ace0449579806891ccc44f08382b8e504cefd6b954eeadd79a56f1f"
+  },
+  {
    "id": "misumi.hbl.bracket",
    "name": "MISUMI 5 series extruded brackets (HBLTS, HBLTV, HBLTSW, HBLTVW, HBLTF, HBKTS, HBKUS, HBLUS, HBLTH)",
    "version": "0.2.4",

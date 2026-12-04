@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Only supplied MISUMI catalogue text and page images; no vendor CAD or other geometry libraries."
+
+[[source]]
+id = "S762"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page762.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/762.jpg)"
+pages = "762, printed 08-029"
+
+[[source]]
+id = "S763"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page763.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/763.jpg)"
+pages = "763, printed 08-030"
+
+[[source]]
+id = "S764"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page764.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/764.jpg)"
+pages = "764, printed 08-031"
+
+[[source]]
+id = "S765"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page765.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/765.jpg)"
+pages = "765, printed 08-032"
+
+[[source]]
+id = "S766"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page766.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/766.jpg)"
+pages = "766, printed 08-033"
+
+[[source]]
+id = "S767"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page767.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/767.jpg)"
+pages = "767, printed 08-034"
+
+[[source]]
+id = "S768"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page768.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/768.jpg)"
+pages = "768, printed 08-035"
+
+[[source]]
+id = "S769"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page769.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/769.jpg)"
+pages = "769, printed 08-036"
+
+[[dimension]]
+id = 1
+item = "Catalogue type selections, sections, lengths, bores and hole dimensions in data tables"
+value = "See data/*.csv"
+source = ["S762", "S763", "S764", "S765", "S766", "S767", "S768", "S769"]
+source_text = "Published drawings and dimension tables"
+page = "08-029 to 08-036"
+status = "published"
+note = "Nominal geometry only; unprinted root shapes are appearance."
+[[dimension]]
+id = 2
+item = "Involute flanks derived from module, tooth count and 20 degree pressure angle"
+value = "inv(a) = tan(a) - a; base radius = pitch radius cos(a)"
+source = ["S762", "S763", "S764", "S765", "S766", "S767", "S768", "S769"]
+source_text = "Module and pressure angle in the cited dimension tables"
+page = "08-029 to 08-036"
+status = "derived"
+note = "Rack is the infinite pitch radius limit; bevel tooth surface remains approximate."
+
+[[dimension]]
+id = 3
+item = "Tooth root depth factor, discretization and undimensioned root transitions (appearance, approximate)"
+value = "See data/profile.csv"
+source = []
+source_text = "No root standard is printed"
+page = "not printed"
+status = "approximate"
+note = "Appearance only; never dimension-checked."
