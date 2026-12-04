@@ -1,21 +1,68 @@
-# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every catalogue size and supported option; CI builds and dimension-checks each code.
+# Rejected codes must fail with a message.
 
 E-LBHS5
+E-LBHS6
+E-LBHS8
+E-LBHS8-P
 E-LBHS10
+E-LBHS10-P
+E-LBHS12
+E-LBHS12-P
+E-LBHS13
+E-LBHS13-P
+E-LBHS16
 E-LBHS16-P
+E-LBHS20
+E-LBHS20-P
+E-LBHS25
+E-LBHS25-P
+E-LBHS30
 E-LBHS30-P
-E-LBHS6D
-E-LBHS12D
-E-LBHS12S
-E-LBHS20S
-E-LBHS13L
-E-LBHS8L
-E-LBHS16L-P
-E-LBHS30L-P
 E-LBHSW5
+E-LBHSW6
+E-LBHSW8
+E-LBHSW8-P
 E-LBHSW10
+E-LBHSW10-P
+E-LBHSW12
+E-LBHSW12-P
+E-LBHSW13
+E-LBHSW13-P
+E-LBHSW16
+E-LBHSW16-P
+E-LBHSW20
 E-LBHSW20-P
+E-LBHSW25
+E-LBHSW25-P
+E-LBHSW30
 E-LBHSW30-P
+E-LBHS6D
+E-LBHS8D
+E-LBHS10D
+E-LBHS12D
+E-LBHS16D
+E-LBHS20D
+E-LBHS25D
+E-LBHS30D
+E-LBHS12S
+E-LBHS16S
+E-LBHS20S
+E-LBHS25S
+E-LBHS30S
+E-LBHS8L
+E-LBHS10L
+E-LBHS12L
+E-LBHS13L
+E-LBHS16L
+E-LBHS16L-P
+E-LBHS20L
+E-LBHS20L-P
+E-LBHS25L
+E-LBHS25L-P
+E-LBHS30L
+E-LBHS30L-P
+
 !E-LBHS5-P  # no dowel hole version for dr 5 (the dowel table starts at dr 8)
 !E-LBHSW6-P  # no dowel hole version for dr 6 (the dowel table starts at dr 8)
 !E-LBHS14  # dr 14 is not a catalogue size

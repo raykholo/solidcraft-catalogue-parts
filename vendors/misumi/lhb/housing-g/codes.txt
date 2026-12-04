@@ -1,15 +1,37 @@
-# Codes CI builds and checks. `CODE [option ...]` = valid (built, then every dimension checked); `!CODE  # why` = must be rejected with a message.
+# Every catalogue size and supported option; CI builds and dimension-checks each code.
+# Rejected codes must fail with a message.
 
 E-LBHG12-15
+E-LBHG12-20
 E-LBHG12-25
-E-LBHG16-20
-E-LBHG20-30
-E-LBHG25-40
-E-LBHG30-50
+E-LBHGW12-15
 E-LBHGW12-20
+E-LBHGW12-25
+E-LBHG16-20
+E-LBHG16-25
+E-LBHG16-30
+E-LBHGW16-20
+E-LBHGW16-25
+E-LBHGW16-30
+E-LBHG20-20
+E-LBHG20-25
+E-LBHG20-30
+E-LBHGW20-20
 E-LBHGW20-25
+E-LBHGW20-30
+E-LBHG25-25
+E-LBHG25-30
+E-LBHG25-40
+E-LBHGW25-25
 E-LBHGW25-30
+E-LBHGW25-40
+E-LBHG30-30
+E-LBHG30-40
+E-LBHG30-50
+E-LBHGW30-30
 E-LBHGW30-40
+E-LBHGW30-50
+
 !E-LBHG12-30  # centre height 30 is not offered for dr 12 (15, 20, 25)
 !E-LBHG30-25  # centre height 25 is not offered for dr 30 (30, 40, 50)
 !E-LBHG12  # the centre height option is part of the code
