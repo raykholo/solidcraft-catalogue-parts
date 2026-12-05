@@ -424,6 +424,56 @@
    "sources_hash": "sha256:77ef6ed5fe5cf54df0601beed075f4d8733f51a3d8bc6c6b272731a61948981c"
   },
   {
+   "id": "camcar.socket.cap-screw",
+   "name": "STANLEY Engineered Fastening (Camcar) inch socket head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket Head Cap Screw",
+    "Inch socket screw"
+   ],
+   "keywords": [
+    "Camcar",
+    "hex socket",
+    "TORX PLUS",
+    "UNC",
+    "UNF"
+   ],
+   "matches": [
+    {
+     "id": "cap-screw-0",
+     "generator": "screw",
+     "pattern": "^CC:[N0-9./-]+:(?:UNC|UNF):[0-9./-]+:(?:HEX|IP):(?:ALLOY|SS)(?::ZINC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "CC:N6:UNC:3/4:HEX:ALLOY"
+     ],
+     "negative_examples": [
+      "ZZ:N6:UNC:3/4:HEX:ALLOY"
+     ]
+    },
+    {
+     "id": "cap-screw-1",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9./-]+)\\s+[xX]\\s+[0-9./-]+\\s+(?:Hex|TORX PLUS Drive) Socket Head Cap Screw,\\s*(?:Alloy Steel|(?:302 )?Stainless Steel)(?: Zinc Plated)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "#6 x 0.75 Hex Socket Head Cap Screw, Alloy Steel"
+     ],
+     "negative_examples": [
+      "M6 x 20 Hex Socket Head Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/cap-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:fca89f559b09d3a79c5233f0b71661ad41653d96cc42df58746c1c6218539d34"
+  },
+  {
    "id": "camcar.socket.screws-metric",
    "name": "Camcar metric socket head, button head, flat countersunk and cup-point set screws",
    "version": "0.1.0",
@@ -541,6 +591,56 @@
    "path": "vendors/camcar/socket/set-screw",
    "level": "Checked",
    "sources_hash": "sha256:00d6a80d7d3b04621f125cf660f724c3e344a86e81dfa2370fc23fec9a2588f0"
+  },
+  {
+   "id": "camcar.socket.shoulder-screw",
+   "name": "STANLEY Engineered Fastening (Camcar) inch socket head shoulder screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket Head Shoulder Screw",
+    "Inch socket screw"
+   ],
+   "keywords": [
+    "Camcar",
+    "hex socket",
+    "TORX PLUS",
+    "UNC",
+    "UNF"
+   ],
+   "matches": [
+    {
+     "id": "shoulder-screw-0",
+     "generator": "screw",
+     "pattern": "^CS:[N0-9./-]+:(?:UNC|UNF):[0-9./-]+:(?:HEX|IP):(?:ALLOY|SS)(?::ZINC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "CS:1/4:UNC:3/4:HEX:ALLOY"
+     ],
+     "negative_examples": [
+      "ZZ:1/4:UNC:3/4:HEX:ALLOY"
+     ]
+    },
+    {
+     "id": "shoulder-screw-1",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9./-]+)\\s+[xX]\\s+[0-9./-]+\\s+(?:Hex|TORX PLUS Drive) Socket Head Shoulder Screw,\\s*(?:Alloy Steel|(?:302 )?Stainless Steel)(?: Zinc Plated)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "1/4 x 0.75 Hex Socket Head Shoulder Screw, Alloy Steel"
+     ],
+     "negative_examples": [
+      "M6 x 20 Hex Socket Head Shoulder Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/shoulder-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:8160a2190500afb3eb2e914c146104ed4ed7cd521f843729937597e6ab89a4e9"
   },
   {
    "id": "hiwin.af.support-unit",

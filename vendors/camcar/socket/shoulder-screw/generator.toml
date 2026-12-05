@@ -1,0 +1,40 @@
+id = "camcar.socket.shoulder-screw"
+name = "STANLEY Engineered Fastening (Camcar) inch socket head shoulder screws"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "CS:1/4:UNC:3/4:HEX:ALLOY"
+
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Socket Head Shoulder Screw", "Inch socket screw"]
+keywords = ["Camcar", "hex socket", "TORX PLUS", "UNC", "UNF"]
+vendor = "STANLEY Engineered Fastening (Camcar)"
+
+[[declares.matches]]
+id = "shoulder-screw-0"
+generator = "screw"
+pattern = "^CS:[N0-9./-]+:(?:UNC|UNF):[0-9./-]+:(?:HEX|IP):(?:ALLOY|SS)(?::ZINC)?$"
+flags = "i"
+confidence = "exact"
+examples = ["CS:1/4:UNC:3/4:HEX:ALLOY"]
+negative_examples = ["ZZ:1/4:UNC:3/4:HEX:ALLOY"]
+
+[[declares.matches]]
+id = "shoulder-screw-1"
+generator = "screw"
+pattern = "^(?:#[0-9]+|[0-9./-]+)\\s+[xX]\\s+[0-9./-]+\\s+(?:Hex|TORX PLUS Drive) Socket Head Shoulder Screw,\\s*(?:Alloy Steel|(?:302 )?Stainless Steel)(?: Zinc Plated)?$"
+flags = "i"
+confidence = "exact"
+examples = ["1/4 x 0.75 Hex Socket Head Shoulder Screw, Alloy Steel"]
+negative_examples = ["M6 x 20 Hex Socket Head Shoulder Screw"]
+
+[inputs]
+code = { type = "string" }
+
+[guarantee]
+not_guaranteed = ["TORX PLUS lobe outline (appearance, approximate): the reference recess width and minimum key engagement are printed, the lobe curve is not; the polygonal six-lobe illustration is not a drive-fit guarantee", "Head rim and point chamfer widths (appearance, approximate); fillets, thread root radii and helical thread geometry are omitted. Threads are cosmetic and their designation and full-form axial span are checked; no thread-fit or strength guarantee", "Thread runout between LB and LG (appearance, approximate) is a smooth cylindrical blank, not a helical transition; optional underhead neck and underhead fillets are omitted", "Knurling, finish colour, plating thickness, manufacturing tolerances, mechanical properties, torque and application hole recommendations are not simulated; unused catalogue limit columns remain reference data, not measured geometry"]
