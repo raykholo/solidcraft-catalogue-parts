@@ -1,0 +1,27 @@
+id = "misumi.motor.closed-loop-stepper"
+name = "MISUMI Economy closed-loop-stepper motors"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-42ESTM01"
+[entry]
+build = "motor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Motor", "closed-loop-stepper"]
+keywords = ["motor", "MISUMI Economy", "closed-loop-stepper"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "closed-loop-stepper"
+generator = "closed-loop-stepper"
+pattern = '^E-(?P<size>42|57)ESTM(?P<variant>01|02)(?:\+EDR(?:42|57)A\+[35])?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["E-42ESTM01", "E-57ESTM02+EDR57A+5"]
+negative_examples = ["E-42ESTM01-UNSUPPORTED", "UNKNOWN"]
+[inputs]
+code = { choices = ["E-42ESTM01", "E-42ESTM01+EDR42A+3", "E-42ESTM01+EDR42A+5", "E-42ESTM02", "E-42ESTM02+EDR42A+3", "E-42ESTM02+EDR42A+5", "E-57ESTM01", "E-57ESTM01+EDR57A+3", "E-57ESTM01+EDR57A+5", "E-57ESTM02", "E-57ESTM02+EDR57A+3", "E-57ESTM02+EDR57A+5"] }
+[guarantee]
+not_guaranteed = ["Internals, connectors, cables, drivers and brakes (appearance, approximate) omitted; package options describe the motor only", "Corner radii, edge breaks, end-cap seams and finishes (appearance, approximate) omitted", "Nominal dimensions only; tolerances, fits, loads and electrical performance are not simulated", "Servo keyway end shape (appearance, approximate) is rectangular; no loose key is drawn", "Tapped hole depth uses the published minimum; drill point shape (appearance, approximate) omitted"]

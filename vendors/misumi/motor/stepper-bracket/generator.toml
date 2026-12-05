@@ -1,0 +1,29 @@
+id = "misumi.motor.stepper-bracket"
+name = "MISUMI Economy stepper brackets"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-TBMD42-22"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Motor bracket", "stepper bracket"]
+keywords = ["motor bracket", "motor mounting plate", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "stepper-bracket"
+generator = "stepper-bracket"
+pattern = '^E-TBMD(?P<flange>42|57)-(?P<height>22|30)$'
+flags = "i"
+confidence = "exact"
+params = { motor_flange_mm = "{flange}", shaft_height_mm = "{height}" }
+examples = ["E-TBMD42-22", "E-TBMD57-30"]
+negative_examples = ["E-TBMD42-22-S", "E-TBMD42-22-SET", "E-TBMD42-22-P", "E-TBMD42-22X", "UNKNOWN"]
+[inputs]
+type = { choices = ["E-TBMD"] }
+motor_flange_mm = { choices = [42, 57] }
+shaft_height_mm = { choices = [22, 30] }
+[guarantee]
+not_guaranteed = ["Edge breaks and corner chamfers (appearance, approximate) are omitted: the catalogue does not dimension them", "Only the nominal D H8 pilot and nominal shaft height are modelled; tolerances are echoed in metadata, not simulated", "The bracket only is modelled; -S and -SET support-unit bundles are rejected because their included support models are unspecified", "Material finish appearance, stiffness, loads and compatibility recommendations are not simulated"]

@@ -1,0 +1,18 @@
+== E-TBMD42-22
+PASS  one closed body                                spec         1  got          1           [S1 p.354 (03-057)]
+PASS  F overall extent                               spec        66  got    66.0000  +-0.005  [S1 p.354 (03-057)]
+PASS  T overall extent                               spec        12  got    12.0000  +-0.005  [S1 p.354 (03-057)]
+PASS  H1 overall extent                              spec        44  got    44.0000  +-0.005  [S1 p.354 (03-057)]
+PASS  base datum                                     spec         0  got     0.0000  +-0.005  [S1 p.354 (03-057)]
+PASS  pilot bore D H8                                spec       yes  got        yes           [S1 p.354 (03-057)] nominal; H8 echoed in metadata
+PASS  pilot centre X=0 and height h                  spec       yes  got        yes           [S1 p.354 (03-057)]
+PASS  web width W                                    spec       yes  got        yes           [S1 p.354 (03-057)]
+PASS  wing height H2                                 spec       yes  got        yes           [S1 p.354 (03-057)]
+PASS  thickness centred about Y=0                    spec       yes  got        yes           [S1 p.354 (03-057)]
+PASS  two base fixing holes d1 on P, centred at T/2  spec {(-26.0, 0), (26.0, 0)}  got {(-26.0, 0.0), (26.0, -0.0)}           [S1 p.354 (03-057)]
+PASS  four motor clearance holes V on square C       spec {(-15.5, 6.5), (15.5, 37.5), (-15.5, 37.5), (15.5, 6.5)}  got {(-15.5, 6.5), (15.5, 37.5), (-15.5, 37.5), (15.5, 6.5)}           [S1 p.354 (03-057)]
+PASS  no motor mounting threads                      spec         0  got          0           [S1 p.354 (03-057)]
+PASS  published shaft height tolerances echoed       spec       yes  got        yes           [S1 p.354 (03-057)]
+PASS  component part number                          spec E-TBMD42-22  got E-TBMD42-22           [-]
+PASS  document part number                           spec E-TBMD42-22  got E-TBMD42-22           [-]
+16/16 passed

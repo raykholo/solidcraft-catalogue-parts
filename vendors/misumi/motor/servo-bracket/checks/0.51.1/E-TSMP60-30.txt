@@ -1,0 +1,22 @@
+== E-TSMP60-30
+PASS  one closed body                                spec         1  got          1           [S1 p.353 (03-056)]
+PASS  F overall extent                               spec        98  got    98.0000  +-0.005  [S1 p.353 (03-056)]
+PASS  T overall extent                               spec        14  got    14.0000  +-0.005  [S1 p.353 (03-056)]
+PASS  H1 overall extent                              spec        60  got    60.0000  +-0.005  [S1 p.353 (03-056)]
+PASS  base datum                                     spec         0  got     0.0000  +-0.005  [S1 p.353 (03-056)]
+PASS  pilot bore D H8                                spec       yes  got        yes           [S1 p.353 (03-056)] nominal; H8 echoed in metadata
+PASS  pilot centre X=0 and height h                  spec       yes  got        yes           [S1 p.353 (03-056)]
+PASS  web width W                                    spec       yes  got        yes           [S1 p.353 (03-056)]
+PASS  wing height H2                                 spec       yes  got        yes           [S1 p.353 (03-056)]
+PASS  thickness centred about Y=0                    spec       yes  got        yes           [S1 p.353 (03-056)]
+PASS  two base fixing holes d1 on P, centred at T/2  spec {(-40.0, 0), (40.0, 0)}  got {(-40.0, -0.0), (40.0, -0.0)}           [S1 p.353 (03-056)]
+PASS  four motor mounting threads M4                 spec         4  got          4           [S1 p.353 (03-056)]
+PASS  motor mounting pattern PCD or square C         spec {(-24.749, 54.749), (-24.749, 5.251), (24.749, 5.251), (24.749, 54.749)}  got {(-24.749, 54.749), (-24.749, 5.251), (24.749, 5.251), (24.749, 54.749)}           [S1 p.353 (03-056)]
+PASS  through thread length 1                        spec        14  got    14.0000  +-0.01   [S1 p.353 (03-056)]
+PASS  through thread length 2                        spec        14  got    14.0000  +-0.01   [S1 p.353 (03-056)]
+PASS  through thread length 3                        spec        14  got    14.0000  +-0.01   [S1 p.353 (03-056)]
+PASS  through thread length 4                        spec        14  got    14.0000  +-0.01   [S1 p.353 (03-056)]
+PASS  published shaft height tolerances echoed       spec       yes  got        yes           [S1 p.353 (03-056)]
+PASS  component part number                          spec E-TSMP60-30  got E-TSMP60-30           [-]
+PASS  document part number                           spec E-TSMP60-30  got E-TSMP60-30           [-]
+20/20 passed

@@ -1,0 +1,21 @@
+format = "solidcraft-generator/2"
+id = "stepper-bracket"
+name = "MISUMI Economy motor brackets"
+license = "CC0-1.0"
+model = "stepper-bracket.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = "{raw}"
+
+[rows."E-TBMD42-22"]
+source = "S1"
+page = "p.354 (03-057)"
+status = "verified"
+
+[rows."E-TBMD57-30"]
+source = "S1"
+page = "p.354 (03-057)"
+status = "verified"

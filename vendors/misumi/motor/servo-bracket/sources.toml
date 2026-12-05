@@ -1,0 +1,22 @@
+[meta]
+clean_room = "Only the manufacturer's published catalogue drawing and tables were used. No vendor CAD, third-party geometry, photos or logos were used."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand: Motor Brackets for Servo Motors"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page353.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/353.jpg)"
+pages = "p.353 (printed 03-056)"
+[[dimension]]
+id = 1
+item = "D H8 pilot, shaft height h and its tolerance, W web width, four motor holes, overall H1, wing H2, base F, fixing pitch P, thickness T and two fixing holes d1; see data/brackets.csv"
+value = "Per catalogue row"
+source = ["S1"]
+source_text = "S1 p.353, drawing and both specification tables"
+page = "p.353 (printed 03-056)"
+status = "labelled"
+note = "PCD holes are at 45 degrees; stepper holes are on square C. The web and base outline is the unchamfered drawing outline. Zero C/PCD/V cells mean inapplicable, not measured dimensions."
+[[dimension]]
+id = 2
+item = "Undimensioned edge breaks and corner chamfers (appearance, approximate) omitted"
+source = []
+page = "-"
+status = "approximate"
