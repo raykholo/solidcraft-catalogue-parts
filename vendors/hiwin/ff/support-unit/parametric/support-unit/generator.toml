@@ -1,0 +1,331 @@
+format = "solidcraft-generator/2"
+id = "hiwin-ff-support-unit"
+name = "HIWIN FF support unit"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = '{raw}'
+
+[rows."FF06"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF06N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF06C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF06C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF06C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF06C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF06C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF06C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF10C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF12C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF15C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF17C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF20C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF25C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30C3"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30C3N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30C5"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30C5N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30C7"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"
+
+[rows."FF30C7N"]
+source = "S1, sources.toml"
+page = "19"
+status = "verified"

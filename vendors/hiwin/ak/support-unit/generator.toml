@@ -1,0 +1,30 @@
+id = "hiwin.ak.support-unit"
+name = "HIWIN AK ballscrew support units"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "AK12C7"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Ballscrew support unit", "AK"]
+keywords = ["ballscrew", "support bearing", "fixed end"]
+vendor = "HIWIN"
+[[declares.matches]]
+id = "ak-support"
+generator = "support-unit"
+pattern = '^AK(?P<size>\d{2})B?(?:C[357])?N?$'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["AK10", "AK25C3N"]
+negative_examples = ["AK1", "AK12C9", "AK12X", "BK12"]
+[inputs]
+size = { choices = [10, 12, 15, 20, 25] }
+precision = { choices = ["", "C3", "C5", "C7"] }
+bearing = { choices = ["", "B"] }
+finish = { choices = ["", "N"] }
+[guarantee]
+not_guaranteed = ["Internal bearings, seals, lid detail, collars, lock nut and lid screws are omitted", "Internal bearing seats and axial transitions are omitted; the empty bore represents only catalogue nominal d1", "Unspecified edge chamfers omitted (appearance, approximate)", "Precision, preload, load ratings, mass and surface finish are not simulated", "Dimensioned collar and axial projection interfaces are not modelled; the model is the mounting housing envelope", "Mounting-hole longitudinal midplane placement (appearance, approximate); not dimension-checked"]

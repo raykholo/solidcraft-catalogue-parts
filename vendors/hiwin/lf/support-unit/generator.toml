@@ -1,0 +1,30 @@
+id = "hiwin.lf.support-unit"
+name = "HIWIN LF ballscrew support units"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "LF12C7"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Ballscrew support unit", "LF"]
+keywords = ["ballscrew", "support bearing", "supported end"]
+vendor = "HIWIN"
+[[declares.matches]]
+id = "lf-support"
+generator = "support-unit"
+pattern = '^LF(?P<size>\d{2})B?(?:C[357])?N?$'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["LF08", "LF15C3N"]
+negative_examples = ["LF1", "LF12C9", "LF12X", "BK12"]
+[inputs]
+size = { choices = [8, 12, 15] }
+precision = { choices = ["", "C3", "C5", "C7"] }
+bearing = { choices = [""] }
+finish = { choices = ["", "N"] }
+[guarantee]
+not_guaranteed = ["Internal bearing and snap rings are omitted", "Internal bearing seats and axial transitions are omitted; the empty bore represents only catalogue nominal d1", "Unspecified edge chamfers omitted (appearance, approximate)", "Precision, preload, load ratings, mass and surface finish are not simulated", "Mounting-hole longitudinal midplane placement (appearance, approximate); not dimension-checked"]

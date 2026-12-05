@@ -1,0 +1,25 @@
+[meta]
+clean_room = "Only the manufacturer's published catalogue; no vendor CAD. Printed page 1 is PDF page 4; printed pages 2, 4 and 17 are PDF pages 5, 7 and 20."
+[[source]]
+id = "S1"
+catalogue = "HIWIN Support Unit Technical Information, B03TE03-1907, July 2019 third edition"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Supports-Catalog-1.pdf"
+pages = "2, 4, 17 (printed)"
+[[dimension]]
+id = 1
+item = "EF main dimensions: all columns of data/units.csv"
+source = ["S1"]
+page = "17"
+status = "labelled"
+[[dimension]]
+id = 2
+item = "Ordering specification, precision classes and surface treatment; purchasing guide bearing availability"
+source = ["S1"]
+page = "2, 4"
+status = "published"
+[[dimension]]
+id = 3
+item = "Unpublished internal bearing-seat transitions and edge details omitted"
+source = []
+page = "-"
+status = "approximate"

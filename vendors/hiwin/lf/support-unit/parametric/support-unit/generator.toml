@@ -1,0 +1,131 @@
+format = "solidcraft-generator/2"
+id = "hiwin-lf-support-unit"
+name = "HIWIN LF support unit"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = '{raw}'
+
+[rows."LF08"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF08N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF08C3"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF08C3N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF08C5"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF08C5N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF08C7"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF08C7N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12C3"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12C3N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12C5"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12C5N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12C7"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF12C7N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15C3"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15C3N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15C5"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15C5N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15C7"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"
+
+[rows."LF15C7N"]
+source = "S1, sources.toml"
+page = "21"
+status = "verified"

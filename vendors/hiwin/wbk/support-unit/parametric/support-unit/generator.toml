@@ -1,0 +1,86 @@
+format = "solidcraft-generator/2"
+id = "hiwin-wbk-support-unit"
+name = "HIWIN WBK support unit"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = '{raw}'
+
+[rows."WBK15DF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK17DF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK20DF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK25DF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK25DFD"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK25DFF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK30DF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK30DFD"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK30DFF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK35DF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK35DFD"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK35DFF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK40DF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK40DFD"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"
+
+[rows."WBK40DFF"]
+source = "S1, sources.toml"
+page = "27"
+status = "verified"

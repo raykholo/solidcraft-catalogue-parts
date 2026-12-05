@@ -1,0 +1,511 @@
+format = "solidcraft-generator/2"
+id = "hiwin-fk-support-unit"
+name = "HIWIN FK support unit"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = '{raw}'
+
+[rows."FK05"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK05N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK05C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK05C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK06C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK08C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK10C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK12C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK15C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK17C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20B"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20BN"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20BC3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20BC3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20BC5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20BC5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20BC7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK20BC7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25B"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25BN"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25BC3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25BC3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25BC5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25BC5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25BC7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK25BC7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30C3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30C3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30C5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30C5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30C7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30C7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30B"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30BN"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30BC3"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30BC3N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30BC5"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30BC5N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30BC7"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"
+
+[rows."FK30BC7N"]
+source = "S1, sources.toml"
+page = "18"
+status = "verified"

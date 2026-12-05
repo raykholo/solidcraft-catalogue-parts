@@ -1,0 +1,28 @@
+id = "hiwin.wbk.support-unit"
+name = "HIWIN WBK heavy-load ballscrew support units"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "WBK25DF"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Heavy-load ballscrew support unit", "WBK"]
+keywords = ["ballscrew", "support bearing", "fixed end", "heavy load"]
+vendor = "HIWIN"
+[[declares.matches]]
+id = "wbk-support"
+generator = "support-unit"
+pattern = '^WBK *(?P<size>\d{2}) *(?:DF|DFD|DFF)$'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["WBK15DF", "WBK25DFD", "WBK40DFF"]
+negative_examples = ["WBK25", "WBK25DB", "BK25", "WBK25DFC7"]
+[inputs]
+size = { choices = [15,17,20,25,30,35,40] }
+configuration = { choices = ["DF", "DFD", "DFF"] }
+[guarantee]
+not_guaranteed = ["Internal bearings, seals, lock nut, seats, cover details and end-face threaded holes omitted", "Internal bearing seats and transitions omitted; the empty bore represents catalogue nominal d1", "Precision, preload, contact angles, load ratings and mass are not modelled"]
