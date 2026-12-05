@@ -1,0 +1,11 @@
+format = "solidcraft-generator/2"
+id = "mcb5"
+name = "MISUMI Economy E-MCB5 belt-driven single axis robot"
+license = "CC0-1.0"
+model = "mcb5.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+stroke = { type = "int", min = 0, max = 9999, unit = "mm" }
+ordering_code = { type = "text", min = 1, max = 128 }
+[[template]]
+pattern = "{raw}"
