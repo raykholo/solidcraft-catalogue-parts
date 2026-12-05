@@ -1,0 +1,46 @@
+id = "atlas.hss.square"
+name = "Atlas Tube ASTM A500 square HSS"
+version = "0.1.2"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "HSS 22 x 22 x 7/8"
+[entry]
+build = "section:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["HSS", "square hollow structural section"]
+keywords = ["steel", "ASTM A500", "Atlas Tube", "standard sections"]
+vendor = "Atlas Tube"
+[[declares.matches]]
+id = "section0"
+generator = "square"
+pattern = '^(?:HSS\ 22\ x\ 22\ x\ (?:7/8|3/4)|HSS\ 20\ x\ 20\ x\ (?:7/8|3/4|5/8|1/2|3/8)|HSS\ 18\ x\ 18\ x\ (?:7/8|3/4|5/8|1/2|3/8)|HSS\ 16\ x\ 16\ x\ (?:7/8|3/4|5/8|1/2|3/8|5/16)|HSS\ 14\ x\ 14\ x\ (?:7/8|3/4|5/8|1/2|3/8|5/16)|HSS\ 12\ x\ 12\ x\ (?:3/4|5/8|1/2|3/8|5/16|1/4)|HSS\ 10\ x\ 10\ x\ (?:3/4|5/8|1/2|3/8|5/16|1/4|3/16)|HSS\ 9\ x\ 9\ x\ (?:5/8|1/2|3/8|5/16|1/4|3/16))$'
+confidence = "exact"
+examples = ["HSS 22 x 22 x 7/8", "HSS 22 x 22 x 3/4"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[[declares.matches]]
+id = "section1"
+generator = "square"
+pattern = '^(?:HSS\ 8\ x\ 8\ x\ (?:5/8|1/2|3/8|5/16|1/4|3/16)|HSS\ 7\ x\ 7\ x\ (?:5/8|1/2|3/8|5/16|1/4|3/16)|HSS\ 6\ x\ 6\ x\ (?:5/8|1/2|3/8|5/16|1/4|3/16)|HSS\ 5\ x\ 5\ x\ (?:1/2|3/8|5/16|1/4|3/16|1/8)|HSS\ 4\.5\ x\ 4\.5\ x\ (?:1/2|3/8|5/16|1/4|3/16|1/8)|HSS\ 4\ x\ 4\ x\ (?:1/2|3/8|5/16|1/4|3/16|1/8|\.120)|HSS\ 3\.5\ x\ 3\.5\ x\ (?:3/8|5/16|1/4|3/16|1/8|\.120))$'
+confidence = "exact"
+examples = ["HSS 8 x 8 x 5/8", "HSS 8 x 8 x 1/2"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[[declares.matches]]
+id = "section2"
+generator = "square"
+pattern = '^(?:HSS\ 3\ x\ 3\ x\ (?:3/8|5/16|1/4|\.238|3/16|\.165|\.134|1/8|\.120|\.083)|HSS\ 2\.5\ x\ 2\.5\ x\ (?:1/4|\.238|3/16|\.165|\.134|1/8|\.120|\.083)|HSS\ 2\.125\ x\ 2\.125\ x\ (?:3/16|\.134|1/4)|HSS\ 2\ x\ 2\ x\ (?:1/4|3/16|\.165|\.134|1/8|\.120|\.100|\.083|\.065)|HSS\ 1\.5\ x\ 1\.5\ x\ (?:1/4|3/16|\.165|\.134|1/8|0\.120|0\.100|0\.083|0\.065))$'
+confidence = "exact"
+examples = ["HSS 3 x 3 x 3/8", "HSS 3 x 3 x 5/16"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[[declares.matches]]
+id = "section3"
+generator = "square"
+pattern = '^(?:HSS\ 1\.25\ x\ 1\.25\ x\ (?:3/16|1/8|0\.120|0\.100|0\.083|0\.065)|HSS\ 1\ x\ 1\ x\ (?:1/8|0\.120|0\.100|0\.083|0\.065)|HSS\ 0\.75\ x\ 0\.75\ x\ (?:0\.120|0\.083|0\.065)|HSS\ 0\.5\ x\ 0\.5\ x\ (?:0\.065))$'
+confidence = "exact"
+examples = ["HSS 1.25 x 1.25 x 3/16", "HSS 1.25 x 1.25 x 1/8"]
+negative_examples = ["HSS 999 x 999 x 1/4", "HSS 0 x 0"]
+[inputs]
+length_mm = { min = 1, max = 12000, default = 1000 }
+[guarantee]
+not_guaranteed = ["Surface finish (appearance, approximate)", "Physical corner shape (appearance, approximate): square corners on square and rectangular sections; published area and section properties are data outputs", "Density and weight from geometry: no cited density; published weight is a data output"]
