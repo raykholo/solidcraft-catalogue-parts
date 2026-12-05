@@ -1,0 +1,19 @@
+== E-LBBH45L
+PASS  one closed body                             spec         1  got          1           [S2]
+PASS  overall length L (X)                        spec        80  got    80.0000  +-0.005  [S2 p.483 (04-098) L]
+PASS  flange width D+6/8/10 (bbox Y)              spec        76  got    76.0000  +-0.005  [S2 p.483 (04-098) width]
+PASS  flange extent H (bbox Z)                    spec       102  got   102.0000  +-0.005  [S2 p.483 (04-098) H]
+PASS  outside cylinder D 65                       spec       yes  got        yes           [S2 p.483 (04-098) D]
+PASS  bore cylinder dr 45                         spec       yes  got        yes           [S2 p.483 (04-098) dr]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S2 p.483 (04-098)] echoed, not drawn
+PASS  flange thickness T = 13                     spec       yes  got        yes           [S2 p.483 (04-098) T]
+PASS  flange end arcs H 102                       spec       yes  got        yes           [S2 p.483 (04-098) H]
+PASS  compact flange flats                        spec         2  got          2           [S2 p.483 (04-098) D+6/8/10]
+PASS  flats at width/2 from the axis              spec       yes  got        yes           [S2 p.483 (04-098) D+6/8/10]
+PASS  4 mounting holes d 9                        spec         4  got          4           [S2 p.483 (04-098) d]
+PASS  4 counterbores d1 14                        spec         4  got          4           [S2 p.483 (04-098) d1]
+PASS  holes at A / F                              spec       yes  got        yes           [S2 p.483 (04-098) A F]
+PASS  counterbore floors at depth t = 8.1         spec         4  got          4           [S2 p.483 (04-098) t] counterbore side: figure reading
+PASS  part number metadata                        spec E-LBBH45L  got  E-LBBH45L           [-]
+PASS  design part number                          spec E-LBBH45L  got  E-LBBH45L           [-]
+17/17 passed

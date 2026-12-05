@@ -1,0 +1,16 @@
+== E-LBB35L
+PASS  one closed body                             spec         1  got          1           [S1]
+PASS  overall length L (X)                        spec        70  got    70.0000  +-0.005  [S1 p.482 (04-097) L]
+PASS  outer extent (bbox Y)                       spec        52  got    52.0000  +-0.005  [S1 p.482 (04-097) D]
+PASS  outer extent (bbox Z)                       spec        52  got    52.0000  +-0.005  [S1 p.482 (04-097) D]
+PASS  outside cylinder D 52                       spec       yes  got        yes           [S1 p.482 (04-097) D]
+PASS  bore cylinder dr 35                         spec       yes  got        yes           [S1 p.482 (04-097) dr]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S1 p.482 (04-097)] echoed, not drawn
+PASS  ring grooves: cylinder faces at D1          spec         2  got          2           [S1 p.482 (04-097) D1]
+PASS  ring groove walls                           spec         4  got          4           [S1 p.482 (04-097) W B]
+PASS  groove width W (first)                      spec       2.1  got     2.1000  +-0.005  [S1 p.482 (04-097) W]
+PASS  groove width W (second)                     spec       2.1  got     2.1000  +-0.005  [S1 p.482 (04-097) W]
+PASS  distance between the grooves B              spec      45.3  got    45.3000  +-0.005  [S1 p.482 (04-097) B]
+PASS  part number metadata                        spec  E-LBB35L  got   E-LBB35L           [-]
+PASS  design part number                          spec  E-LBB35L  got   E-LBB35L           [-]
+14/14 passed
