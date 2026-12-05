@@ -57,7 +57,11 @@ class Generator:
         """codes.txt: `CODE [option ...]  # note` is a valid code to build and check; `!CODE  # why` must be rejected."""
         lines = []
         for raw in (self.dir / "codes.txt").read_text().splitlines():
-            body, _, note = raw.partition("#")
+            # A hash inside a code is a numbered screw size (S2024 p.10).
+            # Comments start at the beginning of a line or after whitespace.
+            comment = re.search(r"(?:^|\s)#", raw)
+            body = raw[:comment.start()] if comment else raw
+            note = raw[comment.end():] if comment else ""
             body = body.strip()
             if not body:
                 continue

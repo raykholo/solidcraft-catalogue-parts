@@ -424,6 +424,52 @@
    "sources_hash": "sha256:77ef6ed5fe5cf54df0601beed075f4d8733f51a3d8bc6c6b272731a61948981c"
   },
   {
+   "id": "camcar.socket.button-head",
+   "name": "Camcar inch socket button-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "button-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-button-head",
+     "generator": "screw",
+     "pattern": "^CC-button-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-button-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-button-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-button-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Button Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Button Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/button-head",
+   "level": "Checked",
+   "sources_hash": "sha256:e030b05fece5d4dd6114219cc4f2549e799f1ef5105b4be1468aa6ad26bc4ad0"
+  },
+  {
    "id": "camcar.socket.cap-screw",
    "name": "STANLEY Engineered Fastening (Camcar) inch socket head cap screws",
    "version": "0.1.0",
@@ -472,6 +518,144 @@
    "path": "vendors/camcar/socket/cap-screw",
    "level": "Checked",
    "sources_hash": "sha256:fca89f559b09d3a79c5233f0b71661ad41653d96cc42df58746c1c6218539d34"
+  },
+  {
+   "id": "camcar.socket.flange-button-head",
+   "name": "Camcar inch socket flange-button-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "flange-button-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-flange-button-head",
+     "generator": "screw",
+     "pattern": "^CC-flange-button-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-flange-button-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-flange-button-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-flange-button-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Flange Button Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Flange Button Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/flange-button-head",
+   "level": "Checked",
+   "sources_hash": "sha256:971781b35f9987b6b182d7664a7c01dcac2f8efb1f89057bda12cc4ce124d323"
+  },
+  {
+   "id": "camcar.socket.flat-head",
+   "name": "Camcar inch socket flat-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "flat-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-flat-head",
+     "generator": "screw",
+     "pattern": "^CC-flat-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-flat-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-flat-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-flat-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Flat Countersunk Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Flat Countersunk Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/flat-head",
+   "level": "Checked",
+   "sources_hash": "sha256:e427d142b780f93fb4c0be3d9ae633540d1813ef9280ea28437452fdfbb8e4d1"
+  },
+  {
+   "id": "camcar.socket.low-head",
+   "name": "Camcar inch socket low-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "low-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-low-head",
+     "generator": "screw",
+     "pattern": "^CC-low-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-low-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-low-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-low-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Low Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Low Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/low-head",
+   "level": "Checked",
+   "sources_hash": "sha256:cfb9cadfca1d26f33d7362cedaebbc766c24dadf8b7c21d5d698943dc28b7edc"
   },
   {
    "id": "camcar.socket.screws-metric",

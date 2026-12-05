@@ -1,0 +1,44 @@
+[meta]
+clean_room = "Only the manufacturer's supplied published catalogue; no vendor CAD or images."
+[[source]]
+id = "S2024"
+catalogue = "STANLEY Engineered Fastening, Camcar Socket Screws Technical Manual, Rev 2024"
+url = "https://www.stanleyengineeredfastening.com/-/media/Web/SEF/Resources/Docs/Other/Socket_Screw_Tech_Manual_Rev2024.pdf"
+pages = "12, 14, 23-31; PDF page numbers equal printed page numbers"
+[[dimension]]
+id = 1
+item = "Head, drive and body dimensions; inch values in heads.csv"
+value = "See data/heads.csv"
+source = ["S2024"]
+page = "28, Table I-20"
+status = "published"
+[[dimension]]
+id = 2
+item = "Unified thread dimensions and pitches"
+value = "See data/threads.csv"
+source = ["S2024"]
+page = "12, Table I-1"
+status = "published"
+[[dimension]]
+id = 3
+item = "Standard lengths expanded from the published increments"
+value = "See data/lengths.csv"
+source = ["S2024"]
+page = "24, 26, 29"
+status = "derived"
+
+[[dimension]]
+id = 4
+item = "Body and grip length limits and beyond-table thread lengths"
+value = "See data/grip.csv and data/thread-length.csv"
+source = ["S2024"]
+page = "30, Tables I-21 and I-22"
+status = "published"
+
+[[dimension]]
+id = 5
+item = "Designation sequence: nominal size, pitch, length and product name"
+value = "Catalogue-style designation grammar"
+source = ["S2024"]
+page = "14, note 15"
+status = "published"
