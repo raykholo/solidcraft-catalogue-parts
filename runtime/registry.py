@@ -1,7 +1,7 @@
 """Find generators (vendors/<vendor>/<series>/<generator>/generator.toml), match ordering codes against their [declares], and
 call their entry points. The folder path is the id: vendors/hiwin/mg/rail-set is hiwin.mg.rail-set."""
 from __future__ import annotations
-import importlib, re, sys, tomllib
+import importlib, re, sys, tomllib, shlex
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -62,7 +62,7 @@ class Generator:
             if not body:
                 continue
             valid = not body.startswith("!")
-            parts = body.lstrip("!").split()
+            parts = shlex.split(body.lstrip("!"))
             lines.append(CodeLine(parts[0], valid, {o: True for o in parts[1:]}, note.strip()))
         return lines
 
