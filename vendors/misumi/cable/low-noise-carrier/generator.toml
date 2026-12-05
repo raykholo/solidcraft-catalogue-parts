@@ -1,0 +1,28 @@
+id = "misumi.cable.low-noise-carrier"
+name = "MISUMI Low noise cable carriers"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-MXA30-30-55-11"
+[entry]
+build = "carrier:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Cable carrier", "MISUMI"]
+keywords = ["cable chain", "drag chain", "cable carrier"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "carrier"
+generator = "low-noise-carrier"
+pattern = '^(?:E-MXA)(?P<height>\d+)-(?P<width>\d+)-(?P<radius>\d+)-(?P<links>\d+)(?:-Z\d+-\d+(?:-S\d+-\d+)?|-S\d+-\d+(?:-Z\d+-\d+)?)?$'
+confidence = "exact"
+examples = ["E-MXA30-30-55-11", "E-MXA30-40-55-15-Z30-2-S30-5", "E-MXA40-40-60-10-Z40-2-S40-4"]
+negative_examples = ["E-MXA10", "OTHER10-10-18-11"]
+[inputs]
+length_mm = { min = 250, max = 1820 }
+separators = { min = 0, max = 65 }
+combs = { min = 0, max = 10 }
+
+[guarantee]
+not_guaranteed = ["Straight pose; articulation, hinge pins, end brackets, teeth, slit and flap details (appearance, approximate)", "Crossbar length along pitch and separator placement (appearance, approximate)", "Bend radius is a catalogue selection; dynamic bend geometry and load performance are not modelled", "Separator placement, unprinted separator shapes and comb plate outlines and teeth (appearance, approximate)"]
