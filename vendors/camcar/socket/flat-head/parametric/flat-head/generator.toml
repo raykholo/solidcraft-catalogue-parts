@@ -1,0 +1,9 @@
+format = "solidcraft-generator/2"
+id = "flat-head"
+name = "Camcar flat-head"
+license = "CC0-1.0"
+model = "flat-head.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9#./ -]" }
+[[template]]
+pattern = '{raw}'

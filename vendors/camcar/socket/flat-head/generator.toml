@@ -1,0 +1,37 @@
+id = "camcar.socket.flat-head"
+name = "Camcar inch socket flat-head cap screws"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "CC-flat-head-#6-32-UNC-0.75-HEX"
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "STANLEY Engineered Fastening (Camcar)"
+labels = ["Socket screw", "flat-head"]
+keywords = ["inch", "Camcar"]
+[[declares.matches]]
+id = "camcar-flat-head"
+generator = "screw"
+pattern = '^CC-flat-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\.[0-9]+)?)-(?P<drive>HEX|IP)$'
+confidence = "exact"
+examples = ["CC-flat-head-#6-32-UNC-0.75-HEX"]
+negative_examples = ["CC-flat-head", "M6x20"]
+[inputs]
+size = { choices = ["#0", "#1", "#2", "#3", "#4", "#5", "#6", "#8", "#10", "1/4", "5/16", "3/8", "7/16", "1/2", "5/8", "3/4"] }
+tpi = { min = 10, max = 80, description = "Threads per inch, as listed per size" }
+series = { choices = ["UNC", "UNF"] }
+length_in = { min = 0.125, max = 3.5, description = "Catalogue length in inches, listed values only" }
+drive = { choices = ["HEX", "IP"] }
+[guarantee]
+not_guaranteed = ["Rounded head profile (appearance, approximate)", "TORX PLUS lobe profile (appearance, approximate); envelope recess only", "Fillets and point chamfers (appearance, approximate), omitted", "Cosmetic threads; no helical solid", "Manufacturing tolerances, material and finish"]
+
+[[declares.matches]]
+id = "camcar-flat-head-designation"
+generator = "screw"
+pattern = '^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Flat Countersunk Head Cap Screw$'
+confidence = "exact"
+examples = ["#6-32 x 0.75 Hex Socket Flat Countersunk Head Cap Screw"]
+negative_examples = ["M6 Socket Cap Screw"]
