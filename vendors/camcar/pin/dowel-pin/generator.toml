@@ -1,0 +1,35 @@
+id = "camcar.pin.dowel-pin"
+name = "Camcar inch dowel-pin"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "DP:standard:1/4:1"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["dowel-pin"]
+keywords = ["inch", "Camcar"]
+vendor = "STANLEY Engineered Fastening (Camcar)"
+[[declares.matches]]
+id = "dowel-pin"
+generator = "dowel-pin"
+pattern = '^DP:(?:standard|oversize):[^:]+:[^:]+$'
+flags = "i"
+confidence = "exact"
+examples = ["DP:standard:1/4:1"]
+negative_examples = ["UNKNOWN", "DP:standard:1/4:1:unknown"]
+[[declares.matches]]
+id = "catalogue-designation"
+generator = "dowel-pin"
+pattern = '^Pin, Hardened Ground Machine Dowel [–-] (?:Standard|Oversize) Series, [0-9./-]+"? x [0-9./-]+"?, Steel(?:, Phosphate-Coated)?$'
+flags = "i"
+confidence = "exact"
+examples = ["Pin, Hardened Ground Machine Dowel - Standard Series, 1/4\" x 1\", Steel"]
+negative_examples = ["UNKNOWN"]
+
+[inputs]
+code = { type = "string" }
+[guarantee]
+not_guaranteed = ["Crown is selected as a radius at the published minimum C; pointed-end edge breaks are omitted.", "The short-pin taper follows the effective-length exception in page 36 note 2d.", "Hardness, roughness, straightness, finish and manufacturing tolerances are not simulated."]

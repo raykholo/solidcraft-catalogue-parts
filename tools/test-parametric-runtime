@@ -1891,6 +1891,35 @@ class HarnessContracts(unittest.TestCase):
                 P.scrun.CLI, P.RHAI = old_cli, old_rhai
 
 
+class CamcarPackageContracts(unittest.TestCase):
+    def test_set_screw_alternatives_share_one_package(self):
+        import importlib
+        builder = importlib.import_module('vendors.camcar.socket.set-screw.parametric.build')
+        codes = ['SS:1/4:UNC:cup:hex:1', 'SS:1/4:UNC:cone:hex:1',
+                 'SS:1/4:UNC:oval:TORX PLUS:1']
+        batches = []
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(builder, 'code_list', return_value=iter(codes)), \
+             patch.object(builder, 'run_build', side_effect=lambda commands, **kw: batches.append(commands)):
+            builder.build(Path(tmp))
+            from runtime.parametric.native_parse import packages_of, package_for
+            found = packages_of(builder.HERE.parent, Path(tmp))
+            self.assertEqual([p.name for p in found], ['screw'])
+            for code in codes:
+                self.assertEqual(package_for(found, code), found[0])
+        model, config = batches
+        rows = [c['params'] for c in config if c['command'] == 'config.row']
+        self.assertEqual([r['name'] for r in rows], codes)
+        selections = [{k for k, v in r['values'].items() if k.startswith('suppress:') and not v}
+                      for r in rows]
+        self.assertTrue(all(selections))
+        self.assertFalse(selections[0] & selections[1])
+        self.assertFalse(selections[1] & selections[2])
+        for c in model:
+            if c['command'] == 'sketch.line':
+                self.assertIsInstance(c['params']['closed'], bool)
+
+
 class CatalogueGearContracts(unittest.TestCase):
     def test_catalogue_rows_have_code_coverage_and_bounded_geometry(self):
         from runtime.parametric.catalogue_gear import context, catalogue_codes
