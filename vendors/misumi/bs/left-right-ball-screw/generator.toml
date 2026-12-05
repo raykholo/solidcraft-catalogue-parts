@@ -1,0 +1,34 @@
+id = "misumi.bs.left-right-ball-screw"
+name = "MISUMI Economy left right ball screw"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "E-KLR0401-90"
+
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Ball screw"]
+keywords = ["ball screw", "shaft", "nut", "MISUMI Economy"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "left-right-ball-screw"
+generator = "screw"
+pattern = '^E-KLR(?P<size>\d{2})(?P<lead>\d{2})-(?P<length>\d+)(?P<options>(?:-[A-Z0-9]+)*)$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{size}", lead_mm = "{lead}", length_mm = "{length}" }
+examples = ["E-KLR0401-90"]
+negative_examples = ["XYZ1204-150", "E-KLR0401-90X"]
+
+[inputs]
+diameter_mm = { choices = [4, 8, 10] }
+lead_mm = { choices = [1, 2, 4, 5, 10] }
+length_mm = { min = 90, max = 390 }
+
+[guarantee]
+not_guaranteed = ["Ball grooves and ball recirculation internals (appearance, approximate): omitted", "Nut bore and installed nut position (appearance, approximate)"]

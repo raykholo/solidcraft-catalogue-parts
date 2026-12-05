@@ -1,0 +1,34 @@
+id = "misumi.bs.precision-ball-screw"
+name = "MISUMI Economy precision ball screw"
+version = "0.2.0"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "C-KBS1204-150"
+
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Ball screw"]
+keywords = ["ball screw", "shaft", "nut", "MISUMI Economy"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "precision-ball-screw"
+generator = "screw"
+pattern = '^[CE]-KBS(?P<size>\d{2})(?P<lead>\d{2})-(?P<length>\d+)(?P<options>(?:-[A-Z0-9]+)*)$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{size}", lead_mm = "{lead}", length_mm = "{length}" }
+examples = ["C-KBS1204-150"]
+negative_examples = ["XYZ1204-150", "C-KBS1204-150X"]
+
+[inputs]
+diameter_mm = { choices = [4, 6, 8, 10, 12, 15, 20, 25] }
+lead_mm = { choices = [1, 2, 4, 5, 6, 10, 20, 25] }
+length_mm = { min = 60, max = 1500 }
+
+[guarantee]
+not_guaranteed = ["Ball grooves and ball recirculation internals (appearance, approximate): omitted", "Nut bore and installed nut position (appearance, approximate)"]
