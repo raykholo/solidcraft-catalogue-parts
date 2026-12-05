@@ -38,6 +38,9 @@ jobs:
           changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
           if grep -qE '^(runtime|schema|tools)/|^\.github/workflows/generator\.yml$' <<<"$changed"; then dirs=$(ls -d vendors/*/*/*/); else
             dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed"); fi
+          if grep -qE '^vendors/misumi/robot/[^/]+\.py$' <<<"$changed"; then
+            for manifest in vendors/misumi/robot/*/generator.toml; do dirs="$dirs ${manifest%/generator.toml}"; done
+          fi
           echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
       - name: Version bump (a pull request that changes a generator's files raises its generator.toml version)
         if: github.event_name == 'pull_request'

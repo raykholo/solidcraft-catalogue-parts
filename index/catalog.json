@@ -7780,6 +7780,276 @@
    "sources_hash": "sha256:5026c028e73e23c45e3799d7b28d5dc87cef02085951375dc8d9c9194ff16d0d"
   },
   {
+   "id": "misumi.robot.mcb10",
+   "name": "MISUMI Economy E-MCB10 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MCB10"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mcb10",
+     "generator": "mcb10",
+     "pattern": "^E-MCB10-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MCB10-L32-300-L-P10-C",
+      "E-MCB10-L32-100-L-P10-C",
+      "E-MCB10-L32-2550-L-M10-D"
+     ],
+     "negative_examples": [
+      "E-MCB10",
+      "E-MCB10-L32",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mcb10",
+   "level": "Checked",
+   "sources_hash": "sha256:6732f8e97816553481d68ad51124a7b6b6b6ad1248a7feadc2bec2d578466872"
+  },
+  {
+   "id": "misumi.robot.mcb14",
+   "name": "MISUMI Economy E-MCB14 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MCB14"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mcb14",
+     "generator": "mcb14",
+     "pattern": "^E-MCB14-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MCB14-L40-500-L-P20-C",
+      "E-MCB14-L40-100-L-P20-C",
+      "E-MCB14-L40-3050-L-M20-D"
+     ],
+     "negative_examples": [
+      "E-MCB14",
+      "E-MCB14-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mcb14",
+   "level": "Checked",
+   "sources_hash": "sha256:d7c5119b5d130bda42705e521b86fdb0dc2323ad90761c0de3b583a78b17e54c"
+  },
+  {
+   "id": "misumi.robot.mcb17",
+   "name": "MISUMI Economy E-MCB17 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MCB17"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mcb17",
+     "generator": "mcb17",
+     "pattern": "^E-MCB17-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MCB17-L40-800-L-P40-C",
+      "E-MCB17-L40-100-L-P40-C",
+      "E-MCB17-L40-4050-L-M40-D"
+     ],
+     "negative_examples": [
+      "E-MCB17",
+      "E-MCB17-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mcb17",
+   "level": "Checked",
+   "sources_hash": "sha256:aaf44a7704b7b3b1ece4ee0eb0fae988cb347eaad83e119bb3211dfa34b75ae9"
+  },
+  {
+   "id": "misumi.robot.mcb22",
+   "name": "MISUMI Economy E-MCB22 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MCB22"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mcb22",
+     "generator": "mcb22",
+     "pattern": "^E-MCB22-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MCB22-L40-1000-L-P75-C",
+      "E-MCB22-L40-100-L-P75-C",
+      "E-MCB22-L40-3050-L-M75-D"
+     ],
+     "negative_examples": [
+      "E-MCB22",
+      "E-MCB22-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mcb22",
+   "level": "Checked",
+   "sources_hash": "sha256:21cf0f4ae1e90b6c7f0b57175961bf9c5cfc173cc9cda7796eb9d23ad4ffae4d"
+  },
+  {
+   "id": "misumi.robot.mcb5",
+   "name": "MISUMI Economy E-MCB5 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MCB5"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mcb5",
+     "generator": "mcb5",
+     "pattern": "^E-MCB5-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MCB5-L40-100-BM-P10-C",
+      "E-MCB5-L40-50-BM-P10-C",
+      "E-MCB5-L40-800-BW-M10-D"
+     ],
+     "negative_examples": [
+      "E-MCB5",
+      "E-MCB5-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mcb5",
+   "level": "Checked",
+   "sources_hash": "sha256:0fe72d6624a8886dfb5b3fffaba12ac5db29d52ca2b2d932e6b5dd80e52d13fb"
+  },
+  {
+   "id": "misumi.robot.mcb6",
+   "name": "MISUMI Economy E-MCB6 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MCB6"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mcb6",
+     "generator": "mcb6",
+     "pattern": "^E-MCB6-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MCB6-L40-100-BM-P10-C",
+      "E-MCB6-L40-100-BM-P10-C",
+      "E-MCB6-L40-800-BW-M10-D"
+     ],
+     "negative_examples": [
+      "E-MCB6",
+      "E-MCB6-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mcb6",
+   "level": "Checked",
+   "sources_hash": "sha256:abc7c8aa1e3038afee22fac30b2ce5024d239b2301c5e4c23b4ae631e4620231"
+  },
+  {
    "id": "misumi.robot.mche10",
    "name": "MISUMI Economy E-MCHE10 screw drive robot",
    "version": "0.2.1",
@@ -8340,6 +8610,231 @@
    "sources_hash": "sha256:6cbfc97ef693102a15f05cc03a68b8b16425134adb965868e6783547dbcf574d"
   },
   {
+   "id": "misumi.robot.mtb10",
+   "name": "MISUMI Economy E-MTB10 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MTB10"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mtb10",
+     "generator": "mtb10",
+     "pattern": "^E-MTB10-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MTB10-L32-300-L-P10-C",
+      "E-MTB10-L32-100-L-P10-C",
+      "E-MTB10-L32-2550-L-M10-D"
+     ],
+     "negative_examples": [
+      "E-MTB10",
+      "E-MTB10-L32",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mtb10",
+   "level": "Checked",
+   "sources_hash": "sha256:744b97f495bdb8c2c846ecd3ce9e068935f326624fd927b5a63e9d5dbc5f274b"
+  },
+  {
+   "id": "misumi.robot.mtb14",
+   "name": "MISUMI Economy E-MTB14 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MTB14"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mtb14",
+     "generator": "mtb14",
+     "pattern": "^E-MTB14-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MTB14-L40-500-L-P20-C",
+      "E-MTB14-L40-100-L-P20-C",
+      "E-MTB14-L40-3050-L-M20-D"
+     ],
+     "negative_examples": [
+      "E-MTB14",
+      "E-MTB14-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mtb14",
+   "level": "Checked",
+   "sources_hash": "sha256:751a6fc86b60879ffe89ebe7165a4f2cd362c3bfc17227a027266788c59a04b5"
+  },
+  {
+   "id": "misumi.robot.mtb17",
+   "name": "MISUMI Economy E-MTB17 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MTB17"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mtb17",
+     "generator": "mtb17",
+     "pattern": "^E-MTB17-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MTB17-L40-800-L-P40-C",
+      "E-MTB17-L40-100-L-P40-C",
+      "E-MTB17-L40-3050-L-M40-D"
+     ],
+     "negative_examples": [
+      "E-MTB17",
+      "E-MTB17-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mtb17",
+   "level": "Checked",
+   "sources_hash": "sha256:a707703024014b397e921b1aea615e3b8189352d1b6277fe1d632f62f5f2edfb"
+  },
+  {
+   "id": "misumi.robot.mtb22",
+   "name": "MISUMI Economy E-MTB22 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MTB22"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mtb22",
+     "generator": "mtb22",
+     "pattern": "^E-MTB22-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MTB22-L40-1000-L-P75-C",
+      "E-MTB22-L40-100-L-P75-C",
+      "E-MTB22-L40-3050-L-M75-D"
+     ],
+     "negative_examples": [
+      "E-MTB22",
+      "E-MTB22-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mtb22",
+   "level": "Checked",
+   "sources_hash": "sha256:e56800b1028c592099f17708c10744df9f48d62b40429b2cc1341d7761cf9a01"
+  },
+  {
+   "id": "misumi.robot.mtb6",
+   "name": "MISUMI Economy E-MTB6 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MTB6"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mtb6",
+     "generator": "mtb6",
+     "pattern": "^E-MTB6-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MTB6-L40-100-BM-P10-C",
+      "E-MTB6-L40-100-BM-P10-C",
+      "E-MTB6-L40-800-BW-M10-D"
+     ],
+     "negative_examples": [
+      "E-MTB6",
+      "E-MTB6-L40",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mtb6",
+   "level": "Checked",
+   "sources_hash": "sha256:4e4ce953446fa5f6c85616f01576c201ce5a0e79c182c1fea56eb73374aa4920"
+  },
+  {
    "id": "misumi.robot.mthe10",
    "name": "MISUMI Economy E-MTHE10 screw drive robot",
    "version": "0.1.3",
@@ -8666,6 +9161,186 @@
    "path": "vendors/misumi/robot/mthe6",
    "level": "Checked",
    "sources_hash": "sha256:760f58bead4c092a73d8952775004d94dded49c0bcb9c81f7c222e89d50075dd"
+  },
+  {
+   "id": "misumi.robot.mutb110",
+   "name": "MISUMI Economy E-MUTB110 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MUTB110"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mutb110",
+     "generator": "mutb110",
+     "pattern": "^E-MUTB110-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MUTB110-L250-500-L-P75-C",
+      "E-MUTB110-L250-100-L-P75-C",
+      "E-MUTB110-L250-5500-L-M75-D"
+     ],
+     "negative_examples": [
+      "E-MUTB110",
+      "E-MUTB110-L250",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mutb110",
+   "level": "Checked",
+   "sources_hash": "sha256:e299ae3df3d2888c3d618a1e3e925478bd32972151726c7793a433d01d0750d6"
+  },
+  {
+   "id": "misumi.robot.mutb40",
+   "name": "MISUMI Economy E-MUTB40 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MUTB40"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mutb40",
+     "generator": "mutb40",
+     "pattern": "^E-MUTB40-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MUTB40-L90-100-L-P10-C",
+      "E-MUTB40-L90-100-L-P10-C",
+      "E-MUTB40-L90-2000-L-M10-D"
+     ],
+     "negative_examples": [
+      "E-MUTB40",
+      "E-MUTB40-L90",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mutb40",
+   "level": "Checked",
+   "sources_hash": "sha256:912101f4ed114d50da56f40afa08463ef3b6c6dbecc914421fcf9e0be99be9ce"
+  },
+  {
+   "id": "misumi.robot.mutb65",
+   "name": "MISUMI Economy E-MUTB65 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MUTB65"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mutb65",
+     "generator": "mutb65",
+     "pattern": "^E-MUTB65-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MUTB65-L130-200-L-P40-C",
+      "E-MUTB65-L130-100-L-P40-C",
+      "E-MUTB65-L130-5500-L-M40-D"
+     ],
+     "negative_examples": [
+      "E-MUTB65",
+      "E-MUTB65-L130",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mutb65",
+   "level": "Checked",
+   "sources_hash": "sha256:6d17b3b1784f79da2225549b0b069b52a6a4236019f76f65cbbc68c77b709bbd"
+  },
+  {
+   "id": "misumi.robot.mutb80",
+   "name": "MISUMI Economy E-MUTB80 belt-driven single axis robot",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Single axis robot",
+    "Belt-driven actuator",
+    "E-MUTB80"
+   ],
+   "keywords": [
+    "single axis robot",
+    "belt actuator",
+    "linear motion",
+    "economy robot"
+   ],
+   "matches": [
+    {
+     "id": "mutb80",
+     "generator": "mutb80",
+     "pattern": "^E-MUTB80-L(?P<lead>\\d+)-(?P<stroke>\\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\\d+)-(?P<sensor>[A-Z])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}",
+      "motor_position": "{position}"
+     },
+     "examples": [
+      "E-MUTB80-L200-300-L-P75-C",
+      "E-MUTB80-L200-100-L-P75-C",
+      "E-MUTB80-L200-5500-L-M75-D"
+     ],
+     "negative_examples": [
+      "E-MUTB80",
+      "E-MUTB80-L200",
+      "E-UNKNOWN-L40-100-L-P10-C"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/robot/mutb80",
+   "level": "Checked",
+   "sources_hash": "sha256:be53711a0596cea5dd79e5bc3cbf5313918de601fd5a8344d0c1587c17553c10"
   },
   {
    "id": "misumi.roller.ball-roller",

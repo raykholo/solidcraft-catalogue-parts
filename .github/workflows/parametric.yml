@@ -46,7 +46,10 @@ jobs:
             if grep -qE '^(runtime|tools)/|^\.github/workflows/parametric\.yml$' <<<"$changed"; then sel="$all"; else
               sel=""; for g in $all; do if grep -q "^$g/" <<<"$changed"; then sel="$sel $g"; fi; done; fi
           else sel="$all"; fi
-          gens=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' $sel)
+          if [ "${{ github.event_name }}" = "pull_request" ] && grep -qE '^vendors/misumi/robot/[^/]+\.py$' <<<"$changed"; then
+            for g in $all; do case "$g" in vendors/misumi/robot/*) sel="$sel $g" ;; esac; done
+          fi
+          gens=$(python3 -c 'import json,sys; print(json.dumps(sorted(set(sys.argv[1:]))))' $sel)
           echo "gens=$gens" >> "$GITHUB_OUTPUT"
   faithfulness:
     needs: list

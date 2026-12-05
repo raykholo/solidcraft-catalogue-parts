@@ -1,0 +1,62 @@
+[meta]
+clean_room = "Only supplied manufacturer catalogue text and page images. No vendor CAD, logos or photos are redistributed."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, E-MUTB80"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page274.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/274.jpg)"
+pages = "p.274, printed 01-237"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, E-MUTB80"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page275.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/275.jpg)"
+pages = "p.275, printed 01-238"
+
+[[dimension]]
+id = 1
+item = "Ordering type, lead, stroke selection, standard motor power, brands and sensor positions"
+value = ""
+source = ["S1"]
+page = "p.274"
+status = "published"
+note = "See the cited CSV rows; appearance estimates are not dimension-checked."
+
+[[dimension]]
+id = 2
+item = "Labelled primary-layout envelope, carriage mounting and base mounting dimensions in dimensions.csv"
+value = ""
+source = ["S2"]
+page = "p.275"
+status = "labelled"
+note = "See the cited CSV rows; appearance estimates are not dimension-checked."
+
+[[dimension]]
+id = 3
+item = "Stroke lengths from the printed dimension chain; mounting columns, M, A and N from labelled offsets and pitch in strokes.csv"
+value = ""
+source = ["S2"]
+page = "p.275"
+status = "derived"
+note = "See the cited CSV rows; appearance estimates are not dimension-checked."
+
+[[dimension]]
+id = 4
+item = "Carriage X offsets in ordering.csv are half the printed mounting pitches; positions limited to the implemented primary layout"
+value = ""
+source = ["S2"]
+page = "p.275"
+status = "derived"
+note = "See the cited CSV rows; appearance estimates are not dimension-checked."
+
+[[dimension]]
+id = 5
+item = "Internal partitions and unlabelled outline estimates in appearance.csv"
+value = ""
+source = ["S2"]
+page = "p.275"
+status = "approximate"
+note = "See the cited CSV rows; appearance estimates are not dimension-checked."
+
+[[note]]
+text = "Datum: base core starts at X=0; the primary motor mount extends to negative X when separately dimensioned. Stroke lengths are derived from the primary drawing dimension chain. Where a mounting offset is dimensioned from another datum, base_first is translated to the core datum. These nominal chains require catalogue review alongside current-release geometric checks."

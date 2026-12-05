@@ -1,0 +1,32 @@
+id = "misumi.robot.mutb65"
+name = "MISUMI Economy E-MUTB65 belt-driven single axis robot"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-MUTB65-L130-100-L-P40-C"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Single axis robot", "Belt-driven actuator", "E-MUTB65"]
+keywords = ["single axis robot", "belt actuator", "linear motion", "economy robot"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "mutb65"
+generator = "mutb65"
+pattern = '^E-MUTB65-L(?P<lead>\d+)-(?P<stroke>\d+)-(?P<position>[A-Z]+)-(?P<brand>[A-Z])(?P<power>\d+)-(?P<sensor>[A-Z])$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}", motor_position = "{position}" }
+examples = ["E-MUTB65-L130-200-L-P40-C", "E-MUTB65-L130-100-L-P40-C", "E-MUTB65-L130-5500-L-M40-D"]
+negative_examples = ["E-MUTB65", "E-MUTB65-L130", "E-UNKNOWN-L40-100-L-P10-C"]
+[inputs]
+lead_mm = { choices = [130] }
+stroke_mm = { min = 100, max = 5500, step = 100 }
+motor_position = { choices = ["L"] }
+motor_brand = { choices = ["M", "P", "Y", "T"] }
+motor_power_code = { choices = ["40"] }
+sensor_position = { choices = ["C", "D"] }
+[guarantee]
+not_guaranteed = ["Belt, pulleys, bearings, screw heads, guide races, seals, sensors, cables, connector and internal partitions (appearance, approximate); internals are represented only by the envelope.", "Unlabelled outline splits and rectangular carriage or motor-mount outlines (appearance, approximate). Values in appearance.csv are never dimension-checked.", "The separately purchased motor is omitted: the catalogue prints mounting interfaces and recommended motor models, not motor body dimensions. Motor brand is ordering metadata.", "Locating dowels, side accessory holes, T-slot profiles, threads on alternative base mounting interfaces and motor coupling apertures are omitted. C/D sensor options are ordering metadata.", "Only L primary motor layout is supported; other mounting positions and custom Z motors are explicitly refused.", "Nominal dimensions only. Tolerances, load ratings, maximum speeds and masses are not simulated.", "Unlabelled coordinates or outlines (appearance, approximate): top_y.", "The drawing specifies mounting slots rather than a base hole array. No base holes are invented; the detailed slot profile is omitted (appearance, approximate)."]
