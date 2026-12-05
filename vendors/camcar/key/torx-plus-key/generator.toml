@@ -19,5 +19,9 @@ pattern = '^TP-(?:I|M)-[0-9IP._]+-(?:S|L|B)$'
 confidence = "exact"
 examples = ["TP-I-6IP-S"]
 negative_examples = ["TP-M-999-X"]
+[inputs]
+units = { choices = ["I", "M"] }
+size = { choices = ["6IP", "7IP", "8IP", "9IP", "10IP", "15IP", "20IP", "25IP", "27IP", "30IP", "40IP", "45IP", "50IP", "55IP", "60IP", "70IP", "80IP", "90IP", "100IP"] }
+series = { choices = ["S", "L", "B"] }
 [guarantee]
 not_guaranteed = ["Bit length 25 mm (appearance, approximate)", "Corner truncation, chamfers, coating and markings (appearance, approximate)", "TORX PLUS lobe profile and sharp bend (appearance, approximate); table widths do not define the proprietary profile", "Hex nominal regular profile may exceed published truncated across-corner limits; these limits are retained as reference only"]

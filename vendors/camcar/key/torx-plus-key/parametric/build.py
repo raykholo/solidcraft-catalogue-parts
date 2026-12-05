@@ -60,6 +60,12 @@ def write_package(pkg):
             rows = list(reader)
         for row in rows:
             row["status"] = "needs_review"
+        if source.name == "sizes.csv":
+            # A package table is keyed by its first column, and a size is
+            # listed once for inch and once for metric (S1 / S2).
+            fields = ["key", *fields]
+            for row in rows:
+                row["key"] = ("I-" if row["units"] == "inch" else "M-") + row["size"].replace("/", "_")
         with (pkg / "tables" / source.name).open("w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fields)
             writer.writeheader()
