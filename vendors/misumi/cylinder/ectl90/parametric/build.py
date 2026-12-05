@@ -26,11 +26,11 @@ def build(package_only=False):
                     code=D['model']+'-'+lead+'-S'+str(stroke)+'-BC-'+('RA0-' if 'ECTLT' in D['model'] else '')+brand+power+'W-NA-C0'
                     s=parse(code)
                     rows.append((code,{'param:body_length':f"{length-float(D['nose'])} mm"}))
-                    codes.append([code,code,s.description,'S2',f"p.{int(D['page'].split()[0][2:])+1}",'published'])
+                    codes.append([code,code,s.description,'S2',f"p.{int(D['page'].split()[0][2:])+1}",'needs_review'])
     pk.write_csv(PKG/'tables/codes.csv',['key','configuration','description','source','page','status'],codes)
-    lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','body_length = { type = "float", unit = "mm", min = 1, max = 2000 }','[[template]]',"pattern = '{raw}'"]
+    lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','body_length = { type = "decimal", unit = "mm", min = 1, max = 2000 }','[[template]]',"pattern = '{raw}'"]
     for stroke,values in rows:
-        lines.extend(['[rows."'+str(stroke)+'"]','source = "S2"','page = "'+D['page']+'"','status = "verified"'])
+        lines.extend(['[rows."'+str(stroke)+'"]','source = "S2"','page = "'+D['page']+'"','status = "needs_review"'])
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')
     if package_only: return
     c=commands(seed)
