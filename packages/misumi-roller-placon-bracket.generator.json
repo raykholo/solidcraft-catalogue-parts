@@ -1,0 +1,856 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.50.0",
+ "id": "misumi-roller-placon-bracket",
+ "name": "MISUMI Economy Placon roller brackets",
+ "description": "MISUMI Economy Placon roller brackets. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.roller.placon-bracket 0.2.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate); Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate; Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes; Unspecified details use appearance.csv and are never dimension checked; All bracket dimensions and holes are appearance, approximate; the catalogue publishes shape selection only",
+ "sources": [
+  {
+   "id": "S1009",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Placon roller brackets",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1009.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/1009.jpg)",
+   "pages": "p.1009; printed 11-126"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Placon roller brackets"
+  ],
+  "keywords": [
+   "conveyor",
+   "material handling"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "placon-bracket",
+    "generator": "placon-bracket",
+    "pattern": "^E-GP-(?:40(?:A|B|B-1|B-L|B-R|D-1|C|E|EN|HN)|60(?:A|B|C|CN|E|EN)|85(?:A|B))$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-GP-40A"
+    ],
+    "negative": [
+     "INVALID",
+     "E-GP-40A-BAD"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "selection",
+     "enum": [
+      "E-GP-40A",
+      "E-GP-40B",
+      "E-GP-40B-1",
+      "E-GP-40B-L",
+      "E-GP-40B-R",
+      "E-GP-40D-1",
+      "E-GP-40C",
+      "E-GP-40E",
+      "E-GP-40EN",
+      "E-GP-40HN",
+      "E-GP-60A",
+      "E-GP-60B",
+      "E-GP-60C",
+      "E-GP-60CN",
+      "E-GP-60E",
+      "E-GP-60EN",
+      "E-GP-85A",
+      "E-GP-85B"
+     ]
+    }
+   ]
+  ],
+  "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+ },
+ "tables": {
+  "configs": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "kind": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "topology": "text",
+    "material": "text",
+    "SP_text": "text",
+    "SH_text": "text",
+    "mode": "text",
+    "shape": "text",
+    "mount_xs": "text",
+    "dimension_names": "text",
+    "operations": "list"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,kind,source,page,status,topology,material,SP_text,SH_text,mode,shape,mount_xs,dimension_names,operations\nE-GP-40A,E-GP,bracket,S1009,p.1009,published,g0,Steel,,,,A,[],series|shape,o0 o2 o4 o6\nE-GP-40B,E-GP,bracket,S1009,p.1009,published,g1,Steel,,,,B,[],series|shape,o0 o2 o4 o7\nE-GP-40B-1,E-GP,bracket,S1009,p.1009,published,g2,Steel,,,,B-1,[],series|shape,o0 o2 o4 o7 o11 o14\nE-GP-40B-L,E-GP,bracket,S1009,p.1009,published,g3,Steel,,,,B-L,[],series|shape,o0 o2 o4 o8\nE-GP-40B-R,E-GP,bracket,S1009,p.1009,published,g4,Steel,,,,B-R,[],series|shape,o0 o2 o4 o9\nE-GP-40D-1,E-GP,bracket,S1009,p.1009,published,g5,Steel,,,,D-1,[],series|shape,o0 o2 o4 o7 o12\nE-GP-40C,E-GP,bracket,S1009,p.1009,published,g6,Steel,,,,C,[],series|shape,o1 o10 o13\nE-GP-40E,E-GP,bracket,S1009,p.1009,published,g7,Steel,,,,E,[],series|shape,o1 o10 o13 o15\nE-GP-40EN,E-GP,bracket,S1009,p.1009,published,g8,Steel,,,,EN,[],series|shape,o1 o3 o5 o10 o13 o15\nE-GP-40HN,E-GP,bracket,S1009,p.1009,published,g2,Steel,,,,HN,[],series|shape,o0 o2 o4 o7 o11 o14\nE-GP-60A,E-GP,bracket,S1009,p.1009,published,g0,Steel,,,,A,[],series|shape,o0 o2 o4 o6\nE-GP-60B,E-GP,bracket,S1009,p.1009,published,g1,Steel,,,,B,[],series|shape,o0 o2 o4 o7\nE-GP-60C,E-GP,bracket,S1009,p.1009,published,g6,Steel,,,,C,[],series|shape,o1 o10 o13\nE-GP-60CN,E-GP,bracket,S1009,p.1009,published,g9,Steel,,,,CN,[],series|shape,o1 o3 o5 o10 o13\nE-GP-60E,E-GP,bracket,S1009,p.1009,published,g7,Steel,,,,E,[],series|shape,o1 o10 o13 o15\nE-GP-60EN,E-GP,bracket,S1009,p.1009,published,g8,Steel,,,,EN,[],series|shape,o1 o3 o5 o10 o13 o15\nE-GP-85A,E-GP,bracket,S1009,p.1009,published,g0,Steel,,,,A,[],series|shape,o0 o2 o4 o6\nE-GP-85B,E-GP,bracket,S1009,p.1009,published,g1,Steel,,,,B,[],series|shape,o0 o2 o4 o7\n"
+  },
+  "appearance": {
+   "columns": {
+    "name": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "name"
+   ],
+   "csv": "name,value,source,page,status\nsheet,1,S1009,p.1009,approximate\ncap_thickness,2,S1009,p.1009,approximate\nbracket_length,60,S1009,p.1009,approximate\nbracket_width,40,S1009,p.1009,approximate\nbracket_height,20,S1009,p.1009,approximate\nsaddle_diameter,28,S1009,p.1009,approximate\nunit_diameter,24,S1009,p.1009,approximate\nend_clearance,5,S1009,p.1009,approximate\n"
+  },
+  "dimensions_0": {
+   "columns": {
+    "key": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "ML": "number",
+    "MR": "number",
+    "SH": "number",
+    "SP": "number",
+    "left": "number",
+    "right": "number",
+    "series": "number",
+    "variant": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,source,page,status,ML,MR,SH,SP,left,right,series,variant\nE-GP-40A,S1009,p.1009,published,0,0,0,0,0,0,40,0\nE-GP-40B,S1009,p.1009,published,0,0,0,0,0,0,40,1\nE-GP-40B-1,S1009,p.1009,published,0,0,0,0,0,0,40,2\nE-GP-40B-L,S1009,p.1009,published,0,0,0,0,0,0,40,3\nE-GP-40B-R,S1009,p.1009,published,0,0,0,0,0,0,40,4\nE-GP-40D-1,S1009,p.1009,published,0,0,0,0,0,0,40,5\nE-GP-40C,S1009,p.1009,published,0,0,0,0,0,0,40,6\nE-GP-40E,S1009,p.1009,published,0,0,0,0,0,0,40,7\nE-GP-40EN,S1009,p.1009,published,0,0,0,0,0,0,40,8\nE-GP-40HN,S1009,p.1009,published,0,0,0,0,0,0,40,2\nE-GP-60A,S1009,p.1009,published,0,0,0,0,0,0,60,0\nE-GP-60B,S1009,p.1009,published,0,0,0,0,0,0,60,1\nE-GP-60C,S1009,p.1009,published,0,0,0,0,0,0,60,6\nE-GP-60CN,S1009,p.1009,published,0,0,0,0,0,0,60,9\nE-GP-60E,S1009,p.1009,published,0,0,0,0,0,0,60,7\nE-GP-60EN,S1009,p.1009,published,0,0,0,0,0,0,60,8\nE-GP-85A,S1009,p.1009,published,0,0,0,0,0,0,85,0\nE-GP-85B,S1009,p.1009,published,0,0,0,0,0,0,85,1\n"
+  }
+ },
+ "defaults": {
+  "lookup_key": "selection",
+  "key_sheet": "\"sheet\"",
+  "key_cap_thickness": "\"cap_thickness\"",
+  "key_bracket_length": "\"bracket_length\"",
+  "key_bracket_width": "\"bracket_width\"",
+  "key_bracket_height": "\"bracket_height\"",
+  "key_saddle_diameter": "\"saddle_diameter\"",
+  "key_unit_diameter": "\"unit_diameter\"",
+  "key_end_clearance": "\"end_clearance\""
+ },
+ "lookups": [
+  {
+   "table": "configs",
+   "as": "cfg",
+   "key": {
+    "key": "lookup_key"
+   },
+   "missing": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "table": "dimensions_0",
+   "as": "dimensions_0",
+   "key": {
+    "key": "lookup_key"
+   },
+   "missing": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_sheet",
+   "key": {
+    "name": "key_sheet"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_cap_thickness",
+   "key": {
+    "name": "key_cap_thickness"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_length",
+   "key": {
+    "name": "key_bracket_length"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_width",
+   "key": {
+    "name": "key_bracket_width"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_height",
+   "key": {
+    "name": "key_bracket_height"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_saddle_diameter",
+   "key": {
+    "name": "key_saddle_diameter"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_unit_diameter",
+   "key": {
+    "name": "key_unit_diameter"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_end_clearance",
+   "key": {
+    "name": "key_end_clearance"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "ML",
+   "expr": "dimensions_0.ML"
+  },
+  {
+   "name": "MR",
+   "expr": "dimensions_0.MR"
+  },
+  {
+   "name": "SH",
+   "expr": "dimensions_0.SH"
+  },
+  {
+   "name": "SP",
+   "expr": "dimensions_0.SP"
+  },
+  {
+   "name": "left",
+   "expr": "dimensions_0.left"
+  },
+  {
+   "name": "right",
+   "expr": "dimensions_0.right"
+  },
+  {
+   "name": "series",
+   "expr": "dimensions_0.series"
+  },
+  {
+   "name": "variant",
+   "expr": "dimensions_0.variant"
+  },
+  {
+   "name": "app_sheet",
+   "expr": "appearance_sheet.value"
+  },
+  {
+   "name": "app_cap_thickness",
+   "expr": "appearance_cap_thickness.value"
+  },
+  {
+   "name": "app_bracket_length",
+   "expr": "appearance_bracket_length.value"
+  },
+  {
+   "name": "app_bracket_width",
+   "expr": "appearance_bracket_width.value"
+  },
+  {
+   "name": "app_bracket_height",
+   "expr": "appearance_bracket_height.value"
+  },
+  {
+   "name": "app_saddle_diameter",
+   "expr": "appearance_saddle_diameter.value"
+  },
+  {
+   "name": "app_unit_diameter",
+   "expr": "appearance_unit_diameter.value"
+  },
+  {
+   "name": "app_end_clearance",
+   "expr": "appearance_end_clearance.value"
+  },
+  {
+   "name": "mat",
+   "expr": "concat(cfg.material, SP == 1 ? cfg.SP_text : \"\", SH == 1 ? cfg.SH_text : \"\")"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI Economy \", code, \". Catalogue nominal geometry; balls, internals and undimensioned details (appearance, approximate).\")"
+  }
+ ],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_bracket_length}",
+    "width": "${app_bracket_width}",
+    "height": "${app_sheet}",
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Bracket base (appearance, approximate)",
+    "name": "Bracket base (appearance, approximate)"
+   },
+   "when": "in(\"o0\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(app_bracket_length * 2)}",
+    "width": "${app_bracket_width}",
+    "height": "${app_sheet}",
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Bracket base (appearance, approximate)",
+    "name": "Bracket base (appearance, approximate)"
+   },
+   "when": "in(\"o1\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_bracket_length}",
+    "width": "${app_sheet}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     0,
+     "${((app_bracket_width - app_sheet) * 0)}",
+     "${app_sheet}"
+    ],
+    "operation": "new",
+    "body_name": "Bracket wall 0 (appearance, approximate)",
+    "name": "Bracket wall 0 (appearance, approximate)"
+   },
+   "when": "in(\"o2\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((app_bracket_length * 2) / 3)}",
+     "${(app_bracket_width / 2)}",
+     "${app_sheet}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "${(app_sheet * 4)}",
+    "targets": [
+     "Bracket base (appearance, approximate)"
+    ],
+    "name": "Bracket base mounting 1"
+   },
+   "when": "in(\"o3\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_bracket_length}",
+    "width": "${app_sheet}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     0,
+     "${((app_bracket_width - app_sheet) * 1)}",
+     "${app_sheet}"
+    ],
+    "operation": "new",
+    "body_name": "Bracket wall 1 (appearance, approximate)",
+    "name": "Bracket wall 1 (appearance, approximate)"
+   },
+   "when": "in(\"o4\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(((app_bracket_length * 2) * 2) / 3)}",
+     "${(app_bracket_width / 2)}",
+     "${app_sheet}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": "${(app_sheet * 4)}",
+    "targets": [
+     "Bracket base (appearance, approximate)"
+    ],
+    "name": "Bracket base mounting 2"
+   },
+   "when": "in(\"o5\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_sheet}",
+    "width": "${app_bracket_width}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     0,
+     0,
+     "${(-app_bracket_height)}"
+    ],
+    "operation": "new",
+    "body_name": "Support plate (appearance, approximate)",
+    "name": "Support plate (appearance, approximate)"
+   },
+   "when": "in(\"o6\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_sheet}",
+    "width": "${app_bracket_width}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     "${(app_bracket_length / 2)}",
+     0,
+     "${(-app_bracket_height)}"
+    ],
+    "operation": "new",
+    "body_name": "Support plate (appearance, approximate)",
+    "name": "Support plate (appearance, approximate)"
+   },
+   "when": "in(\"o7\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_sheet}",
+    "width": "${app_bracket_width}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     "${(app_bracket_length / 4)}",
+     0,
+     "${(-app_bracket_height)}"
+    ],
+    "operation": "new",
+    "body_name": "Support plate (appearance, approximate)",
+    "name": "Support plate (appearance, approximate)"
+   },
+   "when": "in(\"o8\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_sheet}",
+    "width": "${app_bracket_width}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     "${((app_bracket_length * 3) / 4)}",
+     0,
+     "${(-app_bracket_height)}"
+    ],
+    "operation": "new",
+    "body_name": "Support plate (appearance, approximate)",
+    "name": "Support plate (appearance, approximate)"
+   },
+   "when": "in(\"o9\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(app_bracket_length * 2)}",
+    "width": "${app_sheet}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     0,
+     "${((app_bracket_width - app_sheet) * 0)}",
+     "${app_sheet}"
+    ],
+    "operation": "new",
+    "body_name": "Bracket wall 0 (appearance, approximate)",
+    "name": "Bracket wall 0 (appearance, approximate)"
+   },
+   "when": "in(\"o10\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${app_saddle_diameter}",
+    "height": "${app_sheet}",
+    "base": [
+     "${(app_bracket_length / 2)}",
+     "${(app_bracket_width / 2)}",
+     "${app_bracket_height}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Pipe saddle (appearance, approximate)",
+    "name": "Pipe saddle (appearance, approximate)"
+   },
+   "when": "in(\"o11\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(app_bracket_length / 2)}",
+    "width": "${app_bracket_width}",
+    "height": "${app_sheet}",
+    "corner": [
+     "${(app_bracket_length / 2)}",
+     0,
+     "${app_bracket_height}"
+    ],
+    "operation": "new",
+    "body_name": "Top cover (appearance, approximate)",
+    "name": "Top cover (appearance, approximate)"
+   },
+   "when": "in(\"o12\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${(app_bracket_length * 2)}",
+    "width": "${app_sheet}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     0,
+     "${((app_bracket_width - app_sheet) * 1)}",
+     "${app_sheet}"
+    ],
+    "operation": "new",
+    "body_name": "Bracket wall 1 (appearance, approximate)",
+    "name": "Bracket wall 1 (appearance, approximate)"
+   },
+   "when": "in(\"o13\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${(app_saddle_diameter - (app_sheet * 2))}",
+    "height": "${app_sheet}",
+    "base": [
+     "${(app_bracket_length / 2)}",
+     "${(app_bracket_width / 2)}",
+     "${app_bracket_height}"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Pipe saddle (appearance, approximate)"
+    ],
+    "name": "Pipe saddle bore"
+   },
+   "when": "in(\"o14\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${app_sheet}",
+    "width": "${app_bracket_width}",
+    "height": "${app_bracket_height}",
+    "corner": [
+     "${((app_bracket_length * 2) / 2)}",
+     0,
+     "${(-app_bracket_height)}"
+    ],
+    "operation": "new",
+    "body_name": "Lower support (appearance, approximate)",
+    "name": "Lower support (appearance, approximate)"
+   },
+   "when": "in(\"o15\", cfg.operations)"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-GP-40A",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-GP-40B",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-GP-40B-1",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-GP-40B-L",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 3.0
+   }
+  },
+  {
+   "code": "E-GP-40B-R",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-GP-40D-1",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 5.0
+   }
+  },
+  {
+   "code": "E-GP-40C",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-GP-40E",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-GP-40EN",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 8.0
+   }
+  },
+  {
+   "code": "E-GP-40HN",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 40.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-GP-60A",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 60.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-GP-60B",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 60.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-GP-60C",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 60.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-GP-60CN",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 60.0,
+    "variant": 9.0
+   }
+  },
+  {
+   "code": "E-GP-60E",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 60.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-GP-60EN",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 60.0,
+    "variant": 8.0
+   }
+  },
+  {
+   "code": "E-GP-85A",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 85.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-GP-85B",
+   "dimensions": {
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "left": 0.0,
+    "right": 0.0,
+    "series": 85.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "INVALID",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "code": "E-GP-40A-X",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.roller.placon-bracket",
+  "version": "0.2.1",
+  "sources_hash": "sha256:08ba4838f86e4d42f856ce54462c729d4d90011555ae031ca9742e145ae8337e",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

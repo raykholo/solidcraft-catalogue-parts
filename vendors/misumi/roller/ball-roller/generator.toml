@@ -1,0 +1,27 @@
+id = "misumi.roller.ball-roller"
+name = "MISUMI Economy Ball rollers"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "C-BCBE20"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Ball rollers"]
+keywords = ["conveyor", "material handling"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "ball-roller"
+generator = "ball-roller"
+pattern = '^(?:C|E)-(?:BC[A-Z]+|SSPF|SSPN|BUHL|BUHA)[0-9]+(?:\.[0-9]+)?A?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["C-BCBE20"]
+negative_examples = ["INVALID", "C-BCBE20-BAD"]
+[inputs]
+ordering_code = { description = "Choose a published type and size; invalid combinations and unsupported options give a message" }
+[guarantee]
+not_guaranteed = ["Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate)", "Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate", "Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes", "Unspecified details use appearance.csv and are never dimension checked", "Nut axial placement and undimensioned nose or stamped flange thickness (appearance, approximate)", "Plunger displacement, air actuation and spring preload are not simulated"]

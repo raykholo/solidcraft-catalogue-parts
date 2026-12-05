@@ -1865,6 +1865,86 @@ class HarnessContracts(unittest.TestCase):
                 self.assertEqual(len(captured),1)
                 self.assertEqual({r[0] for r in captured[0][5]},covered)
 
+    def test_roller_catalogue_boundaries_and_conflicting_examples(self):
+        from vendors.misumi.roller.support import parse, pieces
+        root = ROOT / "vendors/misumi/roller"
+        self.assertEqual(parse(root / "free-roller", "E-R10SC25-430-1.5-8").d["tap_depth"], 15)
+        self.assertEqual(parse(root / "roller-carrier", "E-CRONEX2", pitch_mm=30).d["length"], 58)
+        self.assertEqual(parse(root / "roller-carrier", "E-CRONEX33", pitch_mm=35).d["length"], 1153)
+        with self.assertRaises(ValueError):parse(root / "roller-carrier", "E-CRONEX2", pitch_mm=26)
+        self.assertEqual(parse(root / "free-roller", "E-R30SSA38-101-1.5-12").d["length"], 101)
+        for code in ("E-R30SSA38-100-1.5-12", "E-R10SSB50-430-1.5-12",
+                     "E-R30SSB50-430-1.5-14", "E-R30SB50-450-1.5-12-J12"):
+            with self.assertRaisesRegex(ValueError, "unsupported sizes and options"):
+                parse(root / "free-roller", code)
+        for code in ("E-R42SS60T14X2-500-3-14", "E-R44SS89T15-750-3-16-SP",
+                     "E-R51S50T11-485-1.5-14-F20-T20-M"):
+            with self.assertRaisesRegex(ValueError, "unsupported sizes and options"):
+                parse(root / "sprocket-roller", code)
+        part = parse(root / "placon-roller", "E-FFSSPH40-ESD-4000")
+        self.assertEqual(sum(p.name.startswith("Roller ") for p in pieces(part)), 108)
+        for code in ("E-FFSSPH40-998", "E-FFSSPH40-4001", "E-FFSSPH60-999"):
+            with self.assertRaises(ValueError):
+                parse(root / "placon-roller", code)
+
+    def test_roller_insert_uses_row_copy_for_older_hosts(self):
+        from vendors.misumi.roller.parametric_support import RollerHarness
+        harness=object.__new__(RollerHarness)
+        harness.model=Path("catalogue.sc")
+        result={"configuration":"size-row","parameters":{"length":"999"},
+                "properties":{"part_number":"CODE","description":"Description","material":"Steel"}}
+        with patch("runtime.parametric.cli",return_value=([],None)) as call:
+            host,error=harness.insert("CODE",result,Path("proof"),"sample")
+        self.assertIsNone(error)
+        self.assertEqual(host,Path("proof/sample.host.sc"))
+        copied=call.call_args_list[0].args[0][0]["params"]
+        self.assertEqual(copied,{"name":"Instance","from":"size-row","values":{"param:length":"999"}})
+        inserted=call.call_args_list[1].args[0][0]["params"]
+        self.assertEqual(inserted["configuration"],"Instance")
+        self.assertNotIn("parameters",inserted)
+
+    def test_roller_rhai_refusals_and_length_overrides(self):
+        import os,shutil
+        from runtime.parametric import rhai
+        from vendors.misumi.roller.support import parse
+        runner=os.environ.get("RHAI_RUN", "rhai-run")
+        if not shutil.which(runner):
+            self.skipTest("Rhai host not supplied")
+        folders=ROOT / "vendors/misumi/roller"
+        for manifest in folders.glob("*/generator.toml"):
+            generator=registry.Generator(manifest.parent)
+            package=manifest.parent / "parametric" / manifest.parent.name
+            for line in generator.codes():
+                result=rhai(package,"resolve",{"raw":line.code})
+                self.assertEqual(result.get("ok"),line.valid,line.code)
+                if line.valid:
+                    part=parse(manifest.parent,line.code)
+                    self.assertEqual(result["value"]["properties"]["description"],part.description)
+                else:
+                    with self.assertRaises(ValueError) as error:parse(manifest.parent,line.code)
+                    self.assertEqual(result.get("message"),str(error.exception),line.code)
+
+    def test_roller_parametric_overrides_preserve_catalogue_geometry(self):
+        from vendors.misumi.roller.support import parse, pieces, commands
+        root = ROOT / "vendors/misumi/roller"
+        part = parse(root / "free-roller", "E-R10SSB60-522-2-15-F20-T45-ML-MR")
+        shaft = next(p for p in pieces(part) if p.name == "Shaft")
+        self.assertEqual(shaft.values["L"], 587)
+        self.assertEqual(shaft.values["base"][0], -20)
+        self.assertTrue(shaft.values["tap_left"])
+        self.assertTrue(shaft.values["tap_right"])
+        changed=parse(root / "sprocket-roller", "E-R41SS60T14X2-500-2-12-SP-SH")
+        self.assertIn("SP changes sprocket material to stainless steel",changed.material)
+        self.assertIn("SH changes shaft material to SS400",changed.material)
+        parametric, _ = commands(part, True)
+        taps = [c for c in parametric if c.get("_when")]
+        self.assertEqual({c["_when"][0] for c in taps}, {"ML", "MR"})
+        for folder in root.glob("*/generator.toml"):
+            generator = registry.Generator(folder.parent)
+            self.assertTrue((folder.parent / "parametric/ci.sh").is_file())
+            exporter = "runtime.package_export." + generator.id.replace(".", "_").replace("-", "_")
+            self.assertIsNotNone(__import__("importlib.util", fromlist=["find_spec"]).find_spec(exporter))
+
     def test_package_scripts_do_not_use_this(self):
         # SolidCraft's script runtime disables `this` (its nesting limit checks every variable read).
         import re

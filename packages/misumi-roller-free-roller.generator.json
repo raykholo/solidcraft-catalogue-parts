@@ -1,0 +1,2815 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.50.0",
+ "id": "misumi-roller-free-roller",
+ "name": "MISUMI Economy Free rollers",
+ "description": "MISUMI Economy Free rollers. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.roller.free-roller 0.2.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate); Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate; Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes; Unspecified details use appearance.csv and are never dimension checked; End cap and bearing construction and spring motion (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S1010",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Free rollers",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1010.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/1010.jpg)",
+   "pages": "p.1010; printed 11-127"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Free rollers"
+  ],
+  "keywords": [
+   "conveyor",
+   "material handling"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "free-roller",
+    "generator": "free-roller",
+    "pattern": "^E-R(?:10|30)SS?[ABC][0-9]+-[0-9]+-[0-9]+(?:\\.[0-9]+)?-[0-9]+(?:-[A-Z]+[0-9]*)*$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-R10SC25-430-1.5-8"
+    ],
+    "negative": [
+     "INVALID",
+     "E-R41S",
+     "E-R10S"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "selection",
+     "enum": [
+      "E-R10SA25",
+      "E-R10SA38",
+      "E-R10SA50",
+      "E-R10SA60",
+      "E-R10SB25",
+      "E-R10SB38",
+      "E-R10SB50",
+      "E-R10SB60",
+      "E-R10SC25",
+      "E-R10SC38",
+      "E-R10SC50",
+      "E-R10SC60",
+      "E-R10SSA25",
+      "E-R10SSA38",
+      "E-R10SSA60",
+      "E-R10SSB25",
+      "E-R10SSB38",
+      "E-R10SSB60",
+      "E-R10SSC25",
+      "E-R10SSC38",
+      "E-R10SSC60",
+      "E-R30SA38",
+      "E-R30SA50",
+      "E-R30SA60",
+      "E-R30SA76",
+      "E-R30SA89",
+      "E-R30SB38",
+      "E-R30SB50",
+      "E-R30SB60",
+      "E-R30SB76",
+      "E-R30SB89",
+      "E-R30SC38",
+      "E-R30SC50",
+      "E-R30SC60",
+      "E-R30SC76",
+      "E-R30SC89",
+      "E-R30SSA38",
+      "E-R30SSA50",
+      "E-R30SSA60",
+      "E-R30SSA76",
+      "E-R30SSA89",
+      "E-R30SSB38",
+      "E-R30SSB50",
+      "E-R30SSB60",
+      "E-R30SSB76",
+      "E-R30SSB89",
+      "E-R30SSC38",
+      "E-R30SSC50",
+      "E-R30SSC60",
+      "E-R30SSC76",
+      "E-R30SSC89"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "length_input",
+     "int": {
+      "min": 1,
+      "max": 4000
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "wall",
+     "decimal": {
+      "min": 1,
+      "max": 3,
+      "step": 0.5
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "shaft",
+     "int": {
+      "min": 1,
+      "max": 100
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-F"
+      },
+      {
+       "field": "left_input",
+       "int": {
+        "min": 10,
+        "max": 1000
+       }
+      }
+     ],
+     "default": {
+      "left_input": 0
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-T"
+      },
+      {
+       "field": "right_input",
+       "int": {
+        "min": 10,
+        "max": 1000
+       }
+      }
+     ],
+     "default": {
+      "right_input": 0
+     }
+    },
+    {
+     "flags": {
+      "field": "options",
+      "options": [
+       {
+        "code": "-ML",
+        "value": "ML"
+       },
+       {
+        "code": "-MR",
+        "value": "MR"
+       }
+      ],
+      "max": 2
+     }
+    }
+   ]
+  ],
+  "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+ },
+ "tables": {
+  "configs": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "kind": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "topology": "text",
+    "material": "text",
+    "SP_text": "text",
+    "SH_text": "text",
+    "mode": "text",
+    "shape": "text",
+    "mount_xs": "text",
+    "dimension_names": "text",
+    "min_length": "number",
+    "max_length": "number",
+    "operations": "list"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,kind,source,page,status,topology,material,SP_text,SH_text,mode,shape,mount_xs,dimension_names,min_length,max_length,operations\nE-R10SA25-1.5-8,E-R10S,free,S1010,p.1010,published,g0,SS400 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,700,o0 o1 o2 o3 o4 o5 o6 o8 o18\nE-R10SA38-1.5-12,E-R10S,free,S1010,p.1010,published,g1,SS400 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R10SA50-1.5-12,E-R10S,free,S1010,p.1010,published,g1,SS400 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1500,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R10SA60-2-15,E-R10S,free,S1010,p.1010,published,g2,SS400 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SA60-3-15,E-R10S,free,S1010,p.1010,published,g2,SS400 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SB25-1.5-8,E-R10S,free,S1010,p.1010,published,g0,SS400 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,700,o0 o1 o2 o3 o4 o5 o6 o8 o18\nE-R10SB38-1.5-12,E-R10S,free,S1010,p.1010,published,g1,SS400 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R10SB50-1.5-12,E-R10S,free,S1010,p.1010,published,g1,SS400 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R10SB60-2-15,E-R10S,free,S1010,p.1010,published,g2,SS400 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SB60-3-15,E-R10S,free,S1010,p.1010,published,g2,SS400 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SC25-1.5-8,E-R10S,free,S1010,p.1010,published,g3,SS400 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,700,o0 o1 o2 o3 o4 o5 o7 o13 o23\nE-R10SC38-1.5-12,E-R10S,free,S1010,p.1010,published,g4,SS400 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R10SC50-1.5-12,E-R10S,free,S1010,p.1010,published,g4,SS400 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R10SC60-2-15,E-R10S,free,S1010,p.1010,published,g5,SS400 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o7 o15 o25\nE-R10SC60-3-15,E-R10S,free,S1010,p.1010,published,g5,SS400 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o7 o15 o25\nE-R10SSA25-1.5-8,E-R10SS,free,S1010,p.1010,published,g0,SUS304 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,700,o0 o1 o2 o3 o4 o5 o6 o8 o18\nE-R10SSA38-1.5-12,E-R10SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R10SSA60-2-15,E-R10SS,free,S1010,p.1010,published,g2,SUS304 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SSA60-3-15,E-R10SS,free,S1010,p.1010,published,g2,SUS304 tube and shaft; steel end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SSB25-1.5-8,E-R10SS,free,S1010,p.1010,published,g0,SUS304 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,700,o0 o1 o2 o3 o4 o5 o6 o8 o18\nE-R10SSB38-1.5-12,E-R10SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R10SSB60-2-15,E-R10SS,free,S1010,p.1010,published,g2,SUS304 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SSB60-3-15,E-R10SS,free,S1010,p.1010,published,g2,SUS304 tube and shaft; steel end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R10SSC25-1.5-8,E-R10SS,free,S1010,p.1010,published,g3,SUS304 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,700,o0 o1 o2 o3 o4 o5 o7 o13 o23\nE-R10SSC38-1.5-12,E-R10SS,free,S1010,p.1010,published,g4,SUS304 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R10SSC60-2-15,E-R10SS,free,S1010,p.1010,published,g5,SUS304 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o7 o15 o25\nE-R10SSC60-3-15,E-R10SS,free,S1010,p.1010,published,g5,SUS304 tube and shaft; steel end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o7 o15 o25\nE-R30SA38-1.5-12,E-R30S,free,S1010,p.1010,published,g1,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SA50-1.5-12,E-R30S,free,S1010,p.1010,published,g1,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1500,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SA50-1.5-14,E-R30S,free,S1010,p.1010,published,g2,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1500,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R30SA60-2-12,E-R30S,free,S1010,p.1010,published,g1,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2000,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SA60-2-14,E-R30S,free,S1010,p.1010,published,g2,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R30SA76-3-16,E-R30S,free,S1010,p.1010,published,g6,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SA76-3-20,E-R30S,free,S1010,p.1010,published,g7,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SA89-3-16,E-R30S,free,S1010,p.1010,published,g6,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SA89-3-20,E-R30S,free,S1010,p.1010,published,g7,SS400 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SB38-1.5-12,E-R30S,free,S1010,p.1010,published,g1,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SB50-1.5-12,E-R30S,free,S1010,p.1010,published,g1,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SB50-1.5-14,E-R30S,free,S1010,p.1010,published,g2,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R30SB60-2-12,E-R30S,free,S1010,p.1010,published,g1,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SB60-2-14,E-R30S,free,S1010,p.1010,published,g2,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o6 o10 o20\nE-R30SB76-3-16,E-R30S,free,S1010,p.1010,published,g6,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SB76-3-20,E-R30S,free,S1010,p.1010,published,g7,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SB89-3-16,E-R30S,free,S1010,p.1010,published,g6,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SB89-3-20,E-R30S,free,S1010,p.1010,published,g7,SS400 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SC38-1.5-12,E-R30S,free,S1010,p.1010,published,g4,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R30SC50-1.5-12,E-R30S,free,S1010,p.1010,published,g4,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R30SC50-1.5-14,E-R30S,free,S1010,p.1010,published,g5,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o7 o15 o25\nE-R30SC60-2-12,E-R30S,free,S1010,p.1010,published,g4,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R30SC60-2-14,E-R30S,free,S1010,p.1010,published,g5,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o7 o15 o25\nE-R30SC76-3-16,E-R30S,free,S1010,p.1010,published,g8,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o16 o26\nE-R30SC76-3-20,E-R30S,free,S1010,p.1010,published,g9,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o17 o27\nE-R30SC89-3-16,E-R30S,free,S1010,p.1010,published,g8,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o16 o26\nE-R30SC89-3-20,E-R30S,free,S1010,p.1010,published,g9,SS400 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o17 o27\nE-R30SSA38-1.5-12,E-R30SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SSA50-1.5-12,E-R30SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,1500,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SSA60-2-12,E-R30SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2000,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SSA76-3-16,E-R30SS,free,S1010,p.1010,published,g6,SUS304 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SSA76-3-20,E-R30SS,free,S1010,p.1010,published,g7,SUS304 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SSA89-3-16,E-R30SS,free,S1010,p.1010,published,g6,SUS304 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SSA89-3-20,E-R30SS,free,S1010,p.1010,published,g7,SUS304 tube and shaft; plastic end caps,,,A,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,101,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SSB38-1.5-12,E-R30SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SSB50-1.5-12,E-R30SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SSB60-2-12,E-R30SS,free,S1010,p.1010,published,g1,SUS304 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o6 o9 o19\nE-R30SSB76-3-16,E-R30SS,free,S1010,p.1010,published,g6,SUS304 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SSB76-3-20,E-R30SS,free,S1010,p.1010,published,g7,SUS304 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SSB89-3-16,E-R30SS,free,S1010,p.1010,published,g6,SUS304 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o11 o21\nE-R30SSB89-3-20,E-R30SS,free,S1010,p.1010,published,g7,SUS304 tube and shaft; plastic end caps,,,B,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o6 o12 o22\nE-R30SSC38-1.5-12,E-R30SS,free,S1010,p.1010,published,g4,SUS304 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1200,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R30SSC50-1.5-12,E-R30SS,free,S1010,p.1010,published,g4,SUS304 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,1500,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R30SSC60-2-12,E-R30SS,free,S1010,p.1010,published,g4,SUS304 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2000,o0 o1 o2 o3 o4 o5 o7 o14 o24\nE-R30SSC76-3-16,E-R30SS,free,S1010,p.1010,published,g8,SUS304 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o16 o26\nE-R30SSC76-3-20,E-R30SS,free,S1010,p.1010,published,g9,SUS304 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o17 o27\nE-R30SSC89-3-16,E-R30SS,free,S1010,p.1010,published,g8,SUS304 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o16 o26\nE-R30SSC89-3-20,E-R30SS,free,S1010,p.1010,published,g9,SUS304 tube and shaft; plastic end caps,,,C,,[],mode|D|t|d|min_length|max_length|a|end|M|tap_depth|length|left|right|ML|MR|SP|SH,70,2500,o0 o1 o2 o3 o4 o5 o7 o17 o27\n"
+  },
+  "appearance": {
+   "columns": {
+    "name": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "name"
+   ],
+   "csv": "name,value,source,page,status\nsheet,1,S1010,p.1010,approximate\ncap_thickness,2,S1010,p.1010,approximate\nbracket_length,60,S1010,p.1010,approximate\nbracket_width,40,S1010,p.1010,approximate\nbracket_height,20,S1010,p.1010,approximate\nsaddle_diameter,28,S1010,p.1010,approximate\nunit_diameter,24,S1010,p.1010,approximate\nend_clearance,5,S1010,p.1010,approximate\n"
+  },
+  "dimensions_0": {
+   "columns": {
+    "key": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "D": "number",
+    "M": "number",
+    "ML": "number",
+    "MR": "number",
+    "SH": "number",
+    "SP": "number",
+    "a": "number",
+    "d": "number",
+    "end": "number",
+    "left": "number",
+    "length": "number",
+    "max_length": "number",
+    "min_length": "number",
+    "right": "number",
+    "t": "number",
+    "tap_depth": "number",
+    "variant": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,source,page,status,D,M,ML,MR,SH,SP,a,d,end,left,length,max_length,min_length,right,t,tap_depth,variant\nE-R10SA25-1.5-8,S1010,p.1010,published,25,5,0,0,0,0,4,8,10,10,430,700,101,10,1.5,15,0\nE-R10SA38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,101,12,1.5,25,1\nE-R10SA50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,101,12,1.5,25,1\nE-R10SA60-2-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,101,12,2,25,2\nE-R10SA60-3-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,101,12,3,25,2\nE-R10SB25-1.5-8,S1010,p.1010,published,25,5,0,0,0,0,4,8,10,10,430,700,70,10,1.5,15,0\nE-R10SB38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,1\nE-R10SB50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,70,12,1.5,25,1\nE-R10SB60-2-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,2,25,2\nE-R10SB60-3-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,3,25,2\nE-R10SC25-1.5-8,S1010,p.1010,published,25,5,0,0,0,0,4,8,10,10,430,700,70,10,1.5,15,3\nE-R10SC38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,4\nE-R10SC50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,70,12,1.5,25,4\nE-R10SC60-2-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,2,25,5\nE-R10SC60-3-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,3,25,5\nE-R10SSA25-1.5-8,S1010,p.1010,published,25,5,0,0,0,0,4,8,10,10,430,700,101,10,1.5,15,0\nE-R10SSA38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,101,12,1.5,25,1\nE-R10SSA60-2-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,101,12,2,25,2\nE-R10SSA60-3-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,101,12,3,25,2\nE-R10SSB25-1.5-8,S1010,p.1010,published,25,5,0,0,0,0,4,8,10,10,430,700,70,10,1.5,15,0\nE-R10SSB38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,1\nE-R10SSB60-2-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,2,25,2\nE-R10SSB60-3-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,3,25,2\nE-R10SSC25-1.5-8,S1010,p.1010,published,25,5,0,0,0,0,4,8,10,10,430,700,70,10,1.5,15,3\nE-R10SSC38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,4\nE-R10SSC60-2-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,2,25,5\nE-R10SSC60-3-15,S1010,p.1010,published,60,10,0,0,0,0,5,15,12,12,430,2000,70,12,3,25,5\nE-R30SA38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,101,12,1.5,25,1\nE-R30SA50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,101,12,1.5,25,1\nE-R30SA50-1.5-14,S1010,p.1010,published,50,10,0,0,0,0,5,14,12,12,430,1500,101,12,1.5,25,2\nE-R30SA60-2-12,S1010,p.1010,published,60,8,0,0,0,0,5,12,12,12,430,2000,101,12,2,25,1\nE-R30SA60-2-14,S1010,p.1010,published,60,10,0,0,0,0,5,14,12,12,430,2000,101,12,2,25,2\nE-R30SA76-3-16,S1010,p.1010,published,76,12,0,0,0,0,5,16,12,12,430,2500,101,12,3,25,6\nE-R30SA76-3-20,S1010,p.1010,published,76,16,0,0,0,0,5,20,12,12,430,2500,101,12,3,25,7\nE-R30SA89-3-16,S1010,p.1010,published,89,12,0,0,0,0,5,16,12,12,430,2500,101,12,3,25,6\nE-R30SA89-3-20,S1010,p.1010,published,89,16,0,0,0,0,5,20,12,12,430,2500,101,12,3,25,7\nE-R30SB38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,1\nE-R30SB50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,70,12,1.5,25,1\nE-R30SB50-1.5-14,S1010,p.1010,published,50,10,0,0,0,0,5,14,12,12,430,1500,70,12,1.5,25,2\nE-R30SB60-2-12,S1010,p.1010,published,60,8,0,0,0,0,5,12,12,12,430,2000,70,12,2,25,1\nE-R30SB60-2-14,S1010,p.1010,published,60,10,0,0,0,0,5,14,12,12,430,2000,70,12,2,25,2\nE-R30SB76-3-16,S1010,p.1010,published,76,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,6\nE-R30SB76-3-20,S1010,p.1010,published,76,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,7\nE-R30SB89-3-16,S1010,p.1010,published,89,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,6\nE-R30SB89-3-20,S1010,p.1010,published,89,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,7\nE-R30SC38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,4\nE-R30SC50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,70,12,1.5,25,4\nE-R30SC50-1.5-14,S1010,p.1010,published,50,10,0,0,0,0,5,14,12,12,430,1500,70,12,1.5,25,5\nE-R30SC60-2-12,S1010,p.1010,published,60,8,0,0,0,0,5,12,12,12,430,2000,70,12,2,25,4\nE-R30SC60-2-14,S1010,p.1010,published,60,10,0,0,0,0,5,14,12,12,430,2000,70,12,2,25,5\nE-R30SC76-3-16,S1010,p.1010,published,76,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,8\nE-R30SC76-3-20,S1010,p.1010,published,76,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,9\nE-R30SC89-3-16,S1010,p.1010,published,89,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,8\nE-R30SC89-3-20,S1010,p.1010,published,89,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,9\nE-R30SSA38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,101,12,1.5,25,1\nE-R30SSA50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,101,12,1.5,25,1\nE-R30SSA60-2-12,S1010,p.1010,published,60,8,0,0,0,0,5,12,12,12,430,2000,101,12,2,25,1\nE-R30SSA76-3-16,S1010,p.1010,published,76,12,0,0,0,0,5,16,12,12,430,2500,101,12,3,25,6\nE-R30SSA76-3-20,S1010,p.1010,published,76,16,0,0,0,0,5,20,12,12,430,2500,101,12,3,25,7\nE-R30SSA89-3-16,S1010,p.1010,published,89,12,0,0,0,0,5,16,12,12,430,2500,101,12,3,25,6\nE-R30SSA89-3-20,S1010,p.1010,published,89,16,0,0,0,0,5,20,12,12,430,2500,101,12,3,25,7\nE-R30SSB38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,1\nE-R30SSB50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,70,12,1.5,25,1\nE-R30SSB60-2-12,S1010,p.1010,published,60,8,0,0,0,0,5,12,12,12,430,2000,70,12,2,25,1\nE-R30SSB76-3-16,S1010,p.1010,published,76,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,6\nE-R30SSB76-3-20,S1010,p.1010,published,76,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,7\nE-R30SSB89-3-16,S1010,p.1010,published,89,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,6\nE-R30SSB89-3-20,S1010,p.1010,published,89,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,7\nE-R30SSC38-1.5-12,S1010,p.1010,published,38,8,0,0,0,0,5,12,12,12,430,1200,70,12,1.5,25,4\nE-R30SSC50-1.5-12,S1010,p.1010,published,50,8,0,0,0,0,5,12,12,12,430,1500,70,12,1.5,25,4\nE-R30SSC60-2-12,S1010,p.1010,published,60,8,0,0,0,0,5,12,12,12,430,2000,70,12,2,25,4\nE-R30SSC76-3-16,S1010,p.1010,published,76,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,8\nE-R30SSC76-3-20,S1010,p.1010,published,76,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,9\nE-R30SSC89-3-16,S1010,p.1010,published,89,12,0,0,0,0,5,16,12,12,430,2500,70,12,3,25,8\nE-R30SSC89-3-20,S1010,p.1010,published,89,16,0,0,0,0,5,20,12,12,430,2500,70,12,3,25,9\n"
+  }
+ },
+ "defaults": {
+  "lookup_key": "concat(selection, \"-\", wall, \"-\", shaft)",
+  "key_sheet": "\"sheet\"",
+  "key_cap_thickness": "\"cap_thickness\"",
+  "key_bracket_length": "\"bracket_length\"",
+  "key_bracket_width": "\"bracket_width\"",
+  "key_bracket_height": "\"bracket_height\"",
+  "key_saddle_diameter": "\"saddle_diameter\"",
+  "key_unit_diameter": "\"unit_diameter\"",
+  "key_end_clearance": "\"end_clearance\""
+ },
+ "lookups": [
+  {
+   "table": "configs",
+   "as": "cfg",
+   "key": {
+    "key": "lookup_key"
+   },
+   "missing": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "table": "dimensions_0",
+   "as": "dimensions_0",
+   "key": {
+    "key": "lookup_key"
+   },
+   "missing": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_sheet",
+   "key": {
+    "name": "key_sheet"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_cap_thickness",
+   "key": {
+    "name": "key_cap_thickness"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_length",
+   "key": {
+    "name": "key_bracket_length"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_width",
+   "key": {
+    "name": "key_bracket_width"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_height",
+   "key": {
+    "name": "key_bracket_height"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_saddle_diameter",
+   "key": {
+    "name": "key_saddle_diameter"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_unit_diameter",
+   "key": {
+    "name": "key_unit_diameter"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_end_clearance",
+   "key": {
+    "name": "key_end_clearance"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "D",
+   "expr": "dimensions_0.D"
+  },
+  {
+   "name": "M",
+   "expr": "dimensions_0.M"
+  },
+  {
+   "name": "ML",
+   "expr": "in(\"ML\", options) ? 1 : 0"
+  },
+  {
+   "name": "MR",
+   "expr": "in(\"MR\", options) ? 1 : 0"
+  },
+  {
+   "name": "SH",
+   "expr": "in(\"SH\", options) ? 1 : 0"
+  },
+  {
+   "name": "SP",
+   "expr": "in(\"SP\", options) ? 1 : 0"
+  },
+  {
+   "name": "a",
+   "expr": "dimensions_0.a"
+  },
+  {
+   "name": "d",
+   "expr": "dimensions_0.d"
+  },
+  {
+   "name": "end",
+   "expr": "dimensions_0.end"
+  },
+  {
+   "name": "left",
+   "expr": "left_input > 0 ? left_input : dimensions_0.left"
+  },
+  {
+   "name": "length",
+   "expr": "length_input"
+  },
+  {
+   "name": "max_length",
+   "expr": "dimensions_0.max_length"
+  },
+  {
+   "name": "min_length",
+   "expr": "dimensions_0.min_length"
+  },
+  {
+   "name": "right",
+   "expr": "right_input > 0 ? right_input : dimensions_0.right"
+  },
+  {
+   "name": "t",
+   "expr": "dimensions_0.t"
+  },
+  {
+   "name": "tap_depth",
+   "expr": "dimensions_0.tap_depth"
+  },
+  {
+   "name": "variant",
+   "expr": "dimensions_0.variant"
+  },
+  {
+   "name": "app_sheet",
+   "expr": "appearance_sheet.value"
+  },
+  {
+   "name": "app_cap_thickness",
+   "expr": "appearance_cap_thickness.value"
+  },
+  {
+   "name": "app_bracket_length",
+   "expr": "appearance_bracket_length.value"
+  },
+  {
+   "name": "app_bracket_width",
+   "expr": "appearance_bracket_width.value"
+  },
+  {
+   "name": "app_bracket_height",
+   "expr": "appearance_bracket_height.value"
+  },
+  {
+   "name": "app_saddle_diameter",
+   "expr": "appearance_saddle_diameter.value"
+  },
+  {
+   "name": "app_unit_diameter",
+   "expr": "appearance_unit_diameter.value"
+  },
+  {
+   "name": "app_end_clearance",
+   "expr": "appearance_end_clearance.value"
+  },
+  {
+   "name": "mat",
+   "expr": "concat(cfg.material, SP == 1 ? cfg.SP_text : \"\", SH == 1 ? cfg.SH_text : \"\")"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI Economy \", code, \". Catalogue nominal geometry; balls, internals and undimensioned details (appearance, approximate).\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "length < cfg.min_length || length > cfg.max_length",
+   "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "when": "left_input > 6 * d || right_input > 6 * d",
+   "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "when": "cfg.mode != \"B\" && (left_input > 0 || right_input > 0)",
+   "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "when": "cfg.mode == \"C\" && len(options) > 0",
+   "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+  }
+ ],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${(length - (a * 2))}",
+    "base": [
+     "${a}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Tube",
+    "name": "Tube"
+   },
+   "when": "in(\"o0\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${(D - (t * 2))}",
+    "height": "${(length - (a * 2))}",
+    "base": [
+     "${a}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Tube"
+    ],
+    "name": "Tube bore"
+   },
+   "when": "in(\"o1\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${(D - (t * 2))}",
+    "height": "${app_cap_thickness}",
+    "base": [
+     "${a}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "End cap left (appearance, approximate)",
+    "name": "End cap left (appearance, approximate)"
+   },
+   "when": "in(\"o2\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${d}",
+    "height": "${app_cap_thickness}",
+    "base": [
+     "${a}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "End cap left (appearance, approximate)"
+    ],
+    "name": "End cap left bore"
+   },
+   "when": "in(\"o3\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${(D - (t * 2))}",
+    "height": "${app_cap_thickness}",
+    "base": [
+     "${((a + (length - (a * 2))) - app_cap_thickness)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "End cap right (appearance, approximate)",
+    "name": "End cap right (appearance, approximate)"
+   },
+   "when": "in(\"o4\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${d}",
+    "height": "${app_cap_thickness}",
+    "base": [
+     "${((a + (length - (a * 2))) - app_cap_thickness)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "End cap right (appearance, approximate)"
+    ],
+    "name": "End cap right bore"
+   },
+   "when": "in(\"o5\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${d}",
+    "height": "${(length + (left + right))}",
+    "base": [
+     "${(-left)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Shaft",
+    "name": "Shaft"
+   },
+   "when": "in(\"o6\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${d}",
+    "height": "${(length + 0)}",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Shaft",
+    "name": "Shaft"
+   },
+   "when": "in(\"o7\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M5",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o8\", cfg.operations) && ML >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M8",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o9\", cfg.operations) && ML >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M10",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o10\", cfg.operations) && ML >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M12",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o11\", cfg.operations) && ML >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M16",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o12\", cfg.operations) && ML >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M5",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o13\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M8",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o14\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M10",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o15\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M12",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o16\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "thread": "M16",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap left"
+   },
+   "when": "in(\"o17\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + (length + (left + right)))}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M5",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o18\", cfg.operations) && MR >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + (length + (left + right)))}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M8",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o19\", cfg.operations) && MR >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + (length + (left + right)))}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M10",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o20\", cfg.operations) && MR >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + (length + (left + right)))}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M12",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o21\", cfg.operations) && MR >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((-left) + (length + (left + right)))}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M16",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o22\", cfg.operations) && MR >= 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((length + 0) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M5",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o23\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((length + 0) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M8",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o24\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((length + 0) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M10",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o25\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((length + 0) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M12",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o26\", cfg.operations)"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${((length + 0) + 0)}",
+     0,
+     0
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "thread": "M16",
+    "depth": "${tap_depth}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Shaft tap right"
+   },
+   "when": "in(\"o27\", cfg.operations)"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-R10SA25-430-1.5-8",
+   "dimensions": {
+    "D": 25.0,
+    "M": 5.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 4.0,
+    "d": 8.0,
+    "end": 10.0,
+    "left": 10.0,
+    "length": 430.0,
+    "max_length": 700.0,
+    "min_length": 101.0,
+    "right": 10.0,
+    "t": 1.5,
+    "tap_depth": 15.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-R10SA38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R10SA50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R10SA60-430-2-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SA60-430-3-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SB25-430-1.5-8",
+   "dimensions": {
+    "D": 25.0,
+    "M": 5.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 4.0,
+    "d": 8.0,
+    "end": 10.0,
+    "left": 10.0,
+    "length": 430.0,
+    "max_length": 700.0,
+    "min_length": 70.0,
+    "right": 10.0,
+    "t": 1.5,
+    "tap_depth": 15.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-R10SB38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R10SB50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R10SB60-430-2-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SB60-430-3-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SC25-430-1.5-8",
+   "dimensions": {
+    "D": 25.0,
+    "M": 5.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 4.0,
+    "d": 8.0,
+    "end": 10.0,
+    "left": 10.0,
+    "length": 430.0,
+    "max_length": 700.0,
+    "min_length": 70.0,
+    "right": 10.0,
+    "t": 1.5,
+    "tap_depth": 15.0,
+    "variant": 3.0
+   }
+  },
+  {
+   "code": "E-R10SC38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R10SC50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R10SC60-430-2-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 5.0
+   }
+  },
+  {
+   "code": "E-R10SC60-430-3-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 5.0
+   }
+  },
+  {
+   "code": "E-R10SSA25-430-1.5-8",
+   "dimensions": {
+    "D": 25.0,
+    "M": 5.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 4.0,
+    "d": 8.0,
+    "end": 10.0,
+    "left": 10.0,
+    "length": 430.0,
+    "max_length": 700.0,
+    "min_length": 101.0,
+    "right": 10.0,
+    "t": 1.5,
+    "tap_depth": 15.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-R10SSA38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R10SSA60-430-2-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SSA60-430-3-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SSB25-430-1.5-8",
+   "dimensions": {
+    "D": 25.0,
+    "M": 5.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 4.0,
+    "d": 8.0,
+    "end": 10.0,
+    "left": 10.0,
+    "length": 430.0,
+    "max_length": 700.0,
+    "min_length": 70.0,
+    "right": 10.0,
+    "t": 1.5,
+    "tap_depth": 15.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-R10SSB38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R10SSB60-430-2-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SSB60-430-3-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R10SSC25-430-1.5-8",
+   "dimensions": {
+    "D": 25.0,
+    "M": 5.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 4.0,
+    "d": 8.0,
+    "end": 10.0,
+    "left": 10.0,
+    "length": 430.0,
+    "max_length": 700.0,
+    "min_length": 70.0,
+    "right": 10.0,
+    "t": 1.5,
+    "tap_depth": 15.0,
+    "variant": 3.0
+   }
+  },
+  {
+   "code": "E-R10SSC38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R10SSC60-430-2-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 5.0
+   }
+  },
+  {
+   "code": "E-R10SSC60-430-3-15",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 5.0
+   }
+  },
+  {
+   "code": "E-R30SA38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SA50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SA50-430-1.5-14",
+   "dimensions": {
+    "D": 50.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 14.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R30SA60-430-2-12",
+   "dimensions": {
+    "D": 60.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SA60-430-2-14",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 14.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R30SA76-430-3-16",
+   "dimensions": {
+    "D": 76.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SA76-430-3-20",
+   "dimensions": {
+    "D": 76.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SA89-430-3-16",
+   "dimensions": {
+    "D": 89.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SA89-430-3-20",
+   "dimensions": {
+    "D": 89.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SB38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SB50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SB50-430-1.5-14",
+   "dimensions": {
+    "D": 50.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 14.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R30SB60-430-2-12",
+   "dimensions": {
+    "D": 60.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SB60-430-2-14",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 14.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R30SB76-430-3-16",
+   "dimensions": {
+    "D": 76.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SB76-430-3-20",
+   "dimensions": {
+    "D": 76.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SB89-430-3-16",
+   "dimensions": {
+    "D": 89.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SB89-430-3-20",
+   "dimensions": {
+    "D": 89.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SC38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R30SC50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R30SC50-430-1.5-14",
+   "dimensions": {
+    "D": 50.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 14.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 5.0
+   }
+  },
+  {
+   "code": "E-R30SC60-430-2-12",
+   "dimensions": {
+    "D": 60.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R30SC60-430-2-14",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 14.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 5.0
+   }
+  },
+  {
+   "code": "E-R30SC76-430-3-16",
+   "dimensions": {
+    "D": 76.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 8.0
+   }
+  },
+  {
+   "code": "E-R30SC76-430-3-20",
+   "dimensions": {
+    "D": 76.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 9.0
+   }
+  },
+  {
+   "code": "E-R30SC89-430-3-16",
+   "dimensions": {
+    "D": 89.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 8.0
+   }
+  },
+  {
+   "code": "E-R30SC89-430-3-20",
+   "dimensions": {
+    "D": 89.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 9.0
+   }
+  },
+  {
+   "code": "E-R30SSA38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SSA50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SSA60-430-2-12",
+   "dimensions": {
+    "D": 60.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SSA76-430-3-16",
+   "dimensions": {
+    "D": 76.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SSA76-430-3-20",
+   "dimensions": {
+    "D": 76.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SSA89-430-3-16",
+   "dimensions": {
+    "D": 89.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SSA89-430-3-20",
+   "dimensions": {
+    "D": 89.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 101.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SSB38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SSB50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SSB60-430-2-12",
+   "dimensions": {
+    "D": 60.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-R30SSB76-430-3-16",
+   "dimensions": {
+    "D": 76.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SSB76-430-3-20",
+   "dimensions": {
+    "D": 76.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SSB89-430-3-16",
+   "dimensions": {
+    "D": 89.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 6.0
+   }
+  },
+  {
+   "code": "E-R30SSB89-430-3-20",
+   "dimensions": {
+    "D": 89.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 7.0
+   }
+  },
+  {
+   "code": "E-R30SSC38-430-1.5-12",
+   "dimensions": {
+    "D": 38.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1200.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R30SSC50-430-1.5-12",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R30SSC60-430-2-12",
+   "dimensions": {
+    "D": 60.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 4.0
+   }
+  },
+  {
+   "code": "E-R30SSC76-430-3-16",
+   "dimensions": {
+    "D": 76.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 8.0
+   }
+  },
+  {
+   "code": "E-R30SSC76-430-3-20",
+   "dimensions": {
+    "D": 76.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 9.0
+   }
+  },
+  {
+   "code": "E-R30SSC89-430-3-16",
+   "dimensions": {
+    "D": 89.0,
+    "M": 12.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 16.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 8.0
+   }
+  },
+  {
+   "code": "E-R30SSC89-430-3-20",
+   "dimensions": {
+    "D": 89.0,
+    "M": 16.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 20.0,
+    "end": 12.0,
+    "left": 12.0,
+    "length": 430.0,
+    "max_length": 2500.0,
+    "min_length": 70.0,
+    "right": 12.0,
+    "t": 3.0,
+    "tap_depth": 25.0,
+    "variant": 9.0
+   }
+  },
+  {
+   "code": "E-R10SSB60-522-2-15-F20-T45-ML-MR",
+   "dimensions": {
+    "D": 60.0,
+    "M": 10.0,
+    "ML": 1.0,
+    "MR": 1.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 15.0,
+    "end": 12.0,
+    "left": 20.0,
+    "length": 522.0,
+    "max_length": 2000.0,
+    "min_length": 70.0,
+    "right": 45.0,
+    "t": 2.0,
+    "tap_depth": 25.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-R30SB50-450-1.5-12-F25-T35",
+   "dimensions": {
+    "D": 50.0,
+    "M": 8.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "a": 5.0,
+    "d": 12.0,
+    "end": 12.0,
+    "left": 25.0,
+    "length": 450.0,
+    "max_length": 1500.0,
+    "min_length": 70.0,
+    "right": 35.0,
+    "t": 1.5,
+    "tap_depth": 25.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "INVALID",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "code": "E-R10SC25-430-1.5-8-X",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "code": "E-R10SSB50-430-1.5-12",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "code": "E-R30SSA38-100-1.5-12",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "code": "E-R10SSB60-522-2-12",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "code": "E-R30SB50-450-1.5-12-J12",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.roller.free-roller",
+  "version": "0.2.1",
+  "sources_hash": "sha256:aed9d4948568914ecbb57d4ca5608628d2e1af01a09fbe08d6a058d37bd6e7cf",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
