@@ -1,0 +1,41 @@
+[meta]
+clean_room = "Only the manufacturer catalogue pages supplied for this generator were consulted. No vendor CAD was used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, one end stepped with both ends tapped (linear shafts)"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page444.html (page image files/mobile/444.jpg) and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page445.html (page image files/mobile/445.jpg)"
+pages = "04-059 to 04-060"
+
+[[dimension]]
+id = 1
+item = "Types, materials, hardness, surface treatment, D tolerance class"
+value = "data/types.csv"
+source = ["S1"]
+page = "04-059"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "D, L range, step diameter selection, M and N thread selections, maximum Y"
+value = "data/sizes.csv"
+source = ["S1"]
+page = "04-059"
+status = "published"
+note = "The maximum Y column is read as 800 / 1000 / 1200 / 1500 mm for D8-10 / D12-15 / D16-25 / D30. When 2M + 2N >= Y the page requires Y >= 2.5 x larger + 4 + smaller."
+
+[[dimension]]
+id = 3
+item = "D tolerance g7 / f8"
+value = "data/tolerances.csv"
+source = ["S1"]
+page = "04-059"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "Ordering rules: F from 2 to 4xP, M+3 <= P, Nx3 <= L, overlapping tap rule, alteration codes"
+value = "data/rules.csv"
+source = ["S1"]
+page = "04-059 to 04-060"
+status = "published"

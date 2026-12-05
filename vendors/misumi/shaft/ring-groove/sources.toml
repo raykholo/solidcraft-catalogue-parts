@@ -1,0 +1,49 @@
+[meta]
+clean_room = "Only the manufacturer catalogue pages supplied for this generator were consulted. No vendor CAD was used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, shafts with a retaining ring groove near each end (linear shafts)"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page459.html (page image files/mobile/459.jpg)"
+pages = "04-074"
+
+[[dimension]]
+id = 1
+item = "Types, materials, hardness, surface treatment, D tolerance class"
+value = "data/types.csv"
+source = ["S1"]
+page = "04-074"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "D, L range, N, groove width and diameter, ring (D3-D30)"
+value = "data/sizes.csv"
+source = ["S1"]
+page = "04-074"
+status = "published"
+note = "Page image confirms L is overall length; N is measured from each end to the inner groove wall."
+
+[[dimension]]
+id = 3
+item = "L range of D4 and D5: 10 to 400 mm, from the merged cell in the page image"
+value = "data/sizes.csv"
+source = ["S1"]
+page = "04-074"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "D tolerance g7 / f8; E-PSFGR not offered in D3, D4 and D5"
+value = "data/tolerances.csv"
+source = ["S1"]
+page = "04-074"
+status = "published"
+
+[[dimension]]
+id = 5
+item = "Ordering rules: L in 1 mm steps, alteration codes"
+value = "data/rules.csv"
+source = ["S1"]
+page = "04-074"
+status = "published"

@@ -1,0 +1,17 @@
+format = "solidcraft-generator/2"
+id = "ring-groove"
+name = "MISUMI Economy linear shafts with retaining ring grooves"
+license = "CC0-1.0"
+model = "shaft.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9. /_-]" }
+
+[[template]]
+pattern = '{raw}'
+
+[rows.base]
+source = "S1, sources.toml"
+page = "04-074"
+status = "needs_review"
+note = "Nominal model; code-specific geometry is supplied as parameter overrides."
