@@ -1,0 +1,29 @@
+id = "misumi.lb.ball-bushing"
+name = "MISUMI Economy non-circulating ball bushings: straight, round, square and compact flanged"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LBBK16"
+[entry]
+build = "bushing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Ball bushing", "Non-circulating ball bushing", "E-LBB", "E-LBBF", "E-LBBK", "E-LBBH"]
+keywords = ["linear and rotary motion", "square flange", "compact flange", "limited stroke"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "ball-bushing"
+generator = "ball-bushing"
+pattern = '^E-LBB[FKH]?(?P<dr>[1-9]\d?)L?$'
+flags = "i"
+confidence = "exact"
+params = { shaft_diameter_mm = "{dr}" }
+examples = ["E-LBB10", "E-LBBF12", "E-LBBK16", "E-LBBH12", "E-LBBK50L"]
+negative_examples = ["E-LBK16UU", "E-LBBK16UU", "E-LBBKM16", "E-LBBK16Z", "E-LBBK"]
+[inputs]
+type = { choices = ["E-LBB", "E-LBBF", "E-LBBK", "E-LBBH"] }
+shaft_diameter_mm = { choices = [5,6,8,10,12,13,16,20,25,30,35,40,45,50] }
+suffix = { choices = ["", "L"] }
+[guarantee]
+not_guaranteed = ["Balls, ball tracks, retainer and seals (appearance, approximate): not drawn; retainer length, ball-row count and maximum stroke are metadata only", "Bore and outside diameter drawn at nominal; tolerances are metadata, not drawn", "Square corner clipping, compact flange circular ends, groove centring and counterbore face (appearance, approximate): drawing interpretation", "No chamfers, edge breaks, load simulation or operating motion are drawn"]

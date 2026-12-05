@@ -1,0 +1,17 @@
+== E-LBBF8L
+PASS  one closed body                             spec         1  got          1           [S1]
+PASS  overall length L (X)                        spec        24  got    24.0000  +-0.005  [S1 p.482 (04-097) L]
+PASS  flange extent H (bbox Y)                    spec        32  got    32.0000  +-0.005  [S1 p.482 (04-097) H]
+PASS  flange extent H (bbox Z)                    spec        32  got    32.0000  +-0.005  [S1 p.482 (04-097) H]
+PASS  outside cylinder D 15                       spec       yes  got        yes           [S1 p.482 (04-097) D]
+PASS  bore cylinder dr 8                          spec       yes  got        yes           [S1 p.482 (04-097) dr]
+PASS  tolerances written in the part description  spec       yes  got        yes           [S1 p.482 (04-097)] echoed, not drawn
+PASS  flange thickness T = 5                      spec       yes  got        yes           [S1 p.482 (04-097) T]
+PASS  flange cylinder H 32                        spec       yes  got        yes           [S1 p.482 (04-097) H]
+PASS  4 mounting holes d 3.5                      spec         4  got          4           [S1 p.482 (04-097) d]
+PASS  4 counterbores d1 6                         spec         4  got          4           [S1 p.482 (04-097) d1]
+PASS  holes on P.C.D.                             spec       yes  got        yes           [S1 p.482 (04-097) P.C.D.]
+PASS  counterbore floors at depth t = 3.1         spec         4  got          4           [S1 p.482 (04-097) t] counterbore side: figure reading
+PASS  part number metadata                        spec  E-LBBF8L  got   E-LBBF8L           [-]
+PASS  design part number                          spec  E-LBBF8L  got   E-LBBF8L           [-]
+15/15 passed
