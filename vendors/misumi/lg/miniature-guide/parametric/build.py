@@ -34,7 +34,7 @@ def write_package():
     shutil.copyfile(HERE.parent/'data/dimensions.csv',PKG/'tables/dimensions.csv')
     text=(HERE/'package.toml.head').read_text()
     for row in rows():
-        text+=f'\n[rows."{row["key"]}"]\nsource = "{row["source"]}"\npage = "{row["page"]}"\nstatus = "verified"\n'
+        text+=f'\n[rows."{row["key"]}"]\nsource = "{row["source"]}"\npage = "{row["page"]}"\nstatus = "needs_review"\n'
     (PKG/'generator.toml').write_text(text)
 
 

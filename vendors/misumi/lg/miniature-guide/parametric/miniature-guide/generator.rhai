@@ -1,16 +1,16 @@
 // Ordering grammar and refusals mirror src/build.py. Dimensions are table-only.
 fn resolve(f) {
-    if f.raw != () { refuse("invalid", "expected catalogue set code"); }
+    if f.raw != () { return refuse("invalid", "expected catalogue set code"); }
     let style = if f.style == () { "" } else { f.style.to_string() };
     let key = f.size.to_string() + style;
     let d = table("dimensions", key);
-    if d == () { refuse("invalid", "block style is not offered in this family"); }
+    if d == () { return refuse("invalid", "block style is not offered in this family"); }
     let opt = if f.options == () { "" } else { f.options.to_string().to_upper() };
     if opt != "" && opt != "ZF" && opt != "Z1" && opt != "Z2" {
-        refuse("invalid", "unsupported alteration: only ZF, Z1 and Z2 preload metadata are supported");
+        return refuse("invalid", "unsupported alteration: only ZF, Z1 and Z2 preload metadata are supported");
     }
     let length = parse_int(f.length.to_string());
-    if length < d.min_length || length > d.max_length { refuse("invalid", "length outside catalogue range"); }
+    if length < d.min_length || length > d.max_length { return refuse("invalid", "length outside catalogue range"); }
     let tail = if opt == "" { "" } else { "-" + opt };
     let code = "E-" + f.material + "MLG" + key + "-" + length.to_string() + tail;
     let material = "Stainless steel block; " + if f.material == "S" { "stainless steel rail" } else { "carbon steel rail, vacuum chromium plated" };
