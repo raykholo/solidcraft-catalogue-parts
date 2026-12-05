@@ -1,0 +1,27 @@
+id = "misumi.motor.geared-stepper"
+name = "MISUMI Economy geared-stepper motors"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-57GSTM02-3"
+[entry]
+build = "motor:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Motor", "geared-stepper"]
+keywords = ["motor", "MISUMI Economy", "geared-stepper"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "geared-stepper"
+generator = "geared-stepper"
+pattern = '^C-57GSTM(?P<variant>02|04)-(?P<ratio>3|7\.5|10|15)(?:\+DR57A)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["C-57GSTM02-3", "C-57GSTM04-15+DR57A"]
+negative_examples = ["C-57GSTM02-3-UNSUPPORTED", "UNKNOWN"]
+[inputs]
+code = { choices = ["C-57GSTM02-3", "C-57GSTM02-3+DR57A", "C-57GSTM02-7.5", "C-57GSTM02-7.5+DR57A", "C-57GSTM02-10", "C-57GSTM02-10+DR57A", "C-57GSTM02-15", "C-57GSTM02-15+DR57A", "C-57GSTM04-3", "C-57GSTM04-3+DR57A", "C-57GSTM04-7.5", "C-57GSTM04-7.5+DR57A", "C-57GSTM04-10", "C-57GSTM04-10+DR57A", "C-57GSTM04-15", "C-57GSTM04-15+DR57A"] }
+[guarantee]
+not_guaranteed = ["Gearbox motor-body width and flat axial length (appearance, approximate), not dimension checked","Gearbox mounting thread depth 10 mm (appearance, approximate); the catalogue gives no depth","Internals, connectors, cables, drivers and brakes (appearance, approximate) omitted; package options describe the motor only", "Corner radii, edge breaks, end-cap seams and finishes (appearance, approximate) omitted", "Nominal dimensions only; tolerances, fits, loads and electrical performance are not simulated", "Servo keyway end shape (appearance, approximate) is rectangular; no loose key is drawn", "Tapped hole depth uses the published minimum; drill point shape (appearance, approximate) omitted"]

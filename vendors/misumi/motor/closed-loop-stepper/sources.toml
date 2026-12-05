@@ -1,0 +1,18 @@
+[meta]
+clean_room = "Only supplied MISUMI published catalogue pages; no vendor CAD or third-party data."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page600.html (page image files/mobile/600.jpg)"
+pages = "p.600 (06-013)"
+
+[[dimension]]
+id = 1
+item = "Body, pilot, shaft, mounting pattern, flat and keyway dimensions in data/motors.csv"
+value = "See cited CSV rows"
+source = ["S1"]
+source_text = "S1 motor dimensional drawings and ordering tables"
+page = "600"
+status = "labelled"
+note = "Zero fields mean absent or inapplicable, not measured zero dimensions. Gearbox tapped depth is not specified: depth 10 is appearance and must not be guaranteed."

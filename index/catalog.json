@@ -5873,6 +5873,250 @@
    "sources_hash": "sha256:21d3d52bf47f54733269980b0df9229b6fd73e7604719a1aee01390e4b9fdc26"
   },
   {
+   "id": "misumi.motor.ac-servo",
+   "name": "MISUMI Economy ac-servo motors",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Motor",
+    "ac-servo"
+   ],
+   "keywords": [
+    "motor",
+    "MISUMI Economy",
+    "ac-servo"
+   ],
+   "matches": [
+    {
+     "id": "ac-servo",
+     "generator": "ac-servo",
+     "pattern": "^E-MAS(?:H1|H2|S2)-(?P<size>0401|0602|0604|0808|0810)B?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-MASH1-0401",
+      "E-MASS2-0810B"
+     ],
+     "negative_examples": [
+      "E-MASH1-0401-UNSUPPORTED",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/motor/ac-servo",
+   "level": "Checked",
+   "sources_hash": "sha256:0a795cf090d84fd0a6c14aeec6cce290fbe8e685e43ce408d632a61da7f77d79"
+  },
+  {
+   "id": "misumi.motor.closed-loop-stepper",
+   "name": "MISUMI Economy closed-loop-stepper motors",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Motor",
+    "closed-loop-stepper"
+   ],
+   "keywords": [
+    "motor",
+    "MISUMI Economy",
+    "closed-loop-stepper"
+   ],
+   "matches": [
+    {
+     "id": "closed-loop-stepper",
+     "generator": "closed-loop-stepper",
+     "pattern": "^E-(?P<size>42|57)ESTM(?P<variant>01|02)(?:\\+EDR(?:42|57)A\\+[35])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-42ESTM01",
+      "E-57ESTM02+EDR57A+5"
+     ],
+     "negative_examples": [
+      "E-42ESTM01-UNSUPPORTED",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/motor/closed-loop-stepper",
+   "level": "Checked",
+   "sources_hash": "sha256:191b0e17aa0966389b5015ad44c06359cfc6f9010f9eec433edf1fbda453f47f"
+  },
+  {
+   "id": "misumi.motor.geared-stepper",
+   "name": "MISUMI Economy geared-stepper motors",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Motor",
+    "geared-stepper"
+   ],
+   "keywords": [
+    "motor",
+    "MISUMI Economy",
+    "geared-stepper"
+   ],
+   "matches": [
+    {
+     "id": "geared-stepper",
+     "generator": "geared-stepper",
+     "pattern": "^C-57GSTM(?P<variant>02|04)-(?P<ratio>3|7\\.5|10|15)(?:\\+DR57A)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "C-57GSTM02-3",
+      "C-57GSTM04-15+DR57A"
+     ],
+     "negative_examples": [
+      "C-57GSTM02-3-UNSUPPORTED",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/motor/geared-stepper",
+   "level": "Checked",
+   "sources_hash": "sha256:1d5521bb52a7a18fec9a4a99d84c849ff86807c25a23d58ee5eb5ae75d323720"
+  },
+  {
+   "id": "misumi.motor.servo-bracket",
+   "name": "MISUMI Economy servo brackets",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Motor bracket",
+    "servo bracket"
+   ],
+   "keywords": [
+    "motor bracket",
+    "motor mounting plate",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "servo-bracket",
+     "generator": "servo-bracket",
+     "pattern": "^E-TSM(?P<type>P|A)(?P<flange>40|60)-(?P<height>22|25|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "motor_flange_mm": "{flange}",
+      "shaft_height_mm": "{height}"
+     },
+     "examples": [
+      "E-TSMP40-22",
+      "E-TSMP40-25",
+      "E-TSMP60-30",
+      "E-TSMA40-22",
+      "E-TSMA40-25",
+      "E-TSMA60-30"
+     ],
+     "negative_examples": [
+      "E-TSMP40-22-S",
+      "E-TSMP40-22-SET",
+      "E-TSMP40-22-P",
+      "E-TSMP40-22X",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/motor/servo-bracket",
+   "level": "Checked",
+   "sources_hash": "sha256:05147b8eedadf4736a56702f0168f755979c8ce38e94a11d7113d3687f5e44e7"
+  },
+  {
+   "id": "misumi.motor.stepper",
+   "name": "MISUMI Economy stepper motors",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Motor",
+    "stepper"
+   ],
+   "keywords": [
+    "motor",
+    "MISUMI Economy",
+    "stepper"
+   ],
+   "matches": [
+    {
+     "id": "stepper",
+     "generator": "stepper",
+     "pattern": "^C-(?P<size>35|42|57)STM(?P<variant>0[1-4])(?:\\+DR(?:42|57)A)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "C-35STM01",
+      "C-57STM04+DR57A"
+     ],
+     "negative_examples": [
+      "C-35STM01-UNSUPPORTED",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/motor/stepper",
+   "level": "Checked",
+   "sources_hash": "sha256:2bcd7520e33234cdd28003b29df9267434cf41f575cc7ecbc6d1d6cce1946996"
+  },
+  {
+   "id": "misumi.motor.stepper-bracket",
+   "name": "MISUMI Economy stepper brackets",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Motor bracket",
+    "stepper bracket"
+   ],
+   "keywords": [
+    "motor bracket",
+    "motor mounting plate",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "stepper-bracket",
+     "generator": "stepper-bracket",
+     "pattern": "^E-TBMD(?P<flange>42|57)-(?P<height>22|30)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "motor_flange_mm": "{flange}",
+      "shaft_height_mm": "{height}"
+     },
+     "examples": [
+      "E-TBMD42-22",
+      "E-TBMD57-30"
+     ],
+     "negative_examples": [
+      "E-TBMD42-22-S",
+      "E-TBMD42-22-SET",
+      "E-TBMD42-22-P",
+      "E-TBMD42-22X",
+      "UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/motor/stepper-bracket",
+   "level": "Checked",
+   "sources_hash": "sha256:83f5b4fb272be5de9ee590d4b04eedcf8ae5379110fd5b7f99afa2f70943db4e"
+  },
+  {
    "id": "misumi.ofb.oil-free-bushing",
    "name": "MISUMI Economy oil free bushings: copper alloy straight, shouldered, flanged (round, square, compact) and thrust type, and special brass straight, shouldered, round and compact flanged; POM, PA66 and high temperature PEEK resin straight and shouldered",
    "version": "0.4.2",

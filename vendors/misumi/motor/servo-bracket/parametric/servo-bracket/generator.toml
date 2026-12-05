@@ -1,0 +1,41 @@
+format = "solidcraft-generator/2"
+id = "servo-bracket"
+name = "MISUMI Economy motor brackets"
+license = "CC0-1.0"
+model = "servo-bracket.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = "{raw}"
+
+[rows."E-TSMP40-22"]
+source = "S1"
+page = "p.353 (03-056)"
+status = "verified"
+
+[rows."E-TSMP40-25"]
+source = "S1"
+page = "p.353 (03-056)"
+status = "verified"
+
+[rows."E-TSMP60-30"]
+source = "S1"
+page = "p.353 (03-056)"
+status = "verified"
+
+[rows."E-TSMA40-22"]
+source = "S1"
+page = "p.353 (03-056)"
+status = "verified"
+
+[rows."E-TSMA40-25"]
+source = "S1"
+page = "p.353 (03-056)"
+status = "verified"
+
+[rows."E-TSMA60-30"]
+source = "S1"
+page = "p.353 (03-056)"
+status = "verified"
