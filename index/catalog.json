@@ -6127,6 +6127,54 @@
    "sources_hash": "sha256:277f7e680ace0449579806891ccc44f08382b8e504cefd6b954eeadd79a56f1f"
   },
   {
+   "id": "misumi.gear.spur-gear",
+   "name": "MISUMI Economy spur gears, pressure angle 20 degrees",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Spur gear",
+    "Economy gear"
+   ],
+   "keywords": [
+    "involute",
+    "module",
+    "20 degree",
+    "hub",
+    "keyway"
+   ],
+   "matches": [
+    {
+     "id": "economy-spur-gear",
+     "generator": "spur-gear",
+     "pattern": "^E-GEA(?:HB[BGS]?|B[BG]?|S|KB[BG]?|KS|HS)(?P<module>1\\.0|1\\.5|2\\.0|2\\.5)-(?P<teeth>\\d+)-(?P<width>\\d+)-[ABK]-(?P<bore>\\d+(?:\\.\\d+)?N?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "module": "{module}",
+      "teeth": "{teeth}",
+      "width_mm": "{width}",
+      "bore_mm": "{bore}"
+     },
+     "examples": [
+      "E-GEAHBG1.0-12-10-K-6",
+      "E-GEAHBG1.5-12-15-A-6.35",
+      "E-GEAHB2.0-12-20-A-8",
+      "E-GEAHB2.5-12-25-A-8"
+     ],
+     "negative_examples": [
+      "E-GEAHB3.0-12-30-A-8",
+      "E-GEAHB2.0-12",
+      "GEAHB2.0-12-20-A-8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gear/spur-gear",
+   "level": "Checked",
+   "sources_hash": "sha256:1ddbc09a7a0b4968f69bcc698cff52559dfa8a4a36690e60434547bd65f1aa77"
+  },
+  {
    "id": "misumi.hbl.bracket",
    "name": "MISUMI 5 series extruded brackets (HBLTS, HBLTV, HBLTSW, HBLTVW, HBLTF, HBKTS, HBKUS, HBLUS, HBLTH)",
    "version": "0.2.4",

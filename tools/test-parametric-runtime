@@ -1036,6 +1036,53 @@ class HarnessContracts(unittest.TestCase):
             for template in templates.templates:
                 self.assertNotIn("bag(", template.pattern)
 
+    def test_gear_package_export_and_catalogue_rows(self):
+        import importlib
+        import csv
+        builder = importlib.import_module("vendors.misumi.gear.spur-gear.parametric.build")
+        gen = registry.Generator(ROOT / "vendors/misumi/gear/spur-gear")
+        gear = gen.module("gear")
+        batches = []
+        def capture(commands, **kwargs):
+            batches.append(commands)
+            return [{"feature": i} for i, _ in enumerate(commands)]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(builder, "run", side_effect=capture):
+            builder.build(Path(tmp), out=Path(tmp)/"work")
+            manifest = Path(tmp)/"generator.toml"
+            self.assertTrue(manifest.exists())
+            self.assertIsNotNone(fieldtemplate.load(tmp).match(gen.manifest["preview_code"]))
+            for name in ("sizes", "types", "appearance"):
+                self.assertEqual((Path(tmp)/"tables"/(name+".csv")).read_bytes(),
+                                 (gen.dir/"data"/(name+".csv")).read_bytes())
+            for row in csv.DictReader((Path(tmp)/"tables/appearance.csv").read_text().splitlines()):
+                self.assertEqual(row["status"], "approximate")
+                self.assertEqual(row["source"], "S752")
+        rows = [c["params"] for c in batches[1] if c["command"] == "config.row" and "values" in c["params"]]
+        self.assertEqual({r["name"] for r in rows}, set(gear.SIZES))
+        rules = [c for c in batches[1] if c["command"] == "config.rule"][0]["params"]["rules"]
+        self.assertEqual(len(rules), 250)
+        for line in gen.codes():
+            if line.valid:
+                self.assertIn(gear.parse(line.code).dims["key"], gear.SIZES)
+            else:
+                with self.assertRaisesRegex(ValueError, gear.ERROR): gear.parse(line.code)
+
+    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    def test_gear_python_and_parametric_resolver_parity(self):
+        from runtime.parametric.package import Package
+        gen = registry.Generator(ROOT / "vendors/misumi/gear/spur-gear")
+        gear = gen.module("gear")
+        package = Package(gen.dir/"parametric/spur-gear")
+        for line in gen.codes():
+            result = package.parse(line.code)
+            self.assertEqual(result["ok"], line.valid, (line.code, result))
+            if line.valid:
+                part = gear.parse(line.code)
+                self.assertEqual(result["configuration"], part.dims["key"])
+                self.assertEqual(float(result["parameters"]["bore"].split()[0]), part.bore)
+            else:
+                self.assertEqual(result["message"], gear.ERROR)
+
     def test_text_escape_is_declared_and_not_template_level(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "generator.toml"
