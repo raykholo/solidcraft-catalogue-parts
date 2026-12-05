@@ -1,0 +1,31 @@
+id = "misumi.spline.hollow-ball-spline"
+name = "MISUMI Economy ball splines: hollow plain, straight and round flange"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-BKSM16-300"
+[entry]
+build = "spline:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Ball spline", "Plain ball spline"]
+keywords = ["linear torque transmission", "spline shaft assembly"]
+[[declares.matches]]
+id = "hollow-ball-spline"
+generator = "hollow-ball-spline"
+pattern = '^E-BKS[SM](?P<diameter>\d+)-\d+(?:-[A-Z0-9]+)*$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{diameter}" }
+examples = ["E-BKSM16-300", "E-BKSS13-300"]
+negative_examples = ["E-B", "E-BXX16-300"]
+[inputs]
+type = { choices = ["E-BKSM", "E-BKSS"] }
+diameter_mm = { choices = [13, 16, 20, 25, 30] }
+length_mm = { min = 60, max = 800 }
+nuts = { choices = [1, 2] }
+surface = { choices = ["plain", "NKR"] }
+[guarantee]
+not_guaranteed = ["Spline grooves and internal ball tracks are omitted; the shaft is the cited nominal envelope (appearance, approximate)", "Nut axial placement, seals, lubrication detail, keys and edge breaks are omitted (appearance, approximate)", "Plating colour and thickness and thread runout shape (appearance, approximate)", "SC, FC, PKC, QKC, TA, TB and MC machining alterations are explicitly rejected; their additional detail is outside the envelope model"]

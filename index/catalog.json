@@ -9869,6 +9869,396 @@
    "sources_hash": "sha256:a9e60275f34511a1d0870e3e97b7546065d38dc125c9ee18613df06e38797e0c"
   },
   {
+   "id": "misumi.spline.ball-spline",
+   "name": "MISUMI Economy ball splines: plain, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "Plain ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "ball-spline",
+     "generator": "ball-spline",
+     "pattern": "^E-BSS[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BSSM16-300",
+      "E-BSSS8-300"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/ball-spline",
+   "level": "Checked",
+   "sources_hash": "sha256:343b81a3f702b5efc7d84f70730752626effb0bd3b1b27f40342bd9c0ba1ad24"
+  },
+  {
+   "id": "misumi.spline.both-ends-stepped",
+   "name": "MISUMI Economy ball splines: both stepped, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "Both Stepped ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "both-ends-stepped",
+     "generator": "both-ends-stepped",
+     "pattern": "^E-BSJ[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BSJM16-300-P6-F30-Q5-E20",
+      "E-BSJS8-300-P4-F16-Q4-E16"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/both-ends-stepped",
+   "level": "Checked",
+   "sources_hash": "sha256:7f27d7a22c16243edf10873f02a82a4f63a2551ec29b6e41710f2946b283d743"
+  },
+  {
+   "id": "misumi.spline.both-ends-tapped",
+   "name": "MISUMI Economy ball splines: both tapped, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "Both Tapped ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "both-ends-tapped",
+     "generator": "both-ends-tapped",
+     "pattern": "^E-BSH[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BSHM16-300-M5-N5",
+      "E-BSHS8-300-M3-N3"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/both-ends-tapped",
+   "level": "Checked",
+   "sources_hash": "sha256:c98106a82f23e8d2400047b81892a4d06d2b1e226205c305057421ebfc4688a9"
+  },
+  {
+   "id": "misumi.spline.hollow-ball-spline",
+   "name": "MISUMI Economy ball splines: hollow plain, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "Plain ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "hollow-ball-spline",
+     "generator": "hollow-ball-spline",
+     "pattern": "^E-BKS[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BKSM16-300",
+      "E-BKSS13-300"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/hollow-ball-spline",
+   "level": "Checked",
+   "sources_hash": "sha256:6cb9a637dea125d21b4fd50706955a200d2c45f1a31804419e41a5675b01b667"
+  },
+  {
+   "id": "misumi.spline.hollow-both-ends-tapped",
+   "name": "MISUMI Economy ball splines: hollow both tapped, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "Both Tapped ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "hollow-both-ends-tapped",
+     "generator": "hollow-both-ends-tapped",
+     "pattern": "^E-BKH[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BKHM16-300-M10-N10",
+      "E-BKHS16-300-M10-N10"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/hollow-both-ends-tapped",
+   "level": "Checked",
+   "sources_hash": "sha256:a8418ae7bc3d91a2bbc177e238a4d502d89d363c5cbf5721aa57ea832052d74a"
+  },
+  {
+   "id": "misumi.spline.hollow-one-end-tapped",
+   "name": "MISUMI Economy ball splines: hollow one tapped, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "One Tapped ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "hollow-one-end-tapped",
+     "generator": "hollow-one-end-tapped",
+     "pattern": "^E-BKF[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BKFM16-300-M10",
+      "E-BKFS16-300-M10"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/hollow-one-end-tapped",
+   "level": "Checked",
+   "sources_hash": "sha256:8eada50e1a1be557ac9ba886837932bac1948ca83aec99c5be500929c2b3fffe"
+  },
+  {
+   "id": "misumi.spline.one-end-stepped",
+   "name": "MISUMI Economy ball splines: one stepped, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "One Stepped ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "one-end-stepped",
+     "generator": "one-end-stepped",
+     "pattern": "^E-BSD[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BSDM16-300-P6-F30",
+      "E-BSDS8-300-P4-F16"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/one-end-stepped",
+   "level": "Checked",
+   "sources_hash": "sha256:2421fa7ff97edee0463588619a8ff3d6a067124d4849d4c54cf313da16439455"
+  },
+  {
+   "id": "misumi.spline.one-end-tapped",
+   "name": "MISUMI Economy ball splines: one tapped, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "One Tapped ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "one-end-tapped",
+     "generator": "one-end-tapped",
+     "pattern": "^E-BSF[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BSFM16-300-M5",
+      "E-BSFS8-300-M3"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/one-end-tapped",
+   "level": "Checked",
+   "sources_hash": "sha256:b500a857893500ef4eee0aeb3b6da9d8e0b400b68418af2433be4e0a0147fa6c"
+  },
+  {
+   "id": "misumi.spline.stepped-threaded",
+   "name": "MISUMI Economy ball splines: threaded, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "Threaded ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "stepped-threaded",
+     "generator": "stepped-threaded",
+     "pattern": "^E-BSK[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BSKM16-300-P10-F30-M8-B10",
+      "E-BSKS8-300-P4-F14-M4-B12"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/stepped-threaded",
+   "level": "Checked",
+   "sources_hash": "sha256:726c9b4a348d7127606f3f753d06897fca449462407fe8126a55778c318ac3b2"
+  },
+  {
+   "id": "misumi.spline.stepped-threaded-tapped",
+   "name": "MISUMI Economy ball splines: threaded tapped, straight and round flange",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball spline",
+    "Threaded Tapped ball spline"
+   ],
+   "keywords": [
+    "linear torque transmission",
+    "spline shaft assembly"
+   ],
+   "matches": [
+    {
+     "id": "stepped-threaded-tapped",
+     "generator": "stepped-threaded-tapped",
+     "pattern": "^E-BSB[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{diameter}"
+     },
+     "examples": [
+      "E-BSBM16-300-P10-F30-M8-B10-N6",
+      "E-BSBS8-300-P4-F14-M4-B12-N3"
+     ],
+     "negative_examples": [
+      "E-B",
+      "E-BXX16-300"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/spline/stepped-threaded-tapped",
+   "level": "Checked",
+   "sources_hash": "sha256:d4a77d85257a4172e88a7ec4a476f4695035d61f7d107b49c08cf7f02afedf8c"
+  },
+  {
    "id": "misumi.sprocket.roller-chain",
    "name": "MISUMI Economy roller chains and attachment links",
    "version": "0.1.5",

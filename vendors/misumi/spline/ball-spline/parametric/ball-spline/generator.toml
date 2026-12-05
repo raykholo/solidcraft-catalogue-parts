@@ -1,0 +1,89 @@
+format = "solidcraft-generator/2"
+id = "ball-spline-misumi"
+name = "MISUMI Economy ball spline envelope"
+license = "CC0-1.0"
+model = "ball-spline.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+D = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+d = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+D1 = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+L1 = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+D2 = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+H = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+pcd = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+X = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+Y = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+Z = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+L = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+M = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+N = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+P = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+F = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+Q = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+E = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+B = { type = "decimal", min = 0, max = 2000, unit = "mm" }
+nuts = { type = "decimal", min = 0, max = 2000 }
+tap_factor = { type = "decimal", min = 0, max = 2000 }
+plated = { type = "decimal", min = 0, max = 2000 }
+rowno = { type = "decimal", min = 0, max = 2000 }
+hole_angle = { type = "decimal", min = 0, max = 2000, unit = "deg" }
+hole_count = { type = "decimal", min = 0, max = 2000 }
+[[template]]
+pattern = '{raw}'
+[rows."E-BSSS8"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSS10"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSS13"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSS16"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSS20"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSS25"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSS30"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSM8"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSM10"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSM13"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSM16"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSM20"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSM25"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
+[rows."E-BSSM30"]
+source = "S1: MISUMI Economy catalogue 2025"
+page = "p.495"
+status = "verified"
