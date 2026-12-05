@@ -1,0 +1,3329 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.50.0",
+ "id": "misumi-bs-left-right-ball-screw",
+ "name": "MISUMI Economy left right ball screw",
+ "description": "MISUMI Economy left right ball screw. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.bs.left-right-ball-screw 0.2.0 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Ball grooves and ball recirculation internals (appearance, approximate): omitted; Nut bore and installed nut position (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S339",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page339.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/339.jpg)",
+   "pages": "03-042 (HTML 339)"
+  },
+  {
+   "id": "S340",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page340.html and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page341.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/340.jpg and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/341.jpg)",
+   "pages": "03-043 (HTML 340-341)"
+  },
+  {
+   "id": "S341",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page341.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/341.jpg)",
+   "pages": "03-044 (HTML 341)"
+  },
+  {
+   "id": "S342",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page342.html and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page343.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/342.jpg and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/343.jpg)",
+   "pages": "03-045 (HTML 342-343)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Ball screw"
+  ],
+  "keywords": [
+   "ball screw",
+   "shaft",
+   "nut",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "left-right-ball-screw",
+    "generator": "screw",
+    "pattern": "^E-KLR(?P<size>\\d{2})(?P<lead>\\d{2})-(?P<length>\\d+)(?P<options>(?:-[A-Z0-9]+)*)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "diameter_mm": "{size}",
+     "lead_mm": "{lead}",
+     "length_mm": "{length}"
+    },
+    "examples": [
+     "E-KLR0401-90"
+    ],
+    "negative": [
+     "XYZ1204-150",
+     "E-KLR0401-90X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "base",
+     "enum": [
+      "E-KLR0401",
+      "E-KLR0801",
+      "E-KLR0802",
+      "E-KLR0804",
+      "E-KLR0805",
+      "E-KLR0810",
+      "E-KLR1002",
+      "E-KLR1004",
+      "E-KLR1010"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 100000,
+      "digits": 0
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "reversal",
+       "enum": [
+        "RLC"
+       ]
+      }
+     ],
+     "default": {
+      "reversal": ""
+     }
+    }
+   ]
+  ],
+  "refuse": "Expected a catalogue ball screw code TYPEsizelead-length, optionally -RLC"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "key": "text",
+    "kind": "text",
+    "type": "text",
+    "size": "number",
+    "lead": "number",
+    "D": "number",
+    "N": "number",
+    "T": "number",
+    "H": "number",
+    "W": "number",
+    "PCD": "number",
+    "hole": "number",
+    "holes": "number",
+    "nut_length": "number",
+    "flange_offset": "number",
+    "support_D": "number",
+    "support_L": "number",
+    "fixed_D": "number",
+    "fixed_L": "number",
+    "tip_D": "number",
+    "tip_L": "number",
+    "thread_L": "number",
+    "groove_D": "number",
+    "groove_W": "number",
+    "groove_end": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "step_D": "number",
+    "step_L": "number",
+    "flat_W": "number",
+    "flat_L": "number",
+    "center_W": "number",
+    "center_L": "number",
+    "cb_D": "number",
+    "cb_depth": "number",
+    "collar_D": "number",
+    "collar_bore": "number",
+    "collar_L": "number",
+    "thread_pitch": "number",
+    "shaft_C": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,kind,type,size,lead,D,N,T,H,W,PCD,hole,holes,nut_length,flange_offset,support_D,support_L,fixed_D,fixed_L,tip_D,tip_L,thread_L,groove_D,groove_W,groove_end,lmin,lmax,source,page,status,step_D,step_L,flat_W,flat_L,center_W,center_L,cb_D,cb_depth,collar_D,collar_bore,collar_L,thread_pitch,shaft_C\nE-KLR0401,lr-collar,E-KLR,4,1,4,9,3,19,13,14,2.9,4,13,10,3,7,3,21,2,5,6,2.7,0.5,4.35,90,130,S339,339,published,0,0,0,0,3,4,0,0,5,3.1,4,0.5,0\nE-KLR0801,lr4,E-KLR,8,1,8,13,4,26,17,20,3.4,4,15,11,6,9,6,22.5,4.5,7.5,7,5.7,0.8,6.8,110,290,S340,340,published,0,0,0,0,7,6,0,0,0,0,0,0.75,0\nE-KLR0802,lr4,E-KLR,8,2,8,15,4,28,18,22,3.4,4,17,13,6,9,6,22.5,4.5,7.5,7,5.7,0.8,6.8,110,290,S340,340,published,0,0,0,0,7,6,0,0,0,0,0,0.75,0\nE-KLR0804,lr2,E-KLR,8,4,8,21,5,38,23,31,4.5,2,28,23,6,9,6,22.5,4.5,7.5,7,5.7,0.8,6.8,130,290,S340,340,published,0,0,0,0,7,6,0,0,0,0,0,0.75,0\nE-KLR0805,lr4,E-KLR,8,5,8,18,4,31,20,25,3.4,4,28,24,6,9,6,22.5,4.5,7.5,7,5.7,0.8,6.8,130,290,S341,341,published,0,0,0,0,7,6,0,0,0,0,0,0.75,0\nE-KLR0810,lr4,E-KLR,8,10,8,18,4,31,20,25,3.4,4,24,13,6,9,6,22.5,4.5,7.5,7,5.7,0.8,6.8,130,290,S341,341,published,0,0,0,0,7,6,0,0,0,0,0,0.75,0\nE-KLR1002,lr4,E-KLR,10,2,10,17,5,34,21,26,4.5,4,19,14,6,9,8,27,6,10,9,5.7,0.8,6.8,120,390,S342,342,published,0,0,0,0,8,6,0,0,0,0,0,1,0\nE-KLR1004,lr4,E-KLR,10,4,10,24,5,41,26,33,4.5,4,29,24,6,9,8,27,6,10,9,5.7,0.8,6.8,140,390,S342,342,published,0,0,0,0,8,6,0,0,0,0,0,1,0\nE-KLR1010,lr4,E-KLR,10,10,10,23,5,40,25,32,4.5,4,24,13,6,9,8,27,6,10,9,5.7,0.8,6.8,140,390,S342,342,published,0,0,0,0,8,6,0,0,0,0,0,1,0\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "key": "base"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "concat(base, \"-\", length, reversal == \"\" ? \"\" : \"-RLC\")"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI \", s.type, \", shaft \", s.D, \" mm, lead \", s.lead, \" mm; nominal catalogue geometry\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "length < s.lmin || length > s.lmax",
+   "refuse": "Length must be {s.lmin}..{s.lmax} mm in 1 mm increments"
+  },
+  {
+   "when": "reversal == \"RLC\" && (s.type == \"C-TBSE\" || s.type == \"C-TBSB\")",
+   "refuse": "Unsupported alteration; only RLC nut reversal is supported for precision screws"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft profile"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${((s.groove_end - s.groove_W) - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${(s.groove_end - s.groove_W)}",
+      "${((s.groove_D / 2) - 0)}"
+     ],
+     [
+      "${(s.groove_end - 0)}",
+      "${(s.groove_D / 2)}"
+     ],
+     [
+      "${s.groove_end}",
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${(s.support_L - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${s.support_L}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.fixed_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((length - s.tip_L) - s.shaft_C)}",
+      "${(s.fixed_D / 2)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.tip_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(length - s.shaft_C)}",
+      "${(s.tip_D / 2)}"
+     ],
+     [
+      "${length}",
+      0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Shaft",
+    "body_name": "${code} shaft"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(-s.D)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(s.center_W / 2)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${(((length - s.tip_L) - s.thread_L) + (s.thread_L / 2))}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "designation": "M${s.fixed_D}x${s.thread_pitch}",
+    "extent": "length",
+    "length": "${s.thread_L}",
+    "from": [
+     "${((length - s.tip_L) - s.thread_L)}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "name": "Fixed journal thread"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.collar_D}",
+    "height": "${s.collar_L}",
+    "base": [
+     "${((length - s.tip_L) - s.fixed_L)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Accessory collar",
+    "body_name": "${code} collar"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.collar_bore}",
+    "height": "${s.collar_L}",
+    "base": [
+     "${((length - s.tip_L) - s.fixed_L)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Collar bore",
+    "targets": [
+     "${code} collar"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 1"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 2"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "S55C equivalent shaft; catalogue steel nut"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft profile"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${((s.groove_end - s.groove_W) - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${(s.groove_end - s.groove_W)}",
+      "${((s.groove_D / 2) - 0)}"
+     ],
+     [
+      "${(s.groove_end - 0)}",
+      "${(s.groove_D / 2)}"
+     ],
+     [
+      "${s.groove_end}",
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${(s.support_L - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${s.support_L}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.fixed_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((length - s.tip_L) - s.shaft_C)}",
+      "${(s.fixed_D / 2)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.tip_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(length - s.shaft_C)}",
+      "${(s.tip_D / 2)}"
+     ],
+     [
+      "${length}",
+      0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Shaft",
+    "body_name": "${code} shaft"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(-s.D)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(s.center_W / 2)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${(((length - s.tip_L) - s.thread_L) + (s.thread_L / 2))}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "designation": "M${s.fixed_D}x${s.thread_pitch}",
+    "extent": "length",
+    "length": "${s.thread_L}",
+    "from": [
+     "${((length - s.tip_L) - s.thread_L)}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "name": "Fixed journal thread"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.collar_D}",
+    "height": "${s.collar_L}",
+    "base": [
+     "${((length - s.tip_L) - s.fixed_L)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Accessory collar",
+    "body_name": "${code} collar"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.collar_bore}",
+    "height": "${s.collar_L}",
+    "base": [
+     "${((length - s.tip_L) - s.fixed_L)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Collar bore",
+    "targets": [
+     "${code} collar"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 1"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 2"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "S55C equivalent shaft; catalogue steel nut"
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   },
+   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft profile"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${((s.groove_end - s.groove_W) - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${(s.groove_end - s.groove_W)}",
+      "${((s.groove_D / 2) - 0)}"
+     ],
+     [
+      "${(s.groove_end - 0)}",
+      "${(s.groove_D / 2)}"
+     ],
+     [
+      "${s.groove_end}",
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${(s.support_L - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${s.support_L}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.fixed_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((length - s.tip_L) - s.shaft_C)}",
+      "${(s.fixed_D / 2)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.tip_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(length - s.shaft_C)}",
+      "${(s.tip_D / 2)}"
+     ],
+     [
+      "${length}",
+      0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Shaft",
+    "body_name": "${code} shaft"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(-s.D)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(s.center_W / 2)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${(((length - s.tip_L) - s.thread_L) + (s.thread_L / 2))}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "designation": "M${s.fixed_D}x${s.thread_pitch}",
+    "extent": "length",
+    "length": "${s.thread_L}",
+    "from": [
+     "${((length - s.tip_L) - s.thread_L)}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "name": "Fixed journal thread"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 1"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 2"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "S55C equivalent shaft; catalogue steel nut"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft profile"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${((s.groove_end - s.groove_W) - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${(s.groove_end - s.groove_W)}",
+      "${((s.groove_D / 2) - 0)}"
+     ],
+     [
+      "${(s.groove_end - 0)}",
+      "${(s.groove_D / 2)}"
+     ],
+     [
+      "${s.groove_end}",
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${(s.support_L - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${s.support_L}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.fixed_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((length - s.tip_L) - s.shaft_C)}",
+      "${(s.fixed_D / 2)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.tip_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(length - s.shaft_C)}",
+      "${(s.tip_D / 2)}"
+     ],
+     [
+      "${length}",
+      0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Shaft",
+    "body_name": "${code} shaft"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(-s.D)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(s.center_W / 2)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${(((length - s.tip_L) - s.thread_L) + (s.thread_L / 2))}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "designation": "M${s.fixed_D}x${s.thread_pitch}",
+    "extent": "length",
+    "length": "${s.thread_L}",
+    "from": [
+     "${((length - s.tip_L) - s.thread_L)}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "name": "Fixed journal thread"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 1"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 2"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * 0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.49999999999999994)}",
+     "${((s.PCD / 2) * -0.8660254037844387)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000001)}",
+     "${((s.PCD / 2) * -0.8660254037844386)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.5000000000000004)}",
+     "${((s.PCD / 2) * 0.8660254037844384)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "S55C equivalent shaft; catalogue steel nut"
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   },
+   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft profile"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${((s.groove_end - s.groove_W) - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${(s.groove_end - s.groove_W)}",
+      "${((s.groove_D / 2) - 0)}"
+     ],
+     [
+      "${(s.groove_end - 0)}",
+      "${(s.groove_D / 2)}"
+     ],
+     [
+      "${s.groove_end}",
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${(s.support_L - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${s.support_L}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.fixed_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((length - s.tip_L) - s.shaft_C)}",
+      "${(s.fixed_D / 2)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.tip_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(length - s.shaft_C)}",
+      "${(s.tip_D / 2)}"
+     ],
+     [
+      "${length}",
+      0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Shaft",
+    "body_name": "${code} shaft"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(-s.D)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(s.center_W / 2)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${(((length - s.tip_L) - s.thread_L) + (s.thread_L / 2))}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "designation": "M${s.fixed_D}x${s.thread_pitch}",
+    "extent": "length",
+    "length": "${s.thread_L}",
+    "from": [
+     "${((length - s.tip_L) - s.thread_L)}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "name": "Fixed journal thread"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 1"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.0)}",
+     "${((s.PCD / 2) * 1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 1.2246467991473532e-16)}",
+     "${((s.PCD / 2) * -1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 2"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.0)}",
+     "${((s.PCD / 2) * 1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 1.2246467991473532e-16)}",
+     "${((s.PCD / 2) * -1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "S55C equivalent shaft; catalogue steel nut"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft profile"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${((s.groove_end - s.groove_W) - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${(s.groove_end - s.groove_W)}",
+      "${((s.groove_D / 2) - 0)}"
+     ],
+     [
+      "${(s.groove_end - 0)}",
+      "${(s.groove_D / 2)}"
+     ],
+     [
+      "${s.groove_end}",
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${(s.support_L - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${s.support_L}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.fixed_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${((length - s.tip_L) - s.shaft_C)}",
+      "${(s.fixed_D / 2)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.tip_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(length - s.shaft_C)}",
+      "${(s.tip_D / 2)}"
+     ],
+     [
+      "${length}",
+      0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Shaft",
+    "body_name": "${code} shaft"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(-s.D)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.center_L}",
+    "width": "${(s.D - (s.center_W / 2))}",
+    "height": "${(s.D * 2)}",
+    "corner": [
+     "${((s.support_L + (((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) / 2)) - (s.center_L / 2))}",
+     "${(s.center_W / 2)}",
+     "${(-s.D)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} shaft"
+    ],
+    "name": "Wrench flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${(((length - s.tip_L) - s.thread_L) + (s.thread_L / 2))}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "designation": "M${s.fixed_D}x${s.thread_pitch}",
+    "extent": "length",
+    "length": "${s.thread_L}",
+    "from": [
+     "${((length - s.tip_L) - s.thread_L)}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "name": "Fixed journal thread"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 1"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 0.0)}",
+     "${((s.PCD / 2) * 1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 2)) - (s.nut_length / 2)) + ((s.nut_length - s.flange_offset) - s.T))}",
+     "${((s.PCD / 2) * 1.2246467991473532e-16)}",
+     "${((s.PCD / 2) * -1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 2"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 2"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.0)}",
+     "${((s.PCD / 2) * 1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 1.5) / 2)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 1.2246467991473532e-16)}",
+     "${((s.PCD / 2) * -1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 2"
+    ]
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "S55C equivalent shaft; catalogue steel nut"
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   },
+   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-KLR0401-90",
+   "dimensions": {
+    "length": 90.0
+   }
+  },
+  {
+   "code": "E-KLR0801-110",
+   "dimensions": {
+    "length": 110.0
+   }
+  },
+  {
+   "code": "E-KLR0802-110",
+   "dimensions": {
+    "length": 110.0
+   }
+  },
+  {
+   "code": "E-KLR0804-130",
+   "dimensions": {
+    "length": 130.0
+   }
+  },
+  {
+   "code": "E-KLR0805-130",
+   "dimensions": {
+    "length": 130.0
+   }
+  },
+  {
+   "code": "E-KLR0810-130",
+   "dimensions": {
+    "length": 130.0
+   }
+  },
+  {
+   "code": "E-KLR1002-120",
+   "dimensions": {
+    "length": 120.0
+   }
+  },
+  {
+   "code": "E-KLR1004-140",
+   "dimensions": {
+    "length": 140.0
+   }
+  },
+  {
+   "code": "E-KLR1010-140",
+   "dimensions": {
+    "length": 140.0
+   }
+  },
+  {
+   "code": "E-KLR0401-90-RLC",
+   "dimensions": {
+    "length": 90.0
+   }
+  },
+  {
+   "code": "E-KLR0801-110-RLC",
+   "dimensions": {
+    "length": 110.0
+   }
+  },
+  {
+   "code": "E-KLR0802-110-RLC",
+   "dimensions": {
+    "length": 110.0
+   }
+  },
+  {
+   "code": "E-KLR0804-130-RLC",
+   "dimensions": {
+    "length": 130.0
+   }
+  },
+  {
+   "code": "E-KLR0805-130-RLC",
+   "dimensions": {
+    "length": 130.0
+   }
+  },
+  {
+   "code": "E-KLR0810-130-RLC",
+   "dimensions": {
+    "length": 130.0
+   }
+  },
+  {
+   "code": "E-KLR1002-120-RLC",
+   "dimensions": {
+    "length": 120.0
+   }
+  },
+  {
+   "code": "E-KLR1004-140-RLC",
+   "dimensions": {
+    "length": 140.0
+   }
+  },
+  {
+   "code": "E-KLR1010-140-RLC",
+   "dimensions": {
+    "length": 140.0
+   }
+  },
+  {
+   "code": "E-KLR0401-130",
+   "dimensions": {
+    "length": 130.0
+   }
+  },
+  {
+   "code": "E-KLR0801-290",
+   "dimensions": {
+    "length": 290.0
+   }
+  },
+  {
+   "code": "E-KLR0802-290",
+   "dimensions": {
+    "length": 290.0
+   }
+  },
+  {
+   "code": "E-KLR0804-290",
+   "dimensions": {
+    "length": 290.0
+   }
+  },
+  {
+   "code": "E-KLR0805-290",
+   "dimensions": {
+    "length": 290.0
+   }
+  },
+  {
+   "code": "E-KLR0810-290",
+   "dimensions": {
+    "length": 290.0
+   }
+  },
+  {
+   "code": "E-KLR1002-390",
+   "dimensions": {
+    "length": 390.0
+   }
+  },
+  {
+   "code": "E-KLR1004-390",
+   "dimensions": {
+    "length": 390.0
+   }
+  },
+  {
+   "code": "E-KLR1010-390",
+   "dimensions": {
+    "length": 390.0
+   }
+  },
+  {
+   "code": "E-KLR0401-90-UNKNOWN",
+   "invalid": true,
+   "message_contains": "Expected a catalogue ball screw code TYPEsizelead-length, optionally -RLC"
+  },
+  {
+   "code": "E-KLR9901-150",
+   "invalid": true,
+   "message_contains": "Expected a catalogue ball screw code TYPEsizelead-length, optionally -RLC"
+  },
+  {
+   "code": "E-KLR0401-1",
+   "invalid": true,
+   "message_contains": "Length must be 90..130 mm in 1 mm increments"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.bs.left-right-ball-screw",
+  "version": "0.2.0",
+  "sources_hash": "sha256:a2373fbcfa79834708cf33509cc63062c13d835c27f540f19979da9ce4faab53",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

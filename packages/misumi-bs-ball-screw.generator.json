@@ -1,0 +1,992 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.50.0",
+ "id": "misumi-bs-ball-screw",
+ "name": "MISUMI Economy ball screw",
+ "description": "MISUMI Economy ball screw. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.bs.ball-screw 0.2.0 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Ball grooves and ball recirculation internals (appearance, approximate): omitted; Nut bore and installed nut position (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S318",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page318.html and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page319.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/318.jpg and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/319.jpg)",
+   "pages": "03-021 (HTML 318-319)"
+  },
+  {
+   "id": "S320",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page320.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/320.jpg)",
+   "pages": "03-023 (HTML 320)"
+  },
+  {
+   "id": "S321",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page321.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/321.jpg)",
+   "pages": "03-024 (HTML 321)"
+  },
+  {
+   "id": "S322",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page322.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/322.jpg)",
+   "pages": "03-025 (HTML 322)"
+  },
+  {
+   "id": "S323",
+   "title": "MISUMI FA Economy series Products Catalog 2025",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page323.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/323.jpg)",
+   "pages": "03-026 (HTML 323)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Ball screw"
+  ],
+  "keywords": [
+   "ball screw",
+   "shaft",
+   "nut",
+   "MISUMI Economy"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "ball-screw",
+    "generator": "screw",
+    "pattern": "^C-TBS[EB](?P<size>\\d{2})(?P<lead>\\d{2})-(?P<length>\\d+)(?P<options>(?:-[A-Z0-9]+)*)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "diameter_mm": "{size}",
+     "lead_mm": "{lead}",
+     "length_mm": "{length}"
+    },
+    "examples": [
+     "C-TBSE1204-150"
+    ],
+    "negative": [
+     "XYZ1204-150",
+     "C-TBSE1204-150X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "base",
+     "enum": [
+      "C-TBSE1204",
+      "C-TBSB1204",
+      "C-TBSE1205",
+      "C-TBSB1205",
+      "C-TBSE1210",
+      "C-TBSB1210",
+      "C-TBSE1505",
+      "C-TBSB1505",
+      "C-TBSE1510",
+      "C-TBSB1510",
+      "C-TBSE1516",
+      "C-TBSB1516",
+      "C-TBSE1520",
+      "C-TBSB1520",
+      "C-TBSE2005",
+      "C-TBSB2005",
+      "C-TBSE2010",
+      "C-TBSB2010",
+      "C-TBSE2020",
+      "C-TBSB2020",
+      "C-TBSE2505",
+      "C-TBSB2505",
+      "C-TBSE2510",
+      "C-TBSB2510",
+      "C-TBSE2525",
+      "C-TBSB2525",
+      "C-TBSE3205",
+      "C-TBSB3205",
+      "C-TBSE3210",
+      "C-TBSB3210",
+      "C-TBSE3232",
+      "C-TBSB3232"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 100000,
+      "digits": 0
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "reversal",
+       "enum": [
+        "RLC"
+       ]
+      }
+     ],
+     "default": {
+      "reversal": ""
+     }
+    }
+   ]
+  ],
+  "refuse": "Expected a catalogue ball screw code TYPEsizelead-length, optionally -RLC"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "key": "text",
+    "kind": "text",
+    "type": "text",
+    "size": "number",
+    "lead": "number",
+    "D": "number",
+    "N": "number",
+    "T": "number",
+    "H": "number",
+    "W": "number",
+    "PCD": "number",
+    "hole": "number",
+    "holes": "number",
+    "nut_length": "number",
+    "flange_offset": "number",
+    "support_D": "number",
+    "support_L": "number",
+    "fixed_D": "number",
+    "fixed_L": "number",
+    "tip_D": "number",
+    "tip_L": "number",
+    "thread_L": "number",
+    "groove_D": "number",
+    "groove_W": "number",
+    "groove_end": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "step_D": "number",
+    "step_L": "number",
+    "flat_W": "number",
+    "flat_L": "number",
+    "center_W": "number",
+    "center_L": "number",
+    "cb_D": "number",
+    "cb_depth": "number",
+    "collar_D": "number",
+    "collar_bore": "number",
+    "collar_L": "number",
+    "thread_pitch": "number",
+    "shaft_C": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,kind,type,size,lead,D,N,T,H,W,PCD,hole,holes,nut_length,flange_offset,support_D,support_L,fixed_D,fixed_L,tip_D,tip_L,thread_L,groove_D,groove_W,groove_end,lmin,lmax,source,page,status,step_D,step_L,flat_W,flat_L,center_W,center_L,cb_D,cb_depth,collar_D,collar_bore,collar_L,thread_pitch,shaft_C\nC-TBSE1204,normal6,C-TBSE,12,4,12,24,8,42,30,32,4.5,6,36,28,8,10,10,36,8,15,11,7.6,0.9,7.9,150,800,S318,318,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSB1204,normal6,C-TBSB,12,4,12,24,8,42,30,32,4.5,6,36,28,8,10,10,39,8,15,16,7.6,0.9,7.9,150,800,S318,318,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSE1205,normal6,C-TBSE,12,5,12,24,10,40,30,32,4.5,6,31,21,8,10,10,36,8,15,11,7.6,0.9,7.9,150,800,S318,318,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSB1205,normal6,C-TBSB,12,5,12,24,10,40,30,32,4.5,6,31,21,8,10,10,39,8,15,16,7.6,0.9,7.9,150,800,S318,318,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSE1210,normal6,C-TBSE,12,10,12,24,10,40,30,32,4.5,6,48.5,38.5,8,10,10,36,8,15,11,7.6,0.9,7.9,150,800,S318,318,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSB1210,normal6,C-TBSB,12,10,12,24,10,40,30,32,4.5,6,48.5,38.5,8,10,10,39,8,15,16,7.6,0.9,7.9,150,800,S318,318,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSE1505,normal6,C-TBSE,15,5,16,28,10,48,40,38,5.5,6,42,32,10,11,12,36,10,15,11,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSB1505,normal6,C-TBSB,15,5,16,28,10,48,40,38,5.5,6,42,32,10,11,12,39,10,15,14,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSE1510,normal6,C-TBSE,15,10,16,28,10,48,40,38,5.5,6,57,47,10,11,12,36,10,15,11,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSB1510,normal6,C-TBSB,15,10,16,28,10,48,40,38,5.5,6,57,47,10,11,12,39,10,15,14,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSE1516,normal6,C-TBSE,15,16,15,28,10,48,40,38,5.5,6,45,35,10,11,12,36,10,15,11,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSB1516,normal6,C-TBSB,15,16,15,28,10,48,40,38,5.5,6,45,35,10,11,12,39,10,15,14,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSE1520,normal6,C-TBSE,15,20,15,28,10,48,40,38,5.5,6,57,47,10,11,12,36,10,15,11,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSB1520,normal6,C-TBSB,15,20,15,28,10,48,40,38,5.5,6,57,47,10,11,12,39,10,15,14,9.6,1.15,9.15,150,1200,S320,320,published,0,0,0,0,0,0,0,0,0,0,0,1,0.5\nC-TBSE2005,normal6,C-TBSE,20,5,20,36,10,58,44,47,6.6,6,51,41,15,13,15,49,12,20,13,14.3,1.15,10.15,200,2000,S321,321,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSB2005,normal6,C-TBSB,20,5,20,36,10,58,44,47,6.6,6,51,41,15,13,15,40,12,20,12,14.3,1.15,10.15,200,2000,S321,321,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSE2010,normal6,C-TBSE,20,10,20,36,10,58,44,47,6.6,6,60,50,15,13,15,49,12,20,13,14.3,1.15,10.15,200,2000,S321,321,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSB2010,normal6,C-TBSB,20,10,20,36,10,58,44,47,6.6,6,60,50,15,13,15,40,12,20,12,14.3,1.15,10.15,200,2000,S321,321,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSE2020,normal6,C-TBSE,20,20,20,36,10,58,44,47,6.6,6,57,47,15,13,15,49,12,20,13,14.3,1.15,10.15,200,2000,S321,321,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSB2020,normal6,C-TBSB,20,20,20,36,10,58,44,47,6.6,6,57,47,15,13,15,40,12,20,12,14.3,1.15,10.15,200,2000,S321,321,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSE2505,normal6,C-TBSE,25,5,25,40,10,62,48,51,6.6,6,51,41,20,19,20,64,15,27,17,19,1.35,15.35,200,2000,S322,322,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSB2505,normal6,C-TBSB,25,5,25,40,10,62,48,51,6.6,6,51,41,20,16,20,53,15,27,15,19,1.35,13.35,200,2000,S322,322,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSE2510,normal6,C-TBSE,25,10,25,40,12,62,48,51,6.6,6,85,73,20,19,20,64,15,27,17,19,1.35,15.35,200,2000,S322,322,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSB2510,normal6,C-TBSB,25,10,25,40,12,62,48,51,6.6,6,85,73,20,16,20,53,15,27,15,19,1.35,13.35,200,2000,S322,322,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSE2525,normal6,C-TBSE,25,25,25,40,12,62,48,51,6.6,6,70,58,20,19,20,64,15,27,17,19,1.35,15.35,200,2000,S322,322,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSB2525,normal6,C-TBSB,25,25,25,40,12,62,48,51,6.6,6,70,58,20,16,20,53,15,27,15,19,1.35,13.35,200,2000,S322,322,published,0,0,0,0,0,0,0,0,0,0,0,1,1\nC-TBSE3205,normal6,C-TBSE,32,5,32,50,12,80,62,65,9,6,52,40,25,20,25,76,20,33,20,23.9,1.35,16.35,300,2000,S323,323,published,0,0,0,0,0,0,0,0,0,0,0,1.5,1.5\nC-TBSB3205,normal6,C-TBSB,32,5,32,50,12,80,62,65,9,6,52,40,25,20,25,65,20,33,18,23.9,1.35,16.35,300,2000,S323,323,published,0,0,0,0,0,0,0,0,0,0,0,1.5,1.5\nC-TBSE3210,normal6,C-TBSE,32,10,32,50,12,80,62,65,9,6,90,78,25,20,25,76,20,33,20,23.9,1.35,16.35,300,2000,S323,323,published,0,0,0,0,0,0,0,0,0,0,0,1.5,1.5\nC-TBSB3210,normal6,C-TBSB,32,10,32,50,12,80,62,65,9,6,90,78,25,20,25,65,20,33,18,23.9,1.35,16.35,300,2000,S323,323,published,0,0,0,0,0,0,0,0,0,0,0,1.5,1.5\nC-TBSE3232,normal6,C-TBSE,32,32,32,50,13,80,62,65,9,6,84,71,25,20,25,76,20,33,20,23.9,1.35,16.35,300,2000,S323,323,published,0,0,0,0,0,0,0,0,0,0,0,1.5,1.5\nC-TBSB3232,normal6,C-TBSB,32,32,32,50,13,80,62,65,9,6,84,71,25,20,25,65,20,33,18,23.9,1.35,16.35,300,2000,S323,323,published,0,0,0,0,0,0,0,0,0,0,0,1.5,1.5\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "s",
+   "key": {
+    "key": "base"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "concat(base, \"-\", length, reversal == \"\" ? \"\" : \"-RLC\")"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI \", s.type, \", shaft \", s.D, \" mm, lead \", s.lead, \" mm; nominal catalogue geometry\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "length < s.lmin || length > s.lmax",
+   "refuse": "Length must be {s.lmin}..{s.lmax} mm in 1 mm increments"
+  },
+  {
+   "when": "reversal == \"RLC\" && (s.type == \"C-TBSE\" || s.type == \"C-TBSB\")",
+   "refuse": "Unsupported alteration; only RLC nut reversal is supported for precision screws"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Shaft profile"
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${((s.groove_end - s.groove_W) - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${(s.groove_end - s.groove_W)}",
+      "${((s.groove_D / 2) - 0)}"
+     ],
+     [
+      "${(s.groove_end - 0)}",
+      "${(s.groove_D / 2)}"
+     ],
+     [
+      "${s.groove_end}",
+      "${((s.support_D / 2) - 0)}"
+     ],
+     [
+      "${(s.support_L - 0)}",
+      "${(s.support_D / 2)}"
+     ],
+     [
+      "${s.support_L}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(s.support_L + s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.shaft_C)}",
+      "${(s.D / 2)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(((length - s.fixed_L) - s.tip_L) - s.step_L)}",
+      "${((s.fixed_D / 2) - 0)}"
+     ],
+     [
+      "${((length - s.tip_L) - s.shaft_C)}",
+      "${(s.fixed_D / 2)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.fixed_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${(length - s.tip_L)}",
+      "${((s.tip_D / 2) - 0)}"
+     ],
+     [
+      "${(length - s.shaft_C)}",
+      "${(s.tip_D / 2)}"
+     ],
+     [
+      "${length}",
+      "${((s.tip_D / 2) - s.shaft_C)}"
+     ],
+     [
+      "${length}",
+      0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Shaft",
+    "body_name": "${code} shaft"
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${(((length - s.tip_L) - s.thread_L) + (s.thread_L / 2))}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "designation": "M${s.fixed_D}x${s.thread_pitch}",
+    "extent": "length",
+    "length": "${s.thread_L}",
+    "from": [
+     "${((length - s.tip_L) - s.thread_L)}",
+     "${(s.fixed_D / 2)}",
+     0
+    ],
+    "name": "Fixed journal thread"
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.N}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "new",
+    "name": "Nut barrel",
+    "body_name": "${code} nut 1"
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.H}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "name": "Mounting flange",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(-s.H)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${s.T}",
+    "width": "${(s.H - (s.W / 2))}",
+    "height": "${(s.H * 2)}",
+    "corner": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${(s.W / 2)}",
+     "${(-s.H)}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code} nut 1"
+    ],
+    "name": "Flange flat"
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.D}",
+    "height": "${s.nut_length}",
+    "base": [
+     "${((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2))}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Nut bore (appearance, approximate)",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.0)}",
+     "${((s.PCD / 2) * 1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.7071067811865475)}",
+     "${((s.PCD / 2) * 0.7071067811865476)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 0.7071067811865476)}",
+     "${((s.PCD / 2) * -0.7071067811865475)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * 1.2246467991473532e-16)}",
+     "${((s.PCD / 2) * -1.0)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.7071067811865475)}",
+     "${((s.PCD / 2) * -0.7071067811865477)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${s.hole}",
+    "height": "${s.T}",
+    "base": [
+     "${(((s.support_L + ((((((length - s.fixed_L) - s.tip_L) - s.step_L) - s.support_L) * 0.5) / 1)) - (s.nut_length / 2)) + s.flange_offset)}",
+     "${((s.PCD / 2) * -0.7071067811865477)}",
+     "${((s.PCD / 2) * 0.7071067811865474)}"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "name": "Mounting hole",
+    "targets": [
+     "${code} nut 1"
+    ]
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "S55C equivalent shaft; catalogue steel nut"
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   },
+   "when": "s.kind == \"normal6\" && reversal == \"\""
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-TBSE1204-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSB1204-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSE1205-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSB1205-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSE1210-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSB1210-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSE1505-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSB1505-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSE1510-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSB1510-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSE1516-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSB1516-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSE1520-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSB1520-150",
+   "dimensions": {
+    "length": 150.0
+   }
+  },
+  {
+   "code": "C-TBSE2005-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSB2005-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSE2010-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSB2010-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSE2020-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSB2020-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSE2505-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSB2505-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSE2510-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSB2510-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSE2525-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSB2525-200",
+   "dimensions": {
+    "length": 200.0
+   }
+  },
+  {
+   "code": "C-TBSE3205-300",
+   "dimensions": {
+    "length": 300.0
+   }
+  },
+  {
+   "code": "C-TBSB3205-300",
+   "dimensions": {
+    "length": 300.0
+   }
+  },
+  {
+   "code": "C-TBSE3210-300",
+   "dimensions": {
+    "length": 300.0
+   }
+  },
+  {
+   "code": "C-TBSB3210-300",
+   "dimensions": {
+    "length": 300.0
+   }
+  },
+  {
+   "code": "C-TBSE3232-300",
+   "dimensions": {
+    "length": 300.0
+   }
+  },
+  {
+   "code": "C-TBSB3232-300",
+   "dimensions": {
+    "length": 300.0
+   }
+  },
+  {
+   "code": "C-TBSE1204-800",
+   "dimensions": {
+    "length": 800.0
+   }
+  },
+  {
+   "code": "C-TBSB1204-800",
+   "dimensions": {
+    "length": 800.0
+   }
+  },
+  {
+   "code": "C-TBSE1205-800",
+   "dimensions": {
+    "length": 800.0
+   }
+  },
+  {
+   "code": "C-TBSB1205-800",
+   "dimensions": {
+    "length": 800.0
+   }
+  },
+  {
+   "code": "C-TBSE1210-800",
+   "dimensions": {
+    "length": 800.0
+   }
+  },
+  {
+   "code": "C-TBSB1210-800",
+   "dimensions": {
+    "length": 800.0
+   }
+  },
+  {
+   "code": "C-TBSE1505-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSB1505-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSE1510-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSB1510-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSE1516-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSB1516-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSE1520-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSB1520-1200",
+   "dimensions": {
+    "length": 1200.0
+   }
+  },
+  {
+   "code": "C-TBSE2005-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB2005-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE2010-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB2010-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE2020-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB2020-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE2505-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB2505-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE2510-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB2510-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE2525-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB2525-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE3205-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB3205-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE3210-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB3210-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE3232-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSB3232-2000",
+   "dimensions": {
+    "length": 2000.0
+   }
+  },
+  {
+   "code": "C-TBSE1204-150-UNKNOWN",
+   "invalid": true,
+   "message_contains": "Expected a catalogue ball screw code TYPEsizelead-length, optionally -RLC"
+  },
+  {
+   "code": "C-TBSE9901-150",
+   "invalid": true,
+   "message_contains": "Expected a catalogue ball screw code TYPEsizelead-length, optionally -RLC"
+  },
+  {
+   "code": "C-TBSE1204-1",
+   "invalid": true,
+   "message_contains": "Length must be 150..800 mm in 1 mm increments"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.bs.ball-screw",
+  "version": "0.2.0",
+  "sources_hash": "sha256:99d5f1a256cb8fb80f86155390d053e0c1ce4246c30b56806c5f48d90fa55343",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
