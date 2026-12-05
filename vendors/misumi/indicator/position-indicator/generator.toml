@@ -1,0 +1,39 @@
+id = "misumi.indicator.position-indicator"
+name = "MISUMI Economy position indicators, standard, front and vertical"
+version = "0.1.2"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-DPNR3"
+[entry]
+build = "indicator:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Position indicator", "E-DPNR", "E-DPTR"]
+keywords = ["lead screw", "position indicator"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "steel-indicator"
+generator = "position-indicator"
+pattern = '^E-(?P<type>DP[NMT][RL])(?P<pitch>[1-5])(?:-(?P<collar>CSE(?:6|8|10|12)))?$'
+flags = "i"
+confidence = "exact"
+params = { spindle_pitch_mm = "{pitch}" }
+examples = ["E-DPNR3", "E-DPTR3-CSE10"]
+negative_examples = ["E-DPNR", "E-DPNR6", "E-DPNR3-CSE14", "E-DSTR3-10"]
+[[declares.matches]]
+id = "stainless-indicator"
+generator = "position-indicator"
+pattern = '^E-(?P<type>DS[NMT][RL])(?P<pitch>[1-5])-(?P<bore>6|8|10|12|14)$'
+flags = "i"
+confidence = "exact"
+params = { spindle_pitch_mm = "{pitch}", bore_mm = "{bore}" }
+examples = ["E-DSTR3-10", "E-DSNR1-6"]
+negative_examples = ["E-DSTR3", "E-DSTR3-CSE10", "E-DSTR3-9", "E-DPNR3"]
+[inputs]
+type = { choices = ["E-DPNR", "E-DPNL", "E-DPMR", "E-DPML", "E-DPTR", "E-DPTL", "E-DSNR", "E-DSNL", "E-DSMR", "E-DSML", "E-DSTR", "E-DSTL"] }
+collar = { choices = ["none", "CSE6", "CSE8", "CSE10", "CSE12"] }
+spindle_pitch_mm = { choices = [1, 2, 3, 4, 5] }
+bore_mm = { choices = [6, 8, 10, 12, 14] }
+[guarantee]
+not_guaranteed = ["Housing contour, display, edge breaks and colours (appearance, approximate); rectangular envelope only", "Dust cover, cushion sheet and set screw omitted (appearance, approximate)", "Set screw is a threaded hole only; the screw and drive recess are omitted (appearance, approximate)", "Housing top slope, window positions and backboard contour are omitted (appearance, approximate)", "Nominal bores only; F7, h7 and h9 fits are not simulated", "CSE sleeve axial position is an assembly presentation (appearance, approximate): front flush with the indicator collar"]

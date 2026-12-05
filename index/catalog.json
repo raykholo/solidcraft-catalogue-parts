@@ -5089,6 +5089,69 @@
    "sources_hash": "sha256:4bd8910c2240776d980f5e53a7ebcb8279895ed6e8259c49ce3affca4acb122c"
   },
   {
+   "id": "misumi.indicator.position-indicator",
+   "name": "MISUMI Economy position indicators, standard, front and vertical",
+   "version": "0.1.2",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Position indicator",
+    "E-DPNR",
+    "E-DPTR"
+   ],
+   "keywords": [
+    "lead screw",
+    "position indicator"
+   ],
+   "matches": [
+    {
+     "id": "steel-indicator",
+     "generator": "position-indicator",
+     "pattern": "^E-(?P<type>DP[NMT][RL])(?P<pitch>[1-5])(?:-(?P<collar>CSE(?:6|8|10|12)))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "spindle_pitch_mm": "{pitch}"
+     },
+     "examples": [
+      "E-DPNR3",
+      "E-DPTR3-CSE10"
+     ],
+     "negative_examples": [
+      "E-DPNR",
+      "E-DPNR6",
+      "E-DPNR3-CSE14",
+      "E-DSTR3-10"
+     ]
+    },
+    {
+     "id": "stainless-indicator",
+     "generator": "position-indicator",
+     "pattern": "^E-(?P<type>DS[NMT][RL])(?P<pitch>[1-5])-(?P<bore>6|8|10|12|14)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "spindle_pitch_mm": "{pitch}",
+      "bore_mm": "{bore}"
+     },
+     "examples": [
+      "E-DSTR3-10",
+      "E-DSNR1-6"
+     ],
+     "negative_examples": [
+      "E-DSTR3",
+      "E-DSTR3-CSE10",
+      "E-DSTR3-9",
+      "E-DPNR3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/indicator/position-indicator",
+   "level": "Checked",
+   "sources_hash": "sha256:48d898c529ba7dd3aa8e69e586d84f24619032482fc124c8b8efa6acbd3a033d"
+  },
+  {
    "id": "misumi.lb.ball-bushing",
    "name": "MISUMI Economy non-circulating ball bushings: straight, round, square and compact flanged",
    "version": "0.1.1",
