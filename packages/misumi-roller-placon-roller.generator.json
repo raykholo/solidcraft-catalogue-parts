@@ -1,0 +1,4731 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.50.0",
+ "id": "misumi-roller-placon-roller",
+ "name": "MISUMI Economy Placon rollers",
+ "description": "MISUMI Economy Placon rollers. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.roller.placon-roller 0.2.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate); Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate; Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes; Unspecified details use appearance.csv and are never dimension checked; Sheet thickness and channel folds (appearance, approximate); the printed channel envelope and roller sizes remain checked",
+ "sources": [
+  {
+   "id": "S1008",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Placon rollers",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1008.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/1008.jpg)",
+   "pages": "p.1008; printed 11-125"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Placon rollers"
+  ],
+  "keywords": [
+   "conveyor",
+   "material handling"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "placon-roller",
+    "generator": "placon-roller",
+    "pattern": "^E-FFSSPH(?:40(?:-ESD)?|60B|60S|60-ESD|85)-[0-9]+$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-FFSSPH40-ESD-999"
+    ],
+    "negative": [
+     "INVALID",
+     "E-FFSSPH40-ESD-999-BAD"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "selection",
+     "enum": [
+      "E-FFSSPH40",
+      "E-FFSSPH40-ESD",
+      "E-FFSSPH60B",
+      "E-FFSSPH60S",
+      "E-FFSSPH60-ESD",
+      "E-FFSSPH85"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "length_input",
+     "int": {
+      "min": 999,
+      "max": 4000
+     }
+    }
+   ]
+  ],
+  "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+ },
+ "tables": {
+  "configs": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "kind": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "topology": "text",
+    "material": "text",
+    "SP_text": "text",
+    "SH_text": "text",
+    "mode": "text",
+    "shape": "text",
+    "mount_xs": "text",
+    "dimension_names": "text",
+    "min_length": "number",
+    "max_length": "number",
+    "operations": "list"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,kind,source,page,status,topology,material,SP_text,SH_text,mode,shape,mount_xs,dimension_names,min_length,max_length,operations\nE-FFSSPH40,E-FFSSPH40,placon,S1008,p.1008,published,g0,Steel body; polypropylene rollers,,,,,[],A|D|W|pitch|H|axis_h|min_length|max_length|frame_h|length,999,4000,o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o16 o17 o18 o19 o20 o21 o22 o23 o24 o25 o26 o27 o28 o29 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 o60 o61 o62 o63 o64 o65 o66 o67 o68 o69 o70 o71 o72 o73 o74 o75 o76 o77 o78 o79 o80 o81 o82 o83 o84 o85 o86 o87 o88 o89 o90 o91 o92 o93 o94 o95 o96 o97 o98 o99 o100 o101 o102 o103 o104 o105 o106 o107 o108 o109 o110\nE-FFSSPH40-ESD,E-FFSSPH40-ESD,placon,S1008,p.1008,published,g0,Steel body; polypropylene rollers,,,,,[],A|D|W|pitch|H|axis_h|min_length|max_length|frame_h|length,999,4000,o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o16 o17 o18 o19 o20 o21 o22 o23 o24 o25 o26 o27 o28 o29 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 o60 o61 o62 o63 o64 o65 o66 o67 o68 o69 o70 o71 o72 o73 o74 o75 o76 o77 o78 o79 o80 o81 o82 o83 o84 o85 o86 o87 o88 o89 o90 o91 o92 o93 o94 o95 o96 o97 o98 o99 o100 o101 o102 o103 o104 o105 o106 o107 o108 o109 o110\nE-FFSSPH60B,E-FFSSPH60B,placon,S1008,p.1008,published,g0,Steel body; polypropylene rollers,,,,,[],A|D|W|pitch|H|axis_h|min_length|max_length|frame_h|length,999,4000,o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o16 o17 o18 o19 o20 o21 o22 o23 o24 o25 o26 o27 o28 o29 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 o60 o61 o62 o63 o64 o65 o66 o67 o68 o69 o70 o71 o72 o73 o74 o75 o76 o77 o78 o79 o80 o81 o82 o83 o84 o85 o86 o87 o88 o89 o90 o91 o92 o93 o94 o95 o96 o97 o98 o99 o100 o101 o102 o103 o104 o105 o106 o107 o108 o109 o110\nE-FFSSPH60S,E-FFSSPH60S,placon,S1008,p.1008,published,g1,Steel body; polypropylene rollers,,,,,[],A|D|W|pitch|H|axis_h|min_length|max_length|frame_h|length,999,4000,o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o16 o17 o18 o19 o20 o21 o22 o23 o24 o25 o26 o27 o28 o29 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 o60 o61 o62 o63 o64 o65 o66 o67 o68 o69 o70 o71 o72 o73 o74 o75 o76 o77 o78 o79 o80 o81 o82 o83 o84 o85 o86 o87 o88 o89 o90 o91 o92 o93 o94 o95 o96 o97 o98 o99 o100 o101 o102 o103 o104 o105 o106 o107 o108 o109 o110 o111 o112 o113 o114 o115 o116 o117 o118 o119 o120 o121 o122 o123 o124 o125 o126 o127 o128 o129 o130 o131 o132 o133 o134 o135 o136 o137 o138 o139 o140 o141 o142 o143 o144 o145 o146 o147 o148 o149 o150 o151 o152 o153 o154 o155 o156 o157 o158 o159 o160 o161 o162 o163 o164 o165 o166 o167 o168 o169 o170 o171 o172 o173 o174 o175 o176 o177 o178 o179 o180 o181 o182 o183 o184 o185 o186 o187 o188 o189 o190 o191 o192 o193 o194 o195 o196 o197 o198 o199 o200 o201 o202 o203 o204 o205 o206 o207 o208 o209 o210 o211 o212 o213 o214 o215 o216 o217 o218 o219 o220 o221 o222 o223 o224 o225 o226 o227 o228 o229 o230 o231 o232 o233 o234 o235 o236 o237 o238 o239 o240 o241 o242 o243 o244\nE-FFSSPH60-ESD,E-FFSSPH60-ESD,placon,S1008,p.1008,published,g1,Steel body; polypropylene rollers,,,,,[],A|D|W|pitch|H|axis_h|min_length|max_length|frame_h|length,999,4000,o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o16 o17 o18 o19 o20 o21 o22 o23 o24 o25 o26 o27 o28 o29 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 o60 o61 o62 o63 o64 o65 o66 o67 o68 o69 o70 o71 o72 o73 o74 o75 o76 o77 o78 o79 o80 o81 o82 o83 o84 o85 o86 o87 o88 o89 o90 o91 o92 o93 o94 o95 o96 o97 o98 o99 o100 o101 o102 o103 o104 o105 o106 o107 o108 o109 o110 o111 o112 o113 o114 o115 o116 o117 o118 o119 o120 o121 o122 o123 o124 o125 o126 o127 o128 o129 o130 o131 o132 o133 o134 o135 o136 o137 o138 o139 o140 o141 o142 o143 o144 o145 o146 o147 o148 o149 o150 o151 o152 o153 o154 o155 o156 o157 o158 o159 o160 o161 o162 o163 o164 o165 o166 o167 o168 o169 o170 o171 o172 o173 o174 o175 o176 o177 o178 o179 o180 o181 o182 o183 o184 o185 o186 o187 o188 o189 o190 o191 o192 o193 o194 o195 o196 o197 o198 o199 o200 o201 o202 o203 o204 o205 o206 o207 o208 o209 o210 o211 o212 o213 o214 o215 o216 o217 o218 o219 o220 o221 o222 o223 o224 o225 o226 o227 o228 o229 o230 o231 o232 o233 o234 o235 o236 o237 o238 o239 o240 o241 o242 o243 o244\nE-FFSSPH85,E-FFSSPH85,placon,S1008,p.1008,published,g2,Steel body; polypropylene rollers,,,,,[],A|D|W|pitch|H|axis_h|min_length|max_length|frame_h|length,999,4000,o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11 o12 o13 o14 o15 o16 o17 o18 o19 o20 o21 o22 o23 o24 o25 o26 o27 o28 o29 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 o60 o61 o62 o63 o64 o65 o66 o67 o68 o69 o70 o71 o72 o73 o74 o75 o76 o77 o78 o79 o80 o81 o82\n"
+  },
+  "appearance": {
+   "columns": {
+    "name": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "name"
+   ],
+   "csv": "name,value,source,page,status\nsheet,1,S1008,p.1008,approximate\ncap_thickness,2,S1008,p.1008,approximate\nbracket_length,60,S1008,p.1008,approximate\nbracket_width,40,S1008,p.1008,approximate\nbracket_height,20,S1008,p.1008,approximate\nsaddle_diameter,28,S1008,p.1008,approximate\nunit_diameter,24,S1008,p.1008,approximate\nend_clearance,5,S1008,p.1008,approximate\n"
+  },
+  "dimensions_0": {
+   "columns": {
+    "key": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "A": "number",
+    "D": "number",
+    "H": "number",
+    "ML": "number",
+    "MR": "number",
+    "SH": "number",
+    "SP": "number",
+    "W": "number",
+    "axis_h": "number",
+    "frame_h": "number",
+    "left": "number",
+    "length": "number",
+    "max_length": "number",
+    "min_length": "number",
+    "pitch": "number",
+    "right": "number",
+    "variant": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,source,page,status,A,D,H,ML,MR,SH,SP,W,axis_h,frame_h,left,length,max_length,min_length,pitch,right,variant\nE-FFSSPH40,S1008,p.1008,published,40,31,44,0,0,0,0,22,28.5,33.5,0,999,4000,999,37,0,0\nE-FFSSPH40-ESD,S1008,p.1008,published,40,31,44,0,0,0,0,22,28.5,33.5,0,999,4000,999,37,0,0\nE-FFSSPH60B,S1008,p.1008,published,60,30,34,0,0,0,0,46,19,23,0,999,4000,999,37,0,0\nE-FFSSPH60S,S1008,p.1008,published,60,15,25,0,0,0,0,45,17.5,20,0,999,4000,999,16.5,0,1\nE-FFSSPH60-ESD,S1008,p.1008,published,60,15,25,0,0,0,0,45,17.5,20,0,999,4000,999,16.5,0,1\nE-FFSSPH85,S1008,p.1008,published,85,45,50,0,0,0,0,55,27.5,33,0,999,4000,999,50,0,2\n"
+  }
+ },
+ "defaults": {
+  "lookup_key": "selection",
+  "key_sheet": "\"sheet\"",
+  "key_cap_thickness": "\"cap_thickness\"",
+  "key_bracket_length": "\"bracket_length\"",
+  "key_bracket_width": "\"bracket_width\"",
+  "key_bracket_height": "\"bracket_height\"",
+  "key_saddle_diameter": "\"saddle_diameter\"",
+  "key_unit_diameter": "\"unit_diameter\"",
+  "key_end_clearance": "\"end_clearance\""
+ },
+ "lookups": [
+  {
+   "table": "configs",
+   "as": "cfg",
+   "key": {
+    "key": "lookup_key"
+   },
+   "missing": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "table": "dimensions_0",
+   "as": "dimensions_0",
+   "key": {
+    "key": "lookup_key"
+   },
+   "missing": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_sheet",
+   "key": {
+    "name": "key_sheet"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_cap_thickness",
+   "key": {
+    "name": "key_cap_thickness"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_length",
+   "key": {
+    "name": "key_bracket_length"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_width",
+   "key": {
+    "name": "key_bracket_width"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_bracket_height",
+   "key": {
+    "name": "key_bracket_height"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_saddle_diameter",
+   "key": {
+    "name": "key_saddle_diameter"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_unit_diameter",
+   "key": {
+    "name": "key_unit_diameter"
+   }
+  },
+  {
+   "table": "appearance",
+   "as": "appearance_end_clearance",
+   "key": {
+    "name": "key_end_clearance"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "A",
+   "expr": "dimensions_0.A"
+  },
+  {
+   "name": "D",
+   "expr": "dimensions_0.D"
+  },
+  {
+   "name": "H",
+   "expr": "dimensions_0.H"
+  },
+  {
+   "name": "ML",
+   "expr": "dimensions_0.ML"
+  },
+  {
+   "name": "MR",
+   "expr": "dimensions_0.MR"
+  },
+  {
+   "name": "SH",
+   "expr": "dimensions_0.SH"
+  },
+  {
+   "name": "SP",
+   "expr": "dimensions_0.SP"
+  },
+  {
+   "name": "W",
+   "expr": "dimensions_0.W"
+  },
+  {
+   "name": "axis_h",
+   "expr": "dimensions_0.axis_h"
+  },
+  {
+   "name": "frame_h",
+   "expr": "dimensions_0.frame_h"
+  },
+  {
+   "name": "left",
+   "expr": "dimensions_0.left"
+  },
+  {
+   "name": "length",
+   "expr": "length_input"
+  },
+  {
+   "name": "max_length",
+   "expr": "dimensions_0.max_length"
+  },
+  {
+   "name": "min_length",
+   "expr": "dimensions_0.min_length"
+  },
+  {
+   "name": "pitch",
+   "expr": "dimensions_0.pitch"
+  },
+  {
+   "name": "right",
+   "expr": "dimensions_0.right"
+  },
+  {
+   "name": "variant",
+   "expr": "dimensions_0.variant"
+  },
+  {
+   "name": "app_sheet",
+   "expr": "appearance_sheet.value"
+  },
+  {
+   "name": "app_cap_thickness",
+   "expr": "appearance_cap_thickness.value"
+  },
+  {
+   "name": "app_bracket_length",
+   "expr": "appearance_bracket_length.value"
+  },
+  {
+   "name": "app_bracket_width",
+   "expr": "appearance_bracket_width.value"
+  },
+  {
+   "name": "app_bracket_height",
+   "expr": "appearance_bracket_height.value"
+  },
+  {
+   "name": "app_saddle_diameter",
+   "expr": "appearance_saddle_diameter.value"
+  },
+  {
+   "name": "app_unit_diameter",
+   "expr": "appearance_unit_diameter.value"
+  },
+  {
+   "name": "app_end_clearance",
+   "expr": "appearance_end_clearance.value"
+  },
+  {
+   "name": "mat",
+   "expr": "concat(cfg.material, SP == 1 ? cfg.SP_text : \"\", SH == 1 ? cfg.SH_text : \"\")"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI Economy \", code, \". Catalogue nominal geometry; balls, internals and undimensioned details (appearance, approximate).\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "length < cfg.min_length || length > cfg.max_length",
+   "refuse": "No catalogue row for this code; unsupported sizes and options are refused"
+  }
+ ],
+ "steps": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${length}",
+    "width": "${A}",
+    "height": "${app_sheet}",
+    "corner": [
+     0,
+     "${((-A) / 2)}",
+     0
+    ],
+    "operation": "new",
+    "body_name": "Channel base (appearance, approximate)",
+    "name": "Channel base (appearance, approximate)"
+   },
+   "when": "in(\"o0\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${length}",
+    "width": "${app_sheet}",
+    "height": "${(frame_h - app_sheet)}",
+    "corner": [
+     0,
+     "${((((A / 2) - (app_sheet / 2)) * -1) - (app_sheet / 2))}",
+     "${app_sheet}"
+    ],
+    "operation": "new",
+    "body_name": "Channel wall -1 (appearance, approximate)",
+    "name": "Channel wall -1 (appearance, approximate)"
+   },
+   "when": "in(\"o1\", cfg.operations)"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${length}",
+    "width": "${app_sheet}",
+    "height": "${(frame_h - app_sheet)}",
+    "corner": [
+     0,
+     "${((((A / 2) - (app_sheet / 2)) * 1) - (app_sheet / 2))}",
+     "${app_sheet}"
+    ],
+    "operation": "new",
+    "body_name": "Channel wall 1 (appearance, approximate)",
+    "name": "Channel wall 1 (appearance, approximate)"
+   },
+   "when": "in(\"o2\", cfg.operations)"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 0))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 1",
+    "name": "Roller 1"
+   },
+   "when": "in(\"o3\", cfg.operations) && length >= pitch * 1"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 1))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 2",
+    "name": "Roller 2"
+   },
+   "when": "in(\"o4\", cfg.operations) && length >= pitch * 2"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 2))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 3",
+    "name": "Roller 3"
+   },
+   "when": "in(\"o5\", cfg.operations) && length >= pitch * 3"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 3))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 4",
+    "name": "Roller 4"
+   },
+   "when": "in(\"o6\", cfg.operations) && length >= pitch * 4"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 4))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 5",
+    "name": "Roller 5"
+   },
+   "when": "in(\"o7\", cfg.operations) && length >= pitch * 5"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 5))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 6",
+    "name": "Roller 6"
+   },
+   "when": "in(\"o8\", cfg.operations) && length >= pitch * 6"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 6))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 7",
+    "name": "Roller 7"
+   },
+   "when": "in(\"o9\", cfg.operations) && length >= pitch * 7"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 7))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 8",
+    "name": "Roller 8"
+   },
+   "when": "in(\"o10\", cfg.operations) && length >= pitch * 8"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 8))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 9",
+    "name": "Roller 9"
+   },
+   "when": "in(\"o11\", cfg.operations) && length >= pitch * 9"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 9))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 10",
+    "name": "Roller 10"
+   },
+   "when": "in(\"o12\", cfg.operations) && length >= pitch * 10"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 10))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 11",
+    "name": "Roller 11"
+   },
+   "when": "in(\"o13\", cfg.operations) && length >= pitch * 11"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 11))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 12",
+    "name": "Roller 12"
+   },
+   "when": "in(\"o14\", cfg.operations) && length >= pitch * 12"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 12))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 13",
+    "name": "Roller 13"
+   },
+   "when": "in(\"o15\", cfg.operations) && length >= pitch * 13"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 13))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 14",
+    "name": "Roller 14"
+   },
+   "when": "in(\"o16\", cfg.operations) && length >= pitch * 14"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 14))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 15",
+    "name": "Roller 15"
+   },
+   "when": "in(\"o17\", cfg.operations) && length >= pitch * 15"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 15))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 16",
+    "name": "Roller 16"
+   },
+   "when": "in(\"o18\", cfg.operations) && length >= pitch * 16"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 16))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 17",
+    "name": "Roller 17"
+   },
+   "when": "in(\"o19\", cfg.operations) && length >= pitch * 17"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 17))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 18",
+    "name": "Roller 18"
+   },
+   "when": "in(\"o20\", cfg.operations) && length >= pitch * 18"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 18))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 19",
+    "name": "Roller 19"
+   },
+   "when": "in(\"o21\", cfg.operations) && length >= pitch * 19"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 19))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 20",
+    "name": "Roller 20"
+   },
+   "when": "in(\"o22\", cfg.operations) && length >= pitch * 20"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 20))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 21",
+    "name": "Roller 21"
+   },
+   "when": "in(\"o23\", cfg.operations) && length >= pitch * 21"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 21))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 22",
+    "name": "Roller 22"
+   },
+   "when": "in(\"o24\", cfg.operations) && length >= pitch * 22"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 22))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 23",
+    "name": "Roller 23"
+   },
+   "when": "in(\"o25\", cfg.operations) && length >= pitch * 23"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 23))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 24",
+    "name": "Roller 24"
+   },
+   "when": "in(\"o26\", cfg.operations) && length >= pitch * 24"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 24))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 25",
+    "name": "Roller 25"
+   },
+   "when": "in(\"o27\", cfg.operations) && length >= pitch * 25"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 25))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 26",
+    "name": "Roller 26"
+   },
+   "when": "in(\"o28\", cfg.operations) && length >= pitch * 26"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 26))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 27",
+    "name": "Roller 27"
+   },
+   "when": "in(\"o29\", cfg.operations) && length >= pitch * 27"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 27))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 28",
+    "name": "Roller 28"
+   },
+   "when": "in(\"o30\", cfg.operations) && length >= pitch * 28"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 28))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 29",
+    "name": "Roller 29"
+   },
+   "when": "in(\"o31\", cfg.operations) && length >= pitch * 29"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 29))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 30",
+    "name": "Roller 30"
+   },
+   "when": "in(\"o32\", cfg.operations) && length >= pitch * 30"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 30))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 31",
+    "name": "Roller 31"
+   },
+   "when": "in(\"o33\", cfg.operations) && length >= pitch * 31"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 31))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 32",
+    "name": "Roller 32"
+   },
+   "when": "in(\"o34\", cfg.operations) && length >= pitch * 32"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 32))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 33",
+    "name": "Roller 33"
+   },
+   "when": "in(\"o35\", cfg.operations) && length >= pitch * 33"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 33))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 34",
+    "name": "Roller 34"
+   },
+   "when": "in(\"o36\", cfg.operations) && length >= pitch * 34"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 34))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 35",
+    "name": "Roller 35"
+   },
+   "when": "in(\"o37\", cfg.operations) && length >= pitch * 35"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 35))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 36",
+    "name": "Roller 36"
+   },
+   "when": "in(\"o38\", cfg.operations) && length >= pitch * 36"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 36))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 37",
+    "name": "Roller 37"
+   },
+   "when": "in(\"o39\", cfg.operations) && length >= pitch * 37"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 37))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 38",
+    "name": "Roller 38"
+   },
+   "when": "in(\"o40\", cfg.operations) && length >= pitch * 38"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 38))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 39",
+    "name": "Roller 39"
+   },
+   "when": "in(\"o41\", cfg.operations) && length >= pitch * 39"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 39))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 40",
+    "name": "Roller 40"
+   },
+   "when": "in(\"o42\", cfg.operations) && length >= pitch * 40"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 40))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 41",
+    "name": "Roller 41"
+   },
+   "when": "in(\"o43\", cfg.operations) && length >= pitch * 41"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 41))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 42",
+    "name": "Roller 42"
+   },
+   "when": "in(\"o44\", cfg.operations) && length >= pitch * 42"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 42))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 43",
+    "name": "Roller 43"
+   },
+   "when": "in(\"o45\", cfg.operations) && length >= pitch * 43"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 43))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 44",
+    "name": "Roller 44"
+   },
+   "when": "in(\"o46\", cfg.operations) && length >= pitch * 44"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 44))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 45",
+    "name": "Roller 45"
+   },
+   "when": "in(\"o47\", cfg.operations) && length >= pitch * 45"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 45))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 46",
+    "name": "Roller 46"
+   },
+   "when": "in(\"o48\", cfg.operations) && length >= pitch * 46"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 46))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 47",
+    "name": "Roller 47"
+   },
+   "when": "in(\"o49\", cfg.operations) && length >= pitch * 47"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 47))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 48",
+    "name": "Roller 48"
+   },
+   "when": "in(\"o50\", cfg.operations) && length >= pitch * 48"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 48))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 49",
+    "name": "Roller 49"
+   },
+   "when": "in(\"o51\", cfg.operations) && length >= pitch * 49"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 49))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 50",
+    "name": "Roller 50"
+   },
+   "when": "in(\"o52\", cfg.operations) && length >= pitch * 50"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 50))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 51",
+    "name": "Roller 51"
+   },
+   "when": "in(\"o53\", cfg.operations) && length >= pitch * 51"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 51))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 52",
+    "name": "Roller 52"
+   },
+   "when": "in(\"o54\", cfg.operations) && length >= pitch * 52"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 52))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 53",
+    "name": "Roller 53"
+   },
+   "when": "in(\"o55\", cfg.operations) && length >= pitch * 53"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 53))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 54",
+    "name": "Roller 54"
+   },
+   "when": "in(\"o56\", cfg.operations) && length >= pitch * 54"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 54))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 55",
+    "name": "Roller 55"
+   },
+   "when": "in(\"o57\", cfg.operations) && length >= pitch * 55"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 55))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 56",
+    "name": "Roller 56"
+   },
+   "when": "in(\"o58\", cfg.operations) && length >= pitch * 56"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 56))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 57",
+    "name": "Roller 57"
+   },
+   "when": "in(\"o59\", cfg.operations) && length >= pitch * 57"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 57))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 58",
+    "name": "Roller 58"
+   },
+   "when": "in(\"o60\", cfg.operations) && length >= pitch * 58"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 58))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 59",
+    "name": "Roller 59"
+   },
+   "when": "in(\"o61\", cfg.operations) && length >= pitch * 59"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 59))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 60",
+    "name": "Roller 60"
+   },
+   "when": "in(\"o62\", cfg.operations) && length >= pitch * 60"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 60))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 61",
+    "name": "Roller 61"
+   },
+   "when": "in(\"o63\", cfg.operations) && length >= pitch * 61"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 61))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 62",
+    "name": "Roller 62"
+   },
+   "when": "in(\"o64\", cfg.operations) && length >= pitch * 62"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 62))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 63",
+    "name": "Roller 63"
+   },
+   "when": "in(\"o65\", cfg.operations) && length >= pitch * 63"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 63))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 64",
+    "name": "Roller 64"
+   },
+   "when": "in(\"o66\", cfg.operations) && length >= pitch * 64"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 64))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 65",
+    "name": "Roller 65"
+   },
+   "when": "in(\"o67\", cfg.operations) && length >= pitch * 65"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 65))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 66",
+    "name": "Roller 66"
+   },
+   "when": "in(\"o68\", cfg.operations) && length >= pitch * 66"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 66))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 67",
+    "name": "Roller 67"
+   },
+   "when": "in(\"o69\", cfg.operations) && length >= pitch * 67"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 67))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 68",
+    "name": "Roller 68"
+   },
+   "when": "in(\"o70\", cfg.operations) && length >= pitch * 68"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 68))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 69",
+    "name": "Roller 69"
+   },
+   "when": "in(\"o71\", cfg.operations) && length >= pitch * 69"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 69))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 70",
+    "name": "Roller 70"
+   },
+   "when": "in(\"o72\", cfg.operations) && length >= pitch * 70"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 70))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 71",
+    "name": "Roller 71"
+   },
+   "when": "in(\"o73\", cfg.operations) && length >= pitch * 71"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 71))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 72",
+    "name": "Roller 72"
+   },
+   "when": "in(\"o74\", cfg.operations) && length >= pitch * 72"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 72))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 73",
+    "name": "Roller 73"
+   },
+   "when": "in(\"o75\", cfg.operations) && length >= pitch * 73"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 73))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 74",
+    "name": "Roller 74"
+   },
+   "when": "in(\"o76\", cfg.operations) && length >= pitch * 74"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 74))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 75",
+    "name": "Roller 75"
+   },
+   "when": "in(\"o77\", cfg.operations) && length >= pitch * 75"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 75))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 76",
+    "name": "Roller 76"
+   },
+   "when": "in(\"o78\", cfg.operations) && length >= pitch * 76"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 76))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 77",
+    "name": "Roller 77"
+   },
+   "when": "in(\"o79\", cfg.operations) && length >= pitch * 77"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 77))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 78",
+    "name": "Roller 78"
+   },
+   "when": "in(\"o80\", cfg.operations) && length >= pitch * 78"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 78))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 79",
+    "name": "Roller 79"
+   },
+   "when": "in(\"o81\", cfg.operations) && length >= pitch * 79"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 79))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 80",
+    "name": "Roller 80"
+   },
+   "when": "in(\"o82\", cfg.operations) && length >= pitch * 80"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 80))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 81",
+    "name": "Roller 81"
+   },
+   "when": "in(\"o83\", cfg.operations) && length >= pitch * 81"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 81))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 82",
+    "name": "Roller 82"
+   },
+   "when": "in(\"o84\", cfg.operations) && length >= pitch * 82"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 82))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 83",
+    "name": "Roller 83"
+   },
+   "when": "in(\"o85\", cfg.operations) && length >= pitch * 83"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 83))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 84",
+    "name": "Roller 84"
+   },
+   "when": "in(\"o86\", cfg.operations) && length >= pitch * 84"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 84))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 85",
+    "name": "Roller 85"
+   },
+   "when": "in(\"o87\", cfg.operations) && length >= pitch * 85"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 85))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 86",
+    "name": "Roller 86"
+   },
+   "when": "in(\"o88\", cfg.operations) && length >= pitch * 86"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 86))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 87",
+    "name": "Roller 87"
+   },
+   "when": "in(\"o89\", cfg.operations) && length >= pitch * 87"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 87))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 88",
+    "name": "Roller 88"
+   },
+   "when": "in(\"o90\", cfg.operations) && length >= pitch * 88"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 88))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 89",
+    "name": "Roller 89"
+   },
+   "when": "in(\"o91\", cfg.operations) && length >= pitch * 89"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 89))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 90",
+    "name": "Roller 90"
+   },
+   "when": "in(\"o92\", cfg.operations) && length >= pitch * 90"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 90))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 91",
+    "name": "Roller 91"
+   },
+   "when": "in(\"o93\", cfg.operations) && length >= pitch * 91"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 91))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 92",
+    "name": "Roller 92"
+   },
+   "when": "in(\"o94\", cfg.operations) && length >= pitch * 92"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 92))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 93",
+    "name": "Roller 93"
+   },
+   "when": "in(\"o95\", cfg.operations) && length >= pitch * 93"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 93))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 94",
+    "name": "Roller 94"
+   },
+   "when": "in(\"o96\", cfg.operations) && length >= pitch * 94"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 94))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 95",
+    "name": "Roller 95"
+   },
+   "when": "in(\"o97\", cfg.operations) && length >= pitch * 95"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 95))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 96",
+    "name": "Roller 96"
+   },
+   "when": "in(\"o98\", cfg.operations) && length >= pitch * 96"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 96))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 97",
+    "name": "Roller 97"
+   },
+   "when": "in(\"o99\", cfg.operations) && length >= pitch * 97"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 97))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 98",
+    "name": "Roller 98"
+   },
+   "when": "in(\"o100\", cfg.operations) && length >= pitch * 98"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 98))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 99",
+    "name": "Roller 99"
+   },
+   "when": "in(\"o101\", cfg.operations) && length >= pitch * 99"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 99))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 100",
+    "name": "Roller 100"
+   },
+   "when": "in(\"o102\", cfg.operations) && length >= pitch * 100"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 100))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 101",
+    "name": "Roller 101"
+   },
+   "when": "in(\"o103\", cfg.operations) && length >= pitch * 101"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 101))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 102",
+    "name": "Roller 102"
+   },
+   "when": "in(\"o104\", cfg.operations) && length >= pitch * 102"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 102))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 103",
+    "name": "Roller 103"
+   },
+   "when": "in(\"o105\", cfg.operations) && length >= pitch * 103"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 103))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 104",
+    "name": "Roller 104"
+   },
+   "when": "in(\"o106\", cfg.operations) && length >= pitch * 104"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 104))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 105",
+    "name": "Roller 105"
+   },
+   "when": "in(\"o107\", cfg.operations) && length >= pitch * 105"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 105))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 106",
+    "name": "Roller 106"
+   },
+   "when": "in(\"o108\", cfg.operations) && length >= pitch * 106"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 106))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 107",
+    "name": "Roller 107"
+   },
+   "when": "in(\"o109\", cfg.operations) && length >= pitch * 107"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 107))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 108",
+    "name": "Roller 108"
+   },
+   "when": "in(\"o110\", cfg.operations) && length >= pitch * 108"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 108))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 109",
+    "name": "Roller 109"
+   },
+   "when": "in(\"o111\", cfg.operations) && length >= pitch * 109"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 109))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 110",
+    "name": "Roller 110"
+   },
+   "when": "in(\"o112\", cfg.operations) && length >= pitch * 110"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 110))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 111",
+    "name": "Roller 111"
+   },
+   "when": "in(\"o113\", cfg.operations) && length >= pitch * 111"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 111))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 112",
+    "name": "Roller 112"
+   },
+   "when": "in(\"o114\", cfg.operations) && length >= pitch * 112"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 112))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 113",
+    "name": "Roller 113"
+   },
+   "when": "in(\"o115\", cfg.operations) && length >= pitch * 113"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 113))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 114",
+    "name": "Roller 114"
+   },
+   "when": "in(\"o116\", cfg.operations) && length >= pitch * 114"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 114))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 115",
+    "name": "Roller 115"
+   },
+   "when": "in(\"o117\", cfg.operations) && length >= pitch * 115"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 115))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 116",
+    "name": "Roller 116"
+   },
+   "when": "in(\"o118\", cfg.operations) && length >= pitch * 116"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 116))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 117",
+    "name": "Roller 117"
+   },
+   "when": "in(\"o119\", cfg.operations) && length >= pitch * 117"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 117))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 118",
+    "name": "Roller 118"
+   },
+   "when": "in(\"o120\", cfg.operations) && length >= pitch * 118"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 118))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 119",
+    "name": "Roller 119"
+   },
+   "when": "in(\"o121\", cfg.operations) && length >= pitch * 119"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 119))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 120",
+    "name": "Roller 120"
+   },
+   "when": "in(\"o122\", cfg.operations) && length >= pitch * 120"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 120))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 121",
+    "name": "Roller 121"
+   },
+   "when": "in(\"o123\", cfg.operations) && length >= pitch * 121"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 121))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 122",
+    "name": "Roller 122"
+   },
+   "when": "in(\"o124\", cfg.operations) && length >= pitch * 122"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 122))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 123",
+    "name": "Roller 123"
+   },
+   "when": "in(\"o125\", cfg.operations) && length >= pitch * 123"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 123))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 124",
+    "name": "Roller 124"
+   },
+   "when": "in(\"o126\", cfg.operations) && length >= pitch * 124"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 124))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 125",
+    "name": "Roller 125"
+   },
+   "when": "in(\"o127\", cfg.operations) && length >= pitch * 125"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 125))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 126",
+    "name": "Roller 126"
+   },
+   "when": "in(\"o128\", cfg.operations) && length >= pitch * 126"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 126))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 127",
+    "name": "Roller 127"
+   },
+   "when": "in(\"o129\", cfg.operations) && length >= pitch * 127"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 127))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 128",
+    "name": "Roller 128"
+   },
+   "when": "in(\"o130\", cfg.operations) && length >= pitch * 128"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 128))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 129",
+    "name": "Roller 129"
+   },
+   "when": "in(\"o131\", cfg.operations) && length >= pitch * 129"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 129))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 130",
+    "name": "Roller 130"
+   },
+   "when": "in(\"o132\", cfg.operations) && length >= pitch * 130"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 130))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 131",
+    "name": "Roller 131"
+   },
+   "when": "in(\"o133\", cfg.operations) && length >= pitch * 131"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 131))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 132",
+    "name": "Roller 132"
+   },
+   "when": "in(\"o134\", cfg.operations) && length >= pitch * 132"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 132))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 133",
+    "name": "Roller 133"
+   },
+   "when": "in(\"o135\", cfg.operations) && length >= pitch * 133"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 133))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 134",
+    "name": "Roller 134"
+   },
+   "when": "in(\"o136\", cfg.operations) && length >= pitch * 134"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 134))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 135",
+    "name": "Roller 135"
+   },
+   "when": "in(\"o137\", cfg.operations) && length >= pitch * 135"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 135))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 136",
+    "name": "Roller 136"
+   },
+   "when": "in(\"o138\", cfg.operations) && length >= pitch * 136"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 136))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 137",
+    "name": "Roller 137"
+   },
+   "when": "in(\"o139\", cfg.operations) && length >= pitch * 137"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 137))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 138",
+    "name": "Roller 138"
+   },
+   "when": "in(\"o140\", cfg.operations) && length >= pitch * 138"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 138))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 139",
+    "name": "Roller 139"
+   },
+   "when": "in(\"o141\", cfg.operations) && length >= pitch * 139"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 139))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 140",
+    "name": "Roller 140"
+   },
+   "when": "in(\"o142\", cfg.operations) && length >= pitch * 140"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 140))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 141",
+    "name": "Roller 141"
+   },
+   "when": "in(\"o143\", cfg.operations) && length >= pitch * 141"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 141))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 142",
+    "name": "Roller 142"
+   },
+   "when": "in(\"o144\", cfg.operations) && length >= pitch * 142"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 142))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 143",
+    "name": "Roller 143"
+   },
+   "when": "in(\"o145\", cfg.operations) && length >= pitch * 143"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 143))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 144",
+    "name": "Roller 144"
+   },
+   "when": "in(\"o146\", cfg.operations) && length >= pitch * 144"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 144))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 145",
+    "name": "Roller 145"
+   },
+   "when": "in(\"o147\", cfg.operations) && length >= pitch * 145"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 145))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 146",
+    "name": "Roller 146"
+   },
+   "when": "in(\"o148\", cfg.operations) && length >= pitch * 146"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 146))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 147",
+    "name": "Roller 147"
+   },
+   "when": "in(\"o149\", cfg.operations) && length >= pitch * 147"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 147))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 148",
+    "name": "Roller 148"
+   },
+   "when": "in(\"o150\", cfg.operations) && length >= pitch * 148"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 148))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 149",
+    "name": "Roller 149"
+   },
+   "when": "in(\"o151\", cfg.operations) && length >= pitch * 149"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 149))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 150",
+    "name": "Roller 150"
+   },
+   "when": "in(\"o152\", cfg.operations) && length >= pitch * 150"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 150))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 151",
+    "name": "Roller 151"
+   },
+   "when": "in(\"o153\", cfg.operations) && length >= pitch * 151"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 151))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 152",
+    "name": "Roller 152"
+   },
+   "when": "in(\"o154\", cfg.operations) && length >= pitch * 152"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 152))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 153",
+    "name": "Roller 153"
+   },
+   "when": "in(\"o155\", cfg.operations) && length >= pitch * 153"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 153))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 154",
+    "name": "Roller 154"
+   },
+   "when": "in(\"o156\", cfg.operations) && length >= pitch * 154"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 154))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 155",
+    "name": "Roller 155"
+   },
+   "when": "in(\"o157\", cfg.operations) && length >= pitch * 155"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 155))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 156",
+    "name": "Roller 156"
+   },
+   "when": "in(\"o158\", cfg.operations) && length >= pitch * 156"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 156))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 157",
+    "name": "Roller 157"
+   },
+   "when": "in(\"o159\", cfg.operations) && length >= pitch * 157"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 157))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 158",
+    "name": "Roller 158"
+   },
+   "when": "in(\"o160\", cfg.operations) && length >= pitch * 158"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 158))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 159",
+    "name": "Roller 159"
+   },
+   "when": "in(\"o161\", cfg.operations) && length >= pitch * 159"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 159))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 160",
+    "name": "Roller 160"
+   },
+   "when": "in(\"o162\", cfg.operations) && length >= pitch * 160"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 160))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 161",
+    "name": "Roller 161"
+   },
+   "when": "in(\"o163\", cfg.operations) && length >= pitch * 161"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 161))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 162",
+    "name": "Roller 162"
+   },
+   "when": "in(\"o164\", cfg.operations) && length >= pitch * 162"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 162))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 163",
+    "name": "Roller 163"
+   },
+   "when": "in(\"o165\", cfg.operations) && length >= pitch * 163"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 163))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 164",
+    "name": "Roller 164"
+   },
+   "when": "in(\"o166\", cfg.operations) && length >= pitch * 164"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 164))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 165",
+    "name": "Roller 165"
+   },
+   "when": "in(\"o167\", cfg.operations) && length >= pitch * 165"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 165))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 166",
+    "name": "Roller 166"
+   },
+   "when": "in(\"o168\", cfg.operations) && length >= pitch * 166"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 166))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 167",
+    "name": "Roller 167"
+   },
+   "when": "in(\"o169\", cfg.operations) && length >= pitch * 167"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 167))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 168",
+    "name": "Roller 168"
+   },
+   "when": "in(\"o170\", cfg.operations) && length >= pitch * 168"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 168))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 169",
+    "name": "Roller 169"
+   },
+   "when": "in(\"o171\", cfg.operations) && length >= pitch * 169"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 169))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 170",
+    "name": "Roller 170"
+   },
+   "when": "in(\"o172\", cfg.operations) && length >= pitch * 170"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 170))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 171",
+    "name": "Roller 171"
+   },
+   "when": "in(\"o173\", cfg.operations) && length >= pitch * 171"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 171))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 172",
+    "name": "Roller 172"
+   },
+   "when": "in(\"o174\", cfg.operations) && length >= pitch * 172"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 172))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 173",
+    "name": "Roller 173"
+   },
+   "when": "in(\"o175\", cfg.operations) && length >= pitch * 173"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 173))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 174",
+    "name": "Roller 174"
+   },
+   "when": "in(\"o176\", cfg.operations) && length >= pitch * 174"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 174))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 175",
+    "name": "Roller 175"
+   },
+   "when": "in(\"o177\", cfg.operations) && length >= pitch * 175"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 175))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 176",
+    "name": "Roller 176"
+   },
+   "when": "in(\"o178\", cfg.operations) && length >= pitch * 176"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 176))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 177",
+    "name": "Roller 177"
+   },
+   "when": "in(\"o179\", cfg.operations) && length >= pitch * 177"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 177))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 178",
+    "name": "Roller 178"
+   },
+   "when": "in(\"o180\", cfg.operations) && length >= pitch * 178"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 178))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 179",
+    "name": "Roller 179"
+   },
+   "when": "in(\"o181\", cfg.operations) && length >= pitch * 179"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 179))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 180",
+    "name": "Roller 180"
+   },
+   "when": "in(\"o182\", cfg.operations) && length >= pitch * 180"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 180))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 181",
+    "name": "Roller 181"
+   },
+   "when": "in(\"o183\", cfg.operations) && length >= pitch * 181"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 181))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 182",
+    "name": "Roller 182"
+   },
+   "when": "in(\"o184\", cfg.operations) && length >= pitch * 182"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 182))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 183",
+    "name": "Roller 183"
+   },
+   "when": "in(\"o185\", cfg.operations) && length >= pitch * 183"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 183))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 184",
+    "name": "Roller 184"
+   },
+   "when": "in(\"o186\", cfg.operations) && length >= pitch * 184"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 184))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 185",
+    "name": "Roller 185"
+   },
+   "when": "in(\"o187\", cfg.operations) && length >= pitch * 185"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 185))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 186",
+    "name": "Roller 186"
+   },
+   "when": "in(\"o188\", cfg.operations) && length >= pitch * 186"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 186))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 187",
+    "name": "Roller 187"
+   },
+   "when": "in(\"o189\", cfg.operations) && length >= pitch * 187"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 187))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 188",
+    "name": "Roller 188"
+   },
+   "when": "in(\"o190\", cfg.operations) && length >= pitch * 188"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 188))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 189",
+    "name": "Roller 189"
+   },
+   "when": "in(\"o191\", cfg.operations) && length >= pitch * 189"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 189))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 190",
+    "name": "Roller 190"
+   },
+   "when": "in(\"o192\", cfg.operations) && length >= pitch * 190"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 190))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 191",
+    "name": "Roller 191"
+   },
+   "when": "in(\"o193\", cfg.operations) && length >= pitch * 191"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 191))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 192",
+    "name": "Roller 192"
+   },
+   "when": "in(\"o194\", cfg.operations) && length >= pitch * 192"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 192))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 193",
+    "name": "Roller 193"
+   },
+   "when": "in(\"o195\", cfg.operations) && length >= pitch * 193"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 193))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 194",
+    "name": "Roller 194"
+   },
+   "when": "in(\"o196\", cfg.operations) && length >= pitch * 194"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 194))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 195",
+    "name": "Roller 195"
+   },
+   "when": "in(\"o197\", cfg.operations) && length >= pitch * 195"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 195))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 196",
+    "name": "Roller 196"
+   },
+   "when": "in(\"o198\", cfg.operations) && length >= pitch * 196"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 196))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 197",
+    "name": "Roller 197"
+   },
+   "when": "in(\"o199\", cfg.operations) && length >= pitch * 197"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 197))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 198",
+    "name": "Roller 198"
+   },
+   "when": "in(\"o200\", cfg.operations) && length >= pitch * 198"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 198))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 199",
+    "name": "Roller 199"
+   },
+   "when": "in(\"o201\", cfg.operations) && length >= pitch * 199"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 199))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 200",
+    "name": "Roller 200"
+   },
+   "when": "in(\"o202\", cfg.operations) && length >= pitch * 200"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 200))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 201",
+    "name": "Roller 201"
+   },
+   "when": "in(\"o203\", cfg.operations) && length >= pitch * 201"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 201))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 202",
+    "name": "Roller 202"
+   },
+   "when": "in(\"o204\", cfg.operations) && length >= pitch * 202"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 202))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 203",
+    "name": "Roller 203"
+   },
+   "when": "in(\"o205\", cfg.operations) && length >= pitch * 203"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 203))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 204",
+    "name": "Roller 204"
+   },
+   "when": "in(\"o206\", cfg.operations) && length >= pitch * 204"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 204))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 205",
+    "name": "Roller 205"
+   },
+   "when": "in(\"o207\", cfg.operations) && length >= pitch * 205"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 205))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 206",
+    "name": "Roller 206"
+   },
+   "when": "in(\"o208\", cfg.operations) && length >= pitch * 206"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 206))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 207",
+    "name": "Roller 207"
+   },
+   "when": "in(\"o209\", cfg.operations) && length >= pitch * 207"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 207))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 208",
+    "name": "Roller 208"
+   },
+   "when": "in(\"o210\", cfg.operations) && length >= pitch * 208"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 208))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 209",
+    "name": "Roller 209"
+   },
+   "when": "in(\"o211\", cfg.operations) && length >= pitch * 209"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 209))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 210",
+    "name": "Roller 210"
+   },
+   "when": "in(\"o212\", cfg.operations) && length >= pitch * 210"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 210))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 211",
+    "name": "Roller 211"
+   },
+   "when": "in(\"o213\", cfg.operations) && length >= pitch * 211"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 211))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 212",
+    "name": "Roller 212"
+   },
+   "when": "in(\"o214\", cfg.operations) && length >= pitch * 212"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 212))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 213",
+    "name": "Roller 213"
+   },
+   "when": "in(\"o215\", cfg.operations) && length >= pitch * 213"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 213))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 214",
+    "name": "Roller 214"
+   },
+   "when": "in(\"o216\", cfg.operations) && length >= pitch * 214"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 214))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 215",
+    "name": "Roller 215"
+   },
+   "when": "in(\"o217\", cfg.operations) && length >= pitch * 215"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 215))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 216",
+    "name": "Roller 216"
+   },
+   "when": "in(\"o218\", cfg.operations) && length >= pitch * 216"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 216))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 217",
+    "name": "Roller 217"
+   },
+   "when": "in(\"o219\", cfg.operations) && length >= pitch * 217"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 217))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 218",
+    "name": "Roller 218"
+   },
+   "when": "in(\"o220\", cfg.operations) && length >= pitch * 218"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 218))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 219",
+    "name": "Roller 219"
+   },
+   "when": "in(\"o221\", cfg.operations) && length >= pitch * 219"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 219))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 220",
+    "name": "Roller 220"
+   },
+   "when": "in(\"o222\", cfg.operations) && length >= pitch * 220"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 220))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 221",
+    "name": "Roller 221"
+   },
+   "when": "in(\"o223\", cfg.operations) && length >= pitch * 221"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 221))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 222",
+    "name": "Roller 222"
+   },
+   "when": "in(\"o224\", cfg.operations) && length >= pitch * 222"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 222))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 223",
+    "name": "Roller 223"
+   },
+   "when": "in(\"o225\", cfg.operations) && length >= pitch * 223"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 223))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 224",
+    "name": "Roller 224"
+   },
+   "when": "in(\"o226\", cfg.operations) && length >= pitch * 224"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 224))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 225",
+    "name": "Roller 225"
+   },
+   "when": "in(\"o227\", cfg.operations) && length >= pitch * 225"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 225))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 226",
+    "name": "Roller 226"
+   },
+   "when": "in(\"o228\", cfg.operations) && length >= pitch * 226"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 226))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 227",
+    "name": "Roller 227"
+   },
+   "when": "in(\"o229\", cfg.operations) && length >= pitch * 227"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 227))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 228",
+    "name": "Roller 228"
+   },
+   "when": "in(\"o230\", cfg.operations) && length >= pitch * 228"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 228))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 229",
+    "name": "Roller 229"
+   },
+   "when": "in(\"o231\", cfg.operations) && length >= pitch * 229"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 229))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 230",
+    "name": "Roller 230"
+   },
+   "when": "in(\"o232\", cfg.operations) && length >= pitch * 230"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 230))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 231",
+    "name": "Roller 231"
+   },
+   "when": "in(\"o233\", cfg.operations) && length >= pitch * 231"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 231))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 232",
+    "name": "Roller 232"
+   },
+   "when": "in(\"o234\", cfg.operations) && length >= pitch * 232"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 232))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 233",
+    "name": "Roller 233"
+   },
+   "when": "in(\"o235\", cfg.operations) && length >= pitch * 233"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 233))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 234",
+    "name": "Roller 234"
+   },
+   "when": "in(\"o236\", cfg.operations) && length >= pitch * 234"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 234))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 235",
+    "name": "Roller 235"
+   },
+   "when": "in(\"o237\", cfg.operations) && length >= pitch * 235"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 235))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 236",
+    "name": "Roller 236"
+   },
+   "when": "in(\"o238\", cfg.operations) && length >= pitch * 236"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 236))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 237",
+    "name": "Roller 237"
+   },
+   "when": "in(\"o239\", cfg.operations) && length >= pitch * 237"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 237))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 238",
+    "name": "Roller 238"
+   },
+   "when": "in(\"o240\", cfg.operations) && length >= pitch * 238"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 238))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 239",
+    "name": "Roller 239"
+   },
+   "when": "in(\"o241\", cfg.operations) && length >= pitch * 239"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 239))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 240",
+    "name": "Roller 240"
+   },
+   "when": "in(\"o242\", cfg.operations) && length >= pitch * 240"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 240))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 241",
+    "name": "Roller 241"
+   },
+   "when": "in(\"o243\", cfg.operations) && length >= pitch * 241"
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${W}",
+    "base": [
+     "${((pitch / 2) + (pitch * 241))}",
+     "${((-W) / 2)}",
+     "${axis_h}"
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "Roller 242",
+    "name": "Roller 242"
+   },
+   "when": "in(\"o244\", cfg.operations) && length >= pitch * 242"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-FFSSPH40-999",
+   "dimensions": {
+    "A": 40.0,
+    "D": 31.0,
+    "H": 44.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 22.0,
+    "axis_h": 28.5,
+    "frame_h": 33.5,
+    "left": 0.0,
+    "length": 999.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 37.0,
+    "right": 0.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-FFSSPH40-ESD-999",
+   "dimensions": {
+    "A": 40.0,
+    "D": 31.0,
+    "H": 44.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 22.0,
+    "axis_h": 28.5,
+    "frame_h": 33.5,
+    "left": 0.0,
+    "length": 999.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 37.0,
+    "right": 0.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-FFSSPH60B-999",
+   "dimensions": {
+    "A": 60.0,
+    "D": 30.0,
+    "H": 34.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 46.0,
+    "axis_h": 19.0,
+    "frame_h": 23.0,
+    "left": 0.0,
+    "length": 999.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 37.0,
+    "right": 0.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-FFSSPH60S-999",
+   "dimensions": {
+    "A": 60.0,
+    "D": 15.0,
+    "H": 25.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 45.0,
+    "axis_h": 17.5,
+    "frame_h": 20.0,
+    "left": 0.0,
+    "length": 999.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 16.5,
+    "right": 0.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-FFSSPH60-ESD-999",
+   "dimensions": {
+    "A": 60.0,
+    "D": 15.0,
+    "H": 25.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 45.0,
+    "axis_h": 17.5,
+    "frame_h": 20.0,
+    "left": 0.0,
+    "length": 999.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 16.5,
+    "right": 0.0,
+    "variant": 1.0
+   }
+  },
+  {
+   "code": "E-FFSSPH85-999",
+   "dimensions": {
+    "A": 85.0,
+    "D": 45.0,
+    "H": 50.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 55.0,
+    "axis_h": 27.5,
+    "frame_h": 33.0,
+    "left": 0.0,
+    "length": 999.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 50.0,
+    "right": 0.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "E-FFSSPH40-4000",
+   "dimensions": {
+    "A": 40.0,
+    "D": 31.0,
+    "H": 44.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 22.0,
+    "axis_h": 28.5,
+    "frame_h": 33.5,
+    "left": 0.0,
+    "length": 4000.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 37.0,
+    "right": 0.0,
+    "variant": 0.0
+   }
+  },
+  {
+   "code": "E-FFSSPH85-2000",
+   "dimensions": {
+    "A": 85.0,
+    "D": 45.0,
+    "H": 50.0,
+    "ML": 0.0,
+    "MR": 0.0,
+    "SH": 0.0,
+    "SP": 0.0,
+    "W": 55.0,
+    "axis_h": 27.5,
+    "frame_h": 33.0,
+    "left": 0.0,
+    "length": 2000.0,
+    "max_length": 4000.0,
+    "min_length": 999.0,
+    "pitch": 50.0,
+    "right": 0.0,
+    "variant": 2.0
+   }
+  },
+  {
+   "code": "INVALID",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  },
+  {
+   "code": "E-FFSSPH40-ESD-999-X",
+   "invalid": true,
+   "message_contains": "No catalogue row for this code; unsupported sizes and options are refused"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.roller.placon-roller",
+  "version": "0.2.1",
+  "sources_hash": "sha256:48729fb1fba25f22db5b8e065db396bb45b35e237efb4bcac01f689b060a6f30",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

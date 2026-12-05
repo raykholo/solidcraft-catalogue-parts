@@ -1,0 +1,27 @@
+id = "misumi.roller.placon-roller"
+name = "MISUMI Economy Placon rollers"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "E-FFSSPH40-ESD-999"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Placon rollers"]
+keywords = ["conveyor", "material handling"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "placon-roller"
+generator = "placon-roller"
+pattern = '^E-FFSSPH(?:40(?:-ESD)?|60B|60S|60-ESD|85)-[0-9]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["E-FFSSPH40-ESD-999"]
+negative_examples = ["INVALID", "E-FFSSPH40-ESD-999-BAD"]
+[inputs]
+ordering_code = { description = "Choose a published type and size; invalid combinations and unsupported options give a message" }
+[guarantee]
+not_guaranteed = ["Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate)", "Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate", "Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes", "Unspecified details use appearance.csv and are never dimension checked", "Sheet thickness and channel folds (appearance, approximate); the printed channel envelope and roller sizes remain checked"]

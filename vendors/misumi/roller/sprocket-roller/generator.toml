@@ -1,0 +1,27 @@
+id = "misumi.roller.sprocket-roller"
+name = "MISUMI Economy Sprocket rollers"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "E-R41S50T9-400-1.5-12"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Sprocket rollers"]
+keywords = ["conveyor", "material handling"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "sprocket-roller"
+generator = "sprocket-roller"
+pattern = '^E-R(?:41|42|43|44|51)SS?[0-9]+T[0-9]+(?:X2)?-[0-9]+-[0-9]+(?:\.[0-9]+)?-[0-9]+(?:-[A-Z]+[0-9]*)*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["E-R41S50T9-400-1.5-12"]
+negative_examples = ["INVALID", "E-R41S", "E-R10S"]
+[inputs]
+ordering_code = { description = "Choose a published type and size; invalid combinations and unsupported options give a message" }
+[guarantee]
+not_guaranteed = ["Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate)", "Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate", "Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes", "Unspecified details use appearance.csv and are never dimension checked", "Tooth profile is omitted: sprockets are nominal outer-diameter discs; chain engagement is not guaranteed"]

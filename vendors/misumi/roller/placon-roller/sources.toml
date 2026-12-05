@@ -1,0 +1,25 @@
+[meta]
+clean_room = "Only manufacturer catalogue text and drawings; no vendor CAD, logos or photos."
+
+[[source]]
+id = "S1008"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Placon rollers"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page1008.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/1008.jpg)"
+pages = "p.1008; printed 11-125"
+[[dimension]]
+id = 1008
+item = "Nominal dimensions and ordering selections in catalogue.csv; calculated geometry uses only these values"
+value = "See catalogue.csv"
+source = ["S1008"]
+source_text = "Published table and dimensioned drawing"
+page = "p.1008; printed 11-125"
+status = "published"
+note = "Ball and internals are appearance; nominal geometric construction and bounds are derived. Manufacturing tolerances and load performance are not modelled."
+
+[[dimension]]
+id = 1
+item = "Undimensioned details in appearance.csv (appearance, approximate)"
+source = []
+page = "-"
+status = "approximate"
+note = "Illustration choices, never dimension checked"

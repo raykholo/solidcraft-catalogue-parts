@@ -1,0 +1,27 @@
+id = "misumi.roller.placon-bracket"
+name = "MISUMI Economy Placon roller brackets"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "E-GP-40A"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Placon roller brackets"]
+keywords = ["conveyor", "material handling"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "placon-bracket"
+generator = "placon-bracket"
+pattern = '^E-GP-(?:40(?:A|B|B-1|B-L|B-R|D-1|C|E|EN|HN)|60(?:A|B|C|CN|E|EN)|85(?:A|B))$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["E-GP-40A"]
+negative_examples = ["INVALID", "E-GP-40A-BAD"]
+[inputs]
+ordering_code = { description = "Choose a published type and size; invalid combinations and unsupported options give a message" }
+[guarantee]
+not_guaranteed = ["Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate)", "Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate", "Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes", "Unspecified details use appearance.csv and are never dimension checked", "All bracket dimensions and holes are appearance, approximate; the catalogue publishes shape selection only"]

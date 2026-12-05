@@ -7448,6 +7448,218 @@
    "sources_hash": "sha256:760f58bead4c092a73d8952775004d94dded49c0bcb9c81f7c222e89d50075dd"
   },
   {
+   "id": "misumi.roller.ball-roller",
+   "name": "MISUMI Economy Ball rollers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball rollers"
+   ],
+   "keywords": [
+    "conveyor",
+    "material handling"
+   ],
+   "matches": [
+    {
+     "id": "ball-roller",
+     "generator": "ball-roller",
+     "pattern": "^(?:C|E)-(?:BC[A-Z]+|SSPF|SSPN|BUHL|BUHA)[0-9]+(?:\\.[0-9]+)?A?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "C-BCBE20"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "C-BCBE20-BAD"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roller/ball-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:244c585e946f68dba9ea1b385a60db369e389e2a4d2657556e77133226ca951c"
+  },
+  {
+   "id": "misumi.roller.free-roller",
+   "name": "MISUMI Economy Free rollers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Free rollers"
+   ],
+   "keywords": [
+    "conveyor",
+    "material handling"
+   ],
+   "matches": [
+    {
+     "id": "free-roller",
+     "generator": "free-roller",
+     "pattern": "^E-R(?:10|30)SS?[ABC][0-9]+-[0-9]+-[0-9]+(?:\\.[0-9]+)?-[0-9]+(?:-[A-Z]+[0-9]*)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-R10SC25-430-1.5-8"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "E-R41S",
+      "E-R10S"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roller/free-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:aed9d4948568914ecbb57d4ca5608628d2e1af01a09fbe08d6a058d37bd6e7cf"
+  },
+  {
+   "id": "misumi.roller.placon-bracket",
+   "name": "MISUMI Economy Placon roller brackets",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Placon roller brackets"
+   ],
+   "keywords": [
+    "conveyor",
+    "material handling"
+   ],
+   "matches": [
+    {
+     "id": "placon-bracket",
+     "generator": "placon-bracket",
+     "pattern": "^E-GP-(?:40(?:A|B|B-1|B-L|B-R|D-1|C|E|EN|HN)|60(?:A|B|C|CN|E|EN)|85(?:A|B))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-GP-40A"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "E-GP-40A-BAD"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roller/placon-bracket",
+   "level": "Checked",
+   "sources_hash": "sha256:08ba4838f86e4d42f856ce54462c729d4d90011555ae031ca9742e145ae8337e"
+  },
+  {
+   "id": "misumi.roller.placon-roller",
+   "name": "MISUMI Economy Placon rollers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Placon rollers"
+   ],
+   "keywords": [
+    "conveyor",
+    "material handling"
+   ],
+   "matches": [
+    {
+     "id": "placon-roller",
+     "generator": "placon-roller",
+     "pattern": "^E-FFSSPH(?:40(?:-ESD)?|60B|60S|60-ESD|85)-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-FFSSPH40-ESD-999"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "E-FFSSPH40-ESD-999-BAD"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roller/placon-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:48729fb1fba25f22db5b8e065db396bb45b35e237efb4bcac01f689b060a6f30"
+  },
+  {
+   "id": "misumi.roller.roller-carrier",
+   "name": "MISUMI Economy Roller carriers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Roller carriers"
+   ],
+   "keywords": [
+    "conveyor",
+    "material handling"
+   ],
+   "matches": [
+    {
+     "id": "roller-carrier",
+     "generator": "roller-carrier",
+     "pattern": "^E-CRO(?:N(?:EXB?|FXB?|XB?|KF?|M)|J(?:KF?|M))[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-CRONEX2"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "E-CRONEX2-BAD"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roller/roller-carrier",
+   "level": "Checked",
+   "sources_hash": "sha256:7fcea035ae7823c3afe8c681dbb15619f374e129e681c16f91a8ef4afcc74bf6"
+  },
+  {
+   "id": "misumi.roller.sprocket-roller",
+   "name": "MISUMI Economy Sprocket rollers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Sprocket rollers"
+   ],
+   "keywords": [
+    "conveyor",
+    "material handling"
+   ],
+   "matches": [
+    {
+     "id": "sprocket-roller",
+     "generator": "sprocket-roller",
+     "pattern": "^E-R(?:41|42|43|44|51)SS?[0-9]+T[0-9]+(?:X2)?-[0-9]+-[0-9]+(?:\\.[0-9]+)?-[0-9]+(?:-[A-Z]+[0-9]*)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-R41S50T9-400-1.5-12"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "E-R41S",
+      "E-R10S"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roller/sprocket-roller",
+   "level": "Checked",
+   "sources_hash": "sha256:8186379f3d46243fb80b17cdc410c9ba4b12e9009031e377ebde31c8dd094c4f"
+  },
+  {
    "id": "misumi.scs.collar",
    "name": "MISUMI Economy Series shaft collars: aluminium slit, split, slit with 2 through or 2 counterbored fixing holes, slit for bearing inner mount; steel / stainless slit and split collars with urethane",
    "version": "0.2.4",

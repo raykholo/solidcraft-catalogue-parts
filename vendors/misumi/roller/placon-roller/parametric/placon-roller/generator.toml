@@ -1,0 +1,45 @@
+format = "solidcraft-generator/2"
+id = "placon-roller"
+name = "MISUMI Economy placon-roller"
+license = "CC0-1.0"
+model = "placon-roller.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.-]" }
+[[template]]
+pattern = '{raw}'
+
+[rows."E-FFSSPH40"]
+source = "S1008"
+page = "p.1008"
+status = "needs_review"
+note = "Nominal catalogue configuration; appearance details are excluded from dimension checks"
+
+[rows."E-FFSSPH40-ESD"]
+source = "S1008"
+page = "p.1008"
+status = "needs_review"
+note = "Nominal catalogue configuration; appearance details are excluded from dimension checks"
+
+[rows."E-FFSSPH60B"]
+source = "S1008"
+page = "p.1008"
+status = "needs_review"
+note = "Nominal catalogue configuration; appearance details are excluded from dimension checks"
+
+[rows."E-FFSSPH60S"]
+source = "S1008"
+page = "p.1008"
+status = "needs_review"
+note = "Nominal catalogue configuration; appearance details are excluded from dimension checks"
+
+[rows."E-FFSSPH60-ESD"]
+source = "S1008"
+page = "p.1008"
+status = "needs_review"
+note = "Nominal catalogue configuration; appearance details are excluded from dimension checks"
+
+[rows."E-FFSSPH85"]
+source = "S1008"
+page = "p.1008"
+status = "needs_review"
+note = "Nominal catalogue configuration; appearance details are excluded from dimension checks"

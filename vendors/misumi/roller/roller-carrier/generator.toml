@@ -1,0 +1,28 @@
+id = "misumi.roller.roller-carrier"
+name = "MISUMI Economy Roller carriers"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "E-CRONEX2"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Roller carriers"]
+keywords = ["conveyor", "material handling"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "roller-carrier"
+generator = "roller-carrier"
+pattern = '^E-CRO(?:N(?:EXB?|FXB?|XB?|KF?|M)|J(?:KF?|M))[0-9]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["E-CRONEX2"]
+negative_examples = ["INVALID", "E-CRONEX2-BAD"]
+[inputs]
+pitch_mm = { choices = [25, 30, 35], description = "Wide carriers: select the catalogue pitch column explicitly; the ordering-code suffix mapping is ambiguous" }
+ordering_code = { description = "Choose a published type and size; invalid combinations and unsupported options give a message" }
+[guarantee]
+not_guaranteed = ["Balls, internals, springs, caps, seals and undimensioned contours (appearance, approximate)", "Bracket geometry on page 1009 has no dimensions and is entirely appearance, approximate", "Manufacturing tolerances, dynamic movement, tooth profiles, load ratings and finishes", "Unspecified details use appearance.csv and are never dimension checked", "Zigzag mounting-hole positions (appearance, approximate); the printed count and diameter are checked", "Wide carrier pitch must be selected explicitly because the supplied catalogue does not clearly map EX/FX/X to the three pitch columns"]
