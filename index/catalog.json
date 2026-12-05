@@ -2963,6 +2963,393 @@
    "sources_hash": "sha256:5b840fd400d791fb728080848d39b1c1053b39c450a7f0e33f189e96e0bda683"
   },
   {
+   "id": "misumi.actuator.linear-motor-raf6-s",
+   "name": "MISUMI Economy linear motor actuator RAF6-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAF6-S",
+    "E-RBF6-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "raf6-s",
+     "generator": "linear-motor-raf6-s",
+     "pattern": "^(?P<type>E-RAF6-S|E-RBF6-S)-(?P<stroke>\\d+)-(?P<driver>N|MA30|ME30|DE30|PA25|PE25)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAF6-S-40-N-N",
+      "E-RBF6-S-700-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAF6-S",
+      "E-RAF6-S-40-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-raf6-s",
+   "level": "Checked",
+   "sources_hash": "sha256:87a1ec6987a8076f4836cc5b38c3acb392b2b2deb600bd9fcca6e65ea37f9edc"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-raf8-m",
+   "name": "MISUMI Economy linear motor actuator RAF8-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAF8-M",
+    "E-RBF8-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "raf8-m",
+     "generator": "linear-motor-raf8-m",
+     "pattern": "^(?P<type>E-RAF8-M|E-RBF8-M)-(?P<stroke>\\d+)-(?P<driver>N|MA30|ME30|DE30|PA25|PE25)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAF8-M-80-N-N",
+      "E-RBF8-M-920-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAF8-M",
+      "E-RAF8-M-80-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-raf8-m",
+   "level": "Checked",
+   "sources_hash": "sha256:c36449f1d5821242b063f080064c5bd0af8fd51e22cd9751a99d7719f5616f23"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-raf8-s",
+   "name": "MISUMI Economy linear motor actuator RAF8-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAF8-S",
+    "E-RBF8-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "raf8-s",
+     "generator": "linear-motor-raf8-s",
+     "pattern": "^(?P<type>E-RAF8-S|E-RBF8-S)-(?P<stroke>\\d+)-(?P<driver>N|MA30|ME30|DE30|PA25|PE25)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAF8-S-60-N-N",
+      "E-RBF8-S-900-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAF8-S",
+      "E-RAF8-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-raf8-s",
+   "level": "Checked",
+   "sources_hash": "sha256:9d70bbe236c0fbe18e2f13501ff06c0fe406053292a23301b566e4700b0144de"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram14-m",
+   "name": "MISUMI Economy linear motor actuator RAM14-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM14-M",
+    "E-RBM14-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram14-m",
+     "generator": "linear-motor-ram14-m",
+     "pattern": "^(?P<type>E-RAM14-M|E-RBM14-M)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM14-M-60-N-N",
+      "E-RBM14-M-3660-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM14-M",
+      "E-RAM14-M-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram14-m",
+   "level": "Checked",
+   "sources_hash": "sha256:ebb7c36cbf055ce9af2ddc2b48d10c0b93aa6738e9f027d4c67265448ee6d532"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram14-s",
+   "name": "MISUMI Economy linear motor actuator RAM14-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM14-S",
+    "E-RBM14-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram14-s",
+     "generator": "linear-motor-ram14-s",
+     "pattern": "^(?P<type>E-RAM14-S|E-RBM14-S)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM14-S-60-N-N",
+      "E-RBM14-S-3720-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM14-S",
+      "E-RAM14-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram14-s",
+   "level": "Checked",
+   "sources_hash": "sha256:b0ca0701806ff0ae2861d3fcaea5c540b9ce16c550acf984cf0676bfce58d8b3"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram17-m",
+   "name": "MISUMI Economy linear motor actuator RAM17-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM17-M",
+    "E-RBM17-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram17-m",
+     "generator": "linear-motor-ram17-m",
+     "pattern": "^(?P<type>E-RAM17-M|E-RBM17-M)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM17-M-60-N-N",
+      "E-RBM17-M-3660-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM17-M",
+      "E-RAM17-M-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram17-m",
+   "level": "Checked",
+   "sources_hash": "sha256:714683840a31562f8ad7d46c30dd97abee692a7d23d20b8d7fb99fdbe8435d11"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram17-s",
+   "name": "MISUMI Economy linear motor actuator RAM17-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM17-S",
+    "E-RBM17-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram17-s",
+     "generator": "linear-motor-ram17-s",
+     "pattern": "^(?P<type>E-RAM17-S|E-RBM17-S)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM17-S-60-N-N",
+      "E-RBM17-S-3720-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM17-S",
+      "E-RAM17-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram17-s",
+   "level": "Checked",
+   "sources_hash": "sha256:7bcc12ef0b99938b6b6c95e39d250021a494a6d1cccd5c2d1524a23694dbda28"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram19-m",
+   "name": "MISUMI Economy linear motor actuator RAM19-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM19-M",
+    "E-RBM19-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram19-m",
+     "generator": "linear-motor-ram19-m",
+     "pattern": "^(?P<type>E-RAM19-M|E-RBM19-M)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM19-M-60-N-N",
+      "E-RBM19-M-3660-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM19-M",
+      "E-RAM19-M-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram19-m",
+   "level": "Checked",
+   "sources_hash": "sha256:fc897e6d1e1f1d7df81360e3f7d128761fc7b2e7d182fa25ffefbe7c3274abc3"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram19-s",
+   "name": "MISUMI Economy linear motor actuator RAM19-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM19-S",
+    "E-RBM19-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram19-s",
+     "generator": "linear-motor-ram19-s",
+     "pattern": "^(?P<type>E-RAM19-S|E-RBM19-S)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM19-S-60-N-N",
+      "E-RBM19-S-3720-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM19-S",
+      "E-RAM19-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram19-s",
+   "level": "Checked",
+   "sources_hash": "sha256:9cc9ba91d31968a353fa9ba0c05e8e175218c250a7d6f6c95346c921f8aca938"
+  },
+  {
    "id": "misumi.bearing.angular-contact",
    "name": "MISUMI Economy angular contact",
    "version": "0.1.1",
