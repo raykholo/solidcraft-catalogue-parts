@@ -1,10 +1,10 @@
 // Dimensions are read only from exported catalogue tables.
 fn resolve(f) {
-    if "raw" in f || ("zero" in f && f.zero != "") { refuse("invalid", "Expected E-LBB, E-LBBF, E-LBBK or E-LBBH followed by a catalogue bore and optional L (double); no UU, plating or opposite-counterbore options are offered"); }
+    if "raw" in f || ("zero" in f && f.zero != "") { return refuse("invalid", "Expected E-LBB, E-LBBF, E-LBBK or E-LBBH followed by a catalogue bore and optional L (double); no UU, plating or opposite-counterbore options are offered"); }
     let shape = if !("shape" in f) || f.shape == "" { "straight" } else if f.shape == "F" { "round" } else if f.shape == "K" { "square" } else { "compact" };
     let dr = f.dr.to_int();
     let r = table("dimensions", shape + "-" + dr);
-    if r == () { refuse("invalid", "Bore size is not offered for this ball-bushing family"); }
+    if r == () { return refuse("invalid", "Bore size is not offered for this ball-bushing family"); }
     let dbl = "length" in f && f.length == "L";
     let typ = "E-LBB" + (if shape == "straight" { "" } else { f.shape });
     let code = typ + dr + (if dbl { "L" } else { "" });

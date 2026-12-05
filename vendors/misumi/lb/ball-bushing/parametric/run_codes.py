@@ -6,7 +6,7 @@ same code built by the Python generator and measured the same way. Writes result
     SC_CLI=<solidcraft-cli> RHAI_RUN=<rhai-run binary> python3 run_codes.py [--out DIR] [--only CODE]
 """
 from __future__ import annotations
-import argparse, importlib, json, os, sys
+import argparse, importlib, json, os, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -59,7 +59,7 @@ def py_message(code):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(HERE)); ap.add_argument("--only"); a = ap.parse_args()
-    out = Path(a.out); work = ROOT / ".lane" / "ball-faithfulness"; work.mkdir(parents=True, exist_ok=True); out.mkdir(exist_ok=True)
+    out = Path(a.out); work = Path(tempfile.mkdtemp(prefix="ball-faithfulness-")); out.mkdir(parents=True, exist_ok=True)
     gen = registry.find("E-LBB10")
     results = {"codes": [], "refusals": [], "parametric": [], "limits": {}, "roundtrip": []}
     swept = []

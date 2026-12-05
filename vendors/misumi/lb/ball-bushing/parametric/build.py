@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Build one configurable ball-bushing model from the cited catalogue CSV rows."""
 from __future__ import annotations
-import argparse, json, os, shutil, subprocess, sys
+import argparse, os, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
 import pkgfiles, rows as rw
 
-PKG = "ball-bushing"
+PKG = HERE / "ball-bushing"
 CLI = os.environ.get("SC_CLI", "solidcraft-cli")
 MM = ("od", "blen", "bore", "fl_h", "fl_t", "hole_d", "cb_d", "cb_t", "pcd", "sq_w", "cp_a", "cp_f", "cp_w", "x0", "g_b", "g_w", "g_d1")
 UNITLESS = ("double", "rowno", "kind", "opp", "plated")
@@ -89,10 +89,13 @@ def hole_cmd(name, x, y, z):
 AXIS = [("hr", 0), (0, "hr"), ("-hr", 0), (0, "-hr")]
 COMPACT = [("he", "ha"), ("-he", "ha"), ("-he", "-ha"), ("he", "-ha")]
 
-def build(out: Path):
+def build(out: Path = HERE):
     out.mkdir(parents=True, exist_ok=True)
-    pkg = out / PKG; (pkg / "tables").mkdir(parents=True, exist_ok=True)
-    wd = ROOT / ".lane" / "ball-build"; wd.mkdir(parents=True, exist_ok=True)
+    pkg = out / PKG.name; (pkg / "tables").mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        return build_in(pkg, Path(tmp))
+
+def build_in(pkg: Path, wd: Path):
     R = rw.make_rows()
     by = {r["name"]: r for r in R}
     cmds, created = [], []
@@ -176,11 +179,10 @@ def build(out: Path):
     run(cfg, src=wd / "stage1.sc", save=wd / "stage2.sc", workdir=wd)
     # config.configure made a "Default" row from the current values: it is not a catalogue row, drop it (the table keeps only catalogue rows)
     from runtime.parametric.process import drop_default
-    drop_default(wd / "stage2.sc", pkg / f"{PKG}.sc", wd, CLI)
+    drop_default(wd / "stage2.sc", pkg / f"{PKG.name}.sc", wd, CLI)
     pkgfiles.write_tables(pkg, HERE.parent / "data"); pkgfiles.write_toml(pkg, HERE.parent / "data", R)
-    shutil.rmtree(wd, ignore_errors=True)
     return ids, R
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(HERE)); a = ap.parse_args()
-    ids, R = build(Path(a.out)); print(f"built {PKG}.sc: {len(R)} rows, {len(ids)} named features")
+    ids, R = build(Path(a.out)); print(f"built {PKG.name}.sc: {len(R)} rows, {len(ids)} named features")
