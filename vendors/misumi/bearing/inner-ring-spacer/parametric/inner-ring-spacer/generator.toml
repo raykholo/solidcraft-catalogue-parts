@@ -1,0 +1,2102 @@
+format = "solidcraft-generator/2"
+id = "inner-ring-spacer"
+name = "MISUMI bearing inner-ring-spacer"
+license = "CC0-1.0"
+model = "inner-ring-spacer.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{type: E-CLBUB|E-CLBUM|E-CLBUS|E-CLBPB|E-CLBPM|E-CLBPS|E-CLBU|E-CLBP}{bore: int 0..99}\-{outside: int 0..99}\-{length: decimal 0..1000 digits 6}'
+
+[[template]]
+pattern = '{raw}'
+
+[rows."E-CLBU3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS3-5"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS4-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS5-7"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS5-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS6-8"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS6-9"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB8-10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB8-10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM8-10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM8-10"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS8-11"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB10-12"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB10-12"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM10-12"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM10-12"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS10-13"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS10-14"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS10-17"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS12-15"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS12-16"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS12-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS15-18"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS15-19"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS15-21"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB15-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB15-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM15-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM15-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS17-20"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS17-22"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS17-24"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB17-26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB17-26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM17-26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM17-26"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS20-23"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS20-25"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS20-27"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB20-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB20-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM20-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM20-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS25-28"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS25-29"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS25-31"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS25-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB25-36"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB25-36"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM25-36"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM25-36"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS30-33"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS30-35"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS30-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS30-40"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB30-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB30-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM30-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM30-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS35-38"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS35-42"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS35-44"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB35-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB35-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM35-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM35-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB35-48"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB35-48"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM35-48"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM35-48"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS40-43"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS40-46"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBU40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBP40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUS40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPS40-49"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB40-52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB40-52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM40-52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM40-52"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB40-54"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB40-54"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM40-54"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM40-54"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB45-53"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB45-53"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM45-53"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM45-53"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB45-55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB45-55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM45-55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM45-55"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB50-56"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB50-56"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM50-56"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM50-56"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUB50-60"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPB50-60"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBUM50-60"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."
+
+[rows."E-CLBPM50-60"]
+source = "MISUMI FA Economy series Products Catalog 2025, S1"
+page = "p.862 (09-089)"
+status = "needs_review"
+note = "Published catalogue row; release verification pending."

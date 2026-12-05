@@ -1,0 +1,28 @@
+id = "misumi.bearing.inner-ring-spacer"
+name = "MISUMI Economy Bearing spacers for inner rings"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-CLBU3-5-1"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Bearing spacers for inner rings"]
+keywords = ["bearing", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "bearing-inner-ring-spacer"
+generator = "inner-ring-spacer"
+pattern = '^E-CLB[UP][BMS]?\d+-\d+-\d+(?:\.\d+)?$'
+flags = "i"
+confidence = "exact"
+examples = ["E-CLBU3-5-1"]
+negative_examples = ["INVALID", "E-CLBU3-5-1-OPTION"]
+[inputs]
+code = { type = "text" }
+[guarantee]
+not_guaranteed = ["Nominal geometry does not simulate manufacturing tolerances. Unspecified edge breaks, locking-hole depth and friction-ring serrations are appearance, approximate.", "Friction ring is represented by its nominal envelope; serration count, clamping detail and locking pins are unspecified. Bearing reference Ds is not additional geometry."]
+[meta]
+clean_room = "Only supplied MISUMI catalogue pages; no vendor CAD or other sources."
