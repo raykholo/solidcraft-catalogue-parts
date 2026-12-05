@@ -1,0 +1,27 @@
+id = "misumi.ls.stop-plate-indicator"
+name = "MISUMI Economy lead screw stop plate indicator (C-DPNKB)"
+version = "0.1.2"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-DPNKB8"
+[entry]
+build = "plate:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Lead screw stop plate", "C-DPNKB"]
+keywords = ["lead screw", "clamp", "stop plate"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "stop-plate-indicator"
+generator = "stop-plate-indicator"
+pattern = '^C-DPNKB(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { bore_mm = "{size}" }
+examples = ["C-DPNKB8", "C-DPNKB10", "C-DPNKB12"]
+negative_examples = ["C-DPNKB", "C-DPNKB12X", "C-DPNKB12-SET"]
+[inputs]
+bore_mm = { choices = [8, 10, 12] }
+[guarantee]
+not_guaranteed = ["Lever contour and hub, socket recess sizes, retaining-ring groove width and depth (appearance, approximate); screws, retaining rings and bearings omitted", "Undimensioned outline radii, upper relief diameter, transverse relief length and width, slit end shape and bearing seat depth (appearance, approximate)", "Nominal tapped holes omit thread helices", "Fits, surface finish and mass are not simulated"]
