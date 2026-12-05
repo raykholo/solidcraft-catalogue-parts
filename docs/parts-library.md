@@ -75,8 +75,8 @@ The repository lives under `raykholo` until it is transferred to the `tangency-l
   and required checks move with the repository; re-check them after the transfer.
 
 **What to check after**
-- `.github/workflows/parametric.yml` downloads a `solidcraft-cli` artifact from `raykholo/solidcraft` with `github.token`
-  for a manual `solidcraft_run`. From another owner's repository that token cannot read that repository's artifacts unless it
-  is public: point the input at the SolidCraft repository's new home, or run it from there.
+- Both workflows download SolidCraft from the official `tangency-labs/solidcraft` releases, so the release matrix does not
+  depend on any fork. Only the manual `solidcraft_run` input of `.github/workflows/parametric.yml` (testing an unreleased
+  SolidCraft pull-request build) reads a run artifact from the public `raykholo/solidcraft`; it keeps working from any owner.
 - The Workshop and the parts index only learn about the library from the index pull request, so no listing has to be moved.
 - Run the release workflow once on a test tag before the first real `v<version>` tag.
