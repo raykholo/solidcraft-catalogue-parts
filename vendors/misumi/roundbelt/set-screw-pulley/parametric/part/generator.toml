@@ -1,0 +1,9 @@
+format = "solidcraft-generator/2"
+id = "set-screw-pulley"
+name = "MISUMI Economy set screw pulley"
+license = "CC0-1.0"
+model = "part.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 160, escape = "[A-Za-z0-9+._-]" }
+[[template]]
+pattern = '{raw}'

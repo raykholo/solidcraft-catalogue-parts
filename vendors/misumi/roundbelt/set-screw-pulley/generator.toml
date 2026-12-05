@@ -1,0 +1,25 @@
+id = "misumi.roundbelt.set-screw-pulley"
+name = "MISUMI Economy set screw pulley round belt pulleys"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-MBRD40-1.5-H6.35"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Pulley"]
+keywords = ["MISUMI", "Economy", "round belt", "pulley"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "pulley"
+generator = "set-screw-pulley"
+pattern = '^E-MBR(?:D)?(?:F[MA]?|[MAS]?)[0-9]+-[0-9]+(?:\.[0-9]+)?-(?:NK10|[HPN][0-9]+(?:\.[0-9]+)?)$'
+confidence = "exact"
+examples = ["E-MBRD40-1.5-H6.35"]
+negative_examples = ["E-MBRD40-1.5-H6.35-X"]
+[inputs]
+code = { description = "Catalogue type, pitch diameter, groove radius and bore" }
+[guarantee]
+not_guaranteed = ["Thread pilot, accessory socket, edge breaks and colour (appearance, approximate)", "Unprinted keyway dimensions (appearance, approximate)", "Fits, traction and performance"]

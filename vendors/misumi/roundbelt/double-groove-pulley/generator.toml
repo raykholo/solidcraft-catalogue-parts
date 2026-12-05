@@ -1,0 +1,25 @@
+id = "misumi.roundbelt.double-groove-pulley"
+name = "MISUMI Economy double groove pulley round belt pulleys"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-MBWAC30-1.6-P5"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Pulley"]
+keywords = ["MISUMI", "Economy", "round belt", "pulley"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "pulley"
+generator = "double-groove-pulley"
+pattern = '^E-MBW(?:AC|S)[0-9]+-[0-9]+(?:\.[0-9]+)?-P[0-9]+$'
+confidence = "exact"
+examples = ["E-MBWAC30-1.6-P5"]
+negative_examples = ["E-MBWAC30-1.6-P5-X"]
+[inputs]
+code = { description = "Catalogue type, pitch diameter, groove radius and bore" }
+[guarantee]
+not_guaranteed = ["Thread pilot, accessory socket, edge breaks and colour (appearance, approximate)", "Unprinted keyway dimensions (appearance, approximate)", "Fits, traction and performance"]

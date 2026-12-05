@@ -1,0 +1,25 @@
+id = "misumi.roundbelt.clamp-pulley"
+name = "MISUMI Economy clamp type round belt pulleys"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-MBRDC30-2-5"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Pulley"]
+keywords = ["MISUMI", "Economy", "round belt", "clamp"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "clamp"
+generator = "clamp-pulley"
+pattern = '^E-MBR(?:DAC|DC|AC|C)[0-9]+-[0-9]+(?:\.[0-9]+)?-[0-9]+(?:\.[0-9]+)?$'
+confidence = "exact"
+examples = ["E-MBRDC30-2-5"]
+negative_examples = ["E-MBRDC30-2-5-X"]
+[inputs]
+code = { description = "Catalogue type, pitch diameter, groove radius and bore" }
+[guarantee]
+not_guaranteed = ["Counterbore depth, screw heads, edge breaks and colour (appearance, approximate)", "Fits, tolerance before slitting, belt traction and performance"]
