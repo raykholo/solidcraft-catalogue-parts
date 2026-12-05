@@ -1,0 +1,28 @@
+id = "misumi.pin.pivot-pin"
+name = "MISUMI Economy fixed-length shouldered and straight retaining-ring pivot pins"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-HCDG8-25"
+[entry]
+shots = "shots"
+build = "pin:parse_build"
+check = "check:check"
+[declares]
+labels = ["Pivot pin", "Retaining-ring pin"]
+keywords = ["shouldered pin", "straight pin", "hinge pin"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "fixed-pivot-pin"
+generator = "pin"
+pattern = '^C-(?:HCDG|CDG)(?P<d>\d+)-(?P<length>\d+)$'
+confidence = "exact"
+params = { diameter_mm = "{d}", length_mm = "{length}" }
+examples = ["C-HCDG8-25", "C-CDG8-25"]
+negative_examples = ["C-HCDG", "E-HCCG3-5", "C-CDG8-25-X"]
+[inputs]
+type = { choices = ["C-HCDG", "C-CDG"] }
+diameter_mm = { choices = [3, 4, 5, 6, 8, 10] }
+length_mm = { min = 8, max = 40 }
+[guarantee]
+not_guaranteed = ["End chamfers omitted (appearance, approximate)", "Shoulder relief omitted (appearance, approximate); catalogue gives only a reference upper bound", "Surface finish and black oxide appearance (appearance, approximate); nominal dimensions only", "Retaining rings are not supplied and are not modelled"]

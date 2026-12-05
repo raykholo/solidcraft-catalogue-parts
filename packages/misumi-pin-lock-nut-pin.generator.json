@@ -1,0 +1,1656 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-lock-nut-pin",
+ "name": "MISUMI Economy Shouldered lock-nut pivot pins",
+ "description": "MISUMI Economy Shouldered lock-nut pivot pins. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.lock-nut-pin 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only; Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages; Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only; Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate); Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Shouldered lock-nut pivot pins",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page873.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/873.jpg)",
+   "pages": "10-010 (HTML page 873)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Shouldered lock-nut pivot pins"
+  ],
+  "keywords": [
+   "pivot",
+   "cantilever",
+   "catalogue pin"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "lock-nut-pin",
+    "generator": "pin",
+    "pattern": "^(E-PCLBGHNU|E-SCLBGHNU|E-CLBGHNU|E-PCLBGHN|E-PCLBGNU|E-SCLBGHN|E-SCLBGNU|E-CLBGHN|E-CLBGNU|E-GCLBGN|E-PCLBGN|E-SCLBGN|E-CLBGN)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-CLBGN4-5"
+    ],
+    "negative": [
+     "E-UNKNOWN6-20",
+     "E-CLBGN"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-CLBGN4",
+      "E-CLBGN5",
+      "E-CLBGN6",
+      "E-CLBGN8",
+      "E-CLBGN10",
+      "E-CLBGN12",
+      "E-CLBGN13",
+      "E-CLBGN14",
+      "E-CLBGN15",
+      "E-CLBGN16",
+      "E-CLBGN17",
+      "E-CLBGN18",
+      "E-CLBGN20",
+      "E-CLBGN22",
+      "E-CLBGN25",
+      "E-CLBGN30",
+      "E-CLBGHN4",
+      "E-CLBGHN5",
+      "E-CLBGHN6",
+      "E-CLBGHN8",
+      "E-CLBGHN10",
+      "E-CLBGHN12",
+      "E-CLBGHN13",
+      "E-CLBGHN14",
+      "E-CLBGHN15",
+      "E-CLBGHN16",
+      "E-CLBGHN17",
+      "E-CLBGHN18",
+      "E-CLBGHN20",
+      "E-CLBGHN22",
+      "E-CLBGHN25",
+      "E-CLBGHN30",
+      "E-PCLBGN4",
+      "E-PCLBGN5",
+      "E-PCLBGN6",
+      "E-PCLBGN8",
+      "E-PCLBGN10",
+      "E-PCLBGN12",
+      "E-PCLBGN13",
+      "E-PCLBGN14",
+      "E-PCLBGN15",
+      "E-PCLBGN16",
+      "E-PCLBGN17",
+      "E-PCLBGN18",
+      "E-PCLBGN20",
+      "E-PCLBGN22",
+      "E-PCLBGN25",
+      "E-PCLBGN30",
+      "E-PCLBGHN4",
+      "E-PCLBGHN5",
+      "E-PCLBGHN6",
+      "E-PCLBGHN8",
+      "E-PCLBGHN10",
+      "E-PCLBGHN12",
+      "E-PCLBGHN13",
+      "E-PCLBGHN14",
+      "E-PCLBGHN15",
+      "E-PCLBGHN16",
+      "E-PCLBGHN17",
+      "E-PCLBGHN18",
+      "E-PCLBGHN20",
+      "E-PCLBGHN22",
+      "E-PCLBGHN25",
+      "E-PCLBGHN30",
+      "E-GCLBGN4",
+      "E-GCLBGN5",
+      "E-GCLBGN6",
+      "E-GCLBGN8",
+      "E-GCLBGN10",
+      "E-GCLBGN12",
+      "E-GCLBGN13",
+      "E-GCLBGN14",
+      "E-GCLBGN15",
+      "E-GCLBGN16",
+      "E-GCLBGN17",
+      "E-GCLBGN18",
+      "E-GCLBGN20",
+      "E-GCLBGN22",
+      "E-GCLBGN25",
+      "E-GCLBGN30",
+      "E-SCLBGN4",
+      "E-SCLBGN5",
+      "E-SCLBGN6",
+      "E-SCLBGN8",
+      "E-SCLBGN10",
+      "E-SCLBGN12",
+      "E-SCLBGN13",
+      "E-SCLBGN14",
+      "E-SCLBGN15",
+      "E-SCLBGN16",
+      "E-SCLBGN17",
+      "E-SCLBGN18",
+      "E-SCLBGN20",
+      "E-SCLBGN22",
+      "E-SCLBGN25",
+      "E-SCLBGN30",
+      "E-SCLBGHN4",
+      "E-SCLBGHN5",
+      "E-SCLBGHN6",
+      "E-SCLBGHN8",
+      "E-SCLBGHN10",
+      "E-SCLBGHN12",
+      "E-SCLBGHN13",
+      "E-SCLBGHN14",
+      "E-SCLBGHN15",
+      "E-SCLBGHN16",
+      "E-SCLBGHN17",
+      "E-SCLBGHN18",
+      "E-SCLBGHN20",
+      "E-SCLBGHN22",
+      "E-SCLBGHN25",
+      "E-SCLBGHN30",
+      "E-CLBGNU5",
+      "E-CLBGNU6",
+      "E-CLBGNU8",
+      "E-CLBGNU10",
+      "E-CLBGNU12",
+      "E-CLBGNU13",
+      "E-CLBGNU14",
+      "E-CLBGNU15",
+      "E-CLBGNU16",
+      "E-CLBGNU17",
+      "E-CLBGNU18",
+      "E-CLBGNU20",
+      "E-CLBGNU22",
+      "E-CLBGNU25",
+      "E-CLBGNU30",
+      "E-CLBGHNU5",
+      "E-CLBGHNU6",
+      "E-CLBGHNU8",
+      "E-CLBGHNU10",
+      "E-CLBGHNU12",
+      "E-CLBGHNU13",
+      "E-CLBGHNU14",
+      "E-CLBGHNU15",
+      "E-CLBGHNU16",
+      "E-CLBGHNU17",
+      "E-CLBGHNU18",
+      "E-CLBGHNU20",
+      "E-CLBGHNU22",
+      "E-CLBGHNU25",
+      "E-CLBGHNU30",
+      "E-PCLBGNU5",
+      "E-PCLBGNU6",
+      "E-PCLBGNU8",
+      "E-PCLBGNU10",
+      "E-PCLBGNU12",
+      "E-PCLBGNU13",
+      "E-PCLBGNU14",
+      "E-PCLBGNU15",
+      "E-PCLBGNU16",
+      "E-PCLBGNU17",
+      "E-PCLBGNU18",
+      "E-PCLBGNU20",
+      "E-PCLBGNU22",
+      "E-PCLBGNU25",
+      "E-PCLBGNU30",
+      "E-PCLBGHNU5",
+      "E-PCLBGHNU6",
+      "E-PCLBGHNU8",
+      "E-PCLBGHNU10",
+      "E-PCLBGHNU12",
+      "E-PCLBGHNU13",
+      "E-PCLBGHNU14",
+      "E-PCLBGHNU15",
+      "E-PCLBGHNU16",
+      "E-PCLBGHNU17",
+      "E-PCLBGHNU18",
+      "E-PCLBGHNU20",
+      "E-PCLBGHNU22",
+      "E-PCLBGHNU25",
+      "E-PCLBGHNU30",
+      "E-SCLBGNU5",
+      "E-SCLBGNU6",
+      "E-SCLBGNU8",
+      "E-SCLBGNU10",
+      "E-SCLBGNU12",
+      "E-SCLBGNU13",
+      "E-SCLBGNU14",
+      "E-SCLBGNU15",
+      "E-SCLBGNU16",
+      "E-SCLBGNU17",
+      "E-SCLBGNU18",
+      "E-SCLBGNU20",
+      "E-SCLBGNU22",
+      "E-SCLBGNU25",
+      "E-SCLBGNU30",
+      "E-SCLBGHNU5",
+      "E-SCLBGHNU6",
+      "E-SCLBGHNU8",
+      "E-SCLBGHNU10",
+      "E-SCLBGHNU12",
+      "E-SCLBGHNU13",
+      "E-SCLBGHNU14",
+      "E-SCLBGHNU15",
+      "E-SCLBGHNU16",
+      "E-SCLBGHNU17",
+      "E-SCLBGHNU18",
+      "E-SCLBGHNU20",
+      "E-SCLBGHNU22",
+      "E-SCLBGHNU25",
+      "E-SCLBGHNU30"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    }
+   ]
+  ],
+  "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+ },
+ "tables": {
+  "configurations": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "size": "text",
+    "kind": "text",
+    "tolerance": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "step": "number",
+    "H": "number",
+    "T": "number",
+    "B": "number",
+    "E": "number",
+    "M": "number",
+    "F": "number",
+    "N": "number",
+    "m": "number",
+    "d": "number",
+    "delta": "number",
+    "u": "number",
+    "n_ref": "number",
+    "upper": "number",
+    "lower": "number",
+    "m_upper": "number",
+    "d_upper": "number",
+    "d_lower": "number",
+    "W": "number",
+    "Ymin": "number",
+    "Ymax": "number",
+    "Fmin": "number",
+    "Fmax": "number",
+    "Nmin": "number",
+    "Nmax": "number",
+    "MA": "text",
+    "tmin": "number",
+    "a": "number",
+    "flat_depth": "number",
+    "flat_length": "number",
+    "flat_threshold": "number",
+    "L_upper": "number",
+    "Y_tol": "number",
+    "W_lower": "number",
+    "material": "text",
+    "hardness": "text",
+    "surface": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "configurable": "number",
+    "ma0": "number",
+    "ma1": "number",
+    "ma2": "number",
+    "ma3": "number",
+    "min0": "number",
+    "min1": "number",
+    "min2": "number",
+    "min3": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,size,kind,tolerance,D,lmin,lmax,step,H,T,B,E,M,F,N,m,d,delta,u,n_ref,upper,lower,m_upper,d_upper,d_lower,W,Ymin,Ymax,Fmin,Fmax,Nmin,Nmax,MA,tmin,a,flat_depth,flat_length,flat_threshold,L_upper,Y_tol,W_lower,material,hardness,surface,source,page,status,configurable,ma0,ma1,ma2,ma3,min0,min1,min2,min3\nE-CLBGN4,E-CLBGN,4,lock-flat,g7,4,5,50,0.1,7,3,5,0,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN5,E-CLBGN,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN6,E-CLBGN,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN8,E-CLBGN,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN10,E-CLBGN,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN12,E-CLBGN,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN13,E-CLBGN,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN14,E-CLBGN,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN15,E-CLBGN,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN16,E-CLBGN,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN17,E-CLBGN,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN18,E-CLBGN,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN20,E-CLBGN,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN22,E-CLBGN,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN25,E-CLBGN,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGN30,E-CLBGN,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN4,E-CLBGHN,4,lock-flat,g7,4,5,50,0.1,7,3,5,0,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN5,E-CLBGHN,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN6,E-CLBGHN,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN8,E-CLBGHN,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN10,E-CLBGHN,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN12,E-CLBGHN,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN13,E-CLBGHN,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN14,E-CLBGHN,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN15,E-CLBGHN,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN16,E-CLBGHN,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN17,E-CLBGHN,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN18,E-CLBGHN,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN20,E-CLBGHN,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN22,E-CLBGHN,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN25,E-CLBGHN,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHN30,E-CLBGHN,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN4,E-PCLBGN,4,lock-flat,g7,4,5,50,0.1,7,3,5,0,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN5,E-PCLBGN,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN6,E-PCLBGN,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN8,E-PCLBGN,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN10,E-PCLBGN,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN12,E-PCLBGN,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN13,E-PCLBGN,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN14,E-PCLBGN,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN15,E-PCLBGN,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN16,E-PCLBGN,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN17,E-PCLBGN,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN18,E-PCLBGN,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN20,E-PCLBGN,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN22,E-PCLBGN,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN25,E-PCLBGN,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGN30,E-PCLBGN,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN4,E-PCLBGHN,4,lock-flat,g7,4,5,50,0.1,7,3,5,0,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN5,E-PCLBGHN,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN6,E-PCLBGHN,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN8,E-PCLBGHN,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN10,E-PCLBGHN,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN12,E-PCLBGHN,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN13,E-PCLBGHN,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN14,E-PCLBGHN,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN15,E-PCLBGHN,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN16,E-PCLBGHN,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN17,E-PCLBGHN,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN18,E-PCLBGHN,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN20,E-PCLBGHN,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN22,E-PCLBGHN,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN25,E-PCLBGHN,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHN30,E-PCLBGHN,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN4,E-GCLBGN,4,lock-flat,g7,4,5,50,0.1,7,3,5,0,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN5,E-GCLBGN,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN6,E-GCLBGN,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN8,E-GCLBGN,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN10,E-GCLBGN,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN12,E-GCLBGN,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN13,E-GCLBGN,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN14,E-GCLBGN,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN15,E-GCLBGN,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN16,E-GCLBGN,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN17,E-GCLBGN,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN18,E-GCLBGN,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN20,E-GCLBGN,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN22,E-GCLBGN,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN25,E-GCLBGN,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBGN30,E-GCLBGN,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN4,E-SCLBGN,4,lock-flat,g7,4,5,50,0.1,7,3,5,0,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN5,E-SCLBGN,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN6,E-SCLBGN,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN8,E-SCLBGN,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN10,E-SCLBGN,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN12,E-SCLBGN,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN13,E-SCLBGN,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN14,E-SCLBGN,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN15,E-SCLBGN,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN16,E-SCLBGN,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN17,E-SCLBGN,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN18,E-SCLBGN,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN20,E-SCLBGN,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN22,E-SCLBGN,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN25,E-SCLBGN,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGN30,E-SCLBGN,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN4,E-SCLBGHN,4,lock-flat,g7,4,5,50,0.1,7,3,5,0,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN5,E-SCLBGHN,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN6,E-SCLBGHN,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN8,E-SCLBGHN,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN10,E-SCLBGHN,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN12,E-SCLBGHN,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN13,E-SCLBGHN,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN14,E-SCLBGHN,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN15,E-SCLBGHN,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN16,E-SCLBGHN,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN17,E-SCLBGHN,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN18,E-SCLBGHN,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN20,E-SCLBGHN,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN22,E-SCLBGHN,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN25,E-SCLBGHN,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHN30,E-SCLBGHN,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU5,E-CLBGNU,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU6,E-CLBGNU,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU8,E-CLBGNU,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU10,E-CLBGNU,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU12,E-CLBGNU,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU13,E-CLBGNU,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU14,E-CLBGNU,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU15,E-CLBGNU,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU16,E-CLBGNU,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU17,E-CLBGNU,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU18,E-CLBGNU,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU20,E-CLBGNU,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU22,E-CLBGNU,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU25,E-CLBGNU,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGNU30,E-CLBGNU,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU5,E-CLBGHNU,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU6,E-CLBGHNU,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU8,E-CLBGHNU,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU10,E-CLBGHNU,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU12,E-CLBGHNU,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU13,E-CLBGHNU,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU14,E-CLBGHNU,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU15,E-CLBGHNU,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU16,E-CLBGHNU,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU17,E-CLBGHNU,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU18,E-CLBGHNU,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU20,E-CLBGHNU,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU22,E-CLBGHNU,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU25,E-CLBGHNU,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBGHNU30,E-CLBGHNU,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU5,E-PCLBGNU,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU6,E-PCLBGNU,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU8,E-PCLBGNU,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU10,E-PCLBGNU,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU12,E-PCLBGNU,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU13,E-PCLBGNU,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU14,E-PCLBGNU,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU15,E-PCLBGNU,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU16,E-PCLBGNU,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU17,E-PCLBGNU,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU18,E-PCLBGNU,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU20,E-PCLBGNU,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU22,E-PCLBGNU,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU25,E-PCLBGNU,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGNU30,E-PCLBGNU,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU5,E-PCLBGHNU,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU6,E-PCLBGHNU,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU8,E-PCLBGHNU,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU10,E-PCLBGHNU,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU12,E-PCLBGHNU,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU13,E-PCLBGHNU,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU14,E-PCLBGHNU,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU15,E-PCLBGHNU,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU16,E-PCLBGHNU,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU17,E-PCLBGHNU,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU18,E-PCLBGHNU,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU20,E-PCLBGHNU,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU22,E-PCLBGHNU,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU25,E-PCLBGHNU,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBGHNU30,E-PCLBGHNU,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU5,E-SCLBGNU,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU6,E-SCLBGNU,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU8,E-SCLBGNU,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU10,E-SCLBGNU,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU12,E-SCLBGNU,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU13,E-SCLBGNU,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU14,E-SCLBGNU,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU15,E-SCLBGNU,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU16,E-SCLBGNU,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU17,E-SCLBGNU,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU18,E-SCLBGNU,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU20,E-SCLBGNU,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU22,E-SCLBGNU,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU25,E-SCLBGNU,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGNU30,E-SCLBGNU,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU5,E-SCLBGHNU,5,lock-flat,g7,5,5,60,0.1,9,4,7,0,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU6,E-SCLBGHNU,6,lock-flat,g7,6,10,100,0.1,10,5,8,0,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU8,E-SCLBGHNU,8,lock-flat,g7,8,10,100,0.1,13,5,10,0,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU10,E-SCLBGHNU,10,lock-flat,g7,10,10,100,0.1,16,5,13,0,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU12,E-SCLBGHNU,12,lock-flat,g7,12,15,150,0.1,18,5,14,0,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU13,E-SCLBGHNU,13,lock-flat,g7,13,20,150,0.1,24,5,21,0,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU14,E-SCLBGHNU,14,lock-flat,g7,14,20,150,0.1,24,5,21,0,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU15,E-SCLBGHNU,15,lock-flat,g7,15,20,150,0.1,24,5,21,0,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU16,E-SCLBGHNU,16,lock-flat,g7,16,20,150,0.1,24,5,21,0,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU17,E-SCLBGHNU,17,lock-flat,g7,17,20,150,0.1,24,5,21,0,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU18,E-SCLBGHNU,18,lock-flat,g7,18,20,150,0.1,24,5,21,0,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU20,E-SCLBGHNU,20,lock-flat,g7,20,20,150,0.1,27,5,23,0,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU22,E-SCLBGHNU,22,lock-flat,g7,22,20,150,0.1,27,5,23,0,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU25,E-SCLBGHNU,25,lock-flat,g7,25,20,150,0.1,30,5,27,0,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBGHNU30,E-SCLBGHNU,30,lock-flat,g7,30,40,150,0.1,35,5,32,0,16,30,0,0,0,0,29,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-010,labelled,0,-1,-1,-1,-1,0,0,0,0\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "configurations",
+   "as": "r",
+   "key": {
+    "key": "key"
+   },
+   "missing": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "upper(code_in)"
+  },
+  {
+   "name": "L",
+   "expr": "input_length"
+  },
+  {
+   "name": "Y",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "F",
+   "expr": "r.F"
+  },
+  {
+   "name": "N",
+   "expr": "r.N"
+  },
+  {
+   "name": "MA",
+   "expr": "0"
+  },
+  {
+   "name": "E",
+   "expr": "r.E"
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "lmin",
+   "expr": "r.lmin"
+  },
+  {
+   "name": "lmax",
+   "expr": "r.lmax"
+  },
+  {
+   "name": "step",
+   "expr": "r.step"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "T",
+   "expr": "r.T"
+  },
+  {
+   "name": "B",
+   "expr": "r.B"
+  },
+  {
+   "name": "M",
+   "expr": "r.M"
+  },
+  {
+   "name": "m",
+   "expr": "r.m"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "delta",
+   "expr": "r.delta"
+  },
+  {
+   "name": "u",
+   "expr": "r.u"
+  },
+  {
+   "name": "n_ref",
+   "expr": "r.n_ref"
+  },
+  {
+   "name": "upper",
+   "expr": "r.upper"
+  },
+  {
+   "name": "lower",
+   "expr": "r.lower"
+  },
+  {
+   "name": "m_upper",
+   "expr": "r.m_upper"
+  },
+  {
+   "name": "d_upper",
+   "expr": "r.d_upper"
+  },
+  {
+   "name": "d_lower",
+   "expr": "r.d_lower"
+  },
+  {
+   "name": "W",
+   "expr": "r.W"
+  },
+  {
+   "name": "Ymin",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "Ymax",
+   "expr": "r.Ymax"
+  },
+  {
+   "name": "Fmin",
+   "expr": "r.Fmin"
+  },
+  {
+   "name": "Fmax",
+   "expr": "r.Fmax"
+  },
+  {
+   "name": "Nmin",
+   "expr": "r.Nmin"
+  },
+  {
+   "name": "Nmax",
+   "expr": "r.Nmax"
+  },
+  {
+   "name": "tmin",
+   "expr": "r.tmin"
+  },
+  {
+   "name": "a",
+   "expr": "r.a"
+  },
+  {
+   "name": "flat_depth",
+   "expr": "r.flat_depth"
+  },
+  {
+   "name": "flat_length",
+   "expr": "r.flat_length"
+  },
+  {
+   "name": "flat_threshold",
+   "expr": "r.flat_threshold"
+  },
+  {
+   "name": "L_upper",
+   "expr": "r.L_upper"
+  },
+  {
+   "name": "Y_tol",
+   "expr": "r.Y_tol"
+  },
+  {
+   "name": "W_lower",
+   "expr": "r.W_lower"
+  },
+  {
+   "name": "wrench_span",
+   "expr": "Y < flat_threshold ? Y : flat_length"
+  },
+  {
+   "name": "tip",
+   "expr": "r.N"
+  },
+  {
+   "name": "mount_length",
+   "expr": "r.configurable == 1 ? N : M*1.5"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \"; \", r.material, \"; \", r.surface, \"; diameter tolerance \", r.tolerance, \" (\", fmt(upper,3), \"/\", fmt(lower,3), \" mm); nominal catalogue dimensions.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "L < lmin || L > lmax || abs(L/step-round(L/step)) > 0.0000001",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Turned profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${L}",
+      0
+     ],
+     [
+      "${L}",
+      "${D/2}"
+     ],
+     [
+      0,
+      "${D/2}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "body_name": "${code}",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${H}",
+    "height": "${T}",
+    "base": [
+     "${-T}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Head"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${T}",
+    "width": "${H/2+1-B/2}",
+    "height": "${H+2}",
+    "corner": [
+     "${-T}",
+     "${B/2}",
+     "${-H/2-1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Wrench flat 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${T}",
+    "width": "${H/2+1-B/2}",
+    "height": "${H+2}",
+    "corner": [
+     "${-T}",
+     "${-H/2-1}",
+     "${-H/2-1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Wrench flat -1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${M}",
+    "height": "${F}",
+    "base": [
+     "${L}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Threaded end"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M3",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M3"
+   },
+   "when": "M == 3"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M4",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M4"
+   },
+   "when": "M == 4"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M5",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M5"
+   },
+   "when": "M == 5"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M6",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M6"
+   },
+   "when": "M == 6"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M8",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M8"
+   },
+   "when": "M == 8"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M10",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M10"
+   },
+   "when": "M == 10"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M12",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M12"
+   },
+   "when": "M == 12"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M16",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M16"
+   },
+   "when": "M == 16"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${r.material}; ${r.surface}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-CLBGN4-5",
+   "dimensions": {
+    "D": 4.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-CLBGN6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-CLBGN8-100",
+   "dimensions": {
+    "D": 8.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-CLBGN12-150",
+   "dimensions": {
+    "D": 12.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-CLBGN14-150",
+   "dimensions": {
+    "D": 14.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBGN16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBGN18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBGN22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBGN25-150",
+   "dimensions": {
+    "D": 25.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-CLBGHN5-5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-CLBGHN12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-CLBGHN15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBGHN20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-PCLBGN4-5",
+   "dimensions": {
+    "D": 4.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-PCLBGN8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-PCLBGN14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBGN18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBGN30-40",
+   "dimensions": {
+    "D": 30.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 30.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 35.0
+   }
+  },
+  {
+   "code": "E-PCLBGHN6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-PCLBGHN13-20",
+   "dimensions": {
+    "D": 13.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBGHN17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBGHN22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-GCLBGN5-5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-GCLBGN12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-GCLBGN15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GCLBGN20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SCLBGN4-5",
+   "dimensions": {
+    "D": 4.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-SCLBGN8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-SCLBGN14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBGN18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBGN25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-SCLBGHN6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-SCLBGHN13-20",
+   "dimensions": {
+    "D": 13.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBGHN16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBGHN22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBGNU6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-CLBGNU12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-CLBGNU16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBGNU22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBGHNU5-5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-CLBGHNU12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-CLBGHNU16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBGHNU20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-PCLBGNU5-5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-PCLBGNU12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-PCLBGNU16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBGNU20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-PCLBGHNU5-5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-PCLBGHNU12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-PCLBGHNU15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBGHNU20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SCLBGNU5-5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-SCLBGNU10-10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-SCLBGNU15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBGNU20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SCLBGNU30-40",
+   "dimensions": {
+    "D": 30.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 30.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 35.0
+   }
+  },
+  {
+   "code": "E-SCLBGHNU10-10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-SCLBGHNU15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBGHNU18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBGHNU30-40",
+   "dimensions": {
+    "D": 30.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 30.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 35.0
+   }
+  },
+  {
+   "code": "E-CLBGN4-5-X1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBGN4-5-F1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBGN4-0",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBGN4-9999",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-UNKNOWN6-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBGNU4-5",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-GCLBGNU8-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.lock-nut-pin",
+  "version": "0.1.1",
+  "sources_hash": "sha256:18cfa45a6e472739ca629eaad97b8ef0c987ae878725370569d2847c96afbec5",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

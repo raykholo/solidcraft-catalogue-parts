@@ -1,0 +1,1526 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-low-head-lock-nut-pin",
+ "name": "MISUMI Economy Low hex socket head lock-nut pivot pins",
+ "description": "MISUMI Economy Low hex socket head lock-nut pivot pins. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.low-head-lock-nut-pin 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only; Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages; Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only; Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate); Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Low hex socket head lock-nut pivot pins",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page877.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/877.jpg)",
+   "pages": "10-014 (HTML page 877)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Low hex socket head lock-nut pivot pins"
+  ],
+  "keywords": [
+   "pivot",
+   "cantilever",
+   "catalogue pin"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "low-head-lock-nut-pin",
+    "generator": "pin",
+    "pattern": "^(E-SCLBKH|E-CLBKH|E-SCLBK|E-CLBK)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-CLBK4-10"
+    ],
+    "negative": [
+     "E-UNKNOWN6-20",
+     "E-CLBK"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-CLBK4",
+      "E-CLBK5",
+      "E-CLBK6",
+      "E-CLBK8",
+      "E-CLBK10",
+      "E-CLBK12",
+      "E-CLBK13",
+      "E-CLBK14",
+      "E-CLBK15",
+      "E-CLBK16",
+      "E-CLBK20",
+      "E-CLBK25",
+      "E-CLBKH4",
+      "E-CLBKH5",
+      "E-CLBKH6",
+      "E-CLBKH8",
+      "E-CLBKH10",
+      "E-CLBKH12",
+      "E-CLBKH13",
+      "E-CLBKH14",
+      "E-CLBKH15",
+      "E-CLBKH16",
+      "E-CLBKH20",
+      "E-CLBKH25",
+      "E-SCLBK4",
+      "E-SCLBK5",
+      "E-SCLBK6",
+      "E-SCLBK8",
+      "E-SCLBK10",
+      "E-SCLBK12",
+      "E-SCLBK13",
+      "E-SCLBK14",
+      "E-SCLBK15",
+      "E-SCLBK16",
+      "E-SCLBK20",
+      "E-SCLBK25",
+      "E-SCLBKH4",
+      "E-SCLBKH5",
+      "E-SCLBKH6",
+      "E-SCLBKH8",
+      "E-SCLBKH10",
+      "E-SCLBKH12",
+      "E-SCLBKH13",
+      "E-SCLBKH14",
+      "E-SCLBKH15",
+      "E-SCLBKH16",
+      "E-SCLBKH20",
+      "E-SCLBKH25"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    }
+   ]
+  ],
+  "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+ },
+ "tables": {
+  "configurations": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "size": "text",
+    "kind": "text",
+    "tolerance": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "step": "number",
+    "H": "number",
+    "T": "number",
+    "B": "number",
+    "E": "number",
+    "M": "number",
+    "F": "number",
+    "N": "number",
+    "m": "number",
+    "d": "number",
+    "delta": "number",
+    "u": "number",
+    "n_ref": "number",
+    "upper": "number",
+    "lower": "number",
+    "m_upper": "number",
+    "d_upper": "number",
+    "d_lower": "number",
+    "W": "number",
+    "Ymin": "number",
+    "Ymax": "number",
+    "Fmin": "number",
+    "Fmax": "number",
+    "Nmin": "number",
+    "Nmax": "number",
+    "MA": "text",
+    "tmin": "number",
+    "a": "number",
+    "flat_depth": "number",
+    "flat_length": "number",
+    "flat_threshold": "number",
+    "L_upper": "number",
+    "Y_tol": "number",
+    "W_lower": "number",
+    "material": "text",
+    "hardness": "text",
+    "surface": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "configurable": "number",
+    "ma0": "number",
+    "ma1": "number",
+    "ma2": "number",
+    "ma3": "number",
+    "min0": "number",
+    "min1": "number",
+    "min2": "number",
+    "min3": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,size,kind,tolerance,D,lmin,lmax,step,H,T,B,E,M,F,N,m,d,delta,u,n_ref,upper,lower,m_upper,d_upper,d_lower,W,Ymin,Ymax,Fmin,Fmax,Nmin,Nmax,MA,tmin,a,flat_depth,flat_length,flat_threshold,L_upper,Y_tol,W_lower,material,hardness,surface,source,page,status,configurable,ma0,ma1,ma2,ma3,min0,min1,min2,min3\nE-CLBK4,E-CLBK,4,lock-socket,g7,4,10,50,0.1,7,1.5,2,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK5,E-CLBK,5,lock-socket,g7,5,10,60,0.1,9,1.5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK6,E-CLBK,6,lock-socket,g7,6,10,100,0.1,10,1.5,2.5,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK8,E-CLBK,8,lock-socket,g7,8,10,100,0.1,13,1.5,3,2,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK10,E-CLBK,10,lock-socket,g7,10,15,100,0.1,16,2.5,3,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK12,E-CLBK,12,lock-socket,g7,12,15,150,0.1,18,2.5,4,3,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK13,E-CLBK,13,lock-socket,g7,13,15,150,0.1,24,2.5,4,3,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK14,E-CLBK,14,lock-socket,g7,14,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK15,E-CLBK,15,lock-socket,g7,15,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK16,E-CLBK,16,lock-socket,g7,16,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK20,E-CLBK,20,lock-socket,g7,20,30,150,0.1,27,2.5,6,4,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBK25,E-CLBK,25,lock-socket,g7,25,30,150,0.1,30,2.5,8,5,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH4,E-CLBKH,4,lock-socket,g7,4,10,50,0.1,7,1.5,2,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH5,E-CLBKH,5,lock-socket,g7,5,10,60,0.1,9,1.5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH6,E-CLBKH,6,lock-socket,g7,6,10,100,0.1,10,1.5,2.5,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH8,E-CLBKH,8,lock-socket,g7,8,10,100,0.1,13,1.5,3,2,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH10,E-CLBKH,10,lock-socket,g7,10,15,100,0.1,16,2.5,3,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH12,E-CLBKH,12,lock-socket,g7,12,15,150,0.1,18,2.5,4,3,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH13,E-CLBKH,13,lock-socket,g7,13,15,150,0.1,24,2.5,4,3,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH14,E-CLBKH,14,lock-socket,g7,14,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH15,E-CLBKH,15,lock-socket,g7,15,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH16,E-CLBKH,16,lock-socket,g7,16,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH20,E-CLBKH,20,lock-socket,g7,20,30,150,0.1,27,2.5,6,4,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBKH25,E-CLBKH,25,lock-socket,g7,25,30,150,0.1,30,2.5,8,5,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK4,E-SCLBK,4,lock-socket,g7,4,10,50,0.1,7,1.5,2,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK5,E-SCLBK,5,lock-socket,g7,5,10,60,0.1,9,1.5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK6,E-SCLBK,6,lock-socket,g7,6,10,100,0.1,10,1.5,2.5,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK8,E-SCLBK,8,lock-socket,g7,8,10,100,0.1,13,1.5,3,2,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK10,E-SCLBK,10,lock-socket,g7,10,15,100,0.1,16,2.5,3,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK12,E-SCLBK,12,lock-socket,g7,12,15,150,0.1,18,2.5,4,3,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK13,E-SCLBK,13,lock-socket,g7,13,15,150,0.1,24,2.5,4,3,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK14,E-SCLBK,14,lock-socket,g7,14,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK15,E-SCLBK,15,lock-socket,g7,15,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK16,E-SCLBK,16,lock-socket,g7,16,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK20,E-SCLBK,20,lock-socket,g7,20,30,150,0.1,27,2.5,6,4,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBK25,E-SCLBK,25,lock-socket,g7,25,30,150,0.1,30,2.5,8,5,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH4,E-SCLBKH,4,lock-socket,g7,4,10,50,0.1,7,1.5,2,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH5,E-SCLBKH,5,lock-socket,g7,5,10,60,0.1,9,1.5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH6,E-SCLBKH,6,lock-socket,g7,6,10,100,0.1,10,1.5,2.5,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH8,E-SCLBKH,8,lock-socket,g7,8,10,100,0.1,13,1.5,3,2,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH10,E-SCLBKH,10,lock-socket,g7,10,15,100,0.1,16,2.5,3,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH12,E-SCLBKH,12,lock-socket,g7,12,15,150,0.1,18,2.5,4,3,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH13,E-SCLBKH,13,lock-socket,g7,13,15,150,0.1,24,2.5,4,3,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH14,E-SCLBKH,14,lock-socket,g7,14,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH15,E-SCLBKH,15,lock-socket,g7,15,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH16,E-SCLBKH,16,lock-socket,g7,16,25,150,0.1,24,2.5,5,3,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH20,E-SCLBKH,20,lock-socket,g7,20,30,150,0.1,27,2.5,6,4,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBKH25,E-SCLBKH,25,lock-socket,g7,25,30,150,0.1,30,2.5,8,5,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-014,labelled,0,-1,-1,-1,-1,0,0,0,0\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "configurations",
+   "as": "r",
+   "key": {
+    "key": "key"
+   },
+   "missing": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "upper(code_in)"
+  },
+  {
+   "name": "L",
+   "expr": "input_length"
+  },
+  {
+   "name": "Y",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "F",
+   "expr": "r.F"
+  },
+  {
+   "name": "N",
+   "expr": "r.N"
+  },
+  {
+   "name": "MA",
+   "expr": "0"
+  },
+  {
+   "name": "E",
+   "expr": "r.E"
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "lmin",
+   "expr": "r.lmin"
+  },
+  {
+   "name": "lmax",
+   "expr": "r.lmax"
+  },
+  {
+   "name": "step",
+   "expr": "r.step"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "T",
+   "expr": "r.T"
+  },
+  {
+   "name": "B",
+   "expr": "r.B"
+  },
+  {
+   "name": "M",
+   "expr": "r.M"
+  },
+  {
+   "name": "m",
+   "expr": "r.m"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "delta",
+   "expr": "r.delta"
+  },
+  {
+   "name": "u",
+   "expr": "r.u"
+  },
+  {
+   "name": "n_ref",
+   "expr": "r.n_ref"
+  },
+  {
+   "name": "upper",
+   "expr": "r.upper"
+  },
+  {
+   "name": "lower",
+   "expr": "r.lower"
+  },
+  {
+   "name": "m_upper",
+   "expr": "r.m_upper"
+  },
+  {
+   "name": "d_upper",
+   "expr": "r.d_upper"
+  },
+  {
+   "name": "d_lower",
+   "expr": "r.d_lower"
+  },
+  {
+   "name": "W",
+   "expr": "r.W"
+  },
+  {
+   "name": "Ymin",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "Ymax",
+   "expr": "r.Ymax"
+  },
+  {
+   "name": "Fmin",
+   "expr": "r.Fmin"
+  },
+  {
+   "name": "Fmax",
+   "expr": "r.Fmax"
+  },
+  {
+   "name": "Nmin",
+   "expr": "r.Nmin"
+  },
+  {
+   "name": "Nmax",
+   "expr": "r.Nmax"
+  },
+  {
+   "name": "tmin",
+   "expr": "r.tmin"
+  },
+  {
+   "name": "a",
+   "expr": "r.a"
+  },
+  {
+   "name": "flat_depth",
+   "expr": "r.flat_depth"
+  },
+  {
+   "name": "flat_length",
+   "expr": "r.flat_length"
+  },
+  {
+   "name": "flat_threshold",
+   "expr": "r.flat_threshold"
+  },
+  {
+   "name": "L_upper",
+   "expr": "r.L_upper"
+  },
+  {
+   "name": "Y_tol",
+   "expr": "r.Y_tol"
+  },
+  {
+   "name": "W_lower",
+   "expr": "r.W_lower"
+  },
+  {
+   "name": "wrench_span",
+   "expr": "Y < flat_threshold ? Y : flat_length"
+  },
+  {
+   "name": "tip",
+   "expr": "r.N"
+  },
+  {
+   "name": "mount_length",
+   "expr": "r.configurable == 1 ? N : M*1.5"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \"; \", r.material, \"; \", r.surface, \"; diameter tolerance \", r.tolerance, \" (\", fmt(upper,3), \"/\", fmt(lower,3), \" mm); nominal catalogue dimensions.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "L < lmin || L > lmax || abs(L/step-round(L/step)) > 0.0000001",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Turned profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${L}",
+      0
+     ],
+     [
+      "${L}",
+      "${D/2}"
+     ],
+     [
+      0,
+      "${D/2}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "body_name": "${code}",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${H}",
+    "height": "${T}",
+    "base": [
+     "${-T}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Head"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "${-T}",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Socket profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${B/2}",
+      "${B/(2*sqrt(3))}"
+     ],
+     [
+      0,
+      "${B/sqrt(3)}"
+     ],
+     [
+      "${-B/2}",
+      "${B/(2*sqrt(3))}"
+     ],
+     [
+      "${-B/2}",
+      "${-B/(2*sqrt(3))}"
+     ],
+     [
+      0,
+      "${-B/sqrt(3)}"
+     ],
+     [
+      "${B/2}",
+      "${-B/(2*sqrt(3))}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${E}",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Hex socket"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${M}",
+    "height": "${F}",
+    "base": [
+     "${L}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Threaded end"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M3",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M3"
+   },
+   "when": "M == 3"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M4",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M4"
+   },
+   "when": "M == 4"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M5",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M5"
+   },
+   "when": "M == 5"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M6",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M6"
+   },
+   "when": "M == 6"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M8",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M8"
+   },
+   "when": "M == 8"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M10",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M10"
+   },
+   "when": "M == 10"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M12",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M12"
+   },
+   "when": "M == 12"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M16",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M16"
+   },
+   "when": "M == 16"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${r.material}; ${r.surface}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-CLBK4-10",
+   "dimensions": {
+    "D": 4.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-CLBK4-50",
+   "dimensions": {
+    "D": 4.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-CLBK5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-CLBK5-60",
+   "dimensions": {
+    "D": 5.0,
+    "L": 60.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-CLBK6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-CLBK6-100",
+   "dimensions": {
+    "D": 6.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-CLBK8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-CLBK8-100",
+   "dimensions": {
+    "D": 8.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-CLBK10-15",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-CLBK10-100",
+   "dimensions": {
+    "D": 10.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-CLBK12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-CLBK12-150",
+   "dimensions": {
+    "D": 12.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-CLBK13-15",
+   "dimensions": {
+    "D": 13.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK13-150",
+   "dimensions": {
+    "D": 13.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK14-25",
+   "dimensions": {
+    "D": 14.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK14-150",
+   "dimensions": {
+    "D": 14.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK15-25",
+   "dimensions": {
+    "D": 15.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK15-150",
+   "dimensions": {
+    "D": 15.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK16-25",
+   "dimensions": {
+    "D": 16.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK16-150",
+   "dimensions": {
+    "D": 16.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBK20-30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBK20-150",
+   "dimensions": {
+    "D": 20.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBK25-30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-CLBK25-150",
+   "dimensions": {
+    "D": 25.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-CLBKH4-10",
+   "dimensions": {
+    "D": 4.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-CLBKH5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-CLBKH6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-CLBKH8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-CLBKH10-15",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-CLBKH12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-CLBKH13-15",
+   "dimensions": {
+    "D": 13.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBKH14-25",
+   "dimensions": {
+    "D": 14.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBKH15-25",
+   "dimensions": {
+    "D": 15.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBKH16-25",
+   "dimensions": {
+    "D": 16.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBKH20-30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBKH25-30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-SCLBK4-10",
+   "dimensions": {
+    "D": 4.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-SCLBK5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-SCLBK6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-SCLBK8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-SCLBK10-15",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-SCLBK12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-SCLBK13-15",
+   "dimensions": {
+    "D": 13.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBK14-25",
+   "dimensions": {
+    "D": 14.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBK15-25",
+   "dimensions": {
+    "D": 15.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBK16-25",
+   "dimensions": {
+    "D": 16.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBK20-30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SCLBK25-30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-SCLBKH4-10",
+   "dimensions": {
+    "D": 4.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-SCLBKH5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-SCLBKH6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-SCLBKH8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-SCLBKH10-15",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-SCLBKH12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-SCLBKH13-15",
+   "dimensions": {
+    "D": 13.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBKH14-25",
+   "dimensions": {
+    "D": 14.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBKH15-25",
+   "dimensions": {
+    "D": 15.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBKH16-25",
+   "dimensions": {
+    "D": 16.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBKH20-30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SCLBKH25-30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 30.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-CLBK4-10-X1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBK4-10-F1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBK4-0",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBK4-9999",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-UNKNOWN6-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.low-head-lock-nut-pin",
+  "version": "0.1.1",
+  "sources_hash": "sha256:ada94d72d72c768af5cb707d9af96e3dcaeb3da0516f2c09f5502f0f8b91453d",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

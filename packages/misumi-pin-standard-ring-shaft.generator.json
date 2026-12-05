@@ -1,0 +1,2433 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-standard-ring-shaft",
+ "name": "MISUMI Economy Standard retaining-ring cantilever shafts",
+ "description": "MISUMI Economy Standard retaining-ring cantilever shafts. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.standard-ring-shaft 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only; Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages; Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only; Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate); Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Standard retaining-ring cantilever shafts",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page880.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/880.jpg)",
+   "pages": "10-017 (HTML page 880)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Standard retaining-ring cantilever shafts"
+  ],
+  "keywords": [
+   "pivot",
+   "cantilever",
+   "catalogue pin"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "standard-ring-shaft",
+    "generator": "pin",
+    "pattern": "^(E-PFXNAA|E-SFXNAA|E-FXNAA|E-HFXAA|E-PFXAA|E-SFXAA|E-FXAA)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-FXAA3-17-F25"
+    ],
+    "negative": [
+     "E-UNKNOWN6-20",
+     "E-FXAA"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-FXAA3",
+      "E-FXAA3A",
+      "E-FXAA4",
+      "E-FXAA4A",
+      "E-FXAA5",
+      "E-FXAA5A",
+      "E-FXAA6",
+      "E-FXAA6A",
+      "E-FXAA8",
+      "E-FXAA8A",
+      "E-FXAA10",
+      "E-FXAA10A",
+      "E-FXAA12",
+      "E-FXAA15",
+      "E-PFXAA3",
+      "E-PFXAA3A",
+      "E-PFXAA4",
+      "E-PFXAA4A",
+      "E-PFXAA5",
+      "E-PFXAA5A",
+      "E-PFXAA6",
+      "E-PFXAA6A",
+      "E-PFXAA8",
+      "E-PFXAA8A",
+      "E-PFXAA10",
+      "E-PFXAA10A",
+      "E-PFXAA12",
+      "E-PFXAA15",
+      "E-SFXAA3",
+      "E-SFXAA3A",
+      "E-SFXAA4",
+      "E-SFXAA4A",
+      "E-SFXAA5",
+      "E-SFXAA5A",
+      "E-SFXAA6",
+      "E-SFXAA6A",
+      "E-SFXAA8",
+      "E-SFXAA8A",
+      "E-SFXAA10",
+      "E-SFXAA10A",
+      "E-SFXAA12",
+      "E-SFXAA15",
+      "E-FXNAA3",
+      "E-FXNAA3A",
+      "E-FXNAA4",
+      "E-FXNAA4A",
+      "E-FXNAA5",
+      "E-FXNAA5A",
+      "E-FXNAA6",
+      "E-FXNAA6A",
+      "E-FXNAA8",
+      "E-FXNAA8A",
+      "E-FXNAA10",
+      "E-FXNAA10A",
+      "E-FXNAA12",
+      "E-FXNAA15",
+      "E-PFXNAA3",
+      "E-PFXNAA3A",
+      "E-PFXNAA4",
+      "E-PFXNAA4A",
+      "E-PFXNAA5",
+      "E-PFXNAA5A",
+      "E-PFXNAA6",
+      "E-PFXNAA6A",
+      "E-PFXNAA8",
+      "E-PFXNAA8A",
+      "E-PFXNAA10",
+      "E-PFXNAA10A",
+      "E-PFXNAA12",
+      "E-PFXNAA15",
+      "E-SFXNAA3",
+      "E-SFXNAA3A",
+      "E-SFXNAA4",
+      "E-SFXNAA4A",
+      "E-SFXNAA5",
+      "E-SFXNAA5A",
+      "E-SFXNAA6",
+      "E-SFXNAA6A",
+      "E-SFXNAA8",
+      "E-SFXNAA8A",
+      "E-SFXNAA10",
+      "E-SFXNAA10A",
+      "E-SFXNAA12",
+      "E-SFXNAA15",
+      "E-HFXAA6",
+      "E-HFXAA6A",
+      "E-HFXAA8",
+      "E-HFXAA8A",
+      "E-HFXAA10",
+      "E-HFXAA10A"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-F"
+      },
+      {
+       "field": "opt_F",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_F": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-N"
+      },
+      {
+       "field": "opt_N",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_N": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-MA"
+      },
+      {
+       "field": "opt_MA",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_MA": -1
+     }
+    }
+   ],
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-FXAA3",
+      "E-FXAA3A",
+      "E-FXAA4",
+      "E-FXAA4A",
+      "E-FXAA5",
+      "E-FXAA5A",
+      "E-FXAA6",
+      "E-FXAA6A",
+      "E-FXAA8",
+      "E-FXAA8A",
+      "E-FXAA10",
+      "E-FXAA10A",
+      "E-FXAA12",
+      "E-FXAA15",
+      "E-PFXAA3",
+      "E-PFXAA3A",
+      "E-PFXAA4",
+      "E-PFXAA4A",
+      "E-PFXAA5",
+      "E-PFXAA5A",
+      "E-PFXAA6",
+      "E-PFXAA6A",
+      "E-PFXAA8",
+      "E-PFXAA8A",
+      "E-PFXAA10",
+      "E-PFXAA10A",
+      "E-PFXAA12",
+      "E-PFXAA15",
+      "E-SFXAA3",
+      "E-SFXAA3A",
+      "E-SFXAA4",
+      "E-SFXAA4A",
+      "E-SFXAA5",
+      "E-SFXAA5A",
+      "E-SFXAA6",
+      "E-SFXAA6A",
+      "E-SFXAA8",
+      "E-SFXAA8A",
+      "E-SFXAA10",
+      "E-SFXAA10A",
+      "E-SFXAA12",
+      "E-SFXAA15",
+      "E-FXNAA3",
+      "E-FXNAA3A",
+      "E-FXNAA4",
+      "E-FXNAA4A",
+      "E-FXNAA5",
+      "E-FXNAA5A",
+      "E-FXNAA6",
+      "E-FXNAA6A",
+      "E-FXNAA8",
+      "E-FXNAA8A",
+      "E-FXNAA10",
+      "E-FXNAA10A",
+      "E-FXNAA12",
+      "E-FXNAA15",
+      "E-PFXNAA3",
+      "E-PFXNAA3A",
+      "E-PFXNAA4",
+      "E-PFXNAA4A",
+      "E-PFXNAA5",
+      "E-PFXNAA5A",
+      "E-PFXNAA6",
+      "E-PFXNAA6A",
+      "E-PFXNAA8",
+      "E-PFXNAA8A",
+      "E-PFXNAA10",
+      "E-PFXNAA10A",
+      "E-PFXNAA12",
+      "E-PFXNAA15",
+      "E-SFXNAA3",
+      "E-SFXNAA3A",
+      "E-SFXNAA4",
+      "E-SFXNAA4A",
+      "E-SFXNAA5",
+      "E-SFXNAA5A",
+      "E-SFXNAA6",
+      "E-SFXNAA6A",
+      "E-SFXNAA8",
+      "E-SFXNAA8A",
+      "E-SFXNAA10",
+      "E-SFXNAA10A",
+      "E-SFXNAA12",
+      "E-SFXNAA15",
+      "E-HFXAA6",
+      "E-HFXAA6A",
+      "E-HFXAA8",
+      "E-HFXAA8A",
+      "E-HFXAA10",
+      "E-HFXAA10A"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-F"
+      },
+      {
+       "field": "opt_F",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_F": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-MA"
+      },
+      {
+       "field": "opt_MA",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_MA": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-N"
+      },
+      {
+       "field": "opt_N",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_N": -1
+     }
+    }
+   ],
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-FXAA3",
+      "E-FXAA3A",
+      "E-FXAA4",
+      "E-FXAA4A",
+      "E-FXAA5",
+      "E-FXAA5A",
+      "E-FXAA6",
+      "E-FXAA6A",
+      "E-FXAA8",
+      "E-FXAA8A",
+      "E-FXAA10",
+      "E-FXAA10A",
+      "E-FXAA12",
+      "E-FXAA15",
+      "E-PFXAA3",
+      "E-PFXAA3A",
+      "E-PFXAA4",
+      "E-PFXAA4A",
+      "E-PFXAA5",
+      "E-PFXAA5A",
+      "E-PFXAA6",
+      "E-PFXAA6A",
+      "E-PFXAA8",
+      "E-PFXAA8A",
+      "E-PFXAA10",
+      "E-PFXAA10A",
+      "E-PFXAA12",
+      "E-PFXAA15",
+      "E-SFXAA3",
+      "E-SFXAA3A",
+      "E-SFXAA4",
+      "E-SFXAA4A",
+      "E-SFXAA5",
+      "E-SFXAA5A",
+      "E-SFXAA6",
+      "E-SFXAA6A",
+      "E-SFXAA8",
+      "E-SFXAA8A",
+      "E-SFXAA10",
+      "E-SFXAA10A",
+      "E-SFXAA12",
+      "E-SFXAA15",
+      "E-FXNAA3",
+      "E-FXNAA3A",
+      "E-FXNAA4",
+      "E-FXNAA4A",
+      "E-FXNAA5",
+      "E-FXNAA5A",
+      "E-FXNAA6",
+      "E-FXNAA6A",
+      "E-FXNAA8",
+      "E-FXNAA8A",
+      "E-FXNAA10",
+      "E-FXNAA10A",
+      "E-FXNAA12",
+      "E-FXNAA15",
+      "E-PFXNAA3",
+      "E-PFXNAA3A",
+      "E-PFXNAA4",
+      "E-PFXNAA4A",
+      "E-PFXNAA5",
+      "E-PFXNAA5A",
+      "E-PFXNAA6",
+      "E-PFXNAA6A",
+      "E-PFXNAA8",
+      "E-PFXNAA8A",
+      "E-PFXNAA10",
+      "E-PFXNAA10A",
+      "E-PFXNAA12",
+      "E-PFXNAA15",
+      "E-SFXNAA3",
+      "E-SFXNAA3A",
+      "E-SFXNAA4",
+      "E-SFXNAA4A",
+      "E-SFXNAA5",
+      "E-SFXNAA5A",
+      "E-SFXNAA6",
+      "E-SFXNAA6A",
+      "E-SFXNAA8",
+      "E-SFXNAA8A",
+      "E-SFXNAA10",
+      "E-SFXNAA10A",
+      "E-SFXNAA12",
+      "E-SFXNAA15",
+      "E-HFXAA6",
+      "E-HFXAA6A",
+      "E-HFXAA8",
+      "E-HFXAA8A",
+      "E-HFXAA10",
+      "E-HFXAA10A"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-N"
+      },
+      {
+       "field": "opt_N",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_N": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-F"
+      },
+      {
+       "field": "opt_F",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_F": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-MA"
+      },
+      {
+       "field": "opt_MA",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_MA": -1
+     }
+    }
+   ],
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-FXAA3",
+      "E-FXAA3A",
+      "E-FXAA4",
+      "E-FXAA4A",
+      "E-FXAA5",
+      "E-FXAA5A",
+      "E-FXAA6",
+      "E-FXAA6A",
+      "E-FXAA8",
+      "E-FXAA8A",
+      "E-FXAA10",
+      "E-FXAA10A",
+      "E-FXAA12",
+      "E-FXAA15",
+      "E-PFXAA3",
+      "E-PFXAA3A",
+      "E-PFXAA4",
+      "E-PFXAA4A",
+      "E-PFXAA5",
+      "E-PFXAA5A",
+      "E-PFXAA6",
+      "E-PFXAA6A",
+      "E-PFXAA8",
+      "E-PFXAA8A",
+      "E-PFXAA10",
+      "E-PFXAA10A",
+      "E-PFXAA12",
+      "E-PFXAA15",
+      "E-SFXAA3",
+      "E-SFXAA3A",
+      "E-SFXAA4",
+      "E-SFXAA4A",
+      "E-SFXAA5",
+      "E-SFXAA5A",
+      "E-SFXAA6",
+      "E-SFXAA6A",
+      "E-SFXAA8",
+      "E-SFXAA8A",
+      "E-SFXAA10",
+      "E-SFXAA10A",
+      "E-SFXAA12",
+      "E-SFXAA15",
+      "E-FXNAA3",
+      "E-FXNAA3A",
+      "E-FXNAA4",
+      "E-FXNAA4A",
+      "E-FXNAA5",
+      "E-FXNAA5A",
+      "E-FXNAA6",
+      "E-FXNAA6A",
+      "E-FXNAA8",
+      "E-FXNAA8A",
+      "E-FXNAA10",
+      "E-FXNAA10A",
+      "E-FXNAA12",
+      "E-FXNAA15",
+      "E-PFXNAA3",
+      "E-PFXNAA3A",
+      "E-PFXNAA4",
+      "E-PFXNAA4A",
+      "E-PFXNAA5",
+      "E-PFXNAA5A",
+      "E-PFXNAA6",
+      "E-PFXNAA6A",
+      "E-PFXNAA8",
+      "E-PFXNAA8A",
+      "E-PFXNAA10",
+      "E-PFXNAA10A",
+      "E-PFXNAA12",
+      "E-PFXNAA15",
+      "E-SFXNAA3",
+      "E-SFXNAA3A",
+      "E-SFXNAA4",
+      "E-SFXNAA4A",
+      "E-SFXNAA5",
+      "E-SFXNAA5A",
+      "E-SFXNAA6",
+      "E-SFXNAA6A",
+      "E-SFXNAA8",
+      "E-SFXNAA8A",
+      "E-SFXNAA10",
+      "E-SFXNAA10A",
+      "E-SFXNAA12",
+      "E-SFXNAA15",
+      "E-HFXAA6",
+      "E-HFXAA6A",
+      "E-HFXAA8",
+      "E-HFXAA8A",
+      "E-HFXAA10",
+      "E-HFXAA10A"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-N"
+      },
+      {
+       "field": "opt_N",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_N": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-MA"
+      },
+      {
+       "field": "opt_MA",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_MA": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-F"
+      },
+      {
+       "field": "opt_F",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_F": -1
+     }
+    }
+   ],
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-FXAA3",
+      "E-FXAA3A",
+      "E-FXAA4",
+      "E-FXAA4A",
+      "E-FXAA5",
+      "E-FXAA5A",
+      "E-FXAA6",
+      "E-FXAA6A",
+      "E-FXAA8",
+      "E-FXAA8A",
+      "E-FXAA10",
+      "E-FXAA10A",
+      "E-FXAA12",
+      "E-FXAA15",
+      "E-PFXAA3",
+      "E-PFXAA3A",
+      "E-PFXAA4",
+      "E-PFXAA4A",
+      "E-PFXAA5",
+      "E-PFXAA5A",
+      "E-PFXAA6",
+      "E-PFXAA6A",
+      "E-PFXAA8",
+      "E-PFXAA8A",
+      "E-PFXAA10",
+      "E-PFXAA10A",
+      "E-PFXAA12",
+      "E-PFXAA15",
+      "E-SFXAA3",
+      "E-SFXAA3A",
+      "E-SFXAA4",
+      "E-SFXAA4A",
+      "E-SFXAA5",
+      "E-SFXAA5A",
+      "E-SFXAA6",
+      "E-SFXAA6A",
+      "E-SFXAA8",
+      "E-SFXAA8A",
+      "E-SFXAA10",
+      "E-SFXAA10A",
+      "E-SFXAA12",
+      "E-SFXAA15",
+      "E-FXNAA3",
+      "E-FXNAA3A",
+      "E-FXNAA4",
+      "E-FXNAA4A",
+      "E-FXNAA5",
+      "E-FXNAA5A",
+      "E-FXNAA6",
+      "E-FXNAA6A",
+      "E-FXNAA8",
+      "E-FXNAA8A",
+      "E-FXNAA10",
+      "E-FXNAA10A",
+      "E-FXNAA12",
+      "E-FXNAA15",
+      "E-PFXNAA3",
+      "E-PFXNAA3A",
+      "E-PFXNAA4",
+      "E-PFXNAA4A",
+      "E-PFXNAA5",
+      "E-PFXNAA5A",
+      "E-PFXNAA6",
+      "E-PFXNAA6A",
+      "E-PFXNAA8",
+      "E-PFXNAA8A",
+      "E-PFXNAA10",
+      "E-PFXNAA10A",
+      "E-PFXNAA12",
+      "E-PFXNAA15",
+      "E-SFXNAA3",
+      "E-SFXNAA3A",
+      "E-SFXNAA4",
+      "E-SFXNAA4A",
+      "E-SFXNAA5",
+      "E-SFXNAA5A",
+      "E-SFXNAA6",
+      "E-SFXNAA6A",
+      "E-SFXNAA8",
+      "E-SFXNAA8A",
+      "E-SFXNAA10",
+      "E-SFXNAA10A",
+      "E-SFXNAA12",
+      "E-SFXNAA15",
+      "E-HFXAA6",
+      "E-HFXAA6A",
+      "E-HFXAA8",
+      "E-HFXAA8A",
+      "E-HFXAA10",
+      "E-HFXAA10A"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-MA"
+      },
+      {
+       "field": "opt_MA",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_MA": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-F"
+      },
+      {
+       "field": "opt_F",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_F": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-N"
+      },
+      {
+       "field": "opt_N",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_N": -1
+     }
+    }
+   ],
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-FXAA3",
+      "E-FXAA3A",
+      "E-FXAA4",
+      "E-FXAA4A",
+      "E-FXAA5",
+      "E-FXAA5A",
+      "E-FXAA6",
+      "E-FXAA6A",
+      "E-FXAA8",
+      "E-FXAA8A",
+      "E-FXAA10",
+      "E-FXAA10A",
+      "E-FXAA12",
+      "E-FXAA15",
+      "E-PFXAA3",
+      "E-PFXAA3A",
+      "E-PFXAA4",
+      "E-PFXAA4A",
+      "E-PFXAA5",
+      "E-PFXAA5A",
+      "E-PFXAA6",
+      "E-PFXAA6A",
+      "E-PFXAA8",
+      "E-PFXAA8A",
+      "E-PFXAA10",
+      "E-PFXAA10A",
+      "E-PFXAA12",
+      "E-PFXAA15",
+      "E-SFXAA3",
+      "E-SFXAA3A",
+      "E-SFXAA4",
+      "E-SFXAA4A",
+      "E-SFXAA5",
+      "E-SFXAA5A",
+      "E-SFXAA6",
+      "E-SFXAA6A",
+      "E-SFXAA8",
+      "E-SFXAA8A",
+      "E-SFXAA10",
+      "E-SFXAA10A",
+      "E-SFXAA12",
+      "E-SFXAA15",
+      "E-FXNAA3",
+      "E-FXNAA3A",
+      "E-FXNAA4",
+      "E-FXNAA4A",
+      "E-FXNAA5",
+      "E-FXNAA5A",
+      "E-FXNAA6",
+      "E-FXNAA6A",
+      "E-FXNAA8",
+      "E-FXNAA8A",
+      "E-FXNAA10",
+      "E-FXNAA10A",
+      "E-FXNAA12",
+      "E-FXNAA15",
+      "E-PFXNAA3",
+      "E-PFXNAA3A",
+      "E-PFXNAA4",
+      "E-PFXNAA4A",
+      "E-PFXNAA5",
+      "E-PFXNAA5A",
+      "E-PFXNAA6",
+      "E-PFXNAA6A",
+      "E-PFXNAA8",
+      "E-PFXNAA8A",
+      "E-PFXNAA10",
+      "E-PFXNAA10A",
+      "E-PFXNAA12",
+      "E-PFXNAA15",
+      "E-SFXNAA3",
+      "E-SFXNAA3A",
+      "E-SFXNAA4",
+      "E-SFXNAA4A",
+      "E-SFXNAA5",
+      "E-SFXNAA5A",
+      "E-SFXNAA6",
+      "E-SFXNAA6A",
+      "E-SFXNAA8",
+      "E-SFXNAA8A",
+      "E-SFXNAA10",
+      "E-SFXNAA10A",
+      "E-SFXNAA12",
+      "E-SFXNAA15",
+      "E-HFXAA6",
+      "E-HFXAA6A",
+      "E-HFXAA8",
+      "E-HFXAA8A",
+      "E-HFXAA10",
+      "E-HFXAA10A"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-MA"
+      },
+      {
+       "field": "opt_MA",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_MA": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-N"
+      },
+      {
+       "field": "opt_N",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_N": -1
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-F"
+      },
+      {
+       "field": "opt_F",
+       "decimal": {
+        "min": 0,
+        "max": 99999,
+        "digits": 6
+       }
+      }
+     ],
+     "default": {
+      "opt_F": -1
+     }
+    }
+   ]
+  ],
+  "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+ },
+ "tables": {
+  "configurations": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "size": "text",
+    "kind": "text",
+    "tolerance": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "step": "number",
+    "H": "number",
+    "T": "number",
+    "B": "number",
+    "E": "number",
+    "M": "number",
+    "F": "number",
+    "N": "number",
+    "m": "number",
+    "d": "number",
+    "delta": "number",
+    "u": "number",
+    "n_ref": "number",
+    "upper": "number",
+    "lower": "number",
+    "m_upper": "number",
+    "d_upper": "number",
+    "d_lower": "number",
+    "W": "number",
+    "Ymin": "number",
+    "Ymax": "number",
+    "Fmin": "number",
+    "Fmax": "number",
+    "Nmin": "number",
+    "Nmax": "number",
+    "MA": "text",
+    "tmin": "number",
+    "a": "number",
+    "flat_depth": "number",
+    "flat_length": "number",
+    "flat_threshold": "number",
+    "L_upper": "number",
+    "Y_tol": "number",
+    "W_lower": "number",
+    "material": "text",
+    "hardness": "text",
+    "surface": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "configurable": "number",
+    "ma0": "number",
+    "ma1": "number",
+    "ma2": "number",
+    "ma3": "number",
+    "min0": "number",
+    "min1": "number",
+    "min2": "number",
+    "min3": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,size,kind,tolerance,D,lmin,lmax,step,H,T,B,E,M,F,N,m,d,delta,u,n_ref,upper,lower,m_upper,d_upper,d_lower,W,Ymin,Ymax,Fmin,Fmax,Nmin,Nmax,MA,tmin,a,flat_depth,flat_length,flat_threshold,L_upper,Y_tol,W_lower,material,hardness,surface,source,page,status,configurable,ma0,ma1,ma2,ma3,min0,min1,min2,min3\nE-FXAA3,E-FXAA,3,shaft-ring,g7,3,0,0,1,7,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,5,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA3A,E-FXAA,3A,shaft-ring,g7,3,0,0,1,11,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,9,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA4,E-FXAA,4,shaft-ring,g7,4,0,0,1,8,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,6,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA4A,E-FXAA,4A,shaft-ring,g7,4,0,0,1,12,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,10,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA5,E-FXAA,5,shaft-ring,g7,5,0,0,1,9,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,7,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA5A,E-FXAA,5A,shaft-ring,g7,5,0,0,1,13,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,11,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA6,E-FXAA,6,shaft-ring,g7,6,0,0,1,10,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,8,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA6A,E-FXAA,6A,shaft-ring,g7,6,0,0,1,14,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,12,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA8,E-FXAA,8,shaft-ring,g7,8,0,0,1,12,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,10,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA8A,E-FXAA,8A,shaft-ring,g7,8,0,0,1,16,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,14,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA10,E-FXAA,10,shaft-ring,g7,10,0,0,1,15,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,12,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA10A,E-FXAA,10A,shaft-ring,g7,10,0,0,1,20,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,17,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA12,E-FXAA,12,shaft-ring,g7,12,0,0,1,17,0,0,0,12,0,4,1.15,11.5,0,0,0,-0.006,-0.024,0,0,0,14,2,60,10,150,12,24,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXAA15,E-FXAA,15,shaft-ring,g7,15,0,0,1,20,0,0,0,12,0,4,1.15,14.3,0,0,0,-0.006,-0.024,0,0,0,17,2,60,10,150,15,30,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA3,E-PFXAA,3,shaft-ring,g7,3,0,0,1,7,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,5,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA3A,E-PFXAA,3A,shaft-ring,g7,3,0,0,1,11,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,9,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA4,E-PFXAA,4,shaft-ring,g7,4,0,0,1,8,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,6,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA4A,E-PFXAA,4A,shaft-ring,g7,4,0,0,1,12,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,10,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA5,E-PFXAA,5,shaft-ring,g7,5,0,0,1,9,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,7,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA5A,E-PFXAA,5A,shaft-ring,g7,5,0,0,1,13,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,11,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA6,E-PFXAA,6,shaft-ring,g7,6,0,0,1,10,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,8,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA6A,E-PFXAA,6A,shaft-ring,g7,6,0,0,1,14,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,12,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA8,E-PFXAA,8,shaft-ring,g7,8,0,0,1,12,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,10,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA8A,E-PFXAA,8A,shaft-ring,g7,8,0,0,1,16,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,14,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA10,E-PFXAA,10,shaft-ring,g7,10,0,0,1,15,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,12,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA10A,E-PFXAA,10A,shaft-ring,g7,10,0,0,1,20,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,17,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA12,E-PFXAA,12,shaft-ring,g7,12,0,0,1,17,0,0,0,12,0,4,1.15,11.5,0,0,0,-0.006,-0.024,0,0,0,14,2,60,10,150,12,24,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PFXAA15,E-PFXAA,15,shaft-ring,g7,15,0,0,1,20,0,0,0,12,0,4,1.15,14.3,0,0,0,-0.006,-0.024,0,0,0,17,2,60,10,150,15,30,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA3,E-SFXAA,3,shaft-ring,g7,3,0,0,1,7,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,5,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA3A,E-SFXAA,3A,shaft-ring,g7,3,0,0,1,11,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,9,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA4,E-SFXAA,4,shaft-ring,g7,4,0,0,1,8,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,6,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA4A,E-SFXAA,4A,shaft-ring,g7,4,0,0,1,12,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,10,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA5,E-SFXAA,5,shaft-ring,g7,5,0,0,1,9,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,7,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA5A,E-SFXAA,5A,shaft-ring,g7,5,0,0,1,13,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,11,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA6,E-SFXAA,6,shaft-ring,g7,6,0,0,1,10,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,8,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA6A,E-SFXAA,6A,shaft-ring,g7,6,0,0,1,14,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,12,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA8,E-SFXAA,8,shaft-ring,g7,8,0,0,1,12,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,10,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA8A,E-SFXAA,8A,shaft-ring,g7,8,0,0,1,16,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,14,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA10,E-SFXAA,10,shaft-ring,g7,10,0,0,1,15,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,12,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA10A,E-SFXAA,10A,shaft-ring,g7,10,0,0,1,20,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,17,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA12,E-SFXAA,12,shaft-ring,g7,12,0,0,1,17,0,0,0,12,0,4,1.15,11.5,0,0,0,-0.006,-0.024,0,0,0,14,2,60,10,150,12,24,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SFXAA15,E-SFXAA,15,shaft-ring,g7,15,0,0,1,20,0,0,0,12,0,4,1.15,14.3,0,0,0,-0.006,-0.024,0,0,0,17,2,60,10,150,15,30,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-FXNAA3,E-FXNAA,3,shaft-ring,g7,3,0,0,1,7,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,5,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA3A,E-FXNAA,3A,shaft-ring,g7,3,0,0,1,11,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,9,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA4,E-FXNAA,4,shaft-ring,g7,4,0,0,1,8,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,6,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA4A,E-FXNAA,4A,shaft-ring,g7,4,0,0,1,12,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,10,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA5,E-FXNAA,5,shaft-ring,g7,5,0,0,1,9,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,7,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA5A,E-FXNAA,5A,shaft-ring,g7,5,0,0,1,13,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,11,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA6,E-FXNAA,6,shaft-ring,g7,6,0,0,1,10,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,8,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA6A,E-FXNAA,6A,shaft-ring,g7,6,0,0,1,14,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,12,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA8,E-FXNAA,8,shaft-ring,g7,8,0,0,1,12,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,10,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA8A,E-FXNAA,8A,shaft-ring,g7,8,0,0,1,16,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,14,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA10,E-FXNAA,10,shaft-ring,g7,10,0,0,1,15,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,12,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA10A,E-FXNAA,10A,shaft-ring,g7,10,0,0,1,20,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,17,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA12,E-FXNAA,12,shaft-ring,g7,12,0,0,1,17,0,0,0,12,0,4,1.15,11.5,0,0,0,-0.006,-0.024,0,0,0,14,2,60,10,150,12,24,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-FXNAA15,E-FXNAA,15,shaft-ring,g7,15,0,0,1,20,0,0,0,12,0,4,1.15,14.3,0,0,0,-0.006,-0.024,0,0,0,17,2,60,10,150,15,30,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Black oxide film,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA3,E-PFXNAA,3,shaft-ring,g7,3,0,0,1,7,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,5,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA3A,E-PFXNAA,3A,shaft-ring,g7,3,0,0,1,11,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,9,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA4,E-PFXNAA,4,shaft-ring,g7,4,0,0,1,8,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,6,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA4A,E-PFXNAA,4A,shaft-ring,g7,4,0,0,1,12,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,10,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA5,E-PFXNAA,5,shaft-ring,g7,5,0,0,1,9,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,7,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA5A,E-PFXNAA,5A,shaft-ring,g7,5,0,0,1,13,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,11,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA6,E-PFXNAA,6,shaft-ring,g7,6,0,0,1,10,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,8,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA6A,E-PFXNAA,6A,shaft-ring,g7,6,0,0,1,14,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,12,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA8,E-PFXNAA,8,shaft-ring,g7,8,0,0,1,12,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,10,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA8A,E-PFXNAA,8A,shaft-ring,g7,8,0,0,1,16,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,14,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA10,E-PFXNAA,10,shaft-ring,g7,10,0,0,1,15,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,12,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA10A,E-PFXNAA,10A,shaft-ring,g7,10,0,0,1,20,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,17,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA12,E-PFXNAA,12,shaft-ring,g7,12,0,0,1,17,0,0,0,12,0,4,1.15,11.5,0,0,0,-0.006,-0.024,0,0,0,14,2,60,10,150,12,24,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-PFXNAA15,E-PFXNAA,15,shaft-ring,g7,15,0,0,1,20,0,0,0,12,0,4,1.15,14.3,0,0,0,-0.006,-0.024,0,0,0,17,2,60,10,150,15,30,0,0,0,0,15,17,0.1,0.1,-0.3,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA3,E-SFXNAA,3,shaft-ring,g7,3,0,0,1,7,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,5,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA3A,E-SFXNAA,3A,shaft-ring,g7,3,0,0,1,11,0,0,0,3,0,2,0.5,2,0,0,0,-0.003,-0.012,0,0,0,9,2,30,3,50,3,6,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA4,E-SFXNAA,4,shaft-ring,g7,4,0,0,1,8,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,6,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA4A,E-SFXNAA,4A,shaft-ring,g7,4,0,0,1,12,0,0,0,4,0,2,0.7,3,0,0,0,-0.004,-0.016,0,0,0,10,2,30,3,50,4,8,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA5,E-SFXNAA,5,shaft-ring,g7,5,0,0,1,9,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,7,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA5A,E-SFXNAA,5A,shaft-ring,g7,5,0,0,1,13,0,0,0,5,0,2,0.7,4,0,0,0,-0.004,-0.016,0,0,0,11,2,30,3,50,5,10,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA6,E-SFXNAA,6,shaft-ring,g7,6,0,0,1,10,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,8,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA6A,E-SFXNAA,6A,shaft-ring,g7,6,0,0,1,14,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,12,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA8,E-SFXNAA,8,shaft-ring,g7,8,0,0,1,12,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,10,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA8A,E-SFXNAA,8A,shaft-ring,g7,8,0,0,1,16,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,14,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA10,E-SFXNAA,10,shaft-ring,g7,10,0,0,1,15,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,12,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA10A,E-SFXNAA,10A,shaft-ring,g7,10,0,0,1,20,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,17,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA12,E-SFXNAA,12,shaft-ring,g7,12,0,0,1,17,0,0,0,12,0,4,1.15,11.5,0,0,0,-0.006,-0.024,0,0,0,14,2,60,10,150,12,24,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-SFXNAA15,E-SFXNAA,15,shaft-ring,g7,15,0,0,1,20,0,0,0,12,0,4,1.15,14.3,0,0,0,-0.006,-0.024,0,0,0,17,2,60,10,150,15,30,0,0,0,0,15,17,0.1,0.1,-0.3,SUS304 equivalent,-,-,S1,10-017,labelled,1,-1,-1,-1,-1,0,0,0,0\nE-HFXAA6,E-HFXAA,6,shaft-ring,g7,6,0,0,1,10,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,8,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,Tempered steel,30HRC~,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HFXAA6A,E-HFXAA,6A,shaft-ring,g7,6,0,0,1,14,0,0,0,6,0,2,0.7,5,0,0,0,-0.004,-0.016,0,0,0,12,2,60,5,100,6,12,0,0,0,0,15,17,0.1,0.1,-0.3,Tempered steel,30HRC~,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HFXAA8,E-HFXAA,8,shaft-ring,g7,8,0,0,1,12,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,10,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,Tempered steel,30HRC~,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HFXAA8A,E-HFXAA,8A,shaft-ring,g7,8,0,0,1,16,0,0,0,8,0,3,0.9,7,0,0,0,-0.005,-0.02,0,0,0,14,2,60,5,100,8,16,0,0,0,0,15,17,0.1,0.1,-0.3,Tempered steel,30HRC~,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HFXAA10,E-HFXAA,10,shaft-ring,g7,10,0,0,1,15,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,12,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,Tempered steel,30HRC~,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HFXAA10A,E-HFXAA,10A,shaft-ring,g7,10,0,0,1,20,0,0,0,10,0,3,1.15,9.6,0,0,0,-0.005,-0.02,0,0,0,17,2,60,5,100,10,20,0,0,0,0,15,17,0.1,0.1,-0.3,Tempered steel,30HRC~,Black oxide film,S1,10-017,labelled,0,-1,-1,-1,-1,0,0,0,0\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "configurations",
+   "as": "r",
+   "key": {
+    "key": "key"
+   },
+   "missing": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "upper(code_in)"
+  },
+  {
+   "name": "L",
+   "expr": "r.lmin"
+  },
+  {
+   "name": "Y",
+   "expr": "input_length"
+  },
+  {
+   "name": "F",
+   "expr": "opt_F >= 0 ? opt_F : r.F"
+  },
+  {
+   "name": "N",
+   "expr": "opt_N >= 0 ? opt_N : r.N"
+  },
+  {
+   "name": "MA",
+   "expr": "opt_MA >= 0 ? opt_MA : 0"
+  },
+  {
+   "name": "E",
+   "expr": "r.E"
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "lmin",
+   "expr": "r.lmin"
+  },
+  {
+   "name": "lmax",
+   "expr": "r.lmax"
+  },
+  {
+   "name": "step",
+   "expr": "r.step"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "T",
+   "expr": "r.T"
+  },
+  {
+   "name": "B",
+   "expr": "r.B"
+  },
+  {
+   "name": "M",
+   "expr": "r.M"
+  },
+  {
+   "name": "m",
+   "expr": "r.m"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "delta",
+   "expr": "r.delta"
+  },
+  {
+   "name": "u",
+   "expr": "r.u"
+  },
+  {
+   "name": "n_ref",
+   "expr": "r.n_ref"
+  },
+  {
+   "name": "upper",
+   "expr": "r.upper"
+  },
+  {
+   "name": "lower",
+   "expr": "r.lower"
+  },
+  {
+   "name": "m_upper",
+   "expr": "r.m_upper"
+  },
+  {
+   "name": "d_upper",
+   "expr": "r.d_upper"
+  },
+  {
+   "name": "d_lower",
+   "expr": "r.d_lower"
+  },
+  {
+   "name": "W",
+   "expr": "r.W"
+  },
+  {
+   "name": "Ymin",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "Ymax",
+   "expr": "r.Ymax"
+  },
+  {
+   "name": "Fmin",
+   "expr": "r.Fmin"
+  },
+  {
+   "name": "Fmax",
+   "expr": "r.Fmax"
+  },
+  {
+   "name": "Nmin",
+   "expr": "r.Nmin"
+  },
+  {
+   "name": "Nmax",
+   "expr": "r.Nmax"
+  },
+  {
+   "name": "tmin",
+   "expr": "r.tmin"
+  },
+  {
+   "name": "a",
+   "expr": "r.a"
+  },
+  {
+   "name": "flat_depth",
+   "expr": "r.flat_depth"
+  },
+  {
+   "name": "flat_length",
+   "expr": "r.flat_length"
+  },
+  {
+   "name": "flat_threshold",
+   "expr": "r.flat_threshold"
+  },
+  {
+   "name": "L_upper",
+   "expr": "r.L_upper"
+  },
+  {
+   "name": "Y_tol",
+   "expr": "r.Y_tol"
+  },
+  {
+   "name": "W_lower",
+   "expr": "r.W_lower"
+  },
+  {
+   "name": "wrench_span",
+   "expr": "Y < flat_threshold ? Y : flat_length"
+  },
+  {
+   "name": "tip",
+   "expr": "r.N"
+  },
+  {
+   "name": "mount_length",
+   "expr": "r.configurable == 1 ? N : M*1.5"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \"; \", r.material, \"; \", r.surface, \"; diameter tolerance \", r.tolerance, \" (\", fmt(upper,3), \"/\", fmt(lower,3), \" mm); nominal catalogue dimensions.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "opt_F < 0",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "when": "(r.configurable == 1) != (opt_N >= 0)",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "when": "(r.MA != \"0\") != (opt_MA >= 0)",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "when": "Y < Ymin || Y > Ymax || F < Fmin || F > Fmax",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "when": "Y != round(Y) || F != round(F)",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "when": "r.configurable == 1 && (N < Nmin || N > Nmax || N != round(N))",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "when": "r.MA != \"0\" && (MA != round(MA) || !(MA == r.ma0 || MA == r.ma1 || MA == r.ma2 || MA == r.ma3))",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Turned profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${Y+F}",
+      0
+     ],
+     [
+      "${Y+F}",
+      "${D/2}"
+     ],
+     [
+      "${Y+F-tip+m}",
+      "${D/2}"
+     ],
+     [
+      "${Y+F-tip+m}",
+      "${d/2}"
+     ],
+     [
+      "${Y+F-tip}",
+      "${d/2}"
+     ],
+     [
+      "${Y+F-tip}",
+      "${D/2}"
+     ],
+     [
+      0,
+      "${D/2}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "body_name": "${code}",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${H}",
+    "height": "${Y}",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Head"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${wrench_span}",
+    "width": "${H/2+1-W/2}",
+    "height": "${H+2}",
+    "corner": [
+     "${Y-wrench_span}",
+     "${W/2}",
+     "${-H/2-1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Wrench flat 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${wrench_span}",
+    "width": "${H/2+1-W/2}",
+    "height": "${H+2}",
+    "corner": [
+     "${Y-wrench_span}",
+     "${-H/2-1}",
+     "${-H/2-1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Wrench flat -1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${M}",
+    "height": "${mount_length}",
+    "base": [
+     "${-mount_length}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Threaded end"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${-mount_length+(mount_length)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M3",
+    "extent": "length",
+    "length": "${mount_length}",
+    "from": [
+     "${-mount_length}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M3"
+   },
+   "when": "M == 3"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${-mount_length+(mount_length)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M4",
+    "extent": "length",
+    "length": "${mount_length}",
+    "from": [
+     "${-mount_length}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M4"
+   },
+   "when": "M == 4"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${-mount_length+(mount_length)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M5",
+    "extent": "length",
+    "length": "${mount_length}",
+    "from": [
+     "${-mount_length}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M5"
+   },
+   "when": "M == 5"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${-mount_length+(mount_length)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M6",
+    "extent": "length",
+    "length": "${mount_length}",
+    "from": [
+     "${-mount_length}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M6"
+   },
+   "when": "M == 6"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${-mount_length+(mount_length)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M8",
+    "extent": "length",
+    "length": "${mount_length}",
+    "from": [
+     "${-mount_length}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M8"
+   },
+   "when": "M == 8"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${-mount_length+(mount_length)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M10",
+    "extent": "length",
+    "length": "${mount_length}",
+    "from": [
+     "${-mount_length}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M10"
+   },
+   "when": "M == 10"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${-mount_length+(mount_length)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M12",
+    "extent": "length",
+    "length": "${mount_length}",
+    "from": [
+     "${-mount_length}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M12"
+   },
+   "when": "M == 12"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${r.material}; ${r.surface}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-FXAA3-17-F25",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-FXAA3A-17-F25",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 11.0
+   }
+  },
+  {
+   "code": "E-FXAA3A-30-F50",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 30.0,
+    "F": 50.0,
+    "N": 2.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 11.0
+   }
+  },
+  {
+   "code": "E-FXAA4-30-F50",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 30.0,
+    "F": 50.0,
+    "N": 2.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-FXAA4A-30-F50",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 30.0,
+    "F": 50.0,
+    "N": 2.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-FXAA5-30-F50",
+   "dimensions": {
+    "D": 5.0,
+    "L": 0.0,
+    "Y": 30.0,
+    "F": 50.0,
+    "N": 2.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-FXAA5A-17-F25",
+   "dimensions": {
+    "D": 5.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-FXAA6-17-F25",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-FXAA6A-17-F25",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-FXAA8-17-F25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-FXAA8-60-F100",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 60.0,
+    "F": 100.0,
+    "N": 3.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-FXAA8A-60-F100",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 60.0,
+    "F": 100.0,
+    "N": 3.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-FXAA10-60-F100",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 60.0,
+    "F": 100.0,
+    "N": 3.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-FXAA10A-60-F100",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 60.0,
+    "F": 100.0,
+    "N": 3.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-FXAA12-17-F25",
+   "dimensions": {
+    "D": 12.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-FXAA15-17-F25",
+   "dimensions": {
+    "D": 15.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-PFXAA3-17-F25",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-PFXAA4-17-F25",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-PFXAA4A-17-F25",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-PFXAA5A-17-F25",
+   "dimensions": {
+    "D": 5.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-PFXAA6A-17-F25",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-PFXAA8A-17-F25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-PFXAA10-17-F25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-PFXAA12-17-F25",
+   "dimensions": {
+    "D": 12.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-SFXAA3-17-F25",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-SFXAA4-17-F25",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-SFXAA4A-17-F25",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-SFXAA5A-17-F25",
+   "dimensions": {
+    "D": 5.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-SFXAA6A-17-F25",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-SFXAA8A-17-F25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-SFXAA10-17-F25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-SFXAA12-17-F25",
+   "dimensions": {
+    "D": 12.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-FXNAA3-17-F25-N3",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-FXNAA4-17-F25-N4",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-FXNAA4A-17-F25-N4",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-FXNAA5A-17-F25-N5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-FXNAA6A-17-F25-N6",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-FXNAA8A-17-F25-N8",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-FXNAA10-17-F25-N10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 10.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-FXNAA12-17-F25-N12",
+   "dimensions": {
+    "D": 12.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-PFXNAA3-17-F25-N3",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-PFXNAA4-17-F25-N4",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-PFXNAA4A-17-F25-N4",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-PFXNAA5A-17-F25-N5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-PFXNAA6A-17-F25-N6",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-PFXNAA8A-17-F25-N8",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-PFXNAA10-17-F25-N10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 10.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-PFXNAA12-17-F25-N12",
+   "dimensions": {
+    "D": 12.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-SFXNAA3-17-F25-N3",
+   "dimensions": {
+    "D": 3.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-SFXNAA4-17-F25-N4",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-SFXNAA4A-17-F25-N4",
+   "dimensions": {
+    "D": 4.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 4.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-SFXNAA5A-17-F25-N5",
+   "dimensions": {
+    "D": 5.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-SFXNAA6A-17-F25-N6",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-SFXNAA8A-17-F25-N8",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-SFXNAA10-17-F25-N10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 10.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-SFXNAA12-17-F25-N12",
+   "dimensions": {
+    "D": 12.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-HFXAA6-17-F25",
+   "dimensions": {
+    "D": 6.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 2.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-HFXAA8-17-F25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-HFXAA8A-17-F25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-HFXAA10A-17-F25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 0.0,
+    "Y": 17.0,
+    "F": 25.0,
+    "N": 3.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-FXAA3-17-F25-X1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-FXAA3-17-F25-F1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-FXAA3-0",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-FXAA3-9999",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-UNKNOWN6-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-HFXAA12-20-F30",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-FXNAA3-15-F25",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-FXAA3-15-F25-N3",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.standard-ring-shaft",
+  "version": "0.1.1",
+  "sources_hash": "sha256:f81e1a16c4d6f8e2d68ef790c99059d9c00ad4c87188b374a4ee143ad5601c85",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
