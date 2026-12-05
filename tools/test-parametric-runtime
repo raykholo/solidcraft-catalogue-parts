@@ -70,6 +70,164 @@ def misumi_pin_folders(adapter, also=()):
     return out
 
 class HarnessContracts(unittest.TestCase):
+    def test_cylinder_parameter_dependencies(self):
+        import importlib.util
+        import re
+        from runtime.parametric import kit
+        for path in sorted((ROOT / 'vendors/misumi/cylinder').glob('*/parametric/build.py')):
+            with self.subTest(generator=path.parents[1].name), patch.dict(sys.modules), \
+                 patch.object(sys, 'path', list(sys.path)), tempfile.TemporaryDirectory() as temporary:
+                sys.modules.pop('cylinder', None)
+                spec = importlib.util.spec_from_file_location('dependency_builder', path)
+                builder = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(builder)
+                captured = []
+                with patch.object(builder, 'PKG', Path(temporary)), \
+                     patch.object(kit, 'build_model', side_effect=lambda *args: captured.append(args)), \
+                     patch('subprocess.run', side_effect=AssertionError('host execution forbidden')):
+                    builder.build()
+                self.assertEqual(len(captured), 1)
+                if (Path(temporary) / 'tables/order_ids.csv').exists():
+                    import csv
+                    with (Path(temporary) / 'tables/order_ids.csv').open() as source:
+                        inverse = {row['key']: row['code'] for row in csv.DictReader(source)}
+                    with (Path(temporary) / 'tables/orders.csv').open() as source:
+                        orders = list(csv.DictReader(source))
+                    self.assertEqual(len(inverse), len(orders))
+                    for order in orders:
+                        self.assertEqual(inverse[order['order_id']], order['key'])
+                    for code, values in captured[0][5]:
+                        self.assertEqual(inverse[values['param:order_code']], code)
+                known = set()
+                for command in captured[0][2]:
+                    if command['command'] not in ('parameters.add', 'parameters.change'):
+                        continue
+                    params = command['params']
+                    expression = params['expression']
+                    # Numeric expressions accept units and functions, but no text literals.
+                    self.assertNotIn('"', expression, expression)
+                    tokens = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*',
+                        re.sub(r'\b\d+(?:\.\d*)?(?:[eE][+-]?\d+)?', '', expression)))
+                    self.assertFalse(tokens - known - {'mm', 'deg', 'rad', 'sin', 'cos', 'tan', 'sqrt', 'pi'},
+                                     (params['name'], expression, known))
+                    if command['command'] == 'parameters.change':
+                        self.assertIn(params['name'], known)
+                    known.add(params['name'])
+
+    def test_economy_cylinder_hole_direction_units(self):
+        import importlib.util
+        import re
+        from runtime.parametric import kit
+        for name in ('ecrl5', 'ecrl8', 'ecrl10', 'ectlt90', 'ectlt110'):
+            folder = ROOT / 'vendors/misumi/cylinder' / name
+            # Each builder imports its family-specific helper by the same name.
+            with patch.dict(sys.modules):
+                sys.modules.pop('cylinder', None)
+                with patch.object(sys, 'path', [str(folder / 'src')] + sys.path):
+                    spec = importlib.util.spec_from_file_location('direction_' + name, folder / 'parametric/build.py')
+                    builder = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(builder)
+                captured = []
+                with tempfile.TemporaryDirectory() as temporary, \
+                     patch.object(builder, 'PKG', Path(temporary)), \
+                     patch.object(kit, 'build_model', side_effect=lambda *args: captured.append(args)):
+                    builder.build()
+                    import csv
+                    package = Path(temporary)
+                    with (package / 'tables/values.csv').open() as source:
+                        factored = {r['key']: r['value'] for r in csv.DictReader(source)}
+                    with (package / 'tables/orders.csv').open() as source:
+                        orders = list(csv.DictReader(source))
+                    with (package / 'tables/selectors.csv').open() as source:
+                        selectors = list(csv.DictReader(source))
+                self.assertEqual(len(captured[0][5]), len(builder.L))
+                self.assertEqual(captured[0][4], [c["params"]["name"] for c in captured[0][2]
+                                                if c["command"] not in ("parameters.add", "component.create")])
+                self.assertEqual({s['parameter'] for s in selectors},
+                                 {c['params']['name'] for c in captured[0][2]
+                                  if c['command'] == 'parameters.add'} - {'order_code'})
+                expanded = []
+                for order in orders:
+                    values = {}
+                    for selector in selectors:
+                        key = selector['parameter']
+                        axes = selector['axes'].split('|') if selector['axes'] else []
+                        lookup = '|'.join([key] + [order[axis] for axis in axes])
+                        values['param:' + key] = factored[lookup]
+                    expanded.append((order['key'], values))
+                model = captured[0][2]
+                holes = [c['params'] for c in model if c['command'] == 'solid.hole']
+                self.assertTrue(holes)
+                feature_commands = [c for c in model if c['command'] not in ('parameters.add', 'component.create')]
+                ids = {c['params']['name']: str(i) for i, c in enumerate(feature_commands)}
+                rules = captured[0][6](ids)
+                self.assertEqual(len(rules), 2 * len(ids))
+                for code, values in expanded:
+                    def render(value):
+                        if isinstance(value, str) and value.startswith('dim_'):
+                            return float(values['param:' + value.split(' / ')[0]].removesuffix(' mm'))
+                        if isinstance(value, list):
+                            return [render(v) for v in value]
+                        if isinstance(value, dict):
+                            return {k: render(v) for k, v in value.items()}
+                        return value
+                    active = [dict(command=c['command'], params=render(c['params']))
+                              for i, c in enumerate(feature_commands)
+                              if values['param:off_' + str(i)] == '0']
+                    reference = [c for c in builder.commands(builder.parse(code))
+                                 if c['command'] not in ('component.create', 'component.metadata.set', 'document.metadata.set')]
+                    # Alternative motor-thread features can occupy different timeline
+                    # positions; their commands and active feature names must be exact.
+                    by_name = lambda commands: {c['params']['name']: c for c in commands}
+                    import json
+                    # Body references retain the seed's internal name in the model.
+                    seed_name = next(c['params']['name'] for c in model if c['command'] == 'component.create')
+                    reference = json.loads(json.dumps(reference).replace(code, seed_name))
+                    self.assertEqual(by_name(active), by_name(reference), (name, code))
+                    expected = {c['params']['name']: c['params']['direction']
+                                for c in builder.commands(builder.parse(code)) if c['command'] == 'solid.hole'}
+                    for hole in holes:
+                        feature_names = [c['params']['name'] for c in model if c['command'] not in ('parameters.add', 'component.create')]
+                        if values['param:off_' + str(feature_names.index(hole['name']))] == '1':
+                            continue
+                        actual = []
+                        for component in hole['direction']:
+                            match = re.fullmatch(r'(dim_\d+) / \(1 mm\)', component)
+                            self.assertIsNotNone(match, (name, code, component))
+                            actual.append(float(values['param:' + match[1]].removesuffix(' mm')))
+                        self.assertEqual(actual, expected[hole['name']], (name, code, hole['name']))
+
+    def test_economy_cylinder_package_reconstruction(self):
+        import csv
+        import importlib.util
+        for name in ('ecrl5', 'ecrl8', 'ecrl10', 'ectlt90', 'ectlt110'):
+            folder = ROOT / 'vendors/misumi/cylinder' / name
+            generator = registry.Generator(folder)
+            path = folder / 'parametric/run_codes.py'
+            spec = importlib.util.spec_from_file_location('cylinder_proof_' + name, path)
+            proof = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(proof)
+            with (folder / 'parametric/package/tables/orders.csv').open() as source:
+                rows = {row['key']: row for row in csv.DictReader(source)}
+            runner = SimpleNamespace(gen=generator)
+            for fixture in generator.codes():
+                with self.subTest(code=fixture.code):
+                    if not fixture.valid:
+                        self.assertNotIn(fixture.code, rows)
+                        continue
+                    expected, _ = generator.build(fixture.code)
+                    row = rows[fixture.code]
+                    properties = dict(row, part_number=row['key'])
+                    with patch.object(generator.module('cylinder'), 'parse', side_effect=AssertionError('Python parser used')):
+                        actual = proof.part_from_result(runner, {'properties': properties}, fixture.code)
+                    self.assertEqual(actual, expected)
+            self.assertEqual(len(proof.GEN.rebuilds), 11 if name.startswith('ecrl') else 7)
+            sensor_case = proof.GEN.sample[:-1] + '3'
+            self.assertEqual(proof.GEN.rebuilds[3:5], [
+                (proof.GEN.sample, 'configuration', sensor_case, sensor_case),
+                (sensor_case, 'configuration', proof.GEN.sample, proof.GEN.sample),
+            ])
+
     def test_lead_screw_catalogue_families_and_package(self):
         import importlib
         from runtime.package import Package, Refusal
