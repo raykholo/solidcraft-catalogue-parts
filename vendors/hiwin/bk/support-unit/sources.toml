@@ -1,0 +1,31 @@
+[meta]
+clean_room = "Only the manufacturer's published catalogue; no vendor CAD. Printed page 1 is PDF page 4; printed pages 2, 4 and 14 are PDF pages 5, 7 and 17."
+[[source]]
+id = "S1"
+catalogue = "HIWIN Support Unit Technical Information, B03TE03-1907, July 2019 third edition"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Supports-Catalog-1.pdf"
+pages = "2, 4, 14 (printed)"
+[[dimension]]
+id = 1
+item = "BK main dimensions: all columns of data/units.csv"
+source = ["S1"]
+page = "14"
+status = "labelled"
+[[dimension]]
+id = 2
+item = "Ordering specification, precision classes and surface treatment; purchasing guide bearing availability"
+source = ["S1"]
+page = "2, 4"
+status = "published"
+[[dimension]]
+id = 3
+item = "Unpublished internal bearing-seat transitions and edge details omitted"
+source = []
+page = "-"
+status = "approximate"
+
+[[note]]
+text = "The front view labels E between the two face-hole rows at h and h-E. It does not dimension the base holes along the shaft: their Y positions are appearance only. H1 is the flange shoulder height and B1 the raised central width."
+
+[[note]]
+text = "Page 2 requires the 40-degree bearing at sizes 35 and 40. The B suffix is accepted there as the required bearing type; bare BK35/BK40 dimension-table identifiers remain accepted. Optional B at sizes 25 and 30 follows p.4; BK20B is not listed."

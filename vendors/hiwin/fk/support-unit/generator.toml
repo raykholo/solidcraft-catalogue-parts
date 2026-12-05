@@ -1,0 +1,30 @@
+id = "hiwin.fk.support-unit"
+name = "HIWIN FK ballscrew support units"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "FK12C7"
+[entry]
+build = "housing:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Ballscrew support unit", "FK"]
+keywords = ["ballscrew", "support bearing", "fixed end"]
+vendor = "HIWIN"
+[[declares.matches]]
+id = "fk-support"
+generator = "support-unit"
+pattern = '^FK(?P<size>\d{2})B?(?:C[357])?N?$'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["FK05C7", "FK30C3N"]
+negative_examples = ["FK1", "FK12C9", "FK12X", "BK12"]
+[inputs]
+size = { choices = [5, 6, 8, 10, 12, 15, 17, 20, 25, 30] }
+precision = { choices = ["", "C3", "C5", "C7"] }
+bearing = { choices = ["", "B"] }
+finish = { choices = ["", "N"] }
+[guarantee]
+not_guaranteed = ["Internal bearings, seals, lid detail, collars, lock nut and lid screws are omitted", "Internal bearing seats and axial transitions are omitted; the empty bore represents only catalogue nominal d1", "Unspecified edge chamfers omitted (appearance, approximate)", "Precision, preload, load ratings, mass and surface finish are not simulated", "Dimensioned collar and axial projection interfaces are not modelled; the model is the mounting housing envelope", "Mounting method A only; method B is not modelled"]
