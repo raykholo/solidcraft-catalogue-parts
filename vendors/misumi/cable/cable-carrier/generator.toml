@@ -1,6 +1,6 @@
 id = "misumi.cable.cable-carrier"
 name = "MISUMI Flap open-close cable carriers"
-version = "0.2.0"
+version = "0.2.1"
 kind = "generator"
 min_host_version = "0.52.0"
 preview_code = "C-MPU10-10-18-11"
@@ -15,7 +15,7 @@ vendor = "MISUMI"
 [[declares.matches]]
 id = "carrier"
 generator = "cable-carrier"
-pattern = '^(?:C-MPU|C-MPD)(?P<height>\d+)-(?P<width>\d+)-(?P<radius>\d+)-(?P<links>\d+)(?:-Z\d+-\d+)?(?:-S\d+-\d+)?$'
+pattern = '^(?:C-MPU|C-MPD)(?P<height>\d+)-(?P<width>\d+)-(?P<radius>\d+)-(?P<links>\d+)(?:-Z\d+-\d+(?:-S\d+-\d+)?|-S\d+-\d+(?:-Z\d+-\d+)?)?$'
 confidence = "exact"
 examples = ["C-MPU10-10-18-11", "C-MPU15-20-28-10-S15-4"]
 negative_examples = ["C-MPU10", "OTHER10-10-18-11"]

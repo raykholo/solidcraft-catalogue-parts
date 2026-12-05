@@ -1,6 +1,6 @@
 id = "misumi.cable.low-noise-carrier"
 name = "MISUMI Low noise cable carriers"
-version = "0.2.0"
+version = "0.2.1"
 kind = "generator"
 min_host_version = "0.52.0"
 preview_code = "E-MXA30-30-55-11"
@@ -15,7 +15,7 @@ vendor = "MISUMI"
 [[declares.matches]]
 id = "carrier"
 generator = "low-noise-carrier"
-pattern = '^(?:E-MXA)(?P<height>\d+)-(?P<width>\d+)-(?P<radius>\d+)-(?P<links>\d+)(?:-Z\d+-\d+)?(?:-S\d+-\d+)?$'
+pattern = '^(?:E-MXA)(?P<height>\d+)-(?P<width>\d+)-(?P<radius>\d+)-(?P<links>\d+)(?:-Z\d+-\d+(?:-S\d+-\d+)?|-S\d+-\d+(?:-Z\d+-\d+)?)?$'
 confidence = "exact"
 examples = ["E-MXA30-30-55-11", "E-MXA30-40-55-15-Z30-2-S30-5", "E-MXA40-40-60-10-Z40-2-S40-4"]
 negative_examples = ["E-MXA10", "OTHER10-10-18-11"]

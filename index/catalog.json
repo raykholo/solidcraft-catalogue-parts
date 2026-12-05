@@ -2107,6 +2107,221 @@
    "sources_hash": "sha256:d0c7006a98320c572f257727877cb8f7c4e723cd76c6a687c991422479fe6b48"
   },
   {
+   "id": "misumi.cable.cable-carrier",
+   "name": "MISUMI Flap open-close cable carriers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cable carrier",
+    "MISUMI"
+   ],
+   "keywords": [
+    "cable chain",
+    "drag chain",
+    "cable carrier"
+   ],
+   "matches": [
+    {
+     "id": "carrier",
+     "generator": "cable-carrier",
+     "pattern": "^(?:C-MPU|C-MPD)(?P<height>\\d+)-(?P<width>\\d+)-(?P<radius>\\d+)-(?P<links>\\d+)(?:-Z\\d+-\\d+(?:-S\\d+-\\d+)?|-S\\d+-\\d+(?:-Z\\d+-\\d+)?)?$",
+     "confidence": "exact",
+     "examples": [
+      "C-MPU10-10-18-11",
+      "C-MPU15-20-28-10-S15-4"
+     ],
+     "negative_examples": [
+      "C-MPU10",
+      "OTHER10-10-18-11"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cable/cable-carrier",
+   "level": "Checked",
+   "sources_hash": "sha256:8188c226463251a54fc38162449079bf9c5fe5725c735396a790a39144581bcd"
+  },
+  {
+   "id": "misumi.cable.closed-carrier",
+   "name": "MISUMI Closed cable carriers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cable carrier",
+    "MISUMI"
+   ],
+   "keywords": [
+    "cable chain",
+    "drag chain",
+    "cable carrier"
+   ],
+   "matches": [
+    {
+     "id": "carrier",
+     "generator": "closed-carrier",
+     "pattern": "^(?:C-MHF)(?P<height>\\d+)-(?P<width>\\d+)-(?P<radius>\\d+)-(?P<links>\\d+)(?:-Z\\d+-\\d+(?:-S\\d+-\\d+)?|-S\\d+-\\d+(?:-Z\\d+-\\d+)?)?$",
+     "confidence": "exact",
+     "examples": [
+      "C-MHF10-10-18-11"
+     ],
+     "negative_examples": [
+      "C-MHF10",
+      "OTHER10-10-18-11"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cable/closed-carrier",
+   "level": "Checked",
+   "sources_hash": "sha256:6f146a9718cdc4451e9c4e587c59dc79b41d68206a81d474568e40b578032cf8"
+  },
+  {
+   "id": "misumi.cable.low-noise-carrier",
+   "name": "MISUMI Low noise cable carriers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cable carrier",
+    "MISUMI"
+   ],
+   "keywords": [
+    "cable chain",
+    "drag chain",
+    "cable carrier"
+   ],
+   "matches": [
+    {
+     "id": "carrier",
+     "generator": "low-noise-carrier",
+     "pattern": "^(?:E-MXA)(?P<height>\\d+)-(?P<width>\\d+)-(?P<radius>\\d+)-(?P<links>\\d+)(?:-Z\\d+-\\d+(?:-S\\d+-\\d+)?|-S\\d+-\\d+(?:-Z\\d+-\\d+)?)?$",
+     "confidence": "exact",
+     "examples": [
+      "E-MXA30-30-55-11",
+      "E-MXA30-40-55-15-Z30-2-S30-5",
+      "E-MXA40-40-60-10-Z40-2-S40-4"
+     ],
+     "negative_examples": [
+      "E-MXA10",
+      "OTHER10-10-18-11"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cable/low-noise-carrier",
+   "level": "Checked",
+   "sources_hash": "sha256:d95be9b7afc1eec4d3a107130ad8272dc3365cdc4aae87f4b585ad9d38030337"
+  },
+  {
+   "id": "misumi.cable.medium-load-carrier",
+   "name": "MISUMI Medium load cable carriers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cable carrier",
+    "MISUMI"
+   ],
+   "keywords": [
+    "cable chain",
+    "drag chain",
+    "cable carrier"
+   ],
+   "matches": [
+    {
+     "id": "carrier",
+     "generator": "medium-load-carrier",
+     "pattern": "^(?:E-MPU|E-MPD)(?P<height>\\d+)-(?P<width>\\d+)-(?P<radius>\\d+)-(?P<links>\\d+)(?:-Z\\d+-\\d+(?:-S\\d+-\\d+)?|-S\\d+-\\d+(?:-Z\\d+-\\d+)?)?$",
+     "confidence": "exact",
+     "examples": [
+      "E-MPU25-25-55-11",
+      "E-MPU25-55-55-10-S25-4"
+     ],
+     "negative_examples": [
+      "E-MPU10",
+      "OTHER10-10-18-11"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cable/medium-load-carrier",
+   "level": "Checked",
+   "sources_hash": "sha256:3dc2e76bb865273c0fb17b8947c98e141efbb28046b03493639af1973b6a092f"
+  },
+  {
+   "id": "misumi.cable.separator",
+   "name": "MISUMI cable carrier separators",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cable carrier separator"
+   ],
+   "keywords": [
+    "separator",
+    "cable carrier"
+   ],
+   "matches": [
+    {
+     "id": "separator",
+     "generator": "separator",
+     "pattern": "^(?:E-M25|C-M(?:15|20|32))\\.1S$",
+     "confidence": "exact",
+     "examples": [
+      "E-M25.1S",
+      "C-M15.1S",
+      "C-M20.1S",
+      "C-M32.1S"
+     ],
+     "negative_examples": [
+      "E-M30.1S",
+      "E-M25.1S-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cable/separator",
+   "level": "Checked",
+   "sources_hash": "sha256:6991feb55457817577c65004eb143625ce705c55f7702049e2b15de73ca6e87b"
+  },
+  {
+   "id": "misumi.cable.slit-carrier",
+   "name": "MISUMI Slit cable carriers",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Cable carrier",
+    "MISUMI"
+   ],
+   "keywords": [
+    "cable chain",
+    "drag chain",
+    "cable carrier"
+   ],
+   "matches": [
+    {
+     "id": "carrier",
+     "generator": "slit-carrier",
+     "pattern": "^(?:C-MSU|C-MSD)(?P<height>\\d+)-(?P<width>\\d+)-(?P<radius>\\d+)-(?P<links>\\d+)(?:-Z\\d+-\\d+(?:-S\\d+-\\d+)?|-S\\d+-\\d+(?:-Z\\d+-\\d+)?)?$",
+     "confidence": "exact",
+     "examples": [
+      "C-MSU10-15-18-11"
+     ],
+     "negative_examples": [
+      "C-MSU10",
+      "OTHER10-10-18-11"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cable/slit-carrier",
+   "level": "Checked",
+   "sources_hash": "sha256:afe191cc71db791fd79949e468c5ff07ecaf5d50ecec1d79771a2e2570bccf83"
+  },
+  {
    "id": "misumi.conveyor.backlit-center",
    "name": "MISUMI Economy flat belt conveyor: backlit-center",
    "version": "0.1.4",
