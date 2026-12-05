@@ -1,0 +1,311 @@
+format = "solidcraft-generator/2"
+id = "position-indicator"
+name = "MISUMI Economy position indicators"
+license = "CC0-1.0"
+model = "position-indicator.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = '{raw}'
+
+[rows."E-DPNR-bare"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNR-CSE6"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNR-CSE8"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNR-CSE10"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNR-CSE12"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNL-bare"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNL-CSE6"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNL-CSE8"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNL-CSE10"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPNL-CSE12"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNR-10"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNR-14"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNR-6"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNR-8"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNR-12"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNL-10"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNL-14"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNL-6"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNL-8"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DSNL-12"]
+source = "S1"
+page = "03-086"
+status = "needs_review"
+
+[rows."E-DPMR-bare"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPMR-CSE6"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPMR-CSE8"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPMR-CSE10"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPMR-CSE12"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPML-bare"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPML-CSE6"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPML-CSE8"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPML-CSE10"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPML-CSE12"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSMR-10"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSMR-14"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSMR-6"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSMR-8"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSMR-12"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSML-10"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSML-14"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSML-6"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSML-8"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DSML-12"]
+source = "S2"
+page = "03-087"
+status = "needs_review"
+
+[rows."E-DPTR-bare"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTR-CSE6"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTR-CSE8"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTR-CSE10"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTR-CSE12"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTL-bare"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTL-CSE6"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTL-CSE8"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTL-CSE10"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DPTL-CSE12"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTR-10"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTR-14"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTR-6"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTR-8"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTR-12"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTL-10"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTL-14"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTL-6"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTL-8"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
+
+[rows."E-DSTL-12"]
+source = "S3"
+page = "03-088"
+status = "needs_review"
