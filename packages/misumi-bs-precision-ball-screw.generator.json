@@ -234,13 +234,6 @@
  ],
  "steps": [
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"normal6\" && reversal == \"\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
@@ -589,13 +582,6 @@
     }
    },
    "when": "s.kind == \"normal6\" && reversal == \"\""
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"normal6\" && reversal == \"RLC\""
   },
   {
    "command": "sketch.create",
@@ -948,13 +934,6 @@
    "when": "s.kind == \"normal6\" && reversal == \"RLC\""
   },
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"normal4\" && reversal == \"\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
@@ -1267,13 +1246,6 @@
    "when": "s.kind == \"normal4\" && reversal == \"\""
   },
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"normal4\" && reversal == \"RLC\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
@@ -1584,13 +1556,6 @@
     }
    },
    "when": "s.kind == \"normal4\" && reversal == \"RLC\""
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"counterbored\" && reversal == \"\""
   },
   {
    "command": "sketch.create",
@@ -1981,13 +1946,6 @@
    "when": "s.kind == \"counterbored\" && reversal == \"\""
   },
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"counterbored\" && reversal == \"RLC\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
@@ -2374,13 +2332,6 @@
     }
    },
    "when": "s.kind == \"counterbored\" && reversal == \"RLC\""
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"mini\" && reversal == \"\""
   },
   {
    "command": "sketch.create",
@@ -2699,13 +2650,6 @@
     }
    },
    "when": "s.kind == \"mini\" && reversal == \"\""
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"mini\" && reversal == \"RLC\""
   },
   {
    "command": "sketch.create",

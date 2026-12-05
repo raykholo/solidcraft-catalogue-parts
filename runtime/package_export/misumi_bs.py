@@ -34,6 +34,8 @@ def describe(gen):
             # Branch topology follows the row class; dimensions remain expressions.
             part=module.Screw('${code}',E(300,'length'),row,reverse)
             for command in module.commands(part):
+                # Package insertion already emits the model's initial component.
+                if command['command']=='component.create':continue
                 command=convert(command)
                 command['when']=f's.kind == "{k}" && reversal == "'+('RLC' if reverse else '')+'"'
                 if command['command']=='solid.thread':

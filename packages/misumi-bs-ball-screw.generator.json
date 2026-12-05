@@ -228,13 +228,6 @@
  ],
  "steps": [
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"normal6\" && reversal == \"\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",

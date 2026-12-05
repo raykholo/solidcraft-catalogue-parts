@@ -199,13 +199,6 @@
  ],
  "steps": [
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"lr-collar\" && reversal == \"\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
@@ -743,13 +736,6 @@
     }
    },
    "when": "s.kind == \"lr-collar\" && reversal == \"\""
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
   },
   {
    "command": "sketch.create",
@@ -1291,13 +1277,6 @@
    "when": "s.kind == \"lr-collar\" && reversal == \"RLC\""
   },
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"lr4\" && reversal == \"\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
@@ -1801,13 +1780,6 @@
    "when": "s.kind == \"lr4\" && reversal == \"\""
   },
   {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"lr4\" && reversal == \"RLC\""
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
@@ -2309,13 +2281,6 @@
     }
    },
    "when": "s.kind == \"lr4\" && reversal == \"RLC\""
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"lr2\" && reversal == \"\""
   },
   {
    "command": "sketch.create",
@@ -2743,13 +2708,6 @@
     }
    },
    "when": "s.kind == \"lr2\" && reversal == \"\""
-  },
-  {
-   "command": "component.create",
-   "params": {
-    "name": "${code}"
-   },
-   "when": "s.kind == \"lr2\" && reversal == \"RLC\""
   },
   {
    "command": "sketch.create",
