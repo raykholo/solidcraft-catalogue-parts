@@ -1,0 +1,32 @@
+[meta]
+clean_room = "Only manufacturer catalogue pages and supplied page images; no vendor CAD or other CAD library consulted."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, Tolerance-selectable set-screw flat pivot pins"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page879.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/879.jpg)"
+pages = "10-016 (HTML page 879)"
+[[dimension]]
+id = 1
+item = "Ordering types, materials, hardness, finish, sizes, length ranges and increments, geometry dimensions and nominal tolerance limits"
+value = "data/configurations.csv"
+source = ["S1"]
+source_text = "Printed tables and dimensioned drawings, page 10-016"
+page = "10-016"
+status = "labelled"
+note = "Merged table cells expanded into rows. Zero in an unused column is a topology sentinel, not a published dimension. Nominal geometry; tolerances retained as catalogue data."
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, Tolerance-selectable set-screw flat pivot pins"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page878.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/878.jpg)"
+pages = "10-015 (HTML page 878)"
+[[dimension]]
+id = 2
+item = "Ordering types, materials, hardness, finish, sizes, length ranges and increments, geometry dimensions and nominal tolerance limits"
+value = "data/configurations.csv"
+source = ["S2"]
+source_text = "Printed tables and dimensioned drawings, page 10-015"
+page = "10-015"
+status = "labelled"
+note = "Merged table cells expanded into rows. Zero in an unused column is a topology sentinel, not a published dimension. Nominal geometry; tolerances retained as catalogue data."

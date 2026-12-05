@@ -55,6 +55,19 @@ def guideway_model_at(commit):
     return source
 
 
+
+def misumi_pin_folders(adapter, also=()):
+    """MISUMI pin families whose package exporter is runtime/package_export/<adapter>.py (locating pins: misumi_pin;
+    pivot pins and cantilever shafts: misumi_pin_pivot), plus the folders named in also. Both sets live under
+    vendors/misumi/pin."""
+    out = []
+    for manifest in sorted((ROOT / 'vendors/misumi/pin').glob('*/generator.toml')):
+        name = 'misumi_pin_' + manifest.parent.name.replace('-', '_')
+        source = ROOT / 'runtime/package_export' / (name + '.py')
+        if manifest.parent.name in also or source.is_file() and f'from .{adapter} import' in source.read_text():
+            out.append(manifest)
+    return out
+
 class HarnessContracts(unittest.TestCase):
     def test_lead_screw_catalogue_families_and_package(self):
         import importlib
@@ -1792,6 +1805,66 @@ class HarnessContracts(unittest.TestCase):
                     else:
                         self.assertEqual(result["message"], gen.module("screw").ERROR)
 
+    def test_screw_tapped_clearance_catalogue_boundary(self):
+        from vendors.misumi.pin import common
+        folder = ROOT / 'vendors/misumi/pin/screw-tapped-shaft'
+        # S1, printed page 10-019: D20 requires t >= 25 mm.
+        for prefix in ('E-FXHB', 'E-PFXHB', 'E-SFXHB'):
+            for ma, y in ((10, 20), (12, 24)):
+                common.parse_build(folder, f'{prefix}20-{y}-F25-MA{ma}')
+                with self.assertRaisesRegex(common.CodeError, 'clearance'):
+                    common.parse_build(folder, f'{prefix}20-{y-1}-F25-MA{ma}')
+
+    def test_pin_catalogue_rows_and_parametric_exports(self):
+        from vendors.misumi.pin import common,parametric_common
+        from runtime.package import Package,Refusal
+        from unittest.mock import patch
+        from runtime.parametric import kit
+        import importlib
+        folders=misumi_pin_folders('misumi_pin_pivot',also=('pivot-pin',))  # pivot-pin has its own finite exporter
+        self.assertEqual(len(folders),19)
+        for manifest in folders:
+            generator=registry.Generator(manifest.parent)
+            covered=set()
+            for line in generator.codes():
+                if line.valid:
+                    part,commands=generator.build(line.code)
+                    self.assertTrue(commands)
+                    self.assertTrue(generator.matches(line.code),line.code)
+                    if manifest.parent.name!='pivot-pin':covered.add(part.dims['key'])
+                else:
+                    with self.assertRaises(ValueError,msg=line.code):generator.build(line.code)
+            module=importlib.import_module('runtime.package_export.'+generator.id.replace('.','_').replace('-','_'))
+            spec=module.describe(generator)['package']
+            package=Package(dict(format='solidcraft-generator/1',id=generator.id,**spec))
+            for line in generator.codes():
+                if line.valid:
+                    env,commands=package.run(line.code)
+                    self.assertEqual(commands,generator.build(line.code)[1],line.code)
+                else:
+                    with self.assertRaises(Refusal,msg=line.code):package.run(line.code)
+            if manifest.parent.name!='pivot-pin':
+                # Release fixtures are bounded; validate every table row offline.
+                for key, row in common.rows(manifest.parent).items():
+                    if row['kind'].startswith('shaft'):
+                        code = f"{key}-{int(row['Ymax'])}-F{int(row['Fmax'])}"
+                        if 'XN' in row['type']: code += f"-N{int(row['Nmin'])}"
+                        if row['MA']: code += '-MA' + str(row['MA']).split('|')[0]
+                    else:
+                        code = f"{key}-{row['lmin']:g}"
+                        if row['kind'] == 'set-flat': code += '-F0-E1'
+                    part, commands = generator.build(code)
+                    self.assertTrue(commands)
+                    env, exported = package.run(code)
+                    self.assertEqual(exported, commands, code)
+                    covered.add(part.dims['key'])
+                self.assertEqual(covered,set(common.rows(manifest.parent)))
+                captured=[]
+                with patch.object(kit,'build_model',side_effect=lambda *args:captured.append(args)):
+                    parametric_common.build(manifest.parent)
+                self.assertEqual(len(captured),1)
+                self.assertEqual({r[0] for r in captured[0][5]},covered)
+
     def test_package_scripts_do_not_use_this(self):
         # SolidCraft's script runtime disables `this` (its nesting limit checks every variable read).
         import re
@@ -1809,7 +1882,7 @@ class HarnessContracts(unittest.TestCase):
         from runtime.schema import validate
         schema = json.loads((ROOT / 'schema/generator.schema.json').read_text())
         package_schema = json.loads((ROOT / 'schema/generator-package.schema.json').read_text())
-        folders = sorted((ROOT / 'vendors/misumi/pin').glob('*/generator.toml'))
+        folders = misumi_pin_folders('misumi_pin')
         self.assertEqual(len(folders), 23)
         for manifest in folders:
             gen = registry.Generator(manifest.parent)

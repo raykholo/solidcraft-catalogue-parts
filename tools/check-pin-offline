@@ -1,0 +1,29 @@
+#!/bin/bash
+# Geometry-free catalogue, package and runtime validation on a the build queue worker.
+# Run: the build queue run sc-parts "$PWD" --work --light --max-runtime 15min -- bash tools/check-pin-offline
+set -u
+mkdir -p .lane
+export TMPDIR="$PWD/.lane"
+export PYTHONPYCACHEPREFIX="$PWD/.lane/pycache"
+export PYTHONWARNINGS=ignore
+status=0
+run() {
+    label=$1
+    shift
+    if "$@" > ".lane/$label.log" 2>&1; then
+        echo "$label: passed"
+    else
+        result=$?
+        echo "$label: failed ($result); see .lane/$label.log"
+        status=1
+    fi
+}
+run compile python3 -m py_compile vendors/misumi/pin/*.py vendors/misumi/pin/*/src/*.py vendors/misumi/pin/*/parametric/*.py runtime/package_export/misumi_pin*.py
+run pin-tests python3 tools/test-parametric-runtime HarnessContracts.test_pin_catalogue_rows_and_parametric_exports
+run runtime-tests python3 tools/test-parametric-runtime
+run provenance python3 tools/provenance vendors/misumi/pin/*
+run provenance-check python3 tools/provenance --check
+run export python3 tools/export-package vendors/misumi/pin/*
+run index python3 tools/build-index
+run lint python3 tools/lint
+exit "$status"

@@ -1,0 +1,1927 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-tolerance-tapped-pin",
+ "name": "MISUMI Economy Tolerance-selectable both-ends-tapped pivot pins",
+ "description": "MISUMI Economy Tolerance-selectable both-ends-tapped pivot pins. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.tolerance-tapped-pin 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only; Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages; Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only; Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate); Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Tolerance-selectable both-ends-tapped pivot pins",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page879.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/879.jpg)",
+   "pages": "10-016 (HTML page 879)"
+  },
+  {
+   "id": "S2",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Tolerance-selectable both-ends-tapped pivot pins",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page878.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/878.jpg)",
+   "pages": "10-015 (HTML page 878)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Tolerance-selectable both-ends-tapped pivot pins"
+  ],
+  "keywords": [
+   "pivot",
+   "cantilever",
+   "catalogue pin"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "tolerance-tapped-pin",
+    "generator": "pin",
+    "pattern": "^(E-KCLSHM|E-PKCLHM|E-KCLHM|E-KCLSM|E-PKCLM|E-KCLM)(?:LF|M|P|H|F|C)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-KCLMM6-20"
+    ],
+    "negative": [
+     "E-UNKNOWN6-20",
+     "E-KCLM"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-KCLMM6",
+      "E-KCLMP6",
+      "E-KCLMH6",
+      "E-KCLMF6",
+      "E-KCLMC6",
+      "E-KCLMLF6",
+      "E-KCLMM8",
+      "E-KCLMP8",
+      "E-KCLMH8",
+      "E-KCLMF8",
+      "E-KCLMC8",
+      "E-KCLMLF8",
+      "E-KCLMM10",
+      "E-KCLMP10",
+      "E-KCLMH10",
+      "E-KCLMF10",
+      "E-KCLMC10",
+      "E-KCLMLF10",
+      "E-KCLMM12",
+      "E-KCLMP12",
+      "E-KCLMH12",
+      "E-KCLMF12",
+      "E-KCLMC12",
+      "E-KCLMLF12",
+      "E-KCLMM13",
+      "E-KCLMP13",
+      "E-KCLMH13",
+      "E-KCLMF13",
+      "E-KCLMC13",
+      "E-KCLMLF13",
+      "E-KCLMM14",
+      "E-KCLMP14",
+      "E-KCLMH14",
+      "E-KCLMF14",
+      "E-KCLMC14",
+      "E-KCLMLF14",
+      "E-KCLMM15",
+      "E-KCLMP15",
+      "E-KCLMH15",
+      "E-KCLMF15",
+      "E-KCLMC15",
+      "E-KCLMLF15",
+      "E-KCLMM16",
+      "E-KCLMP16",
+      "E-KCLMH16",
+      "E-KCLMF16",
+      "E-KCLMC16",
+      "E-KCLMLF16",
+      "E-KCLMM17",
+      "E-KCLMP17",
+      "E-KCLMH17",
+      "E-KCLMF17",
+      "E-KCLMC17",
+      "E-KCLMLF17",
+      "E-KCLMM18",
+      "E-KCLMP18",
+      "E-KCLMH18",
+      "E-KCLMF18",
+      "E-KCLMC18",
+      "E-KCLMLF18",
+      "E-KCLMM20",
+      "E-KCLMP20",
+      "E-KCLMH20",
+      "E-KCLMF20",
+      "E-KCLMC20",
+      "E-KCLMLF20",
+      "E-KCLMM22",
+      "E-KCLMP22",
+      "E-KCLMH22",
+      "E-KCLMF22",
+      "E-KCLMC22",
+      "E-KCLMLF22",
+      "E-KCLMM25",
+      "E-KCLMP25",
+      "E-KCLMH25",
+      "E-KCLMF25",
+      "E-KCLMC25",
+      "E-KCLMLF25",
+      "E-KCLHMM6",
+      "E-KCLHMP6",
+      "E-KCLHMH6",
+      "E-KCLHMF6",
+      "E-KCLHMC6",
+      "E-KCLHMLF6",
+      "E-KCLHMM8",
+      "E-KCLHMP8",
+      "E-KCLHMH8",
+      "E-KCLHMF8",
+      "E-KCLHMC8",
+      "E-KCLHMLF8",
+      "E-KCLHMM10",
+      "E-KCLHMP10",
+      "E-KCLHMH10",
+      "E-KCLHMF10",
+      "E-KCLHMC10",
+      "E-KCLHMLF10",
+      "E-KCLHMM12",
+      "E-KCLHMP12",
+      "E-KCLHMH12",
+      "E-KCLHMF12",
+      "E-KCLHMC12",
+      "E-KCLHMLF12",
+      "E-KCLHMM13",
+      "E-KCLHMP13",
+      "E-KCLHMH13",
+      "E-KCLHMF13",
+      "E-KCLHMC13",
+      "E-KCLHMLF13",
+      "E-KCLHMM14",
+      "E-KCLHMP14",
+      "E-KCLHMH14",
+      "E-KCLHMF14",
+      "E-KCLHMC14",
+      "E-KCLHMLF14",
+      "E-KCLHMM15",
+      "E-KCLHMP15",
+      "E-KCLHMH15",
+      "E-KCLHMF15",
+      "E-KCLHMC15",
+      "E-KCLHMLF15",
+      "E-KCLHMM16",
+      "E-KCLHMP16",
+      "E-KCLHMH16",
+      "E-KCLHMF16",
+      "E-KCLHMC16",
+      "E-KCLHMLF16",
+      "E-KCLHMM17",
+      "E-KCLHMP17",
+      "E-KCLHMH17",
+      "E-KCLHMF17",
+      "E-KCLHMC17",
+      "E-KCLHMLF17",
+      "E-KCLHMM18",
+      "E-KCLHMP18",
+      "E-KCLHMH18",
+      "E-KCLHMF18",
+      "E-KCLHMC18",
+      "E-KCLHMLF18",
+      "E-KCLHMM20",
+      "E-KCLHMP20",
+      "E-KCLHMH20",
+      "E-KCLHMF20",
+      "E-KCLHMC20",
+      "E-KCLHMLF20",
+      "E-KCLHMM22",
+      "E-KCLHMP22",
+      "E-KCLHMH22",
+      "E-KCLHMF22",
+      "E-KCLHMC22",
+      "E-KCLHMLF22",
+      "E-KCLHMM25",
+      "E-KCLHMP25",
+      "E-KCLHMH25",
+      "E-KCLHMF25",
+      "E-KCLHMC25",
+      "E-KCLHMLF25",
+      "E-PKCLMM6",
+      "E-PKCLMP6",
+      "E-PKCLMH6",
+      "E-PKCLMF6",
+      "E-PKCLMC6",
+      "E-PKCLMLF6",
+      "E-PKCLMM8",
+      "E-PKCLMP8",
+      "E-PKCLMH8",
+      "E-PKCLMF8",
+      "E-PKCLMC8",
+      "E-PKCLMLF8",
+      "E-PKCLMM10",
+      "E-PKCLMP10",
+      "E-PKCLMH10",
+      "E-PKCLMF10",
+      "E-PKCLMC10",
+      "E-PKCLMLF10",
+      "E-PKCLMM12",
+      "E-PKCLMP12",
+      "E-PKCLMH12",
+      "E-PKCLMF12",
+      "E-PKCLMC12",
+      "E-PKCLMLF12",
+      "E-PKCLMM13",
+      "E-PKCLMP13",
+      "E-PKCLMH13",
+      "E-PKCLMF13",
+      "E-PKCLMC13",
+      "E-PKCLMLF13",
+      "E-PKCLMM14",
+      "E-PKCLMP14",
+      "E-PKCLMH14",
+      "E-PKCLMF14",
+      "E-PKCLMC14",
+      "E-PKCLMLF14",
+      "E-PKCLMM15",
+      "E-PKCLMP15",
+      "E-PKCLMH15",
+      "E-PKCLMF15",
+      "E-PKCLMC15",
+      "E-PKCLMLF15",
+      "E-PKCLMM16",
+      "E-PKCLMP16",
+      "E-PKCLMH16",
+      "E-PKCLMF16",
+      "E-PKCLMC16",
+      "E-PKCLMLF16",
+      "E-PKCLMM17",
+      "E-PKCLMP17",
+      "E-PKCLMH17",
+      "E-PKCLMF17",
+      "E-PKCLMC17",
+      "E-PKCLMLF17",
+      "E-PKCLMM18",
+      "E-PKCLMP18",
+      "E-PKCLMH18",
+      "E-PKCLMF18",
+      "E-PKCLMC18",
+      "E-PKCLMLF18",
+      "E-PKCLMM20",
+      "E-PKCLMP20",
+      "E-PKCLMH20",
+      "E-PKCLMF20",
+      "E-PKCLMC20",
+      "E-PKCLMLF20",
+      "E-PKCLMM22",
+      "E-PKCLMP22",
+      "E-PKCLMH22",
+      "E-PKCLMF22",
+      "E-PKCLMC22",
+      "E-PKCLMLF22",
+      "E-PKCLMM25",
+      "E-PKCLMP25",
+      "E-PKCLMH25",
+      "E-PKCLMF25",
+      "E-PKCLMC25",
+      "E-PKCLMLF25",
+      "E-PKCLHMM6",
+      "E-PKCLHMP6",
+      "E-PKCLHMH6",
+      "E-PKCLHMF6",
+      "E-PKCLHMC6",
+      "E-PKCLHMLF6",
+      "E-PKCLHMM8",
+      "E-PKCLHMP8",
+      "E-PKCLHMH8",
+      "E-PKCLHMF8",
+      "E-PKCLHMC8",
+      "E-PKCLHMLF8",
+      "E-PKCLHMM10",
+      "E-PKCLHMP10",
+      "E-PKCLHMH10",
+      "E-PKCLHMF10",
+      "E-PKCLHMC10",
+      "E-PKCLHMLF10",
+      "E-PKCLHMM12",
+      "E-PKCLHMP12",
+      "E-PKCLHMH12",
+      "E-PKCLHMF12",
+      "E-PKCLHMC12",
+      "E-PKCLHMLF12",
+      "E-PKCLHMM13",
+      "E-PKCLHMP13",
+      "E-PKCLHMH13",
+      "E-PKCLHMF13",
+      "E-PKCLHMC13",
+      "E-PKCLHMLF13",
+      "E-PKCLHMM14",
+      "E-PKCLHMP14",
+      "E-PKCLHMH14",
+      "E-PKCLHMF14",
+      "E-PKCLHMC14",
+      "E-PKCLHMLF14",
+      "E-PKCLHMM15",
+      "E-PKCLHMP15",
+      "E-PKCLHMH15",
+      "E-PKCLHMF15",
+      "E-PKCLHMC15",
+      "E-PKCLHMLF15",
+      "E-PKCLHMM16",
+      "E-PKCLHMP16",
+      "E-PKCLHMH16",
+      "E-PKCLHMF16",
+      "E-PKCLHMC16",
+      "E-PKCLHMLF16",
+      "E-PKCLHMM17",
+      "E-PKCLHMP17",
+      "E-PKCLHMH17",
+      "E-PKCLHMF17",
+      "E-PKCLHMC17",
+      "E-PKCLHMLF17",
+      "E-PKCLHMM18",
+      "E-PKCLHMP18",
+      "E-PKCLHMH18",
+      "E-PKCLHMF18",
+      "E-PKCLHMC18",
+      "E-PKCLHMLF18",
+      "E-PKCLHMM20",
+      "E-PKCLHMP20",
+      "E-PKCLHMH20",
+      "E-PKCLHMF20",
+      "E-PKCLHMC20",
+      "E-PKCLHMLF20",
+      "E-PKCLHMM22",
+      "E-PKCLHMP22",
+      "E-PKCLHMH22",
+      "E-PKCLHMF22",
+      "E-PKCLHMC22",
+      "E-PKCLHMLF22",
+      "E-PKCLHMM25",
+      "E-PKCLHMP25",
+      "E-PKCLHMH25",
+      "E-PKCLHMF25",
+      "E-PKCLHMC25",
+      "E-PKCLHMLF25",
+      "E-KCLSMM6",
+      "E-KCLSMP6",
+      "E-KCLSMH6",
+      "E-KCLSMF6",
+      "E-KCLSMC6",
+      "E-KCLSMLF6",
+      "E-KCLSMM8",
+      "E-KCLSMP8",
+      "E-KCLSMH8",
+      "E-KCLSMF8",
+      "E-KCLSMC8",
+      "E-KCLSMLF8",
+      "E-KCLSMM10",
+      "E-KCLSMP10",
+      "E-KCLSMH10",
+      "E-KCLSMF10",
+      "E-KCLSMC10",
+      "E-KCLSMLF10",
+      "E-KCLSMM12",
+      "E-KCLSMP12",
+      "E-KCLSMH12",
+      "E-KCLSMF12",
+      "E-KCLSMC12",
+      "E-KCLSMLF12",
+      "E-KCLSMM13",
+      "E-KCLSMP13",
+      "E-KCLSMH13",
+      "E-KCLSMF13",
+      "E-KCLSMC13",
+      "E-KCLSMLF13",
+      "E-KCLSMM14",
+      "E-KCLSMP14",
+      "E-KCLSMH14",
+      "E-KCLSMF14",
+      "E-KCLSMC14",
+      "E-KCLSMLF14",
+      "E-KCLSMM15",
+      "E-KCLSMP15",
+      "E-KCLSMH15",
+      "E-KCLSMF15",
+      "E-KCLSMC15",
+      "E-KCLSMLF15",
+      "E-KCLSMM16",
+      "E-KCLSMP16",
+      "E-KCLSMH16",
+      "E-KCLSMF16",
+      "E-KCLSMC16",
+      "E-KCLSMLF16",
+      "E-KCLSMM17",
+      "E-KCLSMP17",
+      "E-KCLSMH17",
+      "E-KCLSMF17",
+      "E-KCLSMC17",
+      "E-KCLSMLF17",
+      "E-KCLSMM18",
+      "E-KCLSMP18",
+      "E-KCLSMH18",
+      "E-KCLSMF18",
+      "E-KCLSMC18",
+      "E-KCLSMLF18",
+      "E-KCLSMM20",
+      "E-KCLSMP20",
+      "E-KCLSMH20",
+      "E-KCLSMF20",
+      "E-KCLSMC20",
+      "E-KCLSMLF20",
+      "E-KCLSMM22",
+      "E-KCLSMP22",
+      "E-KCLSMH22",
+      "E-KCLSMF22",
+      "E-KCLSMC22",
+      "E-KCLSMLF22",
+      "E-KCLSMM25",
+      "E-KCLSMP25",
+      "E-KCLSMH25",
+      "E-KCLSMF25",
+      "E-KCLSMC25",
+      "E-KCLSMLF25",
+      "E-KCLSHMM6",
+      "E-KCLSHMP6",
+      "E-KCLSHMH6",
+      "E-KCLSHMF6",
+      "E-KCLSHMC6",
+      "E-KCLSHMLF6",
+      "E-KCLSHMM8",
+      "E-KCLSHMP8",
+      "E-KCLSHMH8",
+      "E-KCLSHMF8",
+      "E-KCLSHMC8",
+      "E-KCLSHMLF8",
+      "E-KCLSHMM10",
+      "E-KCLSHMP10",
+      "E-KCLSHMH10",
+      "E-KCLSHMF10",
+      "E-KCLSHMC10",
+      "E-KCLSHMLF10",
+      "E-KCLSHMM12",
+      "E-KCLSHMP12",
+      "E-KCLSHMH12",
+      "E-KCLSHMF12",
+      "E-KCLSHMC12",
+      "E-KCLSHMLF12",
+      "E-KCLSHMM13",
+      "E-KCLSHMP13",
+      "E-KCLSHMH13",
+      "E-KCLSHMF13",
+      "E-KCLSHMC13",
+      "E-KCLSHMLF13",
+      "E-KCLSHMM14",
+      "E-KCLSHMP14",
+      "E-KCLSHMH14",
+      "E-KCLSHMF14",
+      "E-KCLSHMC14",
+      "E-KCLSHMLF14",
+      "E-KCLSHMM15",
+      "E-KCLSHMP15",
+      "E-KCLSHMH15",
+      "E-KCLSHMF15",
+      "E-KCLSHMC15",
+      "E-KCLSHMLF15",
+      "E-KCLSHMM16",
+      "E-KCLSHMP16",
+      "E-KCLSHMH16",
+      "E-KCLSHMF16",
+      "E-KCLSHMC16",
+      "E-KCLSHMLF16",
+      "E-KCLSHMM17",
+      "E-KCLSHMP17",
+      "E-KCLSHMH17",
+      "E-KCLSHMF17",
+      "E-KCLSHMC17",
+      "E-KCLSHMLF17",
+      "E-KCLSHMM18",
+      "E-KCLSHMP18",
+      "E-KCLSHMH18",
+      "E-KCLSHMF18",
+      "E-KCLSHMC18",
+      "E-KCLSHMLF18",
+      "E-KCLSHMM20",
+      "E-KCLSHMP20",
+      "E-KCLSHMH20",
+      "E-KCLSHMF20",
+      "E-KCLSHMC20",
+      "E-KCLSHMLF20",
+      "E-KCLSHMM22",
+      "E-KCLSHMP22",
+      "E-KCLSHMH22",
+      "E-KCLSHMF22",
+      "E-KCLSHMC22",
+      "E-KCLSHMLF22",
+      "E-KCLSHMM25",
+      "E-KCLSHMP25",
+      "E-KCLSHMH25",
+      "E-KCLSHMF25",
+      "E-KCLSHMC25",
+      "E-KCLSHMLF25"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    }
+   ]
+  ],
+  "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+ },
+ "tables": {
+  "configurations": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "size": "text",
+    "kind": "text",
+    "tolerance": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "step": "number",
+    "H": "number",
+    "T": "number",
+    "B": "number",
+    "E": "number",
+    "M": "number",
+    "F": "number",
+    "N": "number",
+    "m": "number",
+    "d": "number",
+    "delta": "number",
+    "u": "number",
+    "n_ref": "number",
+    "upper": "number",
+    "lower": "number",
+    "m_upper": "number",
+    "d_upper": "number",
+    "d_lower": "number",
+    "W": "number",
+    "Ymin": "number",
+    "Ymax": "number",
+    "Fmin": "number",
+    "Fmax": "number",
+    "Nmin": "number",
+    "Nmax": "number",
+    "MA": "text",
+    "tmin": "number",
+    "a": "number",
+    "flat_depth": "number",
+    "flat_length": "number",
+    "flat_threshold": "number",
+    "L_upper": "number",
+    "Y_tol": "number",
+    "W_lower": "number",
+    "material": "text",
+    "hardness": "text",
+    "surface": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "configurable": "number",
+    "ma0": "number",
+    "ma1": "number",
+    "ma2": "number",
+    "ma3": "number",
+    "min0": "number",
+    "min1": "number",
+    "min2": "number",
+    "min3": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,size,kind,tolerance,D,lmin,lmax,step,H,T,B,E,M,F,N,m,d,delta,u,n_ref,upper,lower,m_upper,d_upper,d_lower,W,Ymin,Ymax,Fmin,Fmax,Nmin,Nmax,MA,tmin,a,flat_depth,flat_length,flat_threshold,L_upper,Y_tol,W_lower,material,hardness,surface,source,page,status,configurable,ma0,ma1,ma2,ma3,min0,min1,min2,min3\nE-KCLMM6,E-KCLM,6,tap-both,M,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP6,E-KCLM,6,tap-both,P,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.02,0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH6,E-KCLM,6,tap-both,H,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF6,E-KCLM,6,tap-both,F,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.01,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC6,E-KCLM,6,tap-both,C,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.07,-0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF6,E-KCLM,6,tap-both,LF,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.025,-0.037,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM8,E-KCLM,8,tap-both,M,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP8,E-KCLM,8,tap-both,P,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH8,E-KCLM,8,tap-both,H,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF8,E-KCLM,8,tap-both,F,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC8,E-KCLM,8,tap-both,C,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF8,E-KCLM,8,tap-both,LF,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM10,E-KCLM,10,tap-both,M,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP10,E-KCLM,10,tap-both,P,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH10,E-KCLM,10,tap-both,H,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF10,E-KCLM,10,tap-both,F,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC10,E-KCLM,10,tap-both,C,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF10,E-KCLM,10,tap-both,LF,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM12,E-KCLM,12,tap-both,M,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP12,E-KCLM,12,tap-both,P,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH12,E-KCLM,12,tap-both,H,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF12,E-KCLM,12,tap-both,F,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC12,E-KCLM,12,tap-both,C,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF12,E-KCLM,12,tap-both,LF,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM13,E-KCLM,13,tap-both,M,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP13,E-KCLM,13,tap-both,P,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH13,E-KCLM,13,tap-both,H,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF13,E-KCLM,13,tap-both,F,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC13,E-KCLM,13,tap-both,C,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF13,E-KCLM,13,tap-both,LF,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM14,E-KCLM,14,tap-both,M,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP14,E-KCLM,14,tap-both,P,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH14,E-KCLM,14,tap-both,H,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF14,E-KCLM,14,tap-both,F,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC14,E-KCLM,14,tap-both,C,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF14,E-KCLM,14,tap-both,LF,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM15,E-KCLM,15,tap-both,M,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP15,E-KCLM,15,tap-both,P,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH15,E-KCLM,15,tap-both,H,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF15,E-KCLM,15,tap-both,F,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC15,E-KCLM,15,tap-both,C,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF15,E-KCLM,15,tap-both,LF,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM16,E-KCLM,16,tap-both,M,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP16,E-KCLM,16,tap-both,P,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH16,E-KCLM,16,tap-both,H,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF16,E-KCLM,16,tap-both,F,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC16,E-KCLM,16,tap-both,C,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF16,E-KCLM,16,tap-both,LF,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM17,E-KCLM,17,tap-both,M,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP17,E-KCLM,17,tap-both,P,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH17,E-KCLM,17,tap-both,H,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF17,E-KCLM,17,tap-both,F,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC17,E-KCLM,17,tap-both,C,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF17,E-KCLM,17,tap-both,LF,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM18,E-KCLM,18,tap-both,M,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP18,E-KCLM,18,tap-both,P,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH18,E-KCLM,18,tap-both,H,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF18,E-KCLM,18,tap-both,F,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC18,E-KCLM,18,tap-both,C,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF18,E-KCLM,18,tap-both,LF,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM20,E-KCLM,20,tap-both,M,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP20,E-KCLM,20,tap-both,P,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH20,E-KCLM,20,tap-both,H,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF20,E-KCLM,20,tap-both,F,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC20,E-KCLM,20,tap-both,C,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF20,E-KCLM,20,tap-both,LF,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM22,E-KCLM,22,tap-both,M,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP22,E-KCLM,22,tap-both,P,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH22,E-KCLM,22,tap-both,H,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF22,E-KCLM,22,tap-both,F,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC22,E-KCLM,22,tap-both,C,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF22,E-KCLM,22,tap-both,LF,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMM25,E-KCLM,25,tap-both,M,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMP25,E-KCLM,25,tap-both,P,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMH25,E-KCLM,25,tap-both,H,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMF25,E-KCLM,25,tap-both,F,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMC25,E-KCLM,25,tap-both,C,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLMLF25,E-KCLM,25,tap-both,LF,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM6,E-KCLHM,6,tap-both,M,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP6,E-KCLHM,6,tap-both,P,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.02,0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH6,E-KCLHM,6,tap-both,H,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF6,E-KCLHM,6,tap-both,F,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.01,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC6,E-KCLHM,6,tap-both,C,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.07,-0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF6,E-KCLHM,6,tap-both,LF,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.025,-0.037,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM8,E-KCLHM,8,tap-both,M,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP8,E-KCLHM,8,tap-both,P,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH8,E-KCLHM,8,tap-both,H,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF8,E-KCLHM,8,tap-both,F,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC8,E-KCLHM,8,tap-both,C,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF8,E-KCLHM,8,tap-both,LF,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM10,E-KCLHM,10,tap-both,M,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP10,E-KCLHM,10,tap-both,P,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH10,E-KCLHM,10,tap-both,H,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF10,E-KCLHM,10,tap-both,F,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC10,E-KCLHM,10,tap-both,C,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF10,E-KCLHM,10,tap-both,LF,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM12,E-KCLHM,12,tap-both,M,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP12,E-KCLHM,12,tap-both,P,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH12,E-KCLHM,12,tap-both,H,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF12,E-KCLHM,12,tap-both,F,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC12,E-KCLHM,12,tap-both,C,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF12,E-KCLHM,12,tap-both,LF,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM13,E-KCLHM,13,tap-both,M,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP13,E-KCLHM,13,tap-both,P,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH13,E-KCLHM,13,tap-both,H,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF13,E-KCLHM,13,tap-both,F,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC13,E-KCLHM,13,tap-both,C,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF13,E-KCLHM,13,tap-both,LF,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM14,E-KCLHM,14,tap-both,M,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP14,E-KCLHM,14,tap-both,P,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH14,E-KCLHM,14,tap-both,H,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF14,E-KCLHM,14,tap-both,F,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC14,E-KCLHM,14,tap-both,C,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF14,E-KCLHM,14,tap-both,LF,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM15,E-KCLHM,15,tap-both,M,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP15,E-KCLHM,15,tap-both,P,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH15,E-KCLHM,15,tap-both,H,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF15,E-KCLHM,15,tap-both,F,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC15,E-KCLHM,15,tap-both,C,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF15,E-KCLHM,15,tap-both,LF,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM16,E-KCLHM,16,tap-both,M,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP16,E-KCLHM,16,tap-both,P,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH16,E-KCLHM,16,tap-both,H,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF16,E-KCLHM,16,tap-both,F,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC16,E-KCLHM,16,tap-both,C,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF16,E-KCLHM,16,tap-both,LF,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM17,E-KCLHM,17,tap-both,M,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP17,E-KCLHM,17,tap-both,P,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH17,E-KCLHM,17,tap-both,H,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF17,E-KCLHM,17,tap-both,F,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC17,E-KCLHM,17,tap-both,C,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF17,E-KCLHM,17,tap-both,LF,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM18,E-KCLHM,18,tap-both,M,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP18,E-KCLHM,18,tap-both,P,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH18,E-KCLHM,18,tap-both,H,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF18,E-KCLHM,18,tap-both,F,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC18,E-KCLHM,18,tap-both,C,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF18,E-KCLHM,18,tap-both,LF,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM20,E-KCLHM,20,tap-both,M,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP20,E-KCLHM,20,tap-both,P,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH20,E-KCLHM,20,tap-both,H,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF20,E-KCLHM,20,tap-both,F,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC20,E-KCLHM,20,tap-both,C,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF20,E-KCLHM,20,tap-both,LF,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM22,E-KCLHM,22,tap-both,M,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP22,E-KCLHM,22,tap-both,P,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH22,E-KCLHM,22,tap-both,H,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF22,E-KCLHM,22,tap-both,F,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC22,E-KCLHM,22,tap-both,C,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF22,E-KCLHM,22,tap-both,LF,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMM25,E-KCLHM,25,tap-both,M,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMP25,E-KCLHM,25,tap-both,P,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMH25,E-KCLHM,25,tap-both,H,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMF25,E-KCLHM,25,tap-both,F,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMC25,E-KCLHM,25,tap-both,C,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLHMLF25,E-KCLHM,25,tap-both,LF,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM6,E-PKCLM,6,tap-both,M,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP6,E-PKCLM,6,tap-both,P,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.02,0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH6,E-PKCLM,6,tap-both,H,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF6,E-PKCLM,6,tap-both,F,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.01,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC6,E-PKCLM,6,tap-both,C,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.07,-0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF6,E-PKCLM,6,tap-both,LF,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.025,-0.037,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM8,E-PKCLM,8,tap-both,M,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP8,E-PKCLM,8,tap-both,P,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH8,E-PKCLM,8,tap-both,H,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF8,E-PKCLM,8,tap-both,F,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC8,E-PKCLM,8,tap-both,C,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF8,E-PKCLM,8,tap-both,LF,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM10,E-PKCLM,10,tap-both,M,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP10,E-PKCLM,10,tap-both,P,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH10,E-PKCLM,10,tap-both,H,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF10,E-PKCLM,10,tap-both,F,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC10,E-PKCLM,10,tap-both,C,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF10,E-PKCLM,10,tap-both,LF,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM12,E-PKCLM,12,tap-both,M,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP12,E-PKCLM,12,tap-both,P,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH12,E-PKCLM,12,tap-both,H,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF12,E-PKCLM,12,tap-both,F,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC12,E-PKCLM,12,tap-both,C,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF12,E-PKCLM,12,tap-both,LF,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM13,E-PKCLM,13,tap-both,M,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP13,E-PKCLM,13,tap-both,P,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH13,E-PKCLM,13,tap-both,H,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF13,E-PKCLM,13,tap-both,F,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC13,E-PKCLM,13,tap-both,C,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF13,E-PKCLM,13,tap-both,LF,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM14,E-PKCLM,14,tap-both,M,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP14,E-PKCLM,14,tap-both,P,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH14,E-PKCLM,14,tap-both,H,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF14,E-PKCLM,14,tap-both,F,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC14,E-PKCLM,14,tap-both,C,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF14,E-PKCLM,14,tap-both,LF,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM15,E-PKCLM,15,tap-both,M,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP15,E-PKCLM,15,tap-both,P,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH15,E-PKCLM,15,tap-both,H,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF15,E-PKCLM,15,tap-both,F,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC15,E-PKCLM,15,tap-both,C,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF15,E-PKCLM,15,tap-both,LF,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM16,E-PKCLM,16,tap-both,M,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP16,E-PKCLM,16,tap-both,P,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH16,E-PKCLM,16,tap-both,H,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF16,E-PKCLM,16,tap-both,F,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC16,E-PKCLM,16,tap-both,C,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF16,E-PKCLM,16,tap-both,LF,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM17,E-PKCLM,17,tap-both,M,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP17,E-PKCLM,17,tap-both,P,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH17,E-PKCLM,17,tap-both,H,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF17,E-PKCLM,17,tap-both,F,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC17,E-PKCLM,17,tap-both,C,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF17,E-PKCLM,17,tap-both,LF,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM18,E-PKCLM,18,tap-both,M,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP18,E-PKCLM,18,tap-both,P,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH18,E-PKCLM,18,tap-both,H,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF18,E-PKCLM,18,tap-both,F,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC18,E-PKCLM,18,tap-both,C,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF18,E-PKCLM,18,tap-both,LF,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM20,E-PKCLM,20,tap-both,M,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP20,E-PKCLM,20,tap-both,P,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH20,E-PKCLM,20,tap-both,H,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF20,E-PKCLM,20,tap-both,F,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC20,E-PKCLM,20,tap-both,C,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF20,E-PKCLM,20,tap-both,LF,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM22,E-PKCLM,22,tap-both,M,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP22,E-PKCLM,22,tap-both,P,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH22,E-PKCLM,22,tap-both,H,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF22,E-PKCLM,22,tap-both,F,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC22,E-PKCLM,22,tap-both,C,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF22,E-PKCLM,22,tap-both,LF,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMM25,E-PKCLM,25,tap-both,M,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMP25,E-PKCLM,25,tap-both,P,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMH25,E-PKCLM,25,tap-both,H,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMF25,E-PKCLM,25,tap-both,F,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMC25,E-PKCLM,25,tap-both,C,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLMLF25,E-PKCLM,25,tap-both,LF,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM6,E-PKCLHM,6,tap-both,M,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP6,E-PKCLHM,6,tap-both,P,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.02,0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH6,E-PKCLHM,6,tap-both,H,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF6,E-PKCLHM,6,tap-both,F,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.01,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC6,E-PKCLHM,6,tap-both,C,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.07,-0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF6,E-PKCLHM,6,tap-both,LF,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.025,-0.037,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM8,E-PKCLHM,8,tap-both,M,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP8,E-PKCLHM,8,tap-both,P,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH8,E-PKCLHM,8,tap-both,H,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF8,E-PKCLHM,8,tap-both,F,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC8,E-PKCLHM,8,tap-both,C,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF8,E-PKCLHM,8,tap-both,LF,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM10,E-PKCLHM,10,tap-both,M,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP10,E-PKCLHM,10,tap-both,P,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH10,E-PKCLHM,10,tap-both,H,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF10,E-PKCLHM,10,tap-both,F,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC10,E-PKCLHM,10,tap-both,C,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF10,E-PKCLHM,10,tap-both,LF,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM12,E-PKCLHM,12,tap-both,M,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP12,E-PKCLHM,12,tap-both,P,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH12,E-PKCLHM,12,tap-both,H,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF12,E-PKCLHM,12,tap-both,F,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC12,E-PKCLHM,12,tap-both,C,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF12,E-PKCLHM,12,tap-both,LF,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM13,E-PKCLHM,13,tap-both,M,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP13,E-PKCLHM,13,tap-both,P,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH13,E-PKCLHM,13,tap-both,H,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF13,E-PKCLHM,13,tap-both,F,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC13,E-PKCLHM,13,tap-both,C,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF13,E-PKCLHM,13,tap-both,LF,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM14,E-PKCLHM,14,tap-both,M,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP14,E-PKCLHM,14,tap-both,P,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH14,E-PKCLHM,14,tap-both,H,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF14,E-PKCLHM,14,tap-both,F,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC14,E-PKCLHM,14,tap-both,C,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF14,E-PKCLHM,14,tap-both,LF,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM15,E-PKCLHM,15,tap-both,M,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP15,E-PKCLHM,15,tap-both,P,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH15,E-PKCLHM,15,tap-both,H,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF15,E-PKCLHM,15,tap-both,F,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC15,E-PKCLHM,15,tap-both,C,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF15,E-PKCLHM,15,tap-both,LF,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM16,E-PKCLHM,16,tap-both,M,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP16,E-PKCLHM,16,tap-both,P,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH16,E-PKCLHM,16,tap-both,H,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF16,E-PKCLHM,16,tap-both,F,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC16,E-PKCLHM,16,tap-both,C,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF16,E-PKCLHM,16,tap-both,LF,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM17,E-PKCLHM,17,tap-both,M,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP17,E-PKCLHM,17,tap-both,P,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH17,E-PKCLHM,17,tap-both,H,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF17,E-PKCLHM,17,tap-both,F,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC17,E-PKCLHM,17,tap-both,C,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF17,E-PKCLHM,17,tap-both,LF,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM18,E-PKCLHM,18,tap-both,M,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP18,E-PKCLHM,18,tap-both,P,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH18,E-PKCLHM,18,tap-both,H,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF18,E-PKCLHM,18,tap-both,F,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC18,E-PKCLHM,18,tap-both,C,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF18,E-PKCLHM,18,tap-both,LF,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM20,E-PKCLHM,20,tap-both,M,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP20,E-PKCLHM,20,tap-both,P,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH20,E-PKCLHM,20,tap-both,H,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF20,E-PKCLHM,20,tap-both,F,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC20,E-PKCLHM,20,tap-both,C,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF20,E-PKCLHM,20,tap-both,LF,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM22,E-PKCLHM,22,tap-both,M,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP22,E-PKCLHM,22,tap-both,P,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH22,E-PKCLHM,22,tap-both,H,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF22,E-PKCLHM,22,tap-both,F,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC22,E-PKCLHM,22,tap-both,C,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF22,E-PKCLHM,22,tap-both,LF,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMM25,E-PKCLHM,25,tap-both,M,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMP25,E-PKCLHM,25,tap-both,P,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMH25,E-PKCLHM,25,tap-both,H,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMF25,E-PKCLHM,25,tap-both,F,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMC25,E-PKCLHM,25,tap-both,C,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PKCLHMLF25,E-PKCLHM,25,tap-both,LF,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM6,E-KCLSM,6,tap-both,M,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP6,E-KCLSM,6,tap-both,P,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.02,0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH6,E-KCLSM,6,tap-both,H,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF6,E-KCLSM,6,tap-both,F,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.01,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC6,E-KCLSM,6,tap-both,C,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.07,-0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF6,E-KCLSM,6,tap-both,LF,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.025,-0.037,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM8,E-KCLSM,8,tap-both,M,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP8,E-KCLSM,8,tap-both,P,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH8,E-KCLSM,8,tap-both,H,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF8,E-KCLSM,8,tap-both,F,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC8,E-KCLSM,8,tap-both,C,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF8,E-KCLSM,8,tap-both,LF,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM10,E-KCLSM,10,tap-both,M,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP10,E-KCLSM,10,tap-both,P,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH10,E-KCLSM,10,tap-both,H,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF10,E-KCLSM,10,tap-both,F,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC10,E-KCLSM,10,tap-both,C,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF10,E-KCLSM,10,tap-both,LF,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM12,E-KCLSM,12,tap-both,M,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP12,E-KCLSM,12,tap-both,P,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH12,E-KCLSM,12,tap-both,H,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF12,E-KCLSM,12,tap-both,F,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC12,E-KCLSM,12,tap-both,C,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF12,E-KCLSM,12,tap-both,LF,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM13,E-KCLSM,13,tap-both,M,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP13,E-KCLSM,13,tap-both,P,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH13,E-KCLSM,13,tap-both,H,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF13,E-KCLSM,13,tap-both,F,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC13,E-KCLSM,13,tap-both,C,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF13,E-KCLSM,13,tap-both,LF,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM14,E-KCLSM,14,tap-both,M,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP14,E-KCLSM,14,tap-both,P,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH14,E-KCLSM,14,tap-both,H,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF14,E-KCLSM,14,tap-both,F,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC14,E-KCLSM,14,tap-both,C,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF14,E-KCLSM,14,tap-both,LF,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM15,E-KCLSM,15,tap-both,M,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP15,E-KCLSM,15,tap-both,P,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH15,E-KCLSM,15,tap-both,H,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF15,E-KCLSM,15,tap-both,F,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC15,E-KCLSM,15,tap-both,C,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF15,E-KCLSM,15,tap-both,LF,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM16,E-KCLSM,16,tap-both,M,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP16,E-KCLSM,16,tap-both,P,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH16,E-KCLSM,16,tap-both,H,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF16,E-KCLSM,16,tap-both,F,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC16,E-KCLSM,16,tap-both,C,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF16,E-KCLSM,16,tap-both,LF,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM17,E-KCLSM,17,tap-both,M,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP17,E-KCLSM,17,tap-both,P,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH17,E-KCLSM,17,tap-both,H,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF17,E-KCLSM,17,tap-both,F,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC17,E-KCLSM,17,tap-both,C,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF17,E-KCLSM,17,tap-both,LF,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM18,E-KCLSM,18,tap-both,M,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP18,E-KCLSM,18,tap-both,P,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH18,E-KCLSM,18,tap-both,H,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF18,E-KCLSM,18,tap-both,F,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC18,E-KCLSM,18,tap-both,C,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF18,E-KCLSM,18,tap-both,LF,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM20,E-KCLSM,20,tap-both,M,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP20,E-KCLSM,20,tap-both,P,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH20,E-KCLSM,20,tap-both,H,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF20,E-KCLSM,20,tap-both,F,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC20,E-KCLSM,20,tap-both,C,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF20,E-KCLSM,20,tap-both,LF,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM22,E-KCLSM,22,tap-both,M,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP22,E-KCLSM,22,tap-both,P,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH22,E-KCLSM,22,tap-both,H,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF22,E-KCLSM,22,tap-both,F,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC22,E-KCLSM,22,tap-both,C,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF22,E-KCLSM,22,tap-both,LF,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMM25,E-KCLSM,25,tap-both,M,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMP25,E-KCLSM,25,tap-both,P,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMH25,E-KCLSM,25,tap-both,H,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMF25,E-KCLSM,25,tap-both,F,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMC25,E-KCLSM,25,tap-both,C,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSMLF25,E-KCLSM,25,tap-both,LF,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM6,E-KCLSHM,6,tap-both,M,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP6,E-KCLSHM,6,tap-both,P,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0.02,0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH6,E-KCLSHM,6,tap-both,H,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,0,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF6,E-KCLSHM,6,tap-both,F,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.01,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC6,E-KCLSHM,6,tap-both,C,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.07,-0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF6,E-KCLSHM,6,tap-both,LF,6,20,100,0.1,6,0,0,0,3,0,3,0,0,0,0,0,-0.025,-0.037,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM8,E-KCLSHM,8,tap-both,M,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP8,E-KCLSHM,8,tap-both,P,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH8,E-KCLSHM,8,tap-both,H,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF8,E-KCLSHM,8,tap-both,F,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC8,E-KCLSHM,8,tap-both,C,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF8,E-KCLSHM,8,tap-both,LF,8,20,100,0.1,8,0,0,0,5,0,5,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM10,E-KCLSHM,10,tap-both,M,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.015,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP10,E-KCLSHM,10,tap-both,P,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0.024,0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH10,E-KCLSHM,10,tap-both,H,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,0,-0.015,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF10,E-KCLSHM,10,tap-both,F,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.013,-0.035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC10,E-KCLSHM,10,tap-both,C,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.08,-0.116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF10,E-KCLSHM,10,tap-both,LF,10,25,100,0.1,10,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM12,E-KCLSHM,12,tap-both,M,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP12,E-KCLSHM,12,tap-both,P,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH12,E-KCLSHM,12,tap-both,H,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF12,E-KCLSHM,12,tap-both,F,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC12,E-KCLSHM,12,tap-both,C,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF12,E-KCLSHM,12,tap-both,LF,12,25,150,0.1,12,0,0,0,6,0,6,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM13,E-KCLSHM,13,tap-both,M,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP13,E-KCLSHM,13,tap-both,P,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH13,E-KCLSHM,13,tap-both,H,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF13,E-KCLSHM,13,tap-both,F,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC13,E-KCLSHM,13,tap-both,C,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF13,E-KCLSHM,13,tap-both,LF,13,35,150,0.1,13,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM14,E-KCLSHM,14,tap-both,M,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP14,E-KCLSHM,14,tap-both,P,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH14,E-KCLSHM,14,tap-both,H,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF14,E-KCLSHM,14,tap-both,F,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC14,E-KCLSHM,14,tap-both,C,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF14,E-KCLSHM,14,tap-both,LF,14,35,150,0.1,14,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM15,E-KCLSHM,15,tap-both,M,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP15,E-KCLSHM,15,tap-both,P,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH15,E-KCLSHM,15,tap-both,H,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF15,E-KCLSHM,15,tap-both,F,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC15,E-KCLSHM,15,tap-both,C,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF15,E-KCLSHM,15,tap-both,LF,15,35,150,0.1,15,0,0,0,8,0,8,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM16,E-KCLSHM,16,tap-both,M,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP16,E-KCLSHM,16,tap-both,P,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH16,E-KCLSHM,16,tap-both,H,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF16,E-KCLSHM,16,tap-both,F,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC16,E-KCLSHM,16,tap-both,C,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF16,E-KCLSHM,16,tap-both,LF,16,40,150,0.1,16,0,0,0,10,0,10,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM17,E-KCLSHM,17,tap-both,M,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP17,E-KCLSHM,17,tap-both,P,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH17,E-KCLSHM,17,tap-both,H,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF17,E-KCLSHM,17,tap-both,F,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC17,E-KCLSHM,17,tap-both,C,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF17,E-KCLSHM,17,tap-both,LF,17,40,150,0.1,17,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM18,E-KCLSHM,18,tap-both,M,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.018,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP18,E-KCLSHM,18,tap-both,P,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0.029,0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH18,E-KCLSHM,18,tap-both,H,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,0,-0.018,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF18,E-KCLSHM,18,tap-both,F,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.016,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC18,E-KCLSHM,18,tap-both,C,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.095,-0.138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF18,E-KCLSHM,18,tap-both,LF,18,40,150,0.1,18,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.043,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM20,E-KCLSHM,20,tap-both,M,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP20,E-KCLSHM,20,tap-both,P,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH20,E-KCLSHM,20,tap-both,H,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF20,E-KCLSHM,20,tap-both,F,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC20,E-KCLSHM,20,tap-both,C,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF20,E-KCLSHM,20,tap-both,LF,20,40,150,0.1,20,0,0,0,12,0,12,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM22,E-KCLSHM,22,tap-both,M,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP22,E-KCLSHM,22,tap-both,P,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH22,E-KCLSHM,22,tap-both,H,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF22,E-KCLSHM,22,tap-both,F,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC22,E-KCLSHM,22,tap-both,C,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF22,E-KCLSHM,22,tap-both,LF,22,50,150,0.1,22,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMM25,E-KCLSHM,25,tap-both,M,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.021,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMP25,E-KCLSHM,25,tap-both,P,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0.035,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMH25,E-KCLSHM,25,tap-both,H,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,0,-0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMF25,E-KCLSHM,25,tap-both,F,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.02,-0.053,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMC25,E-KCLSHM,25,tap-both,C,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.11,-0.162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-KCLSHMLF25,E-KCLSHM,25,tap-both,LF,25,50,150,0.1,25,0,0,0,16,0,16,0,0,0,0,0,-0.025,-0.046,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1;S2,10-016;10-015,labelled,0,-1,-1,-1,-1,0,0,0,0\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "configurations",
+   "as": "r",
+   "key": {
+    "key": "key"
+   },
+   "missing": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "upper(code_in)"
+  },
+  {
+   "name": "L",
+   "expr": "input_length"
+  },
+  {
+   "name": "Y",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "F",
+   "expr": "r.F"
+  },
+  {
+   "name": "N",
+   "expr": "r.N"
+  },
+  {
+   "name": "MA",
+   "expr": "0"
+  },
+  {
+   "name": "E",
+   "expr": "r.E"
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "lmin",
+   "expr": "r.lmin"
+  },
+  {
+   "name": "lmax",
+   "expr": "r.lmax"
+  },
+  {
+   "name": "step",
+   "expr": "r.step"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "T",
+   "expr": "r.T"
+  },
+  {
+   "name": "B",
+   "expr": "r.B"
+  },
+  {
+   "name": "M",
+   "expr": "r.M"
+  },
+  {
+   "name": "m",
+   "expr": "r.m"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "delta",
+   "expr": "r.delta"
+  },
+  {
+   "name": "u",
+   "expr": "r.u"
+  },
+  {
+   "name": "n_ref",
+   "expr": "r.n_ref"
+  },
+  {
+   "name": "upper",
+   "expr": "r.upper"
+  },
+  {
+   "name": "lower",
+   "expr": "r.lower"
+  },
+  {
+   "name": "m_upper",
+   "expr": "r.m_upper"
+  },
+  {
+   "name": "d_upper",
+   "expr": "r.d_upper"
+  },
+  {
+   "name": "d_lower",
+   "expr": "r.d_lower"
+  },
+  {
+   "name": "W",
+   "expr": "r.W"
+  },
+  {
+   "name": "Ymin",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "Ymax",
+   "expr": "r.Ymax"
+  },
+  {
+   "name": "Fmin",
+   "expr": "r.Fmin"
+  },
+  {
+   "name": "Fmax",
+   "expr": "r.Fmax"
+  },
+  {
+   "name": "Nmin",
+   "expr": "r.Nmin"
+  },
+  {
+   "name": "Nmax",
+   "expr": "r.Nmax"
+  },
+  {
+   "name": "tmin",
+   "expr": "r.tmin"
+  },
+  {
+   "name": "a",
+   "expr": "r.a"
+  },
+  {
+   "name": "flat_depth",
+   "expr": "r.flat_depth"
+  },
+  {
+   "name": "flat_length",
+   "expr": "r.flat_length"
+  },
+  {
+   "name": "flat_threshold",
+   "expr": "r.flat_threshold"
+  },
+  {
+   "name": "L_upper",
+   "expr": "r.L_upper"
+  },
+  {
+   "name": "Y_tol",
+   "expr": "r.Y_tol"
+  },
+  {
+   "name": "W_lower",
+   "expr": "r.W_lower"
+  },
+  {
+   "name": "wrench_span",
+   "expr": "Y < flat_threshold ? Y : flat_length"
+  },
+  {
+   "name": "tip",
+   "expr": "r.N"
+  },
+  {
+   "name": "mount_length",
+   "expr": "r.configurable == 1 ? N : M*1.5"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \"; \", r.material, \"; \", r.surface, \"; diameter tolerance \", r.tolerance, \" (\", fmt(upper,3), \"/\", fmt(lower,3), \" mm); nominal catalogue dimensions.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "L < lmin || L > lmax || abs(L/step-round(L/step)) > 0.0000001",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Turned profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${L}",
+      0
+     ],
+     [
+      "${L}",
+      "${D/2}"
+     ],
+     [
+      0,
+      "${D/2}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "body_name": "${code}",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M3",
+    "depth": "${M*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Right tap M3"
+   },
+   "when": "M == 3"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M3",
+    "depth": "${N*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Left tap M3"
+   },
+   "when": "N == 3"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M5",
+    "depth": "${M*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Right tap M5"
+   },
+   "when": "M == 5"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M5",
+    "depth": "${N*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Left tap M5"
+   },
+   "when": "N == 5"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M6",
+    "depth": "${M*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Right tap M6"
+   },
+   "when": "M == 6"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M6",
+    "depth": "${N*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Left tap M6"
+   },
+   "when": "N == 6"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M8",
+    "depth": "${M*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Right tap M8"
+   },
+   "when": "M == 8"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M8",
+    "depth": "${N*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Left tap M8"
+   },
+   "when": "N == 8"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M10",
+    "depth": "${M*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Right tap M10"
+   },
+   "when": "M == 10"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M10",
+    "depth": "${N*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Left tap M10"
+   },
+   "when": "N == 10"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M12",
+    "depth": "${M*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Right tap M12"
+   },
+   "when": "M == 12"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M12",
+    "depth": "${N*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Left tap M12"
+   },
+   "when": "N == 12"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M16",
+    "depth": "${M*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Right tap M16"
+   },
+   "when": "M == 16"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M16",
+    "depth": "${N*2}",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Left tap M16"
+   },
+   "when": "N == 16"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${r.material}; ${r.surface}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-KCLMM6-20",
+   "dimensions": {
+    "D": 6.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 6.0
+   }
+  },
+  {
+   "code": "E-KCLMC6-100",
+   "dimensions": {
+    "D": 6.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 6.0
+   }
+  },
+  {
+   "code": "E-KCLMF8-20",
+   "dimensions": {
+    "D": 8.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-KCLMH10-25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-KCLMM12-150",
+   "dimensions": {
+    "D": 12.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-KCLMLF12-25",
+   "dimensions": {
+    "D": 12.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-KCLMF13-150",
+   "dimensions": {
+    "D": 13.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-KCLMH14-150",
+   "dimensions": {
+    "D": 14.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-KCLMP15-35",
+   "dimensions": {
+    "D": 15.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-KCLMLF15-150",
+   "dimensions": {
+    "D": 15.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-KCLMC16-40",
+   "dimensions": {
+    "D": 16.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 10.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-KCLMF17-40",
+   "dimensions": {
+    "D": 17.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-KCLMP18-150",
+   "dimensions": {
+    "D": 18.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-KCLMM20-40",
+   "dimensions": {
+    "D": 20.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-KCLMC20-150",
+   "dimensions": {
+    "D": 20.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-KCLMF22-150",
+   "dimensions": {
+    "D": 22.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-KCLMH25-50",
+   "dimensions": {
+    "D": 25.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 25.0
+   }
+  },
+  {
+   "code": "E-KCLHMP6-20",
+   "dimensions": {
+    "D": 6.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 6.0
+   }
+  },
+  {
+   "code": "E-KCLHMC8-20",
+   "dimensions": {
+    "D": 8.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-KCLHMH12-25",
+   "dimensions": {
+    "D": 12.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-KCLHMLF13-35",
+   "dimensions": {
+    "D": 13.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-KCLHMH15-35",
+   "dimensions": {
+    "D": 15.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-KCLHMLF16-40",
+   "dimensions": {
+    "D": 16.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 10.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-KCLHMH18-40",
+   "dimensions": {
+    "D": 18.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-KCLHMM22-50",
+   "dimensions": {
+    "D": 22.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-KCLHMF25-50",
+   "dimensions": {
+    "D": 25.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 25.0
+   }
+  },
+  {
+   "code": "E-PKCLMM8-20",
+   "dimensions": {
+    "D": 8.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-PKCLMF10-25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-PKCLMP13-35",
+   "dimensions": {
+    "D": 13.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-PKCLMC14-35",
+   "dimensions": {
+    "D": 14.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-PKCLMP16-40",
+   "dimensions": {
+    "D": 16.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 10.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-PKCLMC17-40",
+   "dimensions": {
+    "D": 17.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-PKCLMH20-40",
+   "dimensions": {
+    "D": 20.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-PKCLMLF22-50",
+   "dimensions": {
+    "D": 22.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-PKCLHMH6-20",
+   "dimensions": {
+    "D": 6.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 6.0
+   }
+  },
+  {
+   "code": "E-PKCLHMLF8-20",
+   "dimensions": {
+    "D": 8.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-PKCLHMF12-25",
+   "dimensions": {
+    "D": 12.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-PKCLHMM14-35",
+   "dimensions": {
+    "D": 14.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-PKCLHMF15-35",
+   "dimensions": {
+    "D": 15.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-PKCLHMM17-40",
+   "dimensions": {
+    "D": 17.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-PKCLHMF18-40",
+   "dimensions": {
+    "D": 18.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-PKCLHMP22-50",
+   "dimensions": {
+    "D": 22.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-PKCLHMC25-50",
+   "dimensions": {
+    "D": 25.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 25.0
+   }
+  },
+  {
+   "code": "E-KCLSMP8-20",
+   "dimensions": {
+    "D": 8.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-KCLSMC10-25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-KCLSMH13-35",
+   "dimensions": {
+    "D": 13.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-KCLSMLF14-35",
+   "dimensions": {
+    "D": 14.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-KCLSMH16-40",
+   "dimensions": {
+    "D": 16.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 10.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-KCLSMLF17-40",
+   "dimensions": {
+    "D": 17.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-KCLSMF20-40",
+   "dimensions": {
+    "D": 20.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-KCLSMM25-50",
+   "dimensions": {
+    "D": 25.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 25.0
+   }
+  },
+  {
+   "code": "E-KCLSHMF6-20",
+   "dimensions": {
+    "D": 6.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 6.0
+   }
+  },
+  {
+   "code": "E-KCLSHMM10-25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-KCLSHMC12-25",
+   "dimensions": {
+    "D": 12.0,
+    "L": 25.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-KCLSHMP14-35",
+   "dimensions": {
+    "D": 14.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-KCLSHMC15-35",
+   "dimensions": {
+    "D": 15.0,
+    "L": 35.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 15.0
+   }
+  },
+  {
+   "code": "E-KCLSHMP17-40",
+   "dimensions": {
+    "D": 17.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-KCLSHMLF18-40",
+   "dimensions": {
+    "D": 18.0,
+    "L": 40.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 12.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-KCLSHMH22-50",
+   "dimensions": {
+    "D": 22.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-KCLSHMLF25-50",
+   "dimensions": {
+    "D": 25.0,
+    "L": 50.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 16.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 25.0
+   }
+  },
+  {
+   "code": "E-KCLMM6-20-X1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-KCLMM6-20-F1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-KCLMM6-0",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-KCLMM6-9999",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-UNKNOWN6-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-KCLZM6-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.tolerance-tapped-pin",
+  "version": "0.1.1",
+  "sources_hash": "sha256:7e0159ab00828e74c9bb5c734e0e7eb2eb525121f89d6da01b8c1d8f82f8de68",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

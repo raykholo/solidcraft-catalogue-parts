@@ -1,0 +1,31 @@
+id = "misumi.pin.standard-ring-shaft"
+name = "MISUMI Economy Standard retaining-ring cantilever shafts"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-FXAA3-17-F25"
+[entry]
+shots = "shots"
+build = "pin:parse_build"
+check = "check:check"
+[declares]
+labels = ["Standard retaining-ring cantilever shafts"]
+keywords = ["pivot", "cantilever", "catalogue pin"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "standard-ring-shaft"
+generator = "pin"
+pattern = '^(E-PFXNAA|E-SFXNAA|E-FXNAA|E-HFXAA|E-PFXAA|E-SFXAA|E-FXAA)[0-9]+A?-[0-9]+(?:\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\.[0-9]+)?)*$'
+confidence = "exact"
+params = {}
+examples = ["E-FXAA3-17-F25"]
+negative_examples = ["E-UNKNOWN6-20", "E-FXAA"]
+[inputs]
+type = { choices = ["E-FXAA", "E-FXNAA", "E-HFXAA", "E-PFXAA", "E-PFXNAA", "E-SFXAA", "E-SFXNAA"] }
+length_mm = { min = 0, max = 150 }
+size = { choices = ["10", "10A", "12", "15", "3", "3A", "4", "4A", "5", "5A", "6", "6A", "8", "8A"] }
+shoulder_length_mm = { min = 2, max = 75 }
+shaft_length_mm = { min = 3, max = 150 }
+mount_thread_length_mm = { min = 3, max = 24 }
+[guarantee]
+not_guaranteed = ["End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only", "Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages", "Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only", "Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate)", "Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B"]

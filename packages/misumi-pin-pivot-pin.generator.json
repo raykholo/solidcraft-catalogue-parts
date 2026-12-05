@@ -1,0 +1,663 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-pivot-pin",
+ "name": "MISUMI Economy fixed-length shouldered and straight retaining-ring pivot pins",
+ "description": "MISUMI Economy fixed-length shouldered and straight retaining-ring pivot pins. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.pivot-pin 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): End chamfers omitted (appearance, approximate); Shoulder relief omitted (appearance, approximate); catalogue gives only a reference upper bound; Surface finish and black oxide appearance (appearance, approximate); nominal dimensions only; Retaining rings are not supplied and are not modelled",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Pivot Pins Shouldered / Straight with Retaining Ring Groove",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page868.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/868.jpg)",
+   "pages": "10-005 (HTML page 868)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Pivot pin",
+   "Retaining-ring pin"
+  ],
+  "keywords": [
+   "shouldered pin",
+   "straight pin",
+   "hinge pin"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "fixed-pivot-pin",
+    "generator": "pin",
+    "pattern": "^C-(?:HCDG|CDG)(?P<d>\\d+)-(?P<length>\\d+)$",
+    "confidence": "exact",
+    "params": {
+     "diameter_mm": "{d}",
+     "length_mm": "{length}"
+    },
+    "examples": [
+     "C-HCDG8-25",
+     "C-CDG8-25"
+    ],
+    "negative": [
+     "C-HCDG",
+     "E-HCCG3-5",
+     "C-CDG8-25-X"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-HCDG3-8",
+      "C-HCDG3-10",
+      "C-HCDG3-12",
+      "C-HCDG3-15",
+      "C-HCDG3-16",
+      "C-HCDG3-18",
+      "C-HCDG4-8",
+      "C-HCDG4-10",
+      "C-HCDG4-12",
+      "C-HCDG4-15",
+      "C-HCDG4-16",
+      "C-HCDG4-18",
+      "C-HCDG4-20",
+      "C-HCDG5-10",
+      "C-HCDG5-12",
+      "C-HCDG5-15",
+      "C-HCDG5-16",
+      "C-HCDG5-18",
+      "C-HCDG5-20",
+      "C-HCDG6-15",
+      "C-HCDG6-16",
+      "C-HCDG6-18",
+      "C-HCDG6-20",
+      "C-HCDG6-22",
+      "C-HCDG6-24",
+      "C-HCDG6-25",
+      "C-HCDG6-30",
+      "C-HCDG8-20",
+      "C-HCDG8-22",
+      "C-HCDG8-24",
+      "C-HCDG8-25",
+      "C-HCDG8-30",
+      "C-HCDG8-35",
+      "C-HCDG8-40",
+      "C-HCDG10-25",
+      "C-HCDG10-30",
+      "C-HCDG10-35",
+      "C-HCDG10-40",
+      "C-CDG3-8",
+      "C-CDG3-10",
+      "C-CDG3-12",
+      "C-CDG3-15",
+      "C-CDG3-18",
+      "C-CDG3-20",
+      "C-CDG4-12",
+      "C-CDG4-15",
+      "C-CDG4-18",
+      "C-CDG4-20",
+      "C-CDG5-16",
+      "C-CDG5-18",
+      "C-CDG5-20",
+      "C-CDG6-16",
+      "C-CDG6-18",
+      "C-CDG6-20",
+      "C-CDG6-22",
+      "C-CDG6-25",
+      "C-CDG6-30",
+      "C-CDG8-25",
+      "C-CDG8-30",
+      "C-CDG8-35",
+      "C-CDG8-40",
+      "C-CDG10-30",
+      "C-CDG10-35",
+      "C-CDG10-40"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported pin code: select a catalogue type, diameter and fixed length; alterations are not offered"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "code": "text",
+    "D": "number",
+    "L": "number",
+    "profile": "points",
+    "description": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,D,L,profile,description,source,page,status\nC-HCDG3-8,3,8,-1.5 0;10 0;10 1.5;8.5 1.5;8.5 1;8 1;8 1.5;0 1.5;0 2.75;-1.5 2.75,\"MISUMI C-HCDG retaining-ring pivot pin; D=3, L=8; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG3-10,3,10,-1.5 0;12 0;12 1.5;10.5 1.5;10.5 1;10 1;10 1.5;0 1.5;0 2.75;-1.5 2.75,\"MISUMI C-HCDG retaining-ring pivot pin; D=3, L=10; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG3-12,3,12,-1.5 0;14 0;14 1.5;12.5 1.5;12.5 1;12 1;12 1.5;0 1.5;0 2.75;-1.5 2.75,\"MISUMI C-HCDG retaining-ring pivot pin; D=3, L=12; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG3-15,3,15,-1.5 0;17 0;17 1.5;15.5 1.5;15.5 1;15 1;15 1.5;0 1.5;0 2.75;-1.5 2.75,\"MISUMI C-HCDG retaining-ring pivot pin; D=3, L=15; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG3-16,3,16,-1.5 0;18 0;18 1.5;16.5 1.5;16.5 1;16 1;16 1.5;0 1.5;0 2.75;-1.5 2.75,\"MISUMI C-HCDG retaining-ring pivot pin; D=3, L=16; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG3-18,3,18,-1.5 0;20 0;20 1.5;18.5 1.5;18.5 1;18 1;18 1.5;0 1.5;0 2.75;-1.5 2.75,\"MISUMI C-HCDG retaining-ring pivot pin; D=3, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG4-8,4,8,-1.5 0;10 0;10 2;8.7 2;8.7 1.5;8 1.5;8 2;0 2;0 3.25;-1.5 3.25,\"MISUMI C-HCDG retaining-ring pivot pin; D=4, L=8; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG4-10,4,10,-1.5 0;12 0;12 2;10.7 2;10.7 1.5;10 1.5;10 2;0 2;0 3.25;-1.5 3.25,\"MISUMI C-HCDG retaining-ring pivot pin; D=4, L=10; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG4-12,4,12,-1.5 0;14 0;14 2;12.7 2;12.7 1.5;12 1.5;12 2;0 2;0 3.25;-1.5 3.25,\"MISUMI C-HCDG retaining-ring pivot pin; D=4, L=12; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG4-15,4,15,-1.5 0;17 0;17 2;15.7 2;15.7 1.5;15 1.5;15 2;0 2;0 3.25;-1.5 3.25,\"MISUMI C-HCDG retaining-ring pivot pin; D=4, L=15; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG4-16,4,16,-1.5 0;18 0;18 2;16.7 2;16.7 1.5;16 1.5;16 2;0 2;0 3.25;-1.5 3.25,\"MISUMI C-HCDG retaining-ring pivot pin; D=4, L=16; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG4-18,4,18,-1.5 0;20 0;20 2;18.7 2;18.7 1.5;18 1.5;18 2;0 2;0 3.25;-1.5 3.25,\"MISUMI C-HCDG retaining-ring pivot pin; D=4, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG4-20,4,20,-1.5 0;22 0;22 2;20.7 2;20.7 1.5;20 1.5;20 2;0 2;0 3.25;-1.5 3.25,\"MISUMI C-HCDG retaining-ring pivot pin; D=4, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG5-10,5,10,-1.5 0;12 0;12 2.5;10.7 2.5;10.7 2;10 2;10 2.5;0 2.5;0 4;-1.5 4,\"MISUMI C-HCDG retaining-ring pivot pin; D=5, L=10; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG5-12,5,12,-1.5 0;14 0;14 2.5;12.7 2.5;12.7 2;12 2;12 2.5;0 2.5;0 4;-1.5 4,\"MISUMI C-HCDG retaining-ring pivot pin; D=5, L=12; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG5-15,5,15,-1.5 0;17 0;17 2.5;15.7 2.5;15.7 2;15 2;15 2.5;0 2.5;0 4;-1.5 4,\"MISUMI C-HCDG retaining-ring pivot pin; D=5, L=15; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG5-16,5,16,-1.5 0;18 0;18 2.5;16.7 2.5;16.7 2;16 2;16 2.5;0 2.5;0 4;-1.5 4,\"MISUMI C-HCDG retaining-ring pivot pin; D=5, L=16; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG5-18,5,18,-1.5 0;20 0;20 2.5;18.7 2.5;18.7 2;18 2;18 2.5;0 2.5;0 4;-1.5 4,\"MISUMI C-HCDG retaining-ring pivot pin; D=5, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG5-20,5,20,-1.5 0;22 0;22 2.5;20.7 2.5;20.7 2;20 2;20 2.5;0 2.5;0 4;-1.5 4,\"MISUMI C-HCDG retaining-ring pivot pin; D=5, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-15,6,15,-1.5 0;17 0;17 3;15.7 3;15.7 2.5;15 2.5;15 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=15; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-16,6,16,-1.5 0;18 0;18 3;16.7 3;16.7 2.5;16 2.5;16 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=16; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-18,6,18,-1.5 0;20 0;20 3;18.7 3;18.7 2.5;18 2.5;18 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-20,6,20,-1.5 0;22 0;22 3;20.7 3;20.7 2.5;20 2.5;20 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-22,6,22,-1.5 0;24 0;24 3;22.7 3;22.7 2.5;22 2.5;22 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=22; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-24,6,24,-1.5 0;26 0;26 3;24.7 3;24.7 2.5;24 2.5;24 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=24; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-25,6,25,-1.5 0;27 0;27 3;25.7 3;25.7 2.5;25 2.5;25 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=25; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG6-30,6,30,-1.5 0;32 0;32 3;30.7 3;30.7 2.5;30 2.5;30 3;0 3;0 4.5;-1.5 4.5,\"MISUMI C-HCDG retaining-ring pivot pin; D=6, L=30; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG8-20,8,20,-2 0;23 0;23 4;20.9 4;20.9 3.5;20 3.5;20 4;0 4;0 6;-2 6,\"MISUMI C-HCDG retaining-ring pivot pin; D=8, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG8-22,8,22,-2 0;25 0;25 4;22.9 4;22.9 3.5;22 3.5;22 4;0 4;0 6;-2 6,\"MISUMI C-HCDG retaining-ring pivot pin; D=8, L=22; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG8-24,8,24,-2 0;27 0;27 4;24.9 4;24.9 3.5;24 3.5;24 4;0 4;0 6;-2 6,\"MISUMI C-HCDG retaining-ring pivot pin; D=8, L=24; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG8-25,8,25,-2 0;28 0;28 4;25.9 4;25.9 3.5;25 3.5;25 4;0 4;0 6;-2 6,\"MISUMI C-HCDG retaining-ring pivot pin; D=8, L=25; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG8-30,8,30,-2 0;33 0;33 4;30.9 4;30.9 3.5;30 3.5;30 4;0 4;0 6;-2 6,\"MISUMI C-HCDG retaining-ring pivot pin; D=8, L=30; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG8-35,8,35,-2 0;38 0;38 4;35.9 4;35.9 3.5;35 3.5;35 4;0 4;0 6;-2 6,\"MISUMI C-HCDG retaining-ring pivot pin; D=8, L=35; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG8-40,8,40,-2 0;43 0;43 4;40.9 4;40.9 3.5;40 3.5;40 4;0 4;0 6;-2 6,\"MISUMI C-HCDG retaining-ring pivot pin; D=8, L=40; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG10-25,10,25,-2 0;28 0;28 5;26.15 5;26.15 4.8;25 4.8;25 5;0 5;0 7;-2 7,\"MISUMI C-HCDG retaining-ring pivot pin; D=10, L=25; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG10-30,10,30,-2 0;33 0;33 5;31.15 5;31.15 4.8;30 4.8;30 5;0 5;0 7;-2 7,\"MISUMI C-HCDG retaining-ring pivot pin; D=10, L=30; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG10-35,10,35,-2 0;38 0;38 5;36.15 5;36.15 4.8;35 4.8;35 5;0 5;0 7;-2 7,\"MISUMI C-HCDG retaining-ring pivot pin; D=10, L=35; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-HCDG10-40,10,40,-2 0;43 0;43 5;41.15 5;41.15 4.8;40 4.8;40 5;0 5;0 7;-2 7,\"MISUMI C-HCDG retaining-ring pivot pin; D=10, L=40; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG3-8,3,8,-2 0;10 0;10 1.5;8.5 1.5;8.5 1;8 1;8 1.5;0 1.5;0 1;-0.5 1;-0.5 1.5;-2 1.5,\"MISUMI C-CDG retaining-ring pivot pin; D=3, L=8; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG3-10,3,10,-2 0;12 0;12 1.5;10.5 1.5;10.5 1;10 1;10 1.5;0 1.5;0 1;-0.5 1;-0.5 1.5;-2 1.5,\"MISUMI C-CDG retaining-ring pivot pin; D=3, L=10; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG3-12,3,12,-2 0;14 0;14 1.5;12.5 1.5;12.5 1;12 1;12 1.5;0 1.5;0 1;-0.5 1;-0.5 1.5;-2 1.5,\"MISUMI C-CDG retaining-ring pivot pin; D=3, L=12; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG3-15,3,15,-2 0;17 0;17 1.5;15.5 1.5;15.5 1;15 1;15 1.5;0 1.5;0 1;-0.5 1;-0.5 1.5;-2 1.5,\"MISUMI C-CDG retaining-ring pivot pin; D=3, L=15; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG3-18,3,18,-2 0;20 0;20 1.5;18.5 1.5;18.5 1;18 1;18 1.5;0 1.5;0 1;-0.5 1;-0.5 1.5;-2 1.5,\"MISUMI C-CDG retaining-ring pivot pin; D=3, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG3-20,3,20,-2 0;22 0;22 1.5;20.5 1.5;20.5 1;20 1;20 1.5;0 1.5;0 1;-0.5 1;-0.5 1.5;-2 1.5,\"MISUMI C-CDG retaining-ring pivot pin; D=3, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG4-12,4,12,-2 0;14 0;14 2;13 2;13 1.5;12 1.5;12 2;0 2;0 1.5;-1 1.5;-1 2;-2 2,\"MISUMI C-CDG retaining-ring pivot pin; D=4, L=12; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG4-15,4,15,-2 0;17 0;17 2;16 2;16 1.5;15 1.5;15 2;0 2;0 1.5;-1 1.5;-1 2;-2 2,\"MISUMI C-CDG retaining-ring pivot pin; D=4, L=15; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG4-18,4,18,-2 0;20 0;20 2;19 2;19 1.5;18 1.5;18 2;0 2;0 1.5;-1 1.5;-1 2;-2 2,\"MISUMI C-CDG retaining-ring pivot pin; D=4, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG4-20,4,20,-2 0;22 0;22 2;21 2;21 1.5;20 1.5;20 2;0 2;0 1.5;-1 1.5;-1 2;-2 2,\"MISUMI C-CDG retaining-ring pivot pin; D=4, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG5-16,5,16,-2 0;18 0;18 2.5;17 2.5;17 2;16 2;16 2.5;0 2.5;0 2;-1 2;-1 2.5;-2 2.5,\"MISUMI C-CDG retaining-ring pivot pin; D=5, L=16; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG5-18,5,18,-2 0;20 0;20 2.5;19 2.5;19 2;18 2;18 2.5;0 2.5;0 2;-1 2;-1 2.5;-2 2.5,\"MISUMI C-CDG retaining-ring pivot pin; D=5, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG5-20,5,20,-2 0;22 0;22 2.5;21 2.5;21 2;20 2;20 2.5;0 2.5;0 2;-1 2;-1 2.5;-2 2.5,\"MISUMI C-CDG retaining-ring pivot pin; D=5, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG6-16,6,16,-2 0;18 0;18 3;17 3;17 2.5;16 2.5;16 3;0 3;0 2.5;-1 2.5;-1 3;-2 3,\"MISUMI C-CDG retaining-ring pivot pin; D=6, L=16; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG6-18,6,18,-2 0;20 0;20 3;19 3;19 2.5;18 2.5;18 3;0 3;0 2.5;-1 2.5;-1 3;-2 3,\"MISUMI C-CDG retaining-ring pivot pin; D=6, L=18; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG6-20,6,20,-2 0;22 0;22 3;21 3;21 2.5;20 2.5;20 3;0 3;0 2.5;-1 2.5;-1 3;-2 3,\"MISUMI C-CDG retaining-ring pivot pin; D=6, L=20; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG6-22,6,22,-2 0;24 0;24 3;23 3;23 2.5;22 2.5;22 3;0 3;0 2.5;-1 2.5;-1 3;-2 3,\"MISUMI C-CDG retaining-ring pivot pin; D=6, L=22; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG6-25,6,25,-2 0;27 0;27 3;26 3;26 2.5;25 2.5;25 3;0 3;0 2.5;-1 2.5;-1 3;-2 3,\"MISUMI C-CDG retaining-ring pivot pin; D=6, L=25; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG6-30,6,30,-2 0;32 0;32 3;31 3;31 2.5;30 2.5;30 3;0 3;0 2.5;-1 2.5;-1 3;-2 3,\"MISUMI C-CDG retaining-ring pivot pin; D=6, L=30; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG8-25,8,25,-3 0;28 0;28 4;25.9 4;25.9 3.5;25 3.5;25 4;0 4;0 3.5;-0.9 3.5;-0.9 4;-3 4,\"MISUMI C-CDG retaining-ring pivot pin; D=8, L=25; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG8-30,8,30,-3 0;33 0;33 4;30.9 4;30.9 3.5;30 3.5;30 4;0 4;0 3.5;-0.9 3.5;-0.9 4;-3 4,\"MISUMI C-CDG retaining-ring pivot pin; D=8, L=30; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG8-35,8,35,-3 0;38 0;38 4;35.9 4;35.9 3.5;35 3.5;35 4;0 4;0 3.5;-0.9 3.5;-0.9 4;-3 4,\"MISUMI C-CDG retaining-ring pivot pin; D=8, L=35; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG8-40,8,40,-3 0;43 0;43 4;40.9 4;40.9 3.5;40 3.5;40 4;0 4;0 3.5;-0.9 3.5;-0.9 4;-3 4,\"MISUMI C-CDG retaining-ring pivot pin; D=8, L=40; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG10-30,10,30,-3 0;33 0;33 5;31 5;31 4.8;30 4.8;30 5;0 5;0 4.8;-1 4.8;-1 5;-3 5,\"MISUMI C-CDG retaining-ring pivot pin; D=10, L=30; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG10-35,10,35,-3 0;38 0;38 5;36 5;36 4.8;35 4.8;35 5;0 5;0 4.8;-1 4.8;-1 5;-3 5,\"MISUMI C-CDG retaining-ring pivot pin; D=10, L=35; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\nC-CDG10-40,10,40,-3 0;43 0;43 5;41 5;41 4.8;40 4.8;40 5;0 5;0 4.8;-1 4.8;-1 5;-3 5,\"MISUMI C-CDG retaining-ring pivot pin; D=10, L=40; D tolerance +0.00/-0.02 mm; L tolerance +0.1/0 mm. S45C equivalent; black oxide film. Retaining rings not supplied. End chamfers and shoulder relief omitted (appearance, approximate).\",S1,10-005,labelled\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "r",
+   "key": {
+    "code": "code"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "L",
+   "expr": "r.L"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Catalogue profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": "${r.profile}",
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Pin",
+    "body_name": "${code}"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${r.description}",
+    "material": "S45C equivalent; black oxide film"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${r.description}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-HCDG3-8",
+   "dimensions": {
+    "D": 3.0,
+    "L": 8.0
+   }
+  },
+  {
+   "code": "C-HCDG3-10",
+   "dimensions": {
+    "D": 3.0,
+    "L": 10.0
+   }
+  },
+  {
+   "code": "C-HCDG3-12",
+   "dimensions": {
+    "D": 3.0,
+    "L": 12.0
+   }
+  },
+  {
+   "code": "C-HCDG3-15",
+   "dimensions": {
+    "D": 3.0,
+    "L": 15.0
+   }
+  },
+  {
+   "code": "C-HCDG3-16",
+   "dimensions": {
+    "D": 3.0,
+    "L": 16.0
+   }
+  },
+  {
+   "code": "C-HCDG3-18",
+   "dimensions": {
+    "D": 3.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-HCDG4-8",
+   "dimensions": {
+    "D": 4.0,
+    "L": 8.0
+   }
+  },
+  {
+   "code": "C-HCDG4-10",
+   "dimensions": {
+    "D": 4.0,
+    "L": 10.0
+   }
+  },
+  {
+   "code": "C-HCDG4-15",
+   "dimensions": {
+    "D": 4.0,
+    "L": 15.0
+   }
+  },
+  {
+   "code": "C-HCDG4-16",
+   "dimensions": {
+    "D": 4.0,
+    "L": 16.0
+   }
+  },
+  {
+   "code": "C-HCDG4-18",
+   "dimensions": {
+    "D": 4.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-HCDG4-20",
+   "dimensions": {
+    "D": 4.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-HCDG5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0
+   }
+  },
+  {
+   "code": "C-HCDG5-12",
+   "dimensions": {
+    "D": 5.0,
+    "L": 12.0
+   }
+  },
+  {
+   "code": "C-HCDG5-15",
+   "dimensions": {
+    "D": 5.0,
+    "L": 15.0
+   }
+  },
+  {
+   "code": "C-HCDG5-16",
+   "dimensions": {
+    "D": 5.0,
+    "L": 16.0
+   }
+  },
+  {
+   "code": "C-HCDG5-18",
+   "dimensions": {
+    "D": 5.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-HCDG5-20",
+   "dimensions": {
+    "D": 5.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-HCDG6-15",
+   "dimensions": {
+    "D": 6.0,
+    "L": 15.0
+   }
+  },
+  {
+   "code": "C-HCDG6-16",
+   "dimensions": {
+    "D": 6.0,
+    "L": 16.0
+   }
+  },
+  {
+   "code": "C-HCDG6-18",
+   "dimensions": {
+    "D": 6.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-HCDG6-20",
+   "dimensions": {
+    "D": 6.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-HCDG6-22",
+   "dimensions": {
+    "D": 6.0,
+    "L": 22.0
+   }
+  },
+  {
+   "code": "C-HCDG6-25",
+   "dimensions": {
+    "D": 6.0,
+    "L": 25.0
+   }
+  },
+  {
+   "code": "C-HCDG6-30",
+   "dimensions": {
+    "D": 6.0,
+    "L": 30.0
+   }
+  },
+  {
+   "code": "C-HCDG8-20",
+   "dimensions": {
+    "D": 8.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-HCDG8-22",
+   "dimensions": {
+    "D": 8.0,
+    "L": 22.0
+   }
+  },
+  {
+   "code": "C-HCDG8-24",
+   "dimensions": {
+    "D": 8.0,
+    "L": 24.0
+   }
+  },
+  {
+   "code": "C-HCDG8-25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 25.0
+   }
+  },
+  {
+   "code": "C-HCDG8-30",
+   "dimensions": {
+    "D": 8.0,
+    "L": 30.0
+   }
+  },
+  {
+   "code": "C-HCDG8-35",
+   "dimensions": {
+    "D": 8.0,
+    "L": 35.0
+   }
+  },
+  {
+   "code": "C-HCDG8-40",
+   "dimensions": {
+    "D": 8.0,
+    "L": 40.0
+   }
+  },
+  {
+   "code": "C-HCDG10-25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 25.0
+   }
+  },
+  {
+   "code": "C-HCDG10-30",
+   "dimensions": {
+    "D": 10.0,
+    "L": 30.0
+   }
+  },
+  {
+   "code": "C-HCDG10-35",
+   "dimensions": {
+    "D": 10.0,
+    "L": 35.0
+   }
+  },
+  {
+   "code": "C-HCDG10-40",
+   "dimensions": {
+    "D": 10.0,
+    "L": 40.0
+   }
+  },
+  {
+   "code": "C-CDG3-8",
+   "dimensions": {
+    "D": 3.0,
+    "L": 8.0
+   }
+  },
+  {
+   "code": "C-CDG3-12",
+   "dimensions": {
+    "D": 3.0,
+    "L": 12.0
+   }
+  },
+  {
+   "code": "C-CDG3-15",
+   "dimensions": {
+    "D": 3.0,
+    "L": 15.0
+   }
+  },
+  {
+   "code": "C-CDG3-18",
+   "dimensions": {
+    "D": 3.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-CDG3-20",
+   "dimensions": {
+    "D": 3.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-CDG4-12",
+   "dimensions": {
+    "D": 4.0,
+    "L": 12.0
+   }
+  },
+  {
+   "code": "C-CDG4-15",
+   "dimensions": {
+    "D": 4.0,
+    "L": 15.0
+   }
+  },
+  {
+   "code": "C-CDG4-18",
+   "dimensions": {
+    "D": 4.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-CDG4-20",
+   "dimensions": {
+    "D": 4.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-CDG5-16",
+   "dimensions": {
+    "D": 5.0,
+    "L": 16.0
+   }
+  },
+  {
+   "code": "C-CDG5-18",
+   "dimensions": {
+    "D": 5.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-CDG5-20",
+   "dimensions": {
+    "D": 5.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-CDG6-16",
+   "dimensions": {
+    "D": 6.0,
+    "L": 16.0
+   }
+  },
+  {
+   "code": "C-CDG6-18",
+   "dimensions": {
+    "D": 6.0,
+    "L": 18.0
+   }
+  },
+  {
+   "code": "C-CDG6-20",
+   "dimensions": {
+    "D": 6.0,
+    "L": 20.0
+   }
+  },
+  {
+   "code": "C-CDG6-22",
+   "dimensions": {
+    "D": 6.0,
+    "L": 22.0
+   }
+  },
+  {
+   "code": "C-CDG6-30",
+   "dimensions": {
+    "D": 6.0,
+    "L": 30.0
+   }
+  },
+  {
+   "code": "C-CDG8-25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 25.0
+   }
+  },
+  {
+   "code": "C-CDG8-30",
+   "dimensions": {
+    "D": 8.0,
+    "L": 30.0
+   }
+  },
+  {
+   "code": "C-CDG8-35",
+   "dimensions": {
+    "D": 8.0,
+    "L": 35.0
+   }
+  },
+  {
+   "code": "C-CDG8-40",
+   "dimensions": {
+    "D": 8.0,
+    "L": 40.0
+   }
+  },
+  {
+   "code": "C-CDG10-30",
+   "dimensions": {
+    "D": 10.0,
+    "L": 30.0
+   }
+  },
+  {
+   "code": "C-CDG10-35",
+   "dimensions": {
+    "D": 10.0,
+    "L": 35.0
+   }
+  },
+  {
+   "code": "C-CDG10-40",
+   "dimensions": {
+    "D": 10.0,
+    "L": 40.0
+   }
+  },
+  {
+   "code": "C-HCDG8-19",
+   "invalid": true,
+   "message_contains": "Unsupported pin code: select a catalogue type, diameter and fixed length; alterations are not offered"
+  },
+  {
+   "code": "C-CDG6-24",
+   "invalid": true,
+   "message_contains": "Unsupported pin code: select a catalogue type, diameter and fixed length; alterations are not offered"
+  },
+  {
+   "code": "C-HCDG12-25",
+   "invalid": true,
+   "message_contains": "Unsupported pin code: select a catalogue type, diameter and fixed length; alterations are not offered"
+  },
+  {
+   "code": "C-CDG8-25-X",
+   "invalid": true,
+   "message_contains": "Unsupported pin code: select a catalogue type, diameter and fixed length; alterations are not offered"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.pivot-pin",
+  "version": "0.1.1",
+  "sources_hash": "sha256:51b93e91ca0109be38cc9722163bd1cafa46bd07f7f8e1d21486ff037ec22b96",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

@@ -1,0 +1,28 @@
+id = "misumi.pin.low-head-lock-nut-pin"
+name = "MISUMI Economy Low hex socket head lock-nut pivot pins"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-CLBK4-10"
+[entry]
+shots = "shots"
+build = "pin:parse_build"
+check = "check:check"
+[declares]
+labels = ["Low hex socket head lock-nut pivot pins"]
+keywords = ["pivot", "cantilever", "catalogue pin"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "low-head-lock-nut-pin"
+generator = "pin"
+pattern = '^(E-SCLBKH|E-CLBKH|E-SCLBK|E-CLBK)[0-9]+A?-[0-9]+(?:\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\.[0-9]+)?)*$'
+confidence = "exact"
+params = {}
+examples = ["E-CLBK4-10"]
+negative_examples = ["E-UNKNOWN6-20", "E-CLBK"]
+[inputs]
+type = { choices = ["E-CLBK", "E-CLBKH", "E-SCLBK", "E-SCLBKH"] }
+length_mm = { min = 0, max = 150 }
+size = { choices = ["10", "12", "13", "14", "15", "16", "20", "25", "4", "5", "6", "8"] }
+[guarantee]
+not_guaranteed = ["End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only", "Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages", "Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only", "Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate)", "Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B"]

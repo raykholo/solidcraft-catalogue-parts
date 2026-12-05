@@ -1,0 +1,1715 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-socket-lock-nut-pin",
+ "name": "MISUMI Economy Hex socket head lock-nut pivot pins",
+ "description": "MISUMI Economy Hex socket head lock-nut pivot pins. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.socket-lock-nut-pin 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only; Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages; Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only; Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate); Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Hex socket head lock-nut pivot pins",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page874.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/874.jpg)",
+   "pages": "10-011 (HTML page 874)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Hex socket head lock-nut pivot pins"
+  ],
+  "keywords": [
+   "pivot",
+   "cantilever",
+   "catalogue pin"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "socket-lock-nut-pin",
+    "generator": "pin",
+    "pattern": "^(E-GSCLBRU|E-PCLBRHU|E-SCLBRHU|E-CLBRHU|E-GCLBRU|E-GSCLBR|E-PCLBRH|E-PCLBRU|E-SCLBRH|E-SCLBRU|E-CLBRH|E-CLBRU|E-GCLBR|E-PCLBR|E-SCLBR|E-CLBR)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-CLBR4-10"
+    ],
+    "negative": [
+     "E-UNKNOWN6-20",
+     "E-CLBR"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-CLBR4",
+      "E-CLBR5",
+      "E-CLBR6",
+      "E-CLBR8",
+      "E-CLBR10",
+      "E-CLBR12",
+      "E-CLBR13",
+      "E-CLBR14",
+      "E-CLBR15",
+      "E-CLBR16",
+      "E-CLBR17",
+      "E-CLBR18",
+      "E-CLBR20",
+      "E-CLBR22",
+      "E-CLBR25",
+      "E-CLBRH4",
+      "E-CLBRH5",
+      "E-CLBRH6",
+      "E-CLBRH8",
+      "E-CLBRH10",
+      "E-CLBRH12",
+      "E-CLBRH13",
+      "E-CLBRH14",
+      "E-CLBRH15",
+      "E-CLBRH16",
+      "E-CLBRH17",
+      "E-CLBRH18",
+      "E-CLBRH20",
+      "E-CLBRH22",
+      "E-CLBRH25",
+      "E-PCLBR4",
+      "E-PCLBR5",
+      "E-PCLBR6",
+      "E-PCLBR8",
+      "E-PCLBR10",
+      "E-PCLBR12",
+      "E-PCLBR13",
+      "E-PCLBR14",
+      "E-PCLBR15",
+      "E-PCLBR16",
+      "E-PCLBR17",
+      "E-PCLBR18",
+      "E-PCLBR20",
+      "E-PCLBR22",
+      "E-PCLBR25",
+      "E-PCLBRH4",
+      "E-PCLBRH5",
+      "E-PCLBRH6",
+      "E-PCLBRH8",
+      "E-PCLBRH10",
+      "E-PCLBRH12",
+      "E-PCLBRH13",
+      "E-PCLBRH14",
+      "E-PCLBRH15",
+      "E-PCLBRH16",
+      "E-PCLBRH17",
+      "E-PCLBRH18",
+      "E-PCLBRH20",
+      "E-PCLBRH22",
+      "E-PCLBRH25",
+      "E-GCLBR4",
+      "E-GCLBR5",
+      "E-GCLBR6",
+      "E-GCLBR8",
+      "E-GCLBR10",
+      "E-GCLBR12",
+      "E-GCLBR13",
+      "E-GCLBR14",
+      "E-GCLBR15",
+      "E-GCLBR16",
+      "E-GCLBR17",
+      "E-GCLBR18",
+      "E-GCLBR20",
+      "E-GCLBR22",
+      "E-GCLBR25",
+      "E-SCLBR4",
+      "E-SCLBR5",
+      "E-SCLBR6",
+      "E-SCLBR8",
+      "E-SCLBR10",
+      "E-SCLBR12",
+      "E-SCLBR13",
+      "E-SCLBR14",
+      "E-SCLBR15",
+      "E-SCLBR16",
+      "E-SCLBR17",
+      "E-SCLBR18",
+      "E-SCLBR20",
+      "E-SCLBR22",
+      "E-SCLBR25",
+      "E-SCLBRH4",
+      "E-SCLBRH5",
+      "E-SCLBRH6",
+      "E-SCLBRH8",
+      "E-SCLBRH10",
+      "E-SCLBRH12",
+      "E-SCLBRH13",
+      "E-SCLBRH14",
+      "E-SCLBRH15",
+      "E-SCLBRH16",
+      "E-SCLBRH17",
+      "E-SCLBRH18",
+      "E-SCLBRH20",
+      "E-SCLBRH22",
+      "E-SCLBRH25",
+      "E-GSCLBR4",
+      "E-GSCLBR5",
+      "E-GSCLBR6",
+      "E-GSCLBR8",
+      "E-GSCLBR10",
+      "E-GSCLBR12",
+      "E-GSCLBR13",
+      "E-GSCLBR14",
+      "E-GSCLBR15",
+      "E-GSCLBR16",
+      "E-GSCLBR17",
+      "E-GSCLBR18",
+      "E-GSCLBR20",
+      "E-GSCLBR22",
+      "E-GSCLBR25",
+      "E-CLBRU5",
+      "E-CLBRU6",
+      "E-CLBRU8",
+      "E-CLBRU10",
+      "E-CLBRU12",
+      "E-CLBRU13",
+      "E-CLBRU14",
+      "E-CLBRU15",
+      "E-CLBRU16",
+      "E-CLBRU17",
+      "E-CLBRU18",
+      "E-CLBRU20",
+      "E-CLBRU22",
+      "E-CLBRU25",
+      "E-CLBRHU5",
+      "E-CLBRHU6",
+      "E-CLBRHU8",
+      "E-CLBRHU10",
+      "E-CLBRHU12",
+      "E-CLBRHU13",
+      "E-CLBRHU14",
+      "E-CLBRHU15",
+      "E-CLBRHU16",
+      "E-CLBRHU17",
+      "E-CLBRHU18",
+      "E-CLBRHU20",
+      "E-CLBRHU22",
+      "E-CLBRHU25",
+      "E-PCLBRU5",
+      "E-PCLBRU6",
+      "E-PCLBRU8",
+      "E-PCLBRU10",
+      "E-PCLBRU12",
+      "E-PCLBRU13",
+      "E-PCLBRU14",
+      "E-PCLBRU15",
+      "E-PCLBRU16",
+      "E-PCLBRU17",
+      "E-PCLBRU18",
+      "E-PCLBRU20",
+      "E-PCLBRU22",
+      "E-PCLBRU25",
+      "E-PCLBRHU5",
+      "E-PCLBRHU6",
+      "E-PCLBRHU8",
+      "E-PCLBRHU10",
+      "E-PCLBRHU12",
+      "E-PCLBRHU13",
+      "E-PCLBRHU14",
+      "E-PCLBRHU15",
+      "E-PCLBRHU16",
+      "E-PCLBRHU17",
+      "E-PCLBRHU18",
+      "E-PCLBRHU20",
+      "E-PCLBRHU22",
+      "E-PCLBRHU25",
+      "E-GCLBRU5",
+      "E-GCLBRU6",
+      "E-GCLBRU8",
+      "E-GCLBRU10",
+      "E-GCLBRU12",
+      "E-GCLBRU13",
+      "E-GCLBRU14",
+      "E-GCLBRU15",
+      "E-GCLBRU16",
+      "E-GCLBRU17",
+      "E-GCLBRU18",
+      "E-GCLBRU20",
+      "E-GCLBRU22",
+      "E-GCLBRU25",
+      "E-SCLBRU5",
+      "E-SCLBRU6",
+      "E-SCLBRU8",
+      "E-SCLBRU10",
+      "E-SCLBRU12",
+      "E-SCLBRU13",
+      "E-SCLBRU14",
+      "E-SCLBRU15",
+      "E-SCLBRU16",
+      "E-SCLBRU17",
+      "E-SCLBRU18",
+      "E-SCLBRU20",
+      "E-SCLBRU22",
+      "E-SCLBRU25",
+      "E-SCLBRHU5",
+      "E-SCLBRHU6",
+      "E-SCLBRHU8",
+      "E-SCLBRHU10",
+      "E-SCLBRHU12",
+      "E-SCLBRHU13",
+      "E-SCLBRHU14",
+      "E-SCLBRHU15",
+      "E-SCLBRHU16",
+      "E-SCLBRHU17",
+      "E-SCLBRHU18",
+      "E-SCLBRHU20",
+      "E-SCLBRHU22",
+      "E-SCLBRHU25",
+      "E-GSCLBRU5",
+      "E-GSCLBRU6",
+      "E-GSCLBRU8",
+      "E-GSCLBRU10",
+      "E-GSCLBRU12",
+      "E-GSCLBRU13",
+      "E-GSCLBRU14",
+      "E-GSCLBRU15",
+      "E-GSCLBRU16",
+      "E-GSCLBRU17",
+      "E-GSCLBRU18",
+      "E-GSCLBRU20",
+      "E-GSCLBRU22",
+      "E-GSCLBRU25"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    }
+   ]
+  ],
+  "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+ },
+ "tables": {
+  "configurations": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "size": "text",
+    "kind": "text",
+    "tolerance": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "step": "number",
+    "H": "number",
+    "T": "number",
+    "B": "number",
+    "E": "number",
+    "M": "number",
+    "F": "number",
+    "N": "number",
+    "m": "number",
+    "d": "number",
+    "delta": "number",
+    "u": "number",
+    "n_ref": "number",
+    "upper": "number",
+    "lower": "number",
+    "m_upper": "number",
+    "d_upper": "number",
+    "d_lower": "number",
+    "W": "number",
+    "Ymin": "number",
+    "Ymax": "number",
+    "Fmin": "number",
+    "Fmax": "number",
+    "Nmin": "number",
+    "Nmax": "number",
+    "MA": "text",
+    "tmin": "number",
+    "a": "number",
+    "flat_depth": "number",
+    "flat_length": "number",
+    "flat_threshold": "number",
+    "L_upper": "number",
+    "Y_tol": "number",
+    "W_lower": "number",
+    "material": "text",
+    "hardness": "text",
+    "surface": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "configurable": "number",
+    "ma0": "number",
+    "ma1": "number",
+    "ma2": "number",
+    "ma3": "number",
+    "min0": "number",
+    "min1": "number",
+    "min2": "number",
+    "min3": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,size,kind,tolerance,D,lmin,lmax,step,H,T,B,E,M,F,N,m,d,delta,u,n_ref,upper,lower,m_upper,d_upper,d_lower,W,Ymin,Ymax,Fmin,Fmax,Nmin,Nmax,MA,tmin,a,flat_depth,flat_length,flat_threshold,L_upper,Y_tol,W_lower,material,hardness,surface,source,page,status,configurable,ma0,ma1,ma2,ma3,min0,min1,min2,min3\nE-CLBR4,E-CLBR,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR5,E-CLBR,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR6,E-CLBR,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR8,E-CLBR,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR10,E-CLBR,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR12,E-CLBR,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR13,E-CLBR,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR14,E-CLBR,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR15,E-CLBR,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR16,E-CLBR,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR17,E-CLBR,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR18,E-CLBR,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR20,E-CLBR,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR22,E-CLBR,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBR25,E-CLBR,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH4,E-CLBRH,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH5,E-CLBRH,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH6,E-CLBRH,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH8,E-CLBRH,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH10,E-CLBRH,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH12,E-CLBRH,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH13,E-CLBRH,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH14,E-CLBRH,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH15,E-CLBRH,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH16,E-CLBRH,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH17,E-CLBRH,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH18,E-CLBRH,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH20,E-CLBRH,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH22,E-CLBRH,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRH25,E-CLBRH,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR4,E-PCLBR,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR5,E-PCLBR,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR6,E-PCLBR,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR8,E-PCLBR,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR10,E-PCLBR,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR12,E-PCLBR,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR13,E-PCLBR,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR14,E-PCLBR,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR15,E-PCLBR,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR16,E-PCLBR,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR17,E-PCLBR,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR18,E-PCLBR,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR20,E-PCLBR,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR22,E-PCLBR,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBR25,E-PCLBR,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH4,E-PCLBRH,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH5,E-PCLBRH,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH6,E-PCLBRH,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH8,E-PCLBRH,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH10,E-PCLBRH,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH12,E-PCLBRH,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH13,E-PCLBRH,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH14,E-PCLBRH,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH15,E-PCLBRH,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH16,E-PCLBRH,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH17,E-PCLBRH,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH18,E-PCLBRH,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH20,E-PCLBRH,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH22,E-PCLBRH,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRH25,E-PCLBRH,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR4,E-GCLBR,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR5,E-GCLBR,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR6,E-GCLBR,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR8,E-GCLBR,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR10,E-GCLBR,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR12,E-GCLBR,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR13,E-GCLBR,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR14,E-GCLBR,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR15,E-GCLBR,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR16,E-GCLBR,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR17,E-GCLBR,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR18,E-GCLBR,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR20,E-GCLBR,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR22,E-GCLBR,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBR25,E-GCLBR,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR4,E-SCLBR,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR5,E-SCLBR,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR6,E-SCLBR,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR8,E-SCLBR,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR10,E-SCLBR,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR12,E-SCLBR,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR13,E-SCLBR,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR14,E-SCLBR,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR15,E-SCLBR,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR16,E-SCLBR,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR17,E-SCLBR,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR18,E-SCLBR,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR20,E-SCLBR,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR22,E-SCLBR,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBR25,E-SCLBR,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH4,E-SCLBRH,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH5,E-SCLBRH,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH6,E-SCLBRH,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH8,E-SCLBRH,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH10,E-SCLBRH,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH12,E-SCLBRH,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH13,E-SCLBRH,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH14,E-SCLBRH,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH15,E-SCLBRH,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH16,E-SCLBRH,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH17,E-SCLBRH,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH18,E-SCLBRH,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH20,E-SCLBRH,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH22,E-SCLBRH,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRH25,E-SCLBRH,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR4,E-GSCLBR,4,lock-socket,g7,4,10,50,0.1,7,5,2.5,2,3,6,0,0,0,0,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR5,E-GSCLBR,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR6,E-GSCLBR,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR8,E-GSCLBR,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR10,E-GSCLBR,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR12,E-GSCLBR,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR13,E-GSCLBR,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR14,E-GSCLBR,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR15,E-GSCLBR,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR16,E-GSCLBR,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR17,E-GSCLBR,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR18,E-GSCLBR,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR20,E-GSCLBR,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR22,E-GSCLBR,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBR25,E-GSCLBR,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU5,E-CLBRU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU6,E-CLBRU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU8,E-CLBRU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU10,E-CLBRU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU12,E-CLBRU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU13,E-CLBRU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU14,E-CLBRU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU15,E-CLBRU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU16,E-CLBRU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU17,E-CLBRU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU18,E-CLBRU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU20,E-CLBRU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU22,E-CLBRU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRU25,E-CLBRU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU5,E-CLBRHU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU6,E-CLBRHU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU8,E-CLBRHU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU10,E-CLBRHU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU12,E-CLBRHU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU13,E-CLBRHU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU14,E-CLBRHU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU15,E-CLBRHU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU16,E-CLBRHU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU17,E-CLBRHU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU18,E-CLBRHU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU20,E-CLBRHU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU22,E-CLBRHU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-CLBRHU25,E-CLBRHU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU5,E-PCLBRU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU6,E-PCLBRU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU8,E-PCLBRU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU10,E-PCLBRU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU12,E-PCLBRU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU13,E-PCLBRU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU14,E-PCLBRU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU15,E-PCLBRU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU16,E-PCLBRU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU17,E-PCLBRU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU18,E-PCLBRU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU20,E-PCLBRU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU22,E-PCLBRU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRU25,E-PCLBRU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU5,E-PCLBRHU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU6,E-PCLBRHU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU8,E-PCLBRHU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU10,E-PCLBRHU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU12,E-PCLBRHU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU13,E-PCLBRHU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU14,E-PCLBRHU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU15,E-PCLBRHU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU16,E-PCLBRHU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU17,E-PCLBRHU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU18,E-PCLBRHU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU20,E-PCLBRHU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU22,E-PCLBRHU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PCLBRHU25,E-PCLBRHU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU5,E-GCLBRU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU6,E-GCLBRU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU8,E-GCLBRU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU10,E-GCLBRU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU12,E-GCLBRU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU13,E-GCLBRU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU14,E-GCLBRU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU15,E-GCLBRU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU16,E-GCLBRU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU17,E-GCLBRU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU18,E-GCLBRU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU20,E-GCLBRU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU22,E-GCLBRU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GCLBRU25,E-GCLBRU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU5,E-SCLBRU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU6,E-SCLBRU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU8,E-SCLBRU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU10,E-SCLBRU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU12,E-SCLBRU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU13,E-SCLBRU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU14,E-SCLBRU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU15,E-SCLBRU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU16,E-SCLBRU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU17,E-SCLBRU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU18,E-SCLBRU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU20,E-SCLBRU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU22,E-SCLBRU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRU25,E-SCLBRU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU5,E-SCLBRHU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU6,E-SCLBRHU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU8,E-SCLBRHU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU10,E-SCLBRHU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU12,E-SCLBRHU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU13,E-SCLBRHU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU14,E-SCLBRHU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU15,E-SCLBRHU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU16,E-SCLBRHU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU17,E-SCLBRHU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU18,E-SCLBRHU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU20,E-SCLBRHU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU22,E-SCLBRHU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SCLBRHU25,E-SCLBRHU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU5,E-GSCLBRU,5,lock-socket,g7,5,10,60,0.1,9,5,2.5,2,4,6,0,0,0,0,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU6,E-GSCLBRU,6,lock-socket,g7,6,10,100,0.1,10,5,3,2,5,9,0,0,0,0,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU8,E-GSCLBRU,8,lock-socket,g7,8,10,100,0.1,13,5,5,3,6,9,0,0,0,0,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU10,E-GSCLBRU,10,lock-socket,g7,10,10,100,0.1,16,5,5,3,8,12,0,0,0,0,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU12,E-GSCLBRU,12,lock-socket,g7,12,10,150,0.1,18,5,6,4,10,16,0,0,0,0,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU13,E-GSCLBRU,13,lock-socket,g7,13,10,150,0.1,24,5,6,4,12,18,0,0,0,0,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU14,E-GSCLBRU,14,lock-socket,g7,14,20,150,0.1,24,5,8,5,12,18,0,0,0,0,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU15,E-GSCLBRU,15,lock-socket,g7,15,20,150,0.1,24,5,8,5,12,18,0,0,0,0,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU16,E-GSCLBRU,16,lock-socket,g7,16,20,150,0.1,24,5,8,5,12,18,0,0,0,0,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU17,E-GSCLBRU,17,lock-socket,g7,17,20,150,0.1,24,5,8,5,12,18,0,0,0,0,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU18,E-GSCLBRU,18,lock-socket,g7,18,20,150,0.1,24,5,8,5,12,18,0,0,0,0,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU20,E-GSCLBRU,20,lock-socket,g7,20,20,150,0.1,27,5,10,6,16,24,0,0,0,0,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU22,E-GSCLBRU,22,lock-socket,g7,22,20,150,0.1,27,5,10,6,16,24,0,0,0,0,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSCLBRU25,E-GSCLBRU,25,lock-socket,g7,25,20,150,0.1,30,5,12,8,16,24,0,0,0,0,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-011,labelled,0,-1,-1,-1,-1,0,0,0,0\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "configurations",
+   "as": "r",
+   "key": {
+    "key": "key"
+   },
+   "missing": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "upper(code_in)"
+  },
+  {
+   "name": "L",
+   "expr": "input_length"
+  },
+  {
+   "name": "Y",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "F",
+   "expr": "r.F"
+  },
+  {
+   "name": "N",
+   "expr": "r.N"
+  },
+  {
+   "name": "MA",
+   "expr": "0"
+  },
+  {
+   "name": "E",
+   "expr": "r.E"
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "lmin",
+   "expr": "r.lmin"
+  },
+  {
+   "name": "lmax",
+   "expr": "r.lmax"
+  },
+  {
+   "name": "step",
+   "expr": "r.step"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "T",
+   "expr": "r.T"
+  },
+  {
+   "name": "B",
+   "expr": "r.B"
+  },
+  {
+   "name": "M",
+   "expr": "r.M"
+  },
+  {
+   "name": "m",
+   "expr": "r.m"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "delta",
+   "expr": "r.delta"
+  },
+  {
+   "name": "u",
+   "expr": "r.u"
+  },
+  {
+   "name": "n_ref",
+   "expr": "r.n_ref"
+  },
+  {
+   "name": "upper",
+   "expr": "r.upper"
+  },
+  {
+   "name": "lower",
+   "expr": "r.lower"
+  },
+  {
+   "name": "m_upper",
+   "expr": "r.m_upper"
+  },
+  {
+   "name": "d_upper",
+   "expr": "r.d_upper"
+  },
+  {
+   "name": "d_lower",
+   "expr": "r.d_lower"
+  },
+  {
+   "name": "W",
+   "expr": "r.W"
+  },
+  {
+   "name": "Ymin",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "Ymax",
+   "expr": "r.Ymax"
+  },
+  {
+   "name": "Fmin",
+   "expr": "r.Fmin"
+  },
+  {
+   "name": "Fmax",
+   "expr": "r.Fmax"
+  },
+  {
+   "name": "Nmin",
+   "expr": "r.Nmin"
+  },
+  {
+   "name": "Nmax",
+   "expr": "r.Nmax"
+  },
+  {
+   "name": "tmin",
+   "expr": "r.tmin"
+  },
+  {
+   "name": "a",
+   "expr": "r.a"
+  },
+  {
+   "name": "flat_depth",
+   "expr": "r.flat_depth"
+  },
+  {
+   "name": "flat_length",
+   "expr": "r.flat_length"
+  },
+  {
+   "name": "flat_threshold",
+   "expr": "r.flat_threshold"
+  },
+  {
+   "name": "L_upper",
+   "expr": "r.L_upper"
+  },
+  {
+   "name": "Y_tol",
+   "expr": "r.Y_tol"
+  },
+  {
+   "name": "W_lower",
+   "expr": "r.W_lower"
+  },
+  {
+   "name": "wrench_span",
+   "expr": "Y < flat_threshold ? Y : flat_length"
+  },
+  {
+   "name": "tip",
+   "expr": "r.N"
+  },
+  {
+   "name": "mount_length",
+   "expr": "r.configurable == 1 ? N : M*1.5"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \"; \", r.material, \"; \", r.surface, \"; diameter tolerance \", r.tolerance, \" (\", fmt(upper,3), \"/\", fmt(lower,3), \" mm); nominal catalogue dimensions.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "L < lmin || L > lmax || abs(L/step-round(L/step)) > 0.0000001",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Turned profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${L}",
+      0
+     ],
+     [
+      "${L}",
+      "${D/2}"
+     ],
+     [
+      0,
+      "${D/2}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "body_name": "${code}",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${H}",
+    "height": "${T}",
+    "base": [
+     "${-T}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Head"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      "${-T}",
+      0,
+      0
+     ],
+     "x_dir": [
+      0,
+      1,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Socket profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${B/2}",
+      "${B/(2*sqrt(3))}"
+     ],
+     [
+      0,
+      "${B/sqrt(3)}"
+     ],
+     [
+      "${-B/2}",
+      "${B/(2*sqrt(3))}"
+     ],
+     [
+      "${-B/2}",
+      "${-B/(2*sqrt(3))}"
+     ],
+     [
+      0,
+      "${-B/sqrt(3)}"
+     ],
+     [
+      "${B/2}",
+      "${-B/(2*sqrt(3))}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${E}",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Hex socket"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${M}",
+    "height": "${F}",
+    "base": [
+     "${L}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Threaded end"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M3",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M3"
+   },
+   "when": "M == 3"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M4",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M4"
+   },
+   "when": "M == 4"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M5",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M5"
+   },
+   "when": "M == 5"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M6",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M6"
+   },
+   "when": "M == 6"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M8",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M8"
+   },
+   "when": "M == 8"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M10",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M10"
+   },
+   "when": "M == 10"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M12",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M12"
+   },
+   "when": "M == 12"
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     "${L+(F)/2}",
+     "${M/2}",
+     0
+    ],
+    "designation": "M16",
+    "extent": "length",
+    "length": "${F}",
+    "from": [
+     "${L}",
+     "${M/2}",
+     0
+    ],
+    "name": "External M16"
+   },
+   "when": "M == 16"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${r.material}; ${r.surface}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-CLBR4-10",
+   "dimensions": {
+    "D": 4.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-CLBR6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-CLBR10-10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-CLBR13-150",
+   "dimensions": {
+    "D": 13.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBR15-150",
+   "dimensions": {
+    "D": 15.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBR17-150",
+   "dimensions": {
+    "D": 17.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBR20-150",
+   "dimensions": {
+    "D": 20.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBR25-150",
+   "dimensions": {
+    "D": 25.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-CLBRH8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-CLBRH15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBRH20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-PCLBR5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-PCLBR12-10",
+   "dimensions": {
+    "D": 12.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-PCLBR16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBR22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-PCLBRH8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-PCLBRH14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBRH18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GCLBR4-10",
+   "dimensions": {
+    "D": 4.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 3.0,
+    "MA": 0.0,
+    "H": 7.0
+   }
+  },
+  {
+   "code": "E-GCLBR10-10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-GCLBR15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GCLBR22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SCLBR6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-SCLBR13-10",
+   "dimensions": {
+    "D": 13.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBR17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBR25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-SCLBRH8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-SCLBRH15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBRH20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-GSCLBR5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-GSCLBR12-10",
+   "dimensions": {
+    "D": 12.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-GSCLBR16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GSCLBR22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBRU10-10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-CLBRU15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBRU20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-CLBRHU6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-CLBRHU13-10",
+   "dimensions": {
+    "D": 13.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-CLBRHU17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBRU5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-PCLBRU12-10",
+   "dimensions": {
+    "D": 12.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 16.0,
+    "N": 0.0,
+    "M": 10.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-PCLBRU16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBRU22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-PCLBRHU8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-PCLBRHU14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-PCLBRHU20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-GCLBRU6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 5.0,
+    "MA": 0.0,
+    "H": 10.0
+   }
+  },
+  {
+   "code": "E-GCLBRU13-10",
+   "dimensions": {
+    "D": 13.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GCLBRU17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GCLBRU25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-SCLBRU10-10",
+   "dimensions": {
+    "D": 10.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 12.0,
+    "N": 0.0,
+    "M": 8.0,
+    "MA": 0.0,
+    "H": 16.0
+   }
+  },
+  {
+   "code": "E-SCLBRU16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBRU22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SCLBRHU8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 9.0,
+    "N": 0.0,
+    "M": 6.0,
+    "MA": 0.0,
+    "H": 13.0
+   }
+  },
+  {
+   "code": "E-SCLBRHU14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-SCLBRHU18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GSCLBRU5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 6.0,
+    "N": 0.0,
+    "M": 4.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-GSCLBRU13-10",
+   "dimensions": {
+    "D": 13.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GSCLBRU17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 18.0,
+    "N": 0.0,
+    "M": 12.0,
+    "MA": 0.0,
+    "H": 24.0
+   }
+  },
+  {
+   "code": "E-GSCLBRU25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 24.0,
+    "N": 0.0,
+    "M": 16.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-CLBR4-10-X1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBR4-10-F1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBR4-0",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBR4-9999",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-UNKNOWN6-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-CLBRU4-10",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.socket-lock-nut-pin",
+  "version": "0.1.1",
+  "sources_hash": "sha256:faffbaff670834b796300ecc3a3dbed7894237e3ed8b694baec8782dee109f59",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

@@ -1,0 +1,32 @@
+id = "misumi.pin.standard-tapped-shaft"
+name = "MISUMI Economy Standard tapped-end cantilever shafts"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-FXAB6-17-F25-MA3"
+[entry]
+shots = "shots"
+build = "pin:parse_build"
+check = "check:check"
+[declares]
+labels = ["Standard tapped-end cantilever shafts"]
+keywords = ["pivot", "cantilever", "catalogue pin"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "standard-tapped-shaft"
+generator = "pin"
+pattern = '^(E-PFXNAB|E-PHFXAB|E-SFXNAB|E-FXNAB|E-PFXAB|E-SFXAB|E-FXAB)[0-9]+A?-[0-9]+(?:\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\.[0-9]+)?)*$'
+confidence = "exact"
+params = {}
+examples = ["E-FXAB6-17-F25-MA3"]
+negative_examples = ["E-UNKNOWN6-20", "E-FXAB"]
+[inputs]
+type = { choices = ["E-FXAB", "E-FXNAB", "E-PFXAB", "E-PFXNAB", "E-PHFXAB", "E-SFXAB", "E-SFXNAB"] }
+length_mm = { min = 0, max = 150 }
+size = { choices = ["10", "10A", "12", "13", "15", "16", "17", "18", "6", "6A", "8", "8A"] }
+shoulder_length_mm = { min = 2, max = 75 }
+shaft_length_mm = { min = 3, max = 150 }
+mount_thread_length_mm = { min = 3, max = 24 }
+end_thread_mm = { choices = [3, 4, 5, 6, 8, 10] }
+[guarantee]
+not_guaranteed = ["End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only", "Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages", "Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only", "Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate)", "Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B"]

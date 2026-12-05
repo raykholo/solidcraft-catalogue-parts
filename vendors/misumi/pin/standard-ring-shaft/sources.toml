@@ -1,0 +1,17 @@
+[meta]
+clean_room = "Only manufacturer catalogue pages and supplied page images; no vendor CAD or other CAD library consulted."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand, Standard retaining-ring cantilever shafts"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page880.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/880.jpg)"
+pages = "10-017 (HTML page 880)"
+[[dimension]]
+id = 1
+item = "Ordering types, materials, hardness, finish, sizes, length ranges and increments, geometry dimensions and nominal tolerance limits"
+value = "data/configurations.csv"
+source = ["S1"]
+source_text = "Printed tables and dimensioned drawings, page 10-017"
+page = "10-017"
+status = "labelled"
+note = "Merged table cells expanded into rows. Zero in an unused column is a topology sentinel, not a published dimension. Nominal geometry; tolerances retained as catalogue data."

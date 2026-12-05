@@ -1,0 +1,1387 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-pin-shouldered-cotter-pin",
+ "name": "MISUMI Economy Shouldered cotter pivot pins",
+ "description": "MISUMI Economy Shouldered cotter pivot pins. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.pin.shouldered-cotter-pin 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): End chamfers, shoulder and thread relief omitted (appearance, approximate); n and u are retained as catalogue reference values only; Supplied nuts, retaining rings and cotter pins omitted (appearance, approximate); no accessory dimensions are published on these pages; Surface finish, plating thickness and hardness appearance (appearance, approximate); nominal dimensions only; Tap drill points and pilot extension beyond the labelled thread depth omitted (appearance, approximate); Hex head reference corner diameter C is not a tolerance-controlled dimension; six flats are modelled at the labelled across-flats B",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand, Shouldered cotter pivot pins",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page872.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/872.jpg)",
+   "pages": "10-009 (HTML page 872)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Shouldered cotter pivot pins"
+  ],
+  "keywords": [
+   "pivot",
+   "cantilever",
+   "catalogue pin"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "shouldered-cotter-pin",
+    "generator": "pin",
+    "pattern": "^(E-GSHCLGHN|E-PHCLGHN|E-SHCLGHN|E-GHCLGN|E-HCLGHN|E-PHCLGN|E-SHCLGN|E-HCLGN)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "E-HCLGN4-5"
+    ],
+    "negative": [
+     "E-UNKNOWN6-20",
+     "E-HCLGN"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "key",
+     "enum": [
+      "E-HCLGN4",
+      "E-HCLGN5",
+      "E-HCLGN6",
+      "E-HCLGN8",
+      "E-HCLGN10",
+      "E-HCLGN12",
+      "E-HCLGN13",
+      "E-HCLGN14",
+      "E-HCLGN15",
+      "E-HCLGN16",
+      "E-HCLGN17",
+      "E-HCLGN18",
+      "E-HCLGN20",
+      "E-HCLGN22",
+      "E-HCLGN25",
+      "E-HCLGHN4",
+      "E-HCLGHN5",
+      "E-HCLGHN6",
+      "E-HCLGHN8",
+      "E-HCLGHN10",
+      "E-HCLGHN12",
+      "E-HCLGHN13",
+      "E-HCLGHN14",
+      "E-HCLGHN15",
+      "E-HCLGHN16",
+      "E-HCLGHN17",
+      "E-HCLGHN18",
+      "E-HCLGHN20",
+      "E-HCLGHN22",
+      "E-HCLGHN25",
+      "E-PHCLGN3",
+      "E-PHCLGN4",
+      "E-PHCLGN5",
+      "E-PHCLGN6",
+      "E-PHCLGN8",
+      "E-PHCLGN10",
+      "E-PHCLGN12",
+      "E-PHCLGN13",
+      "E-PHCLGN14",
+      "E-PHCLGN15",
+      "E-PHCLGN16",
+      "E-PHCLGN17",
+      "E-PHCLGN18",
+      "E-PHCLGN20",
+      "E-PHCLGN22",
+      "E-PHCLGN25",
+      "E-PHCLGHN4",
+      "E-PHCLGHN5",
+      "E-PHCLGHN6",
+      "E-PHCLGHN8",
+      "E-PHCLGHN10",
+      "E-PHCLGHN12",
+      "E-PHCLGHN13",
+      "E-PHCLGHN14",
+      "E-PHCLGHN15",
+      "E-PHCLGHN16",
+      "E-PHCLGHN17",
+      "E-PHCLGHN18",
+      "E-PHCLGHN20",
+      "E-PHCLGHN22",
+      "E-PHCLGHN25",
+      "E-GHCLGN3",
+      "E-GHCLGN4",
+      "E-GHCLGN5",
+      "E-GHCLGN6",
+      "E-GHCLGN8",
+      "E-GHCLGN10",
+      "E-GHCLGN12",
+      "E-GHCLGN13",
+      "E-GHCLGN14",
+      "E-GHCLGN15",
+      "E-GHCLGN16",
+      "E-GHCLGN17",
+      "E-GHCLGN18",
+      "E-GHCLGN20",
+      "E-GHCLGN22",
+      "E-GHCLGN25",
+      "E-SHCLGN3",
+      "E-SHCLGN4",
+      "E-SHCLGN5",
+      "E-SHCLGN6",
+      "E-SHCLGN8",
+      "E-SHCLGN10",
+      "E-SHCLGN12",
+      "E-SHCLGN13",
+      "E-SHCLGN14",
+      "E-SHCLGN15",
+      "E-SHCLGN16",
+      "E-SHCLGN17",
+      "E-SHCLGN18",
+      "E-SHCLGN20",
+      "E-SHCLGN22",
+      "E-SHCLGN25",
+      "E-SHCLGHN3",
+      "E-SHCLGHN4",
+      "E-SHCLGHN5",
+      "E-SHCLGHN6",
+      "E-SHCLGHN8",
+      "E-SHCLGHN10",
+      "E-SHCLGHN12",
+      "E-SHCLGHN13",
+      "E-SHCLGHN14",
+      "E-SHCLGHN15",
+      "E-SHCLGHN16",
+      "E-SHCLGHN17",
+      "E-SHCLGHN18",
+      "E-SHCLGHN20",
+      "E-SHCLGHN22",
+      "E-SHCLGHN25",
+      "E-GSHCLGHN3",
+      "E-GSHCLGHN4",
+      "E-GSHCLGHN5",
+      "E-GSHCLGHN6",
+      "E-GSHCLGHN8",
+      "E-GSHCLGHN10",
+      "E-GSHCLGHN12",
+      "E-GSHCLGHN13",
+      "E-GSHCLGHN14",
+      "E-GSHCLGHN15",
+      "E-GSHCLGHN16",
+      "E-GSHCLGHN17",
+      "E-GSHCLGHN18",
+      "E-GSHCLGHN20",
+      "E-GSHCLGHN22",
+      "E-GSHCLGHN25"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "input_length",
+     "decimal": {
+      "min": 0,
+      "max": 99999,
+      "digits": 6
+     }
+    }
+   ]
+  ],
+  "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+ },
+ "tables": {
+  "configurations": {
+   "columns": {
+    "key": "text",
+    "type": "text",
+    "size": "text",
+    "kind": "text",
+    "tolerance": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "step": "number",
+    "H": "number",
+    "T": "number",
+    "B": "number",
+    "E": "number",
+    "M": "number",
+    "F": "number",
+    "N": "number",
+    "m": "number",
+    "d": "number",
+    "delta": "number",
+    "u": "number",
+    "n_ref": "number",
+    "upper": "number",
+    "lower": "number",
+    "m_upper": "number",
+    "d_upper": "number",
+    "d_lower": "number",
+    "W": "number",
+    "Ymin": "number",
+    "Ymax": "number",
+    "Fmin": "number",
+    "Fmax": "number",
+    "Nmin": "number",
+    "Nmax": "number",
+    "MA": "text",
+    "tmin": "number",
+    "a": "number",
+    "flat_depth": "number",
+    "flat_length": "number",
+    "flat_threshold": "number",
+    "L_upper": "number",
+    "Y_tol": "number",
+    "W_lower": "number",
+    "material": "text",
+    "hardness": "text",
+    "surface": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "configurable": "number",
+    "ma0": "number",
+    "ma1": "number",
+    "ma2": "number",
+    "ma3": "number",
+    "min0": "number",
+    "min1": "number",
+    "min2": "number",
+    "min3": "number"
+   },
+   "key": [
+    "key"
+   ],
+   "csv": "key,type,size,kind,tolerance,D,lmin,lmax,step,H,T,B,E,M,F,N,m,d,delta,u,n_ref,upper,lower,m_upper,d_upper,d_lower,W,Ymin,Ymax,Fmin,Fmax,Nmin,Nmax,MA,tmin,a,flat_depth,flat_length,flat_threshold,L_upper,Y_tol,W_lower,material,hardness,surface,source,page,status,configurable,ma0,ma1,ma2,ma3,min0,min1,min2,min3\nE-HCLGN4,E-HCLGN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN5,E-HCLGN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN6,E-HCLGN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN8,E-HCLGN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN10,E-HCLGN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN12,E-HCLGN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN13,E-HCLGN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN14,E-HCLGN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN15,E-HCLGN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN16,E-HCLGN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN17,E-HCLGN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN18,E-HCLGN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN20,E-HCLGN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN22,E-HCLGN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGN25,E-HCLGN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN4,E-HCLGHN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN5,E-HCLGHN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN6,E-HCLGHN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN8,E-HCLGHN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN10,E-HCLGHN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN12,E-HCLGHN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN13,E-HCLGHN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN14,E-HCLGHN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN15,E-HCLGHN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN16,E-HCLGHN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN17,E-HCLGHN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN18,E-HCLGHN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN20,E-HCLGHN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN22,E-HCLGHN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-HCLGHN25,E-HCLGHN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Black oxide film,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN3,E-PHCLGN,3,cotter-head,g7,3,5,50,0.1,5.5,1.5,0,0,0,0,2.5,0,0.8,4.4,2.9,1.5,-0.002,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN4,E-PHCLGN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN5,E-PHCLGN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN6,E-PHCLGN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN8,E-PHCLGN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN10,E-PHCLGN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN12,E-PHCLGN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN13,E-PHCLGN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN14,E-PHCLGN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN15,E-PHCLGN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN16,E-PHCLGN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN17,E-PHCLGN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN18,E-PHCLGN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN20,E-PHCLGN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN22,E-PHCLGN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGN25,E-PHCLGN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,-,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN4,E-PHCLGHN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN5,E-PHCLGHN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN6,E-PHCLGHN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN8,E-PHCLGHN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN10,E-PHCLGHN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN12,E-PHCLGHN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN13,E-PHCLGHN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN14,E-PHCLGHN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN15,E-PHCLGHN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN16,E-PHCLGHN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN17,E-PHCLGHN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN18,E-PHCLGHN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN20,E-PHCLGHN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN22,E-PHCLGHN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-PHCLGHN25,E-PHCLGHN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,HRC40~,Electroless nickel plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN3,E-GHCLGN,3,cotter-head,g7,3,5,50,0.1,5.5,1.5,0,0,0,0,2.5,0,0.8,4.4,2.9,1.5,-0.002,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN4,E-GHCLGN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN5,E-GHCLGN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN6,E-GHCLGN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN8,E-GHCLGN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN10,E-GHCLGN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN12,E-GHCLGN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN13,E-GHCLGN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN14,E-GHCLGN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN15,E-GHCLGN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN16,E-GHCLGN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN17,E-GHCLGN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN18,E-GHCLGN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN20,E-GHCLGN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN22,E-GHCLGN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GHCLGN25,E-GHCLGN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,General structural steel or carbon steel,Plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN3,E-SHCLGN,3,cotter-head,g7,3,5,50,0.1,5.5,1.5,0,0,0,0,2.5,0,0.8,4.4,2.9,1.5,-0.002,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN4,E-SHCLGN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN5,E-SHCLGN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN6,E-SHCLGN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN8,E-SHCLGN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN10,E-SHCLGN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN12,E-SHCLGN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN13,E-SHCLGN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN14,E-SHCLGN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN15,E-SHCLGN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN16,E-SHCLGN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN17,E-SHCLGN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN18,E-SHCLGN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN20,E-SHCLGN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN22,E-SHCLGN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGN25,E-SHCLGN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS304 equivalent,-,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN3,E-SHCLGHN,3,cotter-head,g7,3,5,50,0.1,5.5,1.5,0,0,0,0,2.5,0,0.8,4.4,2.9,1.5,-0.002,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN4,E-SHCLGHN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN5,E-SHCLGHN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN6,E-SHCLGHN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN8,E-SHCLGHN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN10,E-SHCLGHN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN12,E-SHCLGHN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN13,E-SHCLGHN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN14,E-SHCLGHN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN15,E-SHCLGHN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN16,E-SHCLGHN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN17,E-SHCLGHN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN18,E-SHCLGHN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN20,E-SHCLGHN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN22,E-SHCLGHN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-SHCLGHN25,E-SHCLGHN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~,-,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN3,E-GSHCLGHN,3,cotter-head,g7,3,5,50,0.1,5.5,1.5,0,0,0,0,2.5,0,0.8,4.4,2.9,1.5,-0.002,-0.012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN4,E-GSHCLGHN,4,cotter-head,g7,4,5,50,0.1,6.5,1.5,0,0,0,0,2.5,0,1,4.5,3.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN5,E-GSHCLGHN,5,cotter-head,g7,5,10,60,0.1,8,1.5,0,0,0,0,3.5,0,1.2,5.6,4.9,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN6,E-GSHCLGHN,6,cotter-head,g7,6,10,100,0.1,9,1.5,0,0,0,0,3.5,0,1.6,5.8,5.8,1.5,-0.004,-0.016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN8,E-GSHCLGHN,8,cotter-head,g7,8,10,100,0.1,12,2,0,0,0,0,4,0,2,7,7.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN10,E-GSHCLGHN,10,cotter-head,g7,10,15,100,0.1,14,2,0,0,0,0,5,0,2.5,8.25,9.8,1.5,-0.005,-0.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN12,E-GSHCLGHN,12,cotter-head,g7,12,15,150,0.1,17,3,0,0,0,0,6,0,3.2,10.6,11.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN13,E-GSHCLGHN,13,cotter-head,g7,13,20,150,0.1,18,3,0,0,0,0,7,0,4,12,12.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN14,E-GSHCLGHN,14,cotter-head,g7,14,20,150,0.1,19,3,0,0,0,0,7,0,4,12,13.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN15,E-GSHCLGHN,15,cotter-head,g7,15,20,150,0.1,20,3,0,0,0,0,7,0,4,12,14.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN16,E-GSHCLGHN,16,cotter-head,g7,16,20,150,0.1,21,3,0,0,0,0,7,0,4,12,15.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN17,E-GSHCLGHN,17,cotter-head,g7,17,20,150,0.1,22,3,0,0,0,0,7,0,4,12,16.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN18,E-GSHCLGHN,18,cotter-head,g7,18,20,150,0.1,23,3,0,0,0,0,7,0,4,12,17.8,1.5,-0.006,-0.024,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN20,E-GSHCLGHN,20,cotter-head,g7,20,20,150,0.1,26,4,0,0,0,0,8,0,5,14.5,19.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN22,E-GSHCLGHN,22,cotter-head,g7,22,20,150,0.1,27,4,0,0,0,0,8,0,5,14.5,21.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\nE-GSHCLGHN25,E-GSHCLGHN,25,cotter-head,g7,25,20,150,0.1,30,4,0,0,0,0,9,0,5,15.5,24.8,1.5,-0.007,-0.028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,SUS440C equivalent,HRC45~; plating hardness 750HV~,Hard chrome plating,S1,10-009,labelled,0,-1,-1,-1,-1,0,0,0,0\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "configurations",
+   "as": "r",
+   "key": {
+    "key": "key"
+   },
+   "missing": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "upper(code_in)"
+  },
+  {
+   "name": "L",
+   "expr": "input_length"
+  },
+  {
+   "name": "Y",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "F",
+   "expr": "r.F"
+  },
+  {
+   "name": "N",
+   "expr": "r.N"
+  },
+  {
+   "name": "MA",
+   "expr": "0"
+  },
+  {
+   "name": "E",
+   "expr": "r.E"
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "lmin",
+   "expr": "r.lmin"
+  },
+  {
+   "name": "lmax",
+   "expr": "r.lmax"
+  },
+  {
+   "name": "step",
+   "expr": "r.step"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "T",
+   "expr": "r.T"
+  },
+  {
+   "name": "B",
+   "expr": "r.B"
+  },
+  {
+   "name": "M",
+   "expr": "r.M"
+  },
+  {
+   "name": "m",
+   "expr": "r.m"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "delta",
+   "expr": "r.delta"
+  },
+  {
+   "name": "u",
+   "expr": "r.u"
+  },
+  {
+   "name": "n_ref",
+   "expr": "r.n_ref"
+  },
+  {
+   "name": "upper",
+   "expr": "r.upper"
+  },
+  {
+   "name": "lower",
+   "expr": "r.lower"
+  },
+  {
+   "name": "m_upper",
+   "expr": "r.m_upper"
+  },
+  {
+   "name": "d_upper",
+   "expr": "r.d_upper"
+  },
+  {
+   "name": "d_lower",
+   "expr": "r.d_lower"
+  },
+  {
+   "name": "W",
+   "expr": "r.W"
+  },
+  {
+   "name": "Ymin",
+   "expr": "r.Ymin"
+  },
+  {
+   "name": "Ymax",
+   "expr": "r.Ymax"
+  },
+  {
+   "name": "Fmin",
+   "expr": "r.Fmin"
+  },
+  {
+   "name": "Fmax",
+   "expr": "r.Fmax"
+  },
+  {
+   "name": "Nmin",
+   "expr": "r.Nmin"
+  },
+  {
+   "name": "Nmax",
+   "expr": "r.Nmax"
+  },
+  {
+   "name": "tmin",
+   "expr": "r.tmin"
+  },
+  {
+   "name": "a",
+   "expr": "r.a"
+  },
+  {
+   "name": "flat_depth",
+   "expr": "r.flat_depth"
+  },
+  {
+   "name": "flat_length",
+   "expr": "r.flat_length"
+  },
+  {
+   "name": "flat_threshold",
+   "expr": "r.flat_threshold"
+  },
+  {
+   "name": "L_upper",
+   "expr": "r.L_upper"
+  },
+  {
+   "name": "Y_tol",
+   "expr": "r.Y_tol"
+  },
+  {
+   "name": "W_lower",
+   "expr": "r.W_lower"
+  },
+  {
+   "name": "wrench_span",
+   "expr": "Y < flat_threshold ? Y : flat_length"
+  },
+  {
+   "name": "tip",
+   "expr": "r.N"
+  },
+  {
+   "name": "mount_length",
+   "expr": "r.configurable == 1 ? N : M*1.5"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(code, \"; \", r.material, \"; \", r.surface, \"; diameter tolerance \", r.tolerance, \" (\", fmt(upper,3), \"/\", fmt(lower,3), \" mm); nominal catalogue dimensions.\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "L < lmin || L > lmax || abs(L/step-round(L/step)) > 0.0000001",
+   "refuse": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Turned profile"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      "${L+delta-T}",
+      0
+     ],
+     [
+      "${L+delta-T}",
+      "${D/2}"
+     ],
+     [
+      0,
+      "${D/2}"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "body_name": "${code}",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${H}",
+    "height": "${T}",
+    "base": [
+     "${-T}",
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "${code}"
+    ],
+    "body_name": "${code}",
+    "name": "Head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${d}",
+    "height": "${D+2}",
+    "base": [
+     "${L+d/2}",
+     0,
+     "${-D/2-1}"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "${code}"
+    ],
+    "name": "Cotter hole 1"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${r.material}; ${r.surface}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-HCLGN4-5",
+   "dimensions": {
+    "D": 4.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 2.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 6.5
+   }
+  },
+  {
+   "code": "E-HCLGN5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-HCLGN6-100",
+   "dimensions": {
+    "D": 6.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-HCLGN8-100",
+   "dimensions": {
+    "D": 8.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 4.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-HCLGN10-100",
+   "dimensions": {
+    "D": 10.0,
+    "L": 100.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-HCLGN13-20",
+   "dimensions": {
+    "D": 13.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-HCLGN14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 19.0
+   }
+  },
+  {
+   "code": "E-HCLGN15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-HCLGN16-150",
+   "dimensions": {
+    "D": 16.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 21.0
+   }
+  },
+  {
+   "code": "E-HCLGN17-150",
+   "dimensions": {
+    "D": 17.0,
+    "L": 150.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-HCLGN20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 26.0
+   }
+  },
+  {
+   "code": "E-HCLGN22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-HCLGN25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 9.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-HCLGHN5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-HCLGHN8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 4.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-HCLGHN12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-HCLGHN15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-HCLGHN17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-HCLGHN20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 26.0
+   }
+  },
+  {
+   "code": "E-PHCLGN3-5",
+   "dimensions": {
+    "D": 3.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 2.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 5.5
+   }
+  },
+  {
+   "code": "E-PHCLGN5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-PHCLGN8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 4.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-PHCLGN13-20",
+   "dimensions": {
+    "D": 13.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-PHCLGN15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-PHCLGN18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 23.0
+   }
+  },
+  {
+   "code": "E-PHCLGN22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-PHCLGHN4-5",
+   "dimensions": {
+    "D": 4.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 2.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 6.5
+   }
+  },
+  {
+   "code": "E-PHCLGHN8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 4.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-PHCLGHN12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-PHCLGHN14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 19.0
+   }
+  },
+  {
+   "code": "E-PHCLGHN17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-PHCLGHN20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 26.0
+   }
+  },
+  {
+   "code": "E-PHCLGHN25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 9.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-GHCLGN5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-GHCLGN8-10",
+   "dimensions": {
+    "D": 8.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 4.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 12.0
+   }
+  },
+  {
+   "code": "E-GHCLGN12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-GHCLGN15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-GHCLGN17-20",
+   "dimensions": {
+    "D": 17.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 22.0
+   }
+  },
+  {
+   "code": "E-GHCLGN22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SHCLGN3-5",
+   "dimensions": {
+    "D": 3.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 2.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 5.5
+   }
+  },
+  {
+   "code": "E-SHCLGN5-10",
+   "dimensions": {
+    "D": 5.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 8.0
+   }
+  },
+  {
+   "code": "E-SHCLGN10-15",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-SHCLGN13-20",
+   "dimensions": {
+    "D": 13.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-SHCLGN15-20",
+   "dimensions": {
+    "D": 15.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 20.0
+   }
+  },
+  {
+   "code": "E-SHCLGN18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 23.0
+   }
+  },
+  {
+   "code": "E-SHCLGN22-20",
+   "dimensions": {
+    "D": 22.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 27.0
+   }
+  },
+  {
+   "code": "E-SHCLGHN3-5",
+   "dimensions": {
+    "D": 3.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 2.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 5.5
+   }
+  },
+  {
+   "code": "E-SHCLGHN6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-SHCLGHN10-15",
+   "dimensions": {
+    "D": 10.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 5.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 14.0
+   }
+  },
+  {
+   "code": "E-SHCLGHN13-20",
+   "dimensions": {
+    "D": 13.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 18.0
+   }
+  },
+  {
+   "code": "E-SHCLGHN16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 21.0
+   }
+  },
+  {
+   "code": "E-SHCLGHN18-20",
+   "dimensions": {
+    "D": 18.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 23.0
+   }
+  },
+  {
+   "code": "E-SHCLGHN25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 9.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-GSHCLGHN4-5",
+   "dimensions": {
+    "D": 4.0,
+    "L": 5.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 2.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 6.5
+   }
+  },
+  {
+   "code": "E-GSHCLGHN6-10",
+   "dimensions": {
+    "D": 6.0,
+    "L": 10.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 3.5,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 9.0
+   }
+  },
+  {
+   "code": "E-GSHCLGHN12-15",
+   "dimensions": {
+    "D": 12.0,
+    "L": 15.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 6.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 17.0
+   }
+  },
+  {
+   "code": "E-GSHCLGHN14-20",
+   "dimensions": {
+    "D": 14.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 19.0
+   }
+  },
+  {
+   "code": "E-GSHCLGHN16-20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 7.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 21.0
+   }
+  },
+  {
+   "code": "E-GSHCLGHN20-20",
+   "dimensions": {
+    "D": 20.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 8.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 26.0
+   }
+  },
+  {
+   "code": "E-GSHCLGHN25-20",
+   "dimensions": {
+    "D": 25.0,
+    "L": 20.0,
+    "Y": 0.0,
+    "F": 0.0,
+    "N": 9.0,
+    "M": 0.0,
+    "MA": 0.0,
+    "H": 30.0
+   }
+  },
+  {
+   "code": "E-HCLGN4-5-X1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-HCLGN4-5-F1",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-HCLGN4-0",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-HCLGN4-9999",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-UNKNOWN6-20",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-HCLGN3-5",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-HCLGHN3-5",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  },
+  {
+   "code": "E-PHCLGHN3-5",
+   "invalid": true,
+   "message_contains": "Unsupported ordering code or option combination; select a type, size, length and options from the catalogue table"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.pin.shouldered-cotter-pin",
+  "version": "0.1.1",
+  "sources_hash": "sha256:d4511da4c855d08dd23a5d949164bf267aa666e4dc447cf10455d47d80e5d34f",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

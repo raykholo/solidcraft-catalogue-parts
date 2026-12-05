@@ -5102,6 +5102,41 @@
    "sources_hash": "sha256:80898177f398f6d31f6f30af7db69d4543d0a0a16b59d94d43a9a79d7e170184"
   },
   {
+   "id": "misumi.pin.hex-ring-shaft",
+   "name": "MISUMI Economy Hex head retaining-ring cantilever shafts",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Hex head retaining-ring cantilever shafts"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "hex-ring-shaft",
+     "generator": "pin",
+     "pattern": "^(E-PLXNAA|E-SLXNAA|E-LXNAA|E-PLXAA|E-SLXAA|E-LXAA)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-LXAA3-17-F25"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-LXAA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/hex-ring-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:c767168efe7616663c88c0dc0f0afef1c3aa082efd19456bc0cb2cf12a404eeb"
+  },
+  {
    "id": "misumi.pin.locating-bushing",
    "name": "MISUMI Economy locating bushing",
    "version": "0.1.1",
@@ -5136,6 +5171,117 @@
    "path": "vendors/misumi/pin/locating-bushing",
    "level": "Checked",
    "sources_hash": "sha256:960f0e5a5c067a32271e6a64ca2621d7cd2711fc260de0d3d37da1f7aa044195"
+  },
+  {
+   "id": "misumi.pin.lock-nut-pin",
+   "name": "MISUMI Economy Shouldered lock-nut pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shouldered lock-nut pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "lock-nut-pin",
+     "generator": "pin",
+     "pattern": "^(E-PCLBGHNU|E-SCLBGHNU|E-CLBGHNU|E-PCLBGHN|E-PCLBGNU|E-SCLBGHN|E-SCLBGNU|E-CLBGHN|E-CLBGNU|E-GCLBGN|E-PCLBGN|E-SCLBGN|E-CLBGN)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-CLBGN4-5"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-CLBGN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/lock-nut-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:18cfa45a6e472739ca629eaad97b8ef0c987ae878725370569d2847c96afbec5"
+  },
+  {
+   "id": "misumi.pin.low-head-lock-nut-pin",
+   "name": "MISUMI Economy Low hex socket head lock-nut pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Low hex socket head lock-nut pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "low-head-lock-nut-pin",
+     "generator": "pin",
+     "pattern": "^(E-SCLBKH|E-CLBKH|E-SCLBK|E-CLBK)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-CLBK4-10"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-CLBK"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/low-head-lock-nut-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:ada94d72d72c768af5cb707d9af96e3dcaeb3da0516f2c09f5502f0f8b91453d"
+  },
+  {
+   "id": "misumi.pin.pivot-pin",
+   "name": "MISUMI Economy fixed-length shouldered and straight retaining-ring pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pivot pin",
+    "Retaining-ring pin"
+   ],
+   "keywords": [
+    "shouldered pin",
+    "straight pin",
+    "hinge pin"
+   ],
+   "matches": [
+    {
+     "id": "fixed-pivot-pin",
+     "generator": "pin",
+     "pattern": "^C-(?:HCDG|CDG)(?P<d>\\d+)-(?P<length>\\d+)$",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "C-HCDG8-25",
+      "C-CDG8-25"
+     ],
+     "negative_examples": [
+      "C-HCDG",
+      "E-HCCG3-5",
+      "C-CDG8-25-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/pivot-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:51b93e91ca0109be38cc9722163bd1cafa46bd07f7f8e1d21486ff037ec22b96"
   },
   {
    "id": "misumi.pin.pusher-small-tapped-flat",
@@ -5454,6 +5600,76 @@
    "sources_hash": "sha256:e653f0608c3f220fdbae4cb35823b2f7c0f183587319f2e2b88570711173b818"
   },
   {
+   "id": "misumi.pin.screw-ring-shaft",
+   "name": "MISUMI Economy Screw mount retaining-ring cantilever shafts",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Screw mount retaining-ring cantilever shafts"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "screw-ring-shaft",
+     "generator": "pin",
+     "pattern": "^(E-PFXHA|E-SFXHA|E-FXHA)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-FXHA6-17-F25"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-FXHA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/screw-ring-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:fe22b2cb4b7eaf7d2b9b1de1208c3e57bc984e5e803bdcc2493e7eb0952e6ed7"
+  },
+  {
+   "id": "misumi.pin.screw-tapped-shaft",
+   "name": "MISUMI Economy Screw mount tapped-end cantilever shafts",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Screw mount tapped-end cantilever shafts"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "screw-tapped-shaft",
+     "generator": "pin",
+     "pattern": "^(E-PHFXHB|E-PFXHB|E-SFXHB|E-FXHB)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-FXHB6-17-F25-MA3"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-FXHB"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/screw-tapped-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:dbba40364521ebc8ad92105733e405002a390ce5e138d22b54366b2bc422b4bd"
+  },
+  {
    "id": "misumi.pin.shouldered-configurable",
    "name": "MISUMI Economy shouldered configurable",
    "version": "0.1.1",
@@ -5490,6 +5706,41 @@
    "sources_hash": "sha256:849d9c7a2d6aa5e7ccce7e13027dbf10979b1e88c3a25d06f0956ae123a246aa"
   },
   {
+   "id": "misumi.pin.shouldered-cotter-pin",
+   "name": "MISUMI Economy Shouldered cotter pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shouldered cotter pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "shouldered-cotter-pin",
+     "generator": "pin",
+     "pattern": "^(E-GSHCLGHN|E-PHCLGHN|E-SHCLGHN|E-GHCLGN|E-HCLGHN|E-PHCLGN|E-SHCLGN|E-HCLGN)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-HCLGN4-5"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-HCLGN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/shouldered-cotter-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:d4511da4c855d08dd23a5d949164bf267aa666e4dc447cf10455d47d80e5d34f"
+  },
+  {
    "id": "misumi.pin.shouldered-fixing-groove",
    "name": "MISUMI Economy shouldered fixing groove",
    "version": "0.1.1",
@@ -5524,6 +5775,41 @@
    "path": "vendors/misumi/pin/shouldered-fixing-groove",
    "level": "Checked",
    "sources_hash": "sha256:af24e8cf2b46a25fa9e8e47f43b4b15a9671c46b94306cb8ee574cce21b4d8cf"
+  },
+  {
+   "id": "misumi.pin.shouldered-ring-pin",
+   "name": "MISUMI Economy Shouldered retaining-ring pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shouldered retaining-ring pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "shouldered-ring-pin",
+     "generator": "pin",
+     "pattern": "^(E-GSHCCGH|E-PHCCGH|E-SHCCGH|E-GHCCG|E-HCCGH|E-PHCCG|E-SHCCG|E-HCCG)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-HCCG2-5"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-HCCG"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/shouldered-ring-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:1b68f5a8000efd022db1a648021e063def046ee859551ad855aee0a53b067bf5"
   },
   {
    "id": "misumi.pin.shouldered-thin",
@@ -5668,6 +5954,146 @@
    "sources_hash": "sha256:a6a29ae6a92ff7baf3adb5d433a1167d7e7e1468d25c8745f50a2f8ddc6473ed"
   },
   {
+   "id": "misumi.pin.socket-lock-nut-pin",
+   "name": "MISUMI Economy Hex socket head lock-nut pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Hex socket head lock-nut pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "socket-lock-nut-pin",
+     "generator": "pin",
+     "pattern": "^(E-GSCLBRU|E-PCLBRHU|E-SCLBRHU|E-CLBRHU|E-GCLBRU|E-GSCLBR|E-PCLBRH|E-PCLBRU|E-SCLBRH|E-SCLBRU|E-CLBRH|E-CLBRU|E-GCLBR|E-PCLBR|E-SCLBR|E-CLBR)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-CLBR4-10"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-CLBR"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/socket-lock-nut-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:faffbaff670834b796300ecc3a3dbed7894237e3ed8b694baec8782dee109f59"
+  },
+  {
+   "id": "misumi.pin.socket-tapped-pin",
+   "name": "MISUMI Economy Hex socket head tapped pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Hex socket head tapped pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "socket-tapped-pin",
+     "generator": "pin",
+     "pattern": "^(E-PCLBRHM|E-SCLBRHM|E-CLBRHM|E-GCLBRM|E-PCLBRM|E-SCLBRM|E-CLBRM)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-CLBRM6-15"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-CLBRM"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/socket-tapped-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:6be7265b50103230de986021501dbf8af30cd6266765dd8c42cc6c95817c396f"
+  },
+  {
+   "id": "misumi.pin.standard-ring-shaft",
+   "name": "MISUMI Economy Standard retaining-ring cantilever shafts",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Standard retaining-ring cantilever shafts"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "standard-ring-shaft",
+     "generator": "pin",
+     "pattern": "^(E-PFXNAA|E-SFXNAA|E-FXNAA|E-HFXAA|E-PFXAA|E-SFXAA|E-FXAA)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-FXAA3-17-F25"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-FXAA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/standard-ring-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:f81e1a16c4d6f8e2d68ef790c99059d9c00ad4c87188b374a4ee143ad5601c85"
+  },
+  {
+   "id": "misumi.pin.standard-tapped-shaft",
+   "name": "MISUMI Economy Standard tapped-end cantilever shafts",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Standard tapped-end cantilever shafts"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "standard-tapped-shaft",
+     "generator": "pin",
+     "pattern": "^(E-PFXNAB|E-PHFXAB|E-SFXNAB|E-FXNAB|E-PFXAB|E-SFXAB|E-FXAB)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-FXAB6-17-F25-MA3"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-FXAB"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/standard-tapped-shaft",
+   "level": "Checked",
+   "sources_hash": "sha256:6a5e9fb95cde0995c37ef4b23f33905a84f06cb6f237a21f5d08d48fad61662a"
+  },
+  {
    "id": "misumi.pin.straight-configurable",
    "name": "MISUMI Economy straight configurable",
    "version": "0.1.1",
@@ -5701,6 +6127,41 @@
    "path": "vendors/misumi/pin/straight-configurable",
    "level": "Checked",
    "sources_hash": "sha256:f500081aa455e636ff6b6b7964a10c13fd5056901ad95eb63f08ef4dfe32f136"
+  },
+  {
+   "id": "misumi.pin.straight-cotter-pin",
+   "name": "MISUMI Economy Straight cotter pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Straight cotter pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "straight-cotter-pin",
+     "generator": "pin",
+     "pattern": "^(E-PCLGHN|E-SCLGHN|E-CLGHN|E-GCLGN|E-PCLGN|E-SCLGN|E-CLGN)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-CLGN4-5"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-CLGN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/straight-cotter-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:c8dc6151fb8a4c0ff9aef61069048d8b46fa6274659019249bcae116718cbf12"
   },
   {
    "id": "misumi.pin.straight-fixing-groove",
@@ -5739,6 +6200,41 @@
    "sources_hash": "sha256:8ae28fcd3e5d5c3972e9113ec38c3214d0006c8876ebf0ff87aaf54800da93c2"
   },
   {
+   "id": "misumi.pin.straight-ring-pin",
+   "name": "MISUMI Economy Straight retaining-ring pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Straight retaining-ring pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "straight-ring-pin",
+     "generator": "pin",
+     "pattern": "^(E-GSCCGH|E-PCCGH|E-SCCGH|E-CCGH|E-GCCG|E-PCCG|E-SCCG|E-CCG)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-CCG2-5"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-CCG"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/straight-ring-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:4751e700055d91abffe7c3ece5034c1543a0cf7521a1b957cbe16a202879ffd9"
+  },
+  {
    "id": "misumi.pin.straight-thin",
    "name": "MISUMI Economy straight thin",
    "version": "0.1.1",
@@ -5774,6 +6270,41 @@
    "sources_hash": "sha256:9a72703849afc87d9468d39ac7b561e3603e1a19df3150d00f3eb5efa2a999c2"
   },
   {
+   "id": "misumi.pin.tapped-pin",
+   "name": "MISUMI Economy Shouldered tapped pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Shouldered tapped pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "tapped-pin",
+     "generator": "pin",
+     "pattern": "^(E-GSHCLBHM|E-PHCLBHM|E-SHCLBHM|E-GHCLBM|E-HCLBHM|E-PHCLBM|E-SHCLBM|E-HCLBM)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-HCLBM6-15"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-HCLBM"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/tapped-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:2636c1481de298b887b9e80d08b0d5dc2ffef84bddaa97e66575b77eb0e385b7"
+  },
+  {
    "id": "misumi.pin.three-hole-flanged",
    "name": "MISUMI Economy three hole flanged",
    "version": "0.1.1",
@@ -5807,6 +6338,146 @@
    "path": "vendors/misumi/pin/three-hole-flanged",
    "level": "Checked",
    "sources_hash": "sha256:88294a84504699208e4d3f51b4fc07bc22933d6eee647da814a6384d59a25889"
+  },
+  {
+   "id": "misumi.pin.tolerance-lock-nut-pin",
+   "name": "MISUMI Economy Tolerance-selectable lock-nut pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tolerance-selectable lock-nut pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "tolerance-lock-nut-pin",
+     "generator": "pin",
+     "pattern": "^(E-KCLSHB|E-PKCLHB|E-KCLHB|E-KCLSB|E-PKCLB|E-KCLB)(?:LF|M|P|H|F|C)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-KCLBM4-5"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-KCLB"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/tolerance-lock-nut-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:40b8b391d831663e007496698be7c5d5d2c5471ff23377f54d1c8c3c5eca02a6"
+  },
+  {
+   "id": "misumi.pin.tolerance-ring-pin",
+   "name": "MISUMI Economy Tolerance-selectable retaining-ring pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tolerance-selectable retaining-ring pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "tolerance-ring-pin",
+     "generator": "pin",
+     "pattern": "^(E-KCLSHC|E-PKCLHC|E-KCLHC|E-KCLSC|E-PKCLC|E-KCLC)(?:LF|M|P|H|F|C)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-KCLCM2-5"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-KCLC"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/tolerance-ring-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:00729b1552d2514280624db49cbd74ceac9d871fecf38612d0d8bccd6ab55e3c"
+  },
+  {
+   "id": "misumi.pin.tolerance-set-screw-pin",
+   "name": "MISUMI Economy Tolerance-selectable set-screw flat pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tolerance-selectable set-screw flat pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "tolerance-set-screw-pin",
+     "generator": "pin",
+     "pattern": "^(E-KCLSHS|E-PKCLHS|E-KCLHS|E-KCLSS|E-PKCLS|E-KCLS)(?:LF|M|P|H|F|C)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-KCLSM3-5-F0-E1"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-KCLS"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/tolerance-set-screw-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:0be9438e15c42acf93ed7dc2d2a94ee8ce41e63e3f90f34899dd87442aece1ad"
+  },
+  {
+   "id": "misumi.pin.tolerance-tapped-pin",
+   "name": "MISUMI Economy Tolerance-selectable both-ends-tapped pivot pins",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tolerance-selectable both-ends-tapped pivot pins"
+   ],
+   "keywords": [
+    "pivot",
+    "cantilever",
+    "catalogue pin"
+   ],
+   "matches": [
+    {
+     "id": "tolerance-tapped-pin",
+     "generator": "pin",
+     "pattern": "^(E-KCLSHM|E-PKCLHM|E-KCLHM|E-KCLSM|E-PKCLM|E-KCLM)(?:LF|M|P|H|F|C)[0-9]+A?-[0-9]+(?:\\.[0-9]+)?(?:-[A-Z]+[0-9]+(?:\\.[0-9]+)?)*$",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "E-KCLMM6-20"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN6-20",
+      "E-KCLM"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pin/tolerance-tapped-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:7e0159ab00828e74c9bb5c734e0e7eb2eb525121f89d6da01b8c1d8f82f8de68"
   },
   {
    "id": "misumi.pulley.idler",
