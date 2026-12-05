@@ -19,6 +19,8 @@ def main():
     checked=0
     for folder in sorted(Path(__file__).resolve().parent.iterdir()):
         if not (folder/'generator.toml').exists():continue
+        # Screw robots share this series folder and have their own data layout.
+        if not folder.name.startswith(('mtb','mcb','mutb')):continue
         gen=registry.Generator(folder)
         assert not validate(gen.manifest,schema), (gen.id,validate(gen.manifest,schema))
         rows,d,a,o=belt.load(folder)

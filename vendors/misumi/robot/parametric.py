@@ -21,9 +21,9 @@ pattern = "{{raw}}"
 '''
 
 
-def build(folder, package_only=False):
+def build(folder, pkg, package_only=False):
     folder=Path(folder); rows,d,a,o=belt.load(folder); slug=folder.name
-    pkg=folder/'parametric'/slug; pkg.mkdir(parents=True,exist_ok=True)
+    pkg.mkdir(parents=True,exist_ok=True)
     (pkg/'generator.toml').write_text(manifest(folder))
     for name in ('strokes','dimensions','appearance','ordering'):
         raw=list(__import__('csv').DictReader((folder/f'data/{name}.csv').open()))
