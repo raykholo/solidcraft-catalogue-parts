@@ -1,0 +1,28 @@
+id = "misumi.roundbelt.idler-narrow"
+name = "MISUMI Economy round belt idler, narrow"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-MBF28-2.6"
+[entry]
+build = "idler:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Round belt idler"]
+keywords = ["idler", "round belt", "narrow"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "idler-narrow"
+generator = "idler-narrow"
+pattern = '^E-MBF(?:N[MAS]?|[MAS]?)\d+-\d+(?:\.\d+)?$'
+flags = "i"
+confidence = "exact"
+examples = ["E-MBF28-2.6", "E-MBFNA28-2.6"]
+negative_examples = ["E-MBF40", "E-MBF40-2-BOLT"]
+[inputs]
+type = { choices = ["E-MBF", "E-MBFM", "E-MBFA", "E-MBFS", "E-MBFN", "E-MBFNM", "E-MBFNA", "E-MBFNS"] }
+pitch_diameter = { note = "Listed PD and R combinations only" }
+groove_radius = { note = "Select R from data/sizes.csv" }
+[guarantee]
+not_guaranteed = ["Bearing internals, retaining rings, swage, shoulder diameter, thread helices, wrench socket, chamfers and finishes (appearance, approximate)", "Nominal dimensions only; no load rating or manufacturing tolerance simulation"]

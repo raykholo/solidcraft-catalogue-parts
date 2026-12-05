@@ -10911,6 +10911,78 @@
    "sources_hash": "sha256:8186379f3d46243fb80b17cdc410c9ba4b12e9009031e377ebde31c8dd094c4f"
   },
   {
+   "id": "misumi.roundbelt.idler-narrow",
+   "name": "MISUMI Economy round belt idler, narrow",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Round belt idler"
+   ],
+   "keywords": [
+    "idler",
+    "round belt",
+    "narrow"
+   ],
+   "matches": [
+    {
+     "id": "idler-narrow",
+     "generator": "idler-narrow",
+     "pattern": "^E-MBF(?:N[MAS]?|[MAS]?)\\d+-\\d+(?:\\.\\d+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-MBF28-2.6",
+      "E-MBFNA28-2.6"
+     ],
+     "negative_examples": [
+      "E-MBF40",
+      "E-MBF40-2-BOLT"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roundbelt/idler-narrow",
+   "level": "Checked",
+   "sources_hash": "sha256:b5c0a5cf51d1b1d1909fa17a1541818082d03d71a556678cdc6f2ce3bc0dd0fe"
+  },
+  {
+   "id": "misumi.roundbelt.idler-wide",
+   "name": "MISUMI Economy round belt idler, wide",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Round belt idler"
+   ],
+   "keywords": [
+    "idler",
+    "round belt",
+    "wide"
+   ],
+   "matches": [
+    {
+     "id": "idler-wide",
+     "generator": "idler-wide",
+     "pattern": "^E-MBG(?:N[MAS]?|[MAS]?)\\d+-\\d+(?:\\.\\d+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-MBG40-2",
+      "E-MBGNA28-2"
+     ],
+     "negative_examples": [
+      "E-MBG40",
+      "E-MBG40-2-BOLT"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roundbelt/idler-wide",
+   "level": "Checked",
+   "sources_hash": "sha256:c186bc692c3e22da0e696b93e4bdb4f8b1b6577f9d05457c90fcb4e8412ffd72"
+  },
+  {
    "id": "misumi.scs.collar",
    "name": "MISUMI Economy Series shaft collars: aluminium slit, split, slit with 2 through or 2 counterbored fixing holes, slit for bearing inner mount; steel / stainless slit and split collars with urethane",
    "version": "0.2.4",
