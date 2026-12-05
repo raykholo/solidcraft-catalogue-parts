@@ -138,10 +138,12 @@ def motor_commands(s):
         add('solid.box',length=dims[0],width=dims[1],height=dims[2],corner=corner,name='Belt cover (appearance, approximate)',body_name='Belt cover')
     if s.direction!='BC' and f['bracket_pitch']:
         for i,(dx,dy) in enumerate(((-1,-1),(-1,1),(1,-1),(1,1))):
-            add('solid.hole',position=[dx*f['bracket_pitch']/2,dy*f['bracket_pitch']/2,z],direction=[0,0,-1],thread=f"M{f['bracket_thread']:g}",depth=f['bracket_depth'],targets=['Belt cover'],name='Belt bracket thread '+str(i+1))
+            add('solid.cylinder',base=[dx*f['bracket_pitch']/2,dy*f['bracket_pitch']/2,z-f['bracket_depth']],axis='Z',diameter=f['bracket_thread'],height=f['bracket_depth'],operation='cut',targets=['Belt cover'],name='Belt bracket thread '+str(i+1))
     add('solid.box',length=width,width=width,height=thickness,corner=[x-width/2,y-width/2,z],name='Motor mount (appearance, approximate)',body_name='Motor mount')
     add('solid.hole',position=[x,y,z+thickness],direction=[0,0,-1],diameter=float(m['bore']),depth=thickness,targets=['Motor mount'],name='Motor locating bore')
+    # Catalogue motor interface: nominal tapped diameter and PCD (S2 motor table).
+    # Nominal cylinders match the declared thread-helix omission, as in mche14.
     pitch=float(m['pcd'])/sqrt(2)
     for i,(dx,dy) in enumerate(((-1,-1),(-1,1),(1,-1),(1,1))):
-        add('solid.hole',position=[x+dx*pitch/2,y+dy*pitch/2,z+thickness],direction=[0,0,-1],thread='M'+m['thread'],depth=thickness,targets=['Motor mount'],name='Motor interface M'+m['thread']+' thread '+str(i+1))
+        add('solid.cylinder',base=[x+dx*pitch/2,y+dy*pitch/2,z],axis='Z',diameter=float(m['thread']),height=thickness,operation='cut',targets=['Motor mount'],name='Motor interface M'+m['thread']+' thread '+str(i+1))
     return c
