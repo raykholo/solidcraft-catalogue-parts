@@ -925,6 +925,40 @@ class HarnessContracts(unittest.TestCase):
         with self.assertRaises(ValueError):
             adoption.configuration_changes(small, {"thread_size_1": "M5"})
 
+    def test_idler_catalogue_and_package_commands(self):
+        from runtime.package import Package, Refusal, diff
+        from runtime.package_export.misumi_pulley_idler import describe
+        g=registry.Generator(ROOT / "vendors/misumi/pulley/idler")
+        co=g.module("idler")
+        rows=list(co.SIZES.values())
+        self.assertEqual(len(rows), len(co._ROWS))
+        self.assertEqual(len(rows), len({r["code"] for r in rows}))
+        import tomllib
+        source=tomllib.loads((g.dir/'sources.toml').read_text())
+        ids={r['id'] for r in source['source']}
+        for row in rows:
+            self.assertIn(row['source'],ids)
+            self.assertGreater(row['W'],0)
+            self.assertGreater(row['OD'],row['d'])
+            self.assertGreaterEqual(row['F'],row['OD'])
+            self.assertLessEqual(row['A'],row['W'])
+        self.assertEqual((g.dir/'data/sizes.csv').read_bytes(),
+                         (g.dir/'parametric/idler/tables/sizes.csv').read_bytes())
+        profiles={r["profile"] for r in rows}
+        for profile in ("S2M", "S3M", "S5M", "S8M", "S14M", "MXL", "XL", "L", "H", "T5", "T10", "AT5", "AT10", "flat"):
+            self.assertTrue(any(p.startswith(profile) for p in profiles), profile)
+        pkg=Package(dict(id="idler-test",**describe(g)["package"]))
+        for line in g.codes():
+            if line.valid:
+                part, expected=g.build(line.code)
+                _,got=pkg.run(line.code)
+                self.assertEqual(diff(expected,got),[],line.code)
+            else:
+                with self.assertRaises(ValueError): g.build(line.code)
+                with self.assertRaises(Refusal): pkg.run(line.code)
+        self.assertEqual(co.parse("E-AHTF16-AT10150").code,"E-AHTF16AT10150")
+        self.assertEqual(co.parse("E-KHTF22-S5M150").code,"E-KHTF22S5M150")
+
     def test_package_manifest_keys_match_native_structs(self):
         import tomllib
         allowed = {"top": set("format id name description license author model min_solidcraft script row_from parameters template rows example".split()),
