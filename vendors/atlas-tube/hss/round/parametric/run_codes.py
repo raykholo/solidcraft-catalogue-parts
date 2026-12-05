@@ -41,3 +41,5 @@ for line in G.codes():
         if err:raise RuntimeError(err)
         report["rebuild"].append(dict(label="free length 1000 to 1234 mm",direct=measure(direct,out,"direct"),changed=measure(edited,out,"edited")))
     (out/"faithfulness.json").write_text(json.dumps(report,indent=2)+"\n")
+# The refusals listed after the last valid code belong in the report too.
+(out/"faithfulness.json").write_text(json.dumps(report,indent=2)+"\n")
