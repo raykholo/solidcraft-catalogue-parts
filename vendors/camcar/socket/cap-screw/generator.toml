@@ -1,0 +1,40 @@
+id = "camcar.socket.cap-screw"
+name = "STANLEY Engineered Fastening (Camcar) inch socket head cap screws"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.50.0"
+preview_code = "CC:N6:UNC:3/4:HEX:ALLOY"
+
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Socket Head Cap Screw", "Inch socket screw"]
+keywords = ["Camcar", "hex socket", "TORX PLUS", "UNC", "UNF"]
+vendor = "STANLEY Engineered Fastening (Camcar)"
+
+[[declares.matches]]
+id = "cap-screw-0"
+generator = "screw"
+pattern = "^CC:[N0-9./-]+:(?:UNC|UNF):[0-9./-]+:(?:HEX|IP):(?:ALLOY|SS)(?::ZINC)?$"
+flags = "i"
+confidence = "exact"
+examples = ["CC:N6:UNC:3/4:HEX:ALLOY"]
+negative_examples = ["ZZ:N6:UNC:3/4:HEX:ALLOY"]
+
+[[declares.matches]]
+id = "cap-screw-1"
+generator = "screw"
+pattern = "^(?:#[0-9]+|[0-9./-]+)\\s+[xX]\\s+[0-9./-]+\\s+(?:Hex|TORX PLUS Drive) Socket Head Cap Screw,\\s*(?:Alloy Steel|(?:302 )?Stainless Steel)(?: Zinc Plated)?$"
+flags = "i"
+confidence = "exact"
+examples = ["#6 x 0.75 Hex Socket Head Cap Screw, Alloy Steel"]
+negative_examples = ["M6 x 20 Hex Socket Head Cap Screw"]
+
+[inputs]
+code = { type = "string" }
+
+[guarantee]
+not_guaranteed = ["TORX PLUS lobe outline (appearance, approximate): the reference recess width and minimum key engagement are printed, the lobe curve is not; the polygonal six-lobe illustration is not a drive-fit guarantee", "Head rim and point chamfer widths (appearance, approximate); fillets, thread root radii and helical thread geometry are omitted. Threads are cosmetic and their designation and full-form axial span are checked; no thread-fit or strength guarantee", "Thread runout between LB and LG (appearance, approximate) is a smooth cylindrical blank, not a helical transition; optional underhead neck and underhead fillets are omitted", "Knurling, finish colour, plating thickness, manufacturing tolerances, mechanical properties, torque and application hole recommendations are not simulated; unused catalogue limit columns remain reference data, not measured geometry"]
