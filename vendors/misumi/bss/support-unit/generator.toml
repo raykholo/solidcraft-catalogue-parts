@@ -1,0 +1,40 @@
+id = "misumi.bss.support-unit"
+name = "MISUMI Economy ball screw support units"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-TEK12"
+
+[entry]
+build = "support:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Ball screw support unit", "Fixed side support", "Support side support"]
+keywords = ["ball screw bearing housing", "square support unit", "round support unit", "low profile support"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "bss-support"
+generator = "support-unit"
+pattern = '^(?P<type>C-T(?:EK|EF|BK|BF|FK|FF)|E-TL[KF])(?P<size>\d{1,2}S?)$'
+flags = "i"
+confidence = "exact"
+params = { type = "{type}", size = "{size}" }
+examples = ["C-TEK12", "C-TEF12", "C-TBK12", "C-TBF12", "C-TFK12", "C-TFF12", "E-TLK12", "E-TLF12", "C-TEK8S"]
+negative_examples = ["C-TEK12-SET", "C-TEK12-P", "E-TBMD42", "C-TEK", "C-TFK12-"]
+
+[inputs]
+type = { choices = ["C-TEK", "C-TEF", "C-TBK", "C-TBF", "C-TFK", "C-TFF", "E-TLK", "E-TLF"] }
+size = { choices = ["6", "8", "8S", "10", "10S", "12", "15", "20", "25"] }
+
+[guarantee]
+not_guaranteed = [
+"Internal bearings, seals, caps, screws, collars, bearing nuts and retaining rings are omitted. Shaft diameter d on supported-side units describes the omitted bearing, not the housing seat V.",
+"Fixed-side opening through the housing uses shaft diameter d; internal seat and cap geometry are not dimensioned (appearance, approximate).",
+"Round-type square flange corner radii and chamfers are omitted; flange outline is square (appearance, approximate).",
+"Round flange hole angular orientation follows the drawing (appearance, approximate).",
+"SET assemblies and all alterations are rejected with a message.",
+"Fits, tolerances, preload, load capacity and surface finish are not simulated."
+]

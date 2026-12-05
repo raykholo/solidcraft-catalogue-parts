@@ -3948,6 +3948,59 @@
    "sources_hash": "sha256:c0b5ec93c7490ea7ac039cf72dae3fdc04241415422eaf1d26fb8ba25c646f95"
   },
   {
+   "id": "misumi.bss.support-unit",
+   "name": "MISUMI Economy ball screw support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball screw support unit",
+    "Fixed side support",
+    "Support side support"
+   ],
+   "keywords": [
+    "ball screw bearing housing",
+    "square support unit",
+    "round support unit",
+    "low profile support"
+   ],
+   "matches": [
+    {
+     "id": "bss-support",
+     "generator": "support-unit",
+     "pattern": "^(?P<type>C-T(?:EK|EF|BK|BF|FK|FF)|E-TL[KF])(?P<size>\\d{1,2}S?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "C-TEK12",
+      "C-TEF12",
+      "C-TBK12",
+      "C-TBF12",
+      "C-TFK12",
+      "C-TFF12",
+      "E-TLK12",
+      "E-TLF12",
+      "C-TEK8S"
+     ],
+     "negative_examples": [
+      "C-TEK12-SET",
+      "C-TEK12-P",
+      "E-TBMD42",
+      "C-TEK",
+      "C-TFK12-"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bss/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:390b8b010c1ee97742ee92914617202be27eef3ac6f961356d161cbbdcff7c03"
+  },
+  {
    "id": "misumi.cable.cable-carrier",
    "name": "MISUMI Flap open-close cable carriers",
    "version": "0.2.1",

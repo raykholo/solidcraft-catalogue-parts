@@ -1,0 +1,275 @@
+format = "solidcraft-generator/2"
+id = "support-unit"
+name = "MISUMI Economy ball screw support housing"
+license = "CC0-1.0"
+model = "support-unit.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+code = { type = "choice", values = ["C-TEK6", "C-TEK8S", "C-TEK8", "C-TEK10S", "C-TEK10", "C-TEK12", "C-TEK15", "C-TEK20", "C-TEF6", "C-TEF8", "C-TEF10", "C-TEF12", "C-TEF15", "C-TEF20", "C-TBK10", "C-TBK12", "C-TBK15", "C-TBK20", "C-TBK25", "C-TBF10", "C-TBF12", "C-TBF15", "C-TBF20", "C-TBF25", "C-TFK6", "C-TFK8S", "C-TFK8", "C-TFK10S", "C-TFK10", "C-TFK12", "C-TFK15", "C-TFK20", "C-TFK25", "C-TFF6", "C-TFF10", "C-TFF12", "C-TFF15", "C-TFF20", "C-TFF25", "E-TLK6", "E-TLK8S", "E-TLK10S", "E-TLK10", "E-TLK12", "E-TLK15", "E-TLK20", "E-TLF6", "E-TLF8", "E-TLF10", "E-TLF12", "E-TLF15", "E-TLF20"] }
+
+[[template]]
+pattern = "{code}"
+
+[[template]]
+pattern = "{raw}"
+
+[rows."C-TEK6"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEK8S"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEK8"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEK10S"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEK10"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEK12"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEK15"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEK20"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEF6"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEF8"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEF10"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEF12"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEF15"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TEF20"]
+source = "S348"
+page = "p.348"
+status = "verified"
+
+[rows."C-TBK10"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBK12"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBK15"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBK20"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBK25"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBF10"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBF12"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBF15"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBF20"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TBF25"]
+source = "S349"
+page = "p.349"
+status = "verified"
+
+[rows."C-TFK6"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK8S"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK8"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK10S"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK10"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK12"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK15"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK20"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFK25"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFF6"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFF10"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFF12"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFF15"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFF20"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."C-TFF25"]
+source = "S350"
+page = "p.350"
+status = "verified"
+
+[rows."E-TLK6"]
+source = "S351"
+page = "p.351"
+status = "verified"
+
+[rows."E-TLK8S"]
+source = "S351"
+page = "p.351"
+status = "verified"
+
+[rows."E-TLK10S"]
+source = "S351"
+page = "p.351"
+status = "verified"
+
+[rows."E-TLK10"]
+source = "S351"
+page = "p.351"
+status = "verified"
+
+[rows."E-TLK12"]
+source = "S351"
+page = "p.351"
+status = "verified"
+
+[rows."E-TLK15"]
+source = "S351"
+page = "p.351"
+status = "verified"
+
+[rows."E-TLK20"]
+source = "S351"
+page = "p.351"
+status = "verified"
+
+[rows."E-TLF6"]
+source = "S352"
+page = "p.352"
+status = "verified"
+
+[rows."E-TLF8"]
+source = "S352"
+page = "p.352"
+status = "verified"
+
+[rows."E-TLF10"]
+source = "S352"
+page = "p.352"
+status = "verified"
+
+[rows."E-TLF12"]
+source = "S352"
+page = "p.352"
+status = "verified"
+
+[rows."E-TLF15"]
+source = "S352"
+page = "p.352"
+status = "verified"
+
+[rows."E-TLF20"]
+source = "S352"
+page = "p.352"
+status = "verified"
