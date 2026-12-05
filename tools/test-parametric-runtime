@@ -370,6 +370,92 @@ class HarnessContracts(unittest.TestCase):
                     self.assertLess(distance, 0)
                     self.assertAlmostEqual(part.radius + part.w - distance, expected)
 
+    def test_bss_package_matches_every_catalogue_code_and_refusal(self):
+        from runtime.package import Package, Refusal
+        from runtime.package_export.misumi_bss_support_unit import describe, sweep
+        gen = registry.Generator(ROOT / "vendors/misumi/bss/support-unit")
+        body = describe(gen)
+        package = Package({"format": "solidcraft-generator/1",
+                           "id": "misumi-bss-support-unit", "name": gen.manifest["name"],
+                           **body["package"]})
+        schema = json.loads((ROOT / "schema/generator-package.schema.json").read_text())
+        self.assertEqual(package.validate(schema), [])
+        for line in gen.codes():
+            with self.subTest(code=line.code):
+                if line.valid:
+                    part, expected = gen.build(line.code)
+                    env, actual = package.run(line.code)
+                    self.assertEqual(actual, expected)
+                    self.assertEqual({k: env[k] for k in body["dimension_vars"]},
+                                     {k: part.dims[k] for k in body["dimension_vars"]})
+                else:
+                    with self.assertRaises(ValueError) as python:
+                        gen.build(line.code)
+                    with self.assertRaises(Refusal) as exported:
+                        package.run(line.code)
+                    self.assertEqual(str(exported.exception), str(python.exception))
+        for code in sweep(None, 0):
+            with self.subTest(code=code), self.assertRaises(Refusal):
+                package.run(code)
+
+    def test_bss_native_configuration_and_catalogue_provenance(self):
+        import runpy
+        import tomllib
+        gen = registry.Generator(ROOT / "vendors/misumi/bss/support-unit")
+        build = runpy.run_path(str(gen.dir / "parametric/build.py"))
+        spec = build["spec"]()
+        sources = {s["id"] for s in tomllib.loads((gen.dir / "sources.toml").read_text())["source"]}
+        native = gen.dir / "parametric/support-unit"
+        templates = fieldtemplate.load(native)
+        manifest = tomllib.loads((native / "generator.toml").read_text())
+        self.assertEqual(set(spec.rows), {c.code for c in gen.codes() if c.valid})
+        for line in gen.codes():
+            fields = templates.match(line.code)[1]
+            if not line.valid:
+                self.assertIn("raw", fields)
+                continue
+            self.assertEqual(fields, {"code": line.code})
+            part, commands = gen.build(line.code)
+            self.assertIn(part.dims["source"], sources)
+            self.assertEqual(manifest["rows"][line.code]["source"], part.dims["source"])
+            row = spec.rows[line.code]
+            enabled = [unit for unit in spec.units if not set(unit.names) & row.suppress]
+            self.assertEqual(len(enabled), 1)
+            actual = __import__("copy").deepcopy(enabled[0].cmds)
+            for command in actual:
+                command["params"]["name"] = command["params"]["name"].removeprefix(line.code + " ")
+            expected = [c for c in commands if c["command"].startswith(("solid.", "sketch."))]
+            self.assertEqual(actual, expected)
+
+    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    def test_bss_real_rhai_resolves_catalogue_and_rejects_options(self):
+        import runpy
+        from runtime.parametric.harness import Harness
+        from runtime.parametric import rhai
+        gen = registry.Generator(ROOT / "vendors/misumi/bss/support-unit")
+        pkg = gen.dir / "parametric/support-unit"
+        templates = fieldtemplate.load(pkg)
+        runner = runpy.run_path(str(gen.dir / "parametric/run_codes.py"))
+        stub = SimpleNamespace(gen=gen, pkg=pkg)
+        for line in gen.codes():
+            fields = templates.match(line.code)[1]
+            reply = rhai(pkg, "resolve", fields)
+            with self.subTest(code=line.code):
+                if not line.valid:
+                    with self.assertRaises(ValueError) as python:
+                        gen.build(line.code)
+                    self.assertFalse(reply["ok"], reply)
+                    self.assertEqual(reply["message"], str(python.exception))
+                else:
+                    self.assertTrue(reply["ok"], reply)
+                    result = reply["value"]
+                    self.assertEqual(result["configuration"], line.code)
+                    self.assertEqual(result["parameters"], {})
+                    part, _ = gen.build(line.code)
+                    self.assertEqual(result["properties"]["description"], part.description)
+                    reconstructed = runner["support_from"](stub, result, line.code)
+                    self.assertEqual(reconstructed, part)
+
     def test_thread_capability_requires_rebuilt_designation(self):
         from runtime.parametric.capabilities import supports_thread_parameter
         before = {"threads": [{"designation": "M5"}]}
