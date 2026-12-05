@@ -1,0 +1,34 @@
+id = "misumi.shaft.stepped-one-end"
+name = "MISUMI Economy linear shafts, one end stepped, tapped or plain"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-SFAG20-200-F30-P15-M8"
+
+[entry]
+build = "shaft:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Linear shaft, one end stepped", "MISUMI Economy linear shaft"]
+keywords = ["stepped shaft", "tapped step end"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "economy-stepped-one-end"
+generator = "stepped-one-end"
+pattern = '^E-(?:P?SS?FA[GC]|PSFGG|PSCGC)(?P<d>\d+)-(?P<length>\d+(?:\.\d+)?)(?:-[A-Z]+\d*(?:\.\d+)?)*$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{d}", length_mm = "{length}" }
+examples = ["E-PSCGC12-200-F4-P6", "E-SFAG12-100-F10-P8-M4", "E-PSFGG20-500-F40-P17-M12"]
+negative_examples = ["E-SFAH8-100-F5-P6-M3-T4", "E-SFAC", "E-SFAA8-100-F5-P6-M3-N3"]
+
+[inputs]
+type = { choices = ["E-PSCGC", "E-PSFAC", "E-PSFAG", "E-PSFGG", "E-PSSFAC", "E-PSSFAG", "E-SFAC", "E-SFAG", "E-SSFAC", "E-SSFAG"] }
+diameter_mm = { min = 12, max = 30 }
+length_mm = { min = 25, max = 1498 }
+
+[guarantee]
+not_guaranteed = ["Edge breaks and step shoulder chamfers (appearance, approximate) omitted; no chamfer is dimensioned", "Surface finish, plating thickness and hardness (appearance, approximate); nominal dimensions only, tolerances kept as metadata", "Tap drill points and pilot holes beyond the effective thread depth (appearance, approximate)", "Reduced hardness of the machined shaft ends is not modelled (appearance, approximate)"]
