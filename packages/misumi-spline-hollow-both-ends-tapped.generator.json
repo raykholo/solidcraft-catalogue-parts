@@ -1,0 +1,1038 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-spline-hollow-both-ends-tapped",
+ "name": "MISUMI Economy ball splines: hollow both tapped, straight and round flange",
+ "description": "MISUMI Economy ball splines: hollow both tapped, straight and round flange. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.spline.hollow-both-ends-tapped 0.2.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Spline grooves and internal ball tracks are omitted; the shaft is the cited nominal envelope (appearance, approximate); Nut axial placement, seals, lubrication detail, keys and edge breaks are omitted (appearance, approximate); Plating colour and thickness and thread runout shape (appearance, approximate); SC, FC, PKC, QKC, TA, TB and MC machining alterations are explicitly rejected; their additional detail is outside the envelope model",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Ball Splines, printed 04-124",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page509.html (page images files/mobile/509.jpg)",
+   "pages": "p.509"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Ball spline",
+   "Both Tapped ball spline"
+  ],
+  "keywords": [
+   "linear torque transmission",
+   "spline shaft assembly"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "hollow-both-ends-tapped",
+    "generator": "hollow-both-ends-tapped",
+    "pattern": "^E-BKH[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "diameter_mm": "{diameter}"
+    },
+    "examples": [
+     "E-BKHM16-300-M10-N10",
+     "E-BKHS16-300-M10-N10"
+    ],
+    "negative": [
+     "E-B",
+     "E-BXX16-300"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "type",
+     "enum": [
+      "E-BKHM",
+      "E-BKHS"
+     ]
+    },
+    {
+     "field": "diameter",
+     "int": {
+      "min": 0,
+      "max": 99
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "L",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "lit": "-M"
+    },
+    {
+     "field": "M",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "lit": "-N"
+    },
+    {
+     "field": "N",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "flags": {
+      "field": "options",
+      "options": [
+       {
+        "code": "-NTW",
+        "value": "NTW"
+       },
+       {
+        "code": "-NKR",
+        "value": "NKR"
+       }
+      ],
+      "max": 2
+     }
+    }
+   ]
+  ],
+  "refuse": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "type": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "d": "number",
+    "D1": "number",
+    "L1": "number",
+    "D2": "number",
+    "H": "number",
+    "pcd": "number",
+    "X": "number",
+    "Y": "number",
+    "Z": "number",
+    "threads": "list",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "kind": "text",
+    "steps": "list",
+    "external": "list"
+   },
+   "key": [
+    "type",
+    "D"
+   ],
+   "csv": "type,D,lmin,lmax,d,D1,L1,D2,H,pcd,X,Y,Z,threads,source,page,status,kind,steps,external\nE-BKHS,16,70,500,8,31,50,0,0,0,0,0,0,10,S1,p.509,published,both-tapped,0,0\nE-BKHS,20,80,600,10,35,56,0,0,0,0,0,0,12,S1,p.509,published,both-tapped,0,0\nE-BKHS,25,90,800,15,42,71,0,0,0,0,0,0,18,S1,p.509,published,both-tapped,0,0\nE-BKHS,30,100,800,16,47,80,0,0,0,0,0,0,20,S1,p.509,published,both-tapped,0,0\nE-BKHM,16,70,500,8,31,50,51,10,40,4.5,8,6,10,S1,p.509,published,both-tapped,0,0\nE-BKHM,20,80,600,10,35,56,58,10,45,5.5,9.5,5.4,12,S1,p.509,published,both-tapped,0,0\nE-BKHM,25,90,800,15,42,71,65,13,52,5.5,9.5,8,18,S1,p.509,published,both-tapped,0,0\nE-BKHM,30,100,800,16,47,80,75,13,60,6.6,11,8,20,S1,p.509,published,both-tapped,0,0\n"
+  },
+  "rules": {
+   "columns": {
+    "name": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "name"
+   ],
+   "csv": "name,value,source,page,status\nincrement,1,S1,p.509,published\ntap_depth_factor,2,S1,p.509,published\nhole_count,4,S1,p.509,published\nhole_angle,45,S1,p.509,published\n"
+  }
+ },
+ "defaults": {
+  "P": "0",
+  "F": "0",
+  "Q": "0",
+  "E": "0",
+  "B": "0",
+  "key_increment": "\"increment\"",
+  "key_tap_depth_factor": "\"tap_depth_factor\"",
+  "key_hole_count": "\"hole_count\"",
+  "key_hole_angle": "\"hole_angle\""
+ },
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "r",
+   "key": {
+    "type": "type",
+    "D": "diameter"
+   },
+   "missing": "No catalogue row for this type and diameter"
+  },
+  {
+   "table": "rules",
+   "as": "rule_increment",
+   "key": {
+    "name": "key_increment"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_tap_depth_factor",
+   "key": {
+    "name": "key_tap_depth_factor"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_hole_count",
+   "key": {
+    "name": "key_hole_count"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_hole_angle",
+   "key": {
+    "name": "key_hole_angle"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "nuts",
+   "expr": "in(\"NTW\", options) ? 2 : 1"
+  },
+  {
+   "name": "plated",
+   "expr": "in(\"NKR\", options)"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI Economy ball spline nominal envelope. Shaft: SUJ2 equivalent; nut: SCR420 equivalent; 58HRC~; grade N. Spline tracks, keys, seals and lubrication details omitted (appearance, approximate). Nut axial placement (appearance, approximate).\", plated ? \" Nickel plating (appearance, approximate).\" : \"\")"
+  },
+  {
+   "name": "mat",
+   "expr": "\"Shaft: SUJ2 equivalent; nut: SCR420 equivalent; 58HRC~; grade N\""
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "D1",
+   "expr": "r.D1"
+  },
+  {
+   "name": "L1",
+   "expr": "r.L1"
+  },
+  {
+   "name": "D2",
+   "expr": "r.D2"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "pcd",
+   "expr": "r.pcd"
+  },
+  {
+   "name": "X",
+   "expr": "r.X"
+  },
+  {
+   "name": "Y",
+   "expr": "r.Y"
+  },
+  {
+   "name": "Z",
+   "expr": "r.Z"
+  },
+  {
+   "name": "increment",
+   "expr": "rule_increment.value"
+  },
+  {
+   "name": "tap_depth_factor",
+   "expr": "rule_tap_depth_factor.value"
+  },
+  {
+   "name": "hole_count",
+   "expr": "rule_hole_count.value"
+  },
+  {
+   "name": "hole_angle",
+   "expr": "rule_hole_angle.value"
+  },
+  {
+   "name": "tap_factor",
+   "expr": "tap_depth_factor"
+  }
+ ],
+ "rules": [
+  {
+   "when": "L < r.lmin || L > r.lmax",
+   "refuse": "Length outside the catalogue range"
+  },
+  {
+   "when": "!in(concat(\"\", M), r.threads)",
+   "refuse": "M is not in the catalogue selection for this diameter"
+  },
+  {
+   "when": "!in(concat(\"\", N), r.threads)",
+   "refuse": "N is not in the catalogue selection for this diameter"
+  },
+  {
+   "when": "F+E+nuts*L1 > L",
+   "refuse": "The unmachined shaft span must accommodate the selected nuts"
+  }
+ ],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${L-F-E}",
+    "base": [
+     "${F}",
+     "${0}",
+     "${0}"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Shaft",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${d}",
+    "height": "${L}",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Hollow bore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut1Straight profile"
+   },
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D1/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut1Straight",
+    "body_name": "Nut1Straight"
+   },
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut1Round profile"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+H}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+H}",
+      "${D2/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D2/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut1Round",
+    "body_name": "Nut1Round"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+0*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+0*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 1"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+1*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+1*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 2"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+2*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+2*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 3"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+3*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+3*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 4"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut2Straight profile"
+   },
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D1/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut2Straight",
+    "body_name": "Nut2Straight"
+   },
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut2Round profile"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+H}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+H}",
+      "${D2/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D2/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut2Round",
+    "body_name": "Nut2Round"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+0*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+0*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 1"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+1*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+1*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 2"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+2*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+2*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 3"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+3*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+3*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 4"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "thread": "M${M}",
+    "depth": "${tap_factor*M}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Left tap"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${L}",
+     0,
+     0
+    ],
+    "thread": "M${N}",
+    "depth": "${tap_factor*N}",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Right tap"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-BKHS16-300-M10-N10",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 10.0,
+    "N": 10.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHS16-300-M10-N10-NTW-NKR",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 10.0,
+    "N": 10.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHS20-300-M12-N12",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 12.0,
+    "N": 12.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHS20-300-M12-N12-NTW-NKR",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 12.0,
+    "N": 12.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHS25-300-M18-N18",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 18.0,
+    "N": 18.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHS25-300-M18-N18-NTW-NKR",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 18.0,
+    "N": 18.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHS30-300-M20-N20",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 20.0,
+    "N": 20.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHS30-300-M20-N20-NTW-NKR",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 20.0,
+    "N": 20.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHM16-300-M10-N10",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 10.0,
+    "N": 10.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHM16-300-M10-N10-NTW-NKR",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 10.0,
+    "N": 10.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHM20-300-M12-N12",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 12.0,
+    "N": 12.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHM20-300-M12-N12-NTW-NKR",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 12.0,
+    "N": 12.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHM25-300-M18-N18",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 18.0,
+    "N": 18.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHM25-300-M18-N18-NTW-NKR",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 18.0,
+    "N": 18.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHM30-300-M20-N20",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 20.0,
+    "N": 20.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BKHM30-300-M20-N20-NTW-NKR",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 0.0,
+    "F": 0.0,
+    "Q": 0.0,
+    "E": 0.0,
+    "M": 20.0,
+    "N": 20.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BKHS7-300",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BKHS16-1",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BKHS16-300-M10-N10-UNKNOWN",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BKHS16-300-M10-N10-NTW-NTW",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BKHS16-300",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.spline.hollow-both-ends-tapped",
+  "version": "0.2.1",
+  "sources_hash": "sha256:a8418ae7bc3d91a2bbc177e238a4d502d89d363c5cbf5721aa57ea832052d74a",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

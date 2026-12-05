@@ -1,0 +1,32 @@
+id = "misumi.spline.one-end-tapped"
+name = "MISUMI Economy ball splines: one tapped, straight and round flange"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-BSFM16-300-M5"
+[entry]
+build = "spline:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Ball spline", "One Tapped ball spline"]
+keywords = ["linear torque transmission", "spline shaft assembly"]
+[[declares.matches]]
+id = "one-end-tapped"
+generator = "one-end-tapped"
+pattern = '^E-BSF[SM](?P<diameter>\d+)-\d+(?:-[A-Z0-9]+)*$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{diameter}" }
+examples = ["E-BSFM16-300-M5", "E-BSFS8-300-M3"]
+negative_examples = ["E-B", "E-BXX16-300"]
+[inputs]
+type = { choices = ["E-BSFM", "E-BSFS"] }
+diameter_mm = { choices = [8, 10, 13, 16, 20, 25, 30] }
+length_mm = { min = 60, max = 900 }
+M = { choices = [3, 4, 5, 6, 8, 10, 12, 16] }
+nuts = { choices = [1, 2] }
+surface = { choices = ["plain", "NKR"] }
+[guarantee]
+not_guaranteed = ["Spline grooves and internal ball tracks are omitted; the shaft is the cited nominal envelope (appearance, approximate)", "Nut axial placement, seals, lubrication detail, keys and edge breaks are omitted (appearance, approximate)", "Plating colour and thickness and thread runout shape (appearance, approximate)", "SC, FC, PKC, QKC, TA, TB and MC machining alterations are explicitly rejected; their additional detail is outside the envelope model"]

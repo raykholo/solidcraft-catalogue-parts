@@ -1,0 +1,2181 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-spline-both-ends-stepped",
+ "name": "MISUMI Economy ball splines: both stepped, straight and round flange",
+ "description": "MISUMI Economy ball splines: both stepped, straight and round flange. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.spline.both-ends-stepped 0.2.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Spline grooves and internal ball tracks are omitted; the shaft is the cited nominal envelope (appearance, approximate); Nut axial placement, seals, lubrication detail, keys and edge breaks are omitted (appearance, approximate); Plating colour and thickness and thread runout shape (appearance, approximate); SC, FC, PKC, QKC, TA, TB and MC machining alterations are explicitly rejected; their additional detail is outside the envelope model",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Ball Splines, printed 04-115 to 04-116",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page500.html to page501.html (page images files/mobile/500.jpg and 501.jpg)",
+   "pages": "p.500-p.501"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Ball spline",
+   "Both Stepped ball spline"
+  ],
+  "keywords": [
+   "linear torque transmission",
+   "spline shaft assembly"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "both-ends-stepped",
+    "generator": "both-ends-stepped",
+    "pattern": "^E-BSJ[SM](?P<diameter>\\d+)-\\d+(?:-[A-Z0-9]+)*$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "diameter_mm": "{diameter}"
+    },
+    "examples": [
+     "E-BSJM16-300-P6-F30-Q5-E20",
+     "E-BSJS8-300-P4-F16-Q4-E16"
+    ],
+    "negative": [
+     "E-B",
+     "E-BXX16-300"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "type",
+     "enum": [
+      "E-BSJM",
+      "E-BSJS"
+     ]
+    },
+    {
+     "field": "diameter",
+     "int": {
+      "min": 0,
+      "max": 99
+     }
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "L",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "lit": "-P"
+    },
+    {
+     "field": "P",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "lit": "-F"
+    },
+    {
+     "field": "F",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "lit": "-Q"
+    },
+    {
+     "field": "Q",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "lit": "-E"
+    },
+    {
+     "field": "E",
+     "int": {
+      "min": 0,
+      "max": 9999
+     }
+    },
+    {
+     "flags": {
+      "field": "options",
+      "options": [
+       {
+        "code": "-NTW",
+        "value": "NTW"
+       },
+       {
+        "code": "-NKR",
+        "value": "NKR"
+       }
+      ],
+      "max": 2
+     }
+    }
+   ]
+  ],
+  "refuse": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+ },
+ "tables": {
+  "sizes": {
+   "columns": {
+    "type": "text",
+    "D": "number",
+    "lmin": "number",
+    "lmax": "number",
+    "d": "number",
+    "D1": "number",
+    "L1": "number",
+    "D2": "number",
+    "H": "number",
+    "pcd": "number",
+    "X": "number",
+    "Y": "number",
+    "Z": "number",
+    "threads": "list",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "kind": "text",
+    "steps": "list",
+    "external": "list"
+   },
+   "key": [
+    "type",
+    "D"
+   ],
+   "csv": "type,D,lmin,lmax,d,D1,L1,D2,H,pcd,X,Y,Z,threads,source,page,status,kind,steps,external\nE-BSJS,8,60,300,0,16,27,0,0,0,0,0,0,0,S1,p.500,published,both-stepped,4 5 6,0\nE-BSJS,10,60,400,0,21,33,0,0,0,0,0,0,0,S1,p.500,published,both-stepped,4 5 6 8,0\nE-BSJS,13,60,400,0,24,36,0,0,0,0,0,0,0,S1,p.500,published,both-stepped,5 6 8 10,0\nE-BSJS,16,70,600,0,31,50,0,0,0,0,0,0,0,S1,p.500,published,both-stepped,5 6 8 10 12 13,0\nE-BSJS,20,80,700,0,35,56,0,0,0,0,0,0,0,S1,p.500,published,both-stepped,8 10 12 13 15 16,0\nE-BSJS,25,90,900,0,42,71,0,0,0,0,0,0,0,S1,p.500,published,both-stepped,8 10 12 13 15 16 20,0\nE-BSJS,30,100,900,0,47,80,0,0,0,0,0,0,0,S1,p.500,published,both-stepped,10 12 13 15 16 20 25,0\nE-BSJM,8,60,300,0,16,27,32,8,24,3.4,6.5,4.5,0,S1,p.501,published,both-stepped,4 5 6,0\nE-BSJM,10,60,400,0,21,33,42,9,32,4.5,8,4,0,S1,p.501,published,both-stepped,4 5 6 8,0\nE-BSJM,13,60,400,0,24,36,44,9,33,4.5,8,4.5,0,S1,p.501,published,both-stepped,5 6 8 10,0\nE-BSJM,16,70,600,0,31,50,51,10,40,4.5,8,6,0,S1,p.501,published,both-stepped,5 6 8 10 12 13,0\nE-BSJM,20,80,700,0,35,56,58,10,45,5.5,9.5,5.4,0,S1,p.501,published,both-stepped,8 10 12 13 15 16,0\nE-BSJM,25,90,900,0,42,71,65,13,52,5.5,9.5,8,0,S1,p.501,published,both-stepped,8 10 12 13 15 16 20,0\nE-BSJM,30,100,900,0,47,80,75,13,60,6.6,11,8,0,S1,p.501,published,both-stepped,10 12 13 15 16 20 25,0\n"
+  },
+  "rules": {
+   "columns": {
+    "name": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "name"
+   ],
+   "csv": "name,value,source,page,status\nincrement,1,S1,p.500,published\nstep_min,2,S1,p.500,published\nspecial_diameter,4,S1,p.500,published\nspecial_length_max,16,S1,p.500,published\nstep_length_factor,5,S1,p.500,published\nhole_count,4,S1,p.501,published\nhole_angle,45,S1,p.501,published\n"
+  }
+ },
+ "defaults": {
+  "M": "0",
+  "N": "0",
+  "B": "0",
+  "key_increment": "\"increment\"",
+  "key_step_min": "\"step_min\"",
+  "key_special_diameter": "\"special_diameter\"",
+  "key_special_length_max": "\"special_length_max\"",
+  "key_step_length_factor": "\"step_length_factor\"",
+  "key_hole_count": "\"hole_count\"",
+  "key_hole_angle": "\"hole_angle\""
+ },
+ "lookups": [
+  {
+   "table": "sizes",
+   "as": "r",
+   "key": {
+    "type": "type",
+    "D": "diameter"
+   },
+   "missing": "No catalogue row for this type and diameter"
+  },
+  {
+   "table": "rules",
+   "as": "rule_increment",
+   "key": {
+    "name": "key_increment"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_step_min",
+   "key": {
+    "name": "key_step_min"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_special_diameter",
+   "key": {
+    "name": "key_special_diameter"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_special_length_max",
+   "key": {
+    "name": "key_special_length_max"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_step_length_factor",
+   "key": {
+    "name": "key_step_length_factor"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_hole_count",
+   "key": {
+    "name": "key_hole_count"
+   }
+  },
+  {
+   "table": "rules",
+   "as": "rule_hole_angle",
+   "key": {
+    "name": "key_hole_angle"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "nuts",
+   "expr": "in(\"NTW\", options) ? 2 : 1"
+  },
+  {
+   "name": "plated",
+   "expr": "in(\"NKR\", options)"
+  },
+  {
+   "name": "desc",
+   "expr": "concat(\"MISUMI Economy ball spline nominal envelope. Shaft: SUJ2 equivalent; nut: SCR420 equivalent; 58HRC~; grade N. Spline tracks, keys, seals and lubrication details omitted (appearance, approximate). Nut axial placement (appearance, approximate).\", plated ? \" Nickel plating (appearance, approximate).\" : \"\")"
+  },
+  {
+   "name": "mat",
+   "expr": "\"Shaft: SUJ2 equivalent; nut: SCR420 equivalent; 58HRC~; grade N\""
+  },
+  {
+   "name": "D",
+   "expr": "r.D"
+  },
+  {
+   "name": "d",
+   "expr": "r.d"
+  },
+  {
+   "name": "D1",
+   "expr": "r.D1"
+  },
+  {
+   "name": "L1",
+   "expr": "r.L1"
+  },
+  {
+   "name": "D2",
+   "expr": "r.D2"
+  },
+  {
+   "name": "H",
+   "expr": "r.H"
+  },
+  {
+   "name": "pcd",
+   "expr": "r.pcd"
+  },
+  {
+   "name": "X",
+   "expr": "r.X"
+  },
+  {
+   "name": "Y",
+   "expr": "r.Y"
+  },
+  {
+   "name": "Z",
+   "expr": "r.Z"
+  },
+  {
+   "name": "increment",
+   "expr": "rule_increment.value"
+  },
+  {
+   "name": "step_min",
+   "expr": "rule_step_min.value"
+  },
+  {
+   "name": "special_diameter",
+   "expr": "rule_special_diameter.value"
+  },
+  {
+   "name": "special_length_max",
+   "expr": "rule_special_length_max.value"
+  },
+  {
+   "name": "step_length_factor",
+   "expr": "rule_step_length_factor.value"
+  },
+  {
+   "name": "hole_count",
+   "expr": "rule_hole_count.value"
+  },
+  {
+   "name": "hole_angle",
+   "expr": "rule_hole_angle.value"
+  },
+  {
+   "name": "tap_factor",
+   "expr": "0"
+  }
+ ],
+ "rules": [
+  {
+   "when": "L < r.lmin || L > r.lmax",
+   "refuse": "Length outside the catalogue range"
+  },
+  {
+   "when": "!in(concat(\"\", P), r.steps)",
+   "refuse": "P is not in the catalogue selection for this diameter"
+  },
+  {
+   "when": "!in(concat(\"\", Q), r.steps)",
+   "refuse": "Q is not in the catalogue selection for this diameter"
+  },
+  {
+   "when": "F < step_min || F > (P == special_diameter ? special_length_max : P*step_length_factor)",
+   "refuse": "Step length outside the catalogue range"
+  },
+  {
+   "when": "E < step_min || E > (Q == special_diameter ? special_length_max : Q*step_length_factor)",
+   "refuse": "Step length outside the catalogue range"
+  },
+  {
+   "when": "F+E+nuts*L1 > L",
+   "refuse": "The unmachined shaft span must accommodate the selected nuts"
+  }
+ ],
+ "steps": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${D}",
+    "height": "${L-F-E}",
+    "base": [
+     "${F}",
+     "${0}",
+     "${0}"
+    ],
+    "axis": "X",
+    "operation": "new",
+    "body_name": "Shaft",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${P}",
+    "height": "${F-B}",
+    "base": [
+     "${B}",
+     "${0}",
+     "${0}"
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Left step"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${Q}",
+    "height": "${E}",
+    "base": [
+     "${L-E}",
+     "${0}",
+     "${0}"
+    ],
+    "axis": "X",
+    "operation": "join",
+    "targets": [
+     "Shaft"
+    ],
+    "name": "Right step"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut1Straight profile"
+   },
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D1/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut1Straight",
+    "body_name": "Nut1Straight"
+   },
+   "when": "nuts >= 1 && D2 == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut1Round profile"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+H}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)+H}",
+      "${D2/2}"
+     ],
+     [
+      "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+      "${D2/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut1Round",
+    "body_name": "Nut1Round"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+0*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+0*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 1"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+1*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+1*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 2"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+2*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+2*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 3"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*1/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+3*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+3*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut1Round"
+    ],
+    "name": "Nut1Round mounting 4"
+   },
+   "when": "nuts >= 1 && D2 > 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut2Straight profile"
+   },
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D1/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut2Straight",
+    "body_name": "Nut2Straight"
+   },
+   "when": "nuts >= 2 && D2 == 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Nut2Round profile"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+L1}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+H}",
+      "${D1/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)+H}",
+      "${D2/2}"
+     ],
+     [
+      "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+      "${D2/2}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "x",
+    "name": "Nut2Round",
+    "body_name": "Nut2Round"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+0*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+0*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 1"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+1*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+1*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 2"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+2*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+2*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 3"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${(F + (L-F-E)*2/(nuts+1) - L1/2)}",
+     "${pcd/2*cos(hole_angle+3*360/hole_count)}",
+     "${pcd/2*sin(hole_angle+3*360/hole_count)}"
+    ],
+    "diameter": "${X}",
+    "type": "counterbore",
+    "cb_diameter": "${Y}",
+    "cb_depth": "${Z}",
+    "depth": "${H}",
+    "targets": [
+     "Nut2Round"
+    ],
+    "name": "Nut2Round mounting 4"
+   },
+   "when": "nuts >= 2 && D2 > 0"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${desc}",
+    "material": "${mat}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}",
+     "description": "${desc}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-BSJS8-300-P4-F16-Q4-E16",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS8-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS8-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS8-300-P4-F16-Q4-E16-NTW-NKR",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJS10-300-P4-F16-Q4-E16",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS10-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS10-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS10-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS10-300-P4-F16-Q4-E16-NTW-NKR",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJS13-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS13-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS13-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS13-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS13-300-P5-F25-Q5-E25-NTW-NKR",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJS16-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS16-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS16-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS16-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS16-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS16-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS16-300-P5-F25-Q5-E25-NTW-NKR",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJS20-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS20-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS20-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS20-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS20-300-P15-F30-Q15-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 15.0,
+    "F": 30.0,
+    "Q": 15.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS20-300-P16-F30-Q16-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 16.0,
+    "F": 30.0,
+    "Q": 16.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS20-300-P8-F30-Q8-E30-NTW-NKR",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P15-F30-Q15-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 15.0,
+    "F": 30.0,
+    "Q": 15.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P16-F30-Q16-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 16.0,
+    "F": 30.0,
+    "Q": 16.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P20-F30-Q20-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 20.0,
+    "F": 30.0,
+    "Q": 20.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS25-300-P8-F30-Q8-E30-NTW-NKR",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P15-F30-Q15-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 15.0,
+    "F": 30.0,
+    "Q": 15.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P16-F30-Q16-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 16.0,
+    "F": 30.0,
+    "Q": 16.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P20-F30-Q20-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 20.0,
+    "F": 30.0,
+    "Q": 20.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P25-F30-Q25-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 25.0,
+    "F": 30.0,
+    "Q": 25.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS30-300-P10-F30-Q10-E30-NTW-NKR",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM8-300-P4-F16-Q4-E16",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM8-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM8-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM8-300-P4-F16-Q4-E16-NTW-NKR",
+   "dimensions": {
+    "D": 8.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM10-300-P4-F16-Q4-E16",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM10-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM10-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM10-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM10-300-P4-F16-Q4-E16-NTW-NKR",
+   "dimensions": {
+    "D": 10.0,
+    "L": 300.0,
+    "P": 4.0,
+    "F": 16.0,
+    "Q": 4.0,
+    "E": 16.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM13-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM13-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM13-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM13-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM13-300-P5-F25-Q5-E25-NTW-NKR",
+   "dimensions": {
+    "D": 13.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P5-F25-Q5-E25",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P6-F30-Q6-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 6.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P5-F25-Q5-E25-NTW-NKR",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 5.0,
+    "F": 25.0,
+    "Q": 5.0,
+    "E": 25.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM20-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM20-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM20-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM20-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM20-300-P15-F30-Q15-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 15.0,
+    "F": 30.0,
+    "Q": 15.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM20-300-P16-F30-Q16-E30",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 16.0,
+    "F": 30.0,
+    "Q": 16.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM20-300-P8-F30-Q8-E30-NTW-NKR",
+   "dimensions": {
+    "D": 20.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P8-F30-Q8-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P15-F30-Q15-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 15.0,
+    "F": 30.0,
+    "Q": 15.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P16-F30-Q16-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 16.0,
+    "F": 30.0,
+    "Q": 16.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P20-F30-Q20-E30",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 20.0,
+    "F": 30.0,
+    "Q": 20.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM25-300-P8-F30-Q8-E30-NTW-NKR",
+   "dimensions": {
+    "D": 25.0,
+    "L": 300.0,
+    "P": 8.0,
+    "F": 30.0,
+    "Q": 8.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P10-F30-Q10-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P12-F30-Q12-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 12.0,
+    "F": 30.0,
+    "Q": 12.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P13-F30-Q13-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 13.0,
+    "F": 30.0,
+    "Q": 13.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P15-F30-Q15-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 15.0,
+    "F": 30.0,
+    "Q": 15.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P16-F30-Q16-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 16.0,
+    "F": 30.0,
+    "Q": 16.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P20-F30-Q20-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 20.0,
+    "F": 30.0,
+    "Q": 20.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P25-F30-Q25-E30",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 25.0,
+    "F": 30.0,
+    "Q": 25.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJM30-300-P10-F30-Q10-E30-NTW-NKR",
+   "dimensions": {
+    "D": 30.0,
+    "L": 300.0,
+    "P": 10.0,
+    "F": 30.0,
+    "Q": 10.0,
+    "E": 30.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 2.0
+   }
+  },
+  {
+   "code": "E-BSJM16-300-P6-F30-Q5-E20",
+   "dimensions": {
+    "D": 16.0,
+    "L": 300.0,
+    "P": 6.0,
+    "F": 30.0,
+    "Q": 5.0,
+    "E": 20.0,
+    "M": 0.0,
+    "N": 0.0,
+    "B": 0.0,
+    "nuts": 1.0
+   }
+  },
+  {
+   "code": "E-BSJS7-300",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BSJS16-1",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BSJS8-300-P4-F16-Q4-E16-UNKNOWN",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BSJS8-300-P4-F16-Q4-E16-NTW-NTW",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  },
+  {
+   "code": "E-BSJS16-300",
+   "invalid": true,
+   "message_contains": "Expected catalogue type, integer diameter and length, followed by the printed end fields"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.spline.both-ends-stepped",
+  "version": "0.2.1",
+  "sources_hash": "sha256:7f27d7a22c16243edf10873f02a82a4f63a2551ec29b6e41710f2946b283d743",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
