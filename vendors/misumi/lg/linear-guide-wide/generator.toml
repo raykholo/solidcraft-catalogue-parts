@@ -1,0 +1,28 @@
+id = "misumi.lg.linear-guide-wide"
+name = "MISUMI Economy linear guides: wide blocks"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-HLGW15-100"
+[entry]
+build = "build:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Linear guide", "HLGW"]
+keywords = ["Economy", "rail", "carriage"]
+[[declares.matches]]
+id = "guide"
+generator = "linear-guide-wide"
+pattern = '^E-HLGW(?P<size>\d{2})(?:B|-\d+)$'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["E-HLGW15-100", "E-HLGW15B"]
+negative_examples = ["E-UNKNOWN20-100", "E-HLGW15"]
+[inputs]
+size = { choices = ["15", "20", "25", "30", "35", "45", "55", "65"] }
+length_mm = { min = 100, max = 3960 }
+[guarantee]
+not_guaranteed = ["Rail raceways, block channel and flange outline (appearance, approximate)", "Through-thread depth on wide blocks uses H5 (appearance, approximate); catalogue gives no effective thread depth", "Envelope model excludes grease nipples, seals, balls and internal recirculation"]
