@@ -1,0 +1,28 @@
+id = "misumi.lg.linear-guide-short-low"
+name = "MISUMI Economy linear guides: short-low blocks"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-ELGH20SA-100"
+[entry]
+build = "build:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Linear guide", "ELGH"]
+keywords = ["Economy", "rail", "carriage"]
+[[declares.matches]]
+id = "guide"
+generator = "linear-guide-short-low"
+pattern = '^E-ELGH(?P<size>\d{2})SA(?:B|-\d+)$'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["E-ELGH20SA-100", "E-ELGH20SAB"]
+negative_examples = ["E-UNKNOWN20-100", "E-ELGH20SA"]
+[inputs]
+size = { choices = ["15", "20", "25", "30"] }
+length_mm = { min = 100, max = 3960 }
+[guarantee]
+not_guaranteed = ["Rail raceways, block channel and flange outline (appearance, approximate)", "Through-thread depth on wide blocks uses H5 (appearance, approximate); catalogue gives no effective thread depth", "Envelope model excludes grease nipples, seals, balls and internal recirculation"]

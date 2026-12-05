@@ -1,0 +1,2 @@
+TYPE = 'ELGW'
+SUFFIX = ''

@@ -4996,9 +4996,289 @@
    "sources_hash": "sha256:777b18353e7ceae33f17ab5c04ed70cedeba2f446d3222aa9c0a99937da26fba"
   },
   {
+   "id": "misumi.lg.linear-guide-long",
+   "name": "MISUMI Economy linear guides: long blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "HLGH"
+   ],
+   "keywords": [
+    "Economy",
+    "rail",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "guide",
+     "generator": "linear-guide-long",
+     "pattern": "^E-HLGH(?P<size>\\d{2})HA(?:B|-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "E-HLGH20HA-160",
+      "E-HLGH20HAB"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN20-100",
+      "E-HLGH20HA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/linear-guide-long",
+   "level": "Checked",
+   "sources_hash": "sha256:c5ef34ee67be9ec0a3dc8438be5b93cd44697e3555a4b5a74a499404612bc39b"
+  },
+  {
+   "id": "misumi.lg.linear-guide-short-low",
+   "name": "MISUMI Economy linear guides: short-low blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "ELGH"
+   ],
+   "keywords": [
+    "Economy",
+    "rail",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "guide",
+     "generator": "linear-guide-short-low",
+     "pattern": "^E-ELGH(?P<size>\\d{2})SA(?:B|-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "E-ELGH20SA-100",
+      "E-ELGH20SAB"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN20-100",
+      "E-ELGH20SA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/linear-guide-short-low",
+   "level": "Checked",
+   "sources_hash": "sha256:6da403770cae1b8f1353001d088c4c9659bab0d2d20022e50eecad6683ea8a6a"
+  },
+  {
+   "id": "misumi.lg.linear-guide-standard",
+   "name": "MISUMI Economy linear guides: standard blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "HLGH"
+   ],
+   "keywords": [
+    "Economy",
+    "rail",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "guide",
+     "generator": "linear-guide-standard",
+     "pattern": "^E-HLGH(?P<size>\\d{2})(?:B|-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "E-HLGH15-100",
+      "E-HLGH15B"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN20-100",
+      "E-HLGH15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/linear-guide-standard",
+   "level": "Checked",
+   "sources_hash": "sha256:1bef9d03a694d9312f07793258686cc29100393cb92f1a8d376a7827b9e02da3"
+  },
+  {
+   "id": "misumi.lg.linear-guide-standard-low",
+   "name": "MISUMI Economy linear guides: standard-low blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "ELGH"
+   ],
+   "keywords": [
+    "Economy",
+    "rail",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "guide",
+     "generator": "linear-guide-standard-low",
+     "pattern": "^E-ELGH(?P<size>\\d{2})(?:B|-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "E-ELGH20-100",
+      "E-ELGH20B"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN20-100",
+      "E-ELGH20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/linear-guide-standard-low",
+   "level": "Checked",
+   "sources_hash": "sha256:7439f4b197eac3385471ebefcac8bcd7ed6fa6720bac860c2a04a5cc9b9d9c0d"
+  },
+  {
+   "id": "misumi.lg.linear-guide-wide",
+   "name": "MISUMI Economy linear guides: wide blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "HLGW"
+   ],
+   "keywords": [
+    "Economy",
+    "rail",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "guide",
+     "generator": "linear-guide-wide",
+     "pattern": "^E-HLGW(?P<size>\\d{2})(?:B|-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "E-HLGW15-100",
+      "E-HLGW15B"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN20-100",
+      "E-HLGW15"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/linear-guide-wide",
+   "level": "Checked",
+   "sources_hash": "sha256:f56bb16c75c51a43d0705628ad4e87d49b8b52d758551257c5daa7681dffb463"
+  },
+  {
+   "id": "misumi.lg.linear-guide-wide-long",
+   "name": "MISUMI Economy linear guides: wide-long blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "HLGW"
+   ],
+   "keywords": [
+    "Economy",
+    "rail",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "guide",
+     "generator": "linear-guide-wide-long",
+     "pattern": "^E-HLGW(?P<size>\\d{2})HA(?:B|-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "E-HLGW20HA-160",
+      "E-HLGW20HAB"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN20-100",
+      "E-HLGW20HA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/linear-guide-wide-long",
+   "level": "Checked",
+   "sources_hash": "sha256:f2bd98a1468b01d99e4ea1cc35ce29bb1fb51440e800646c4164b785c2b3887a"
+  },
+  {
+   "id": "misumi.lg.linear-guide-wide-low",
+   "name": "MISUMI Economy linear guides: wide-low blocks",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear guide",
+    "ELGW"
+   ],
+   "keywords": [
+    "Economy",
+    "rail",
+    "carriage"
+   ],
+   "matches": [
+    {
+     "id": "guide",
+     "generator": "linear-guide-wide-low",
+     "pattern": "^E-ELGW(?P<size>\\d{2})(?:B|-\\d+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "E-ELGW20-100",
+      "E-ELGW20B"
+     ],
+     "negative_examples": [
+      "E-UNKNOWN20-100",
+      "E-ELGW20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lg/linear-guide-wide-low",
+   "level": "Checked",
+   "sources_hash": "sha256:8ff3c0c8b0ebf9787e32e10c3f49ffe89166630d3776efcd1b663847f36b30ac"
+  },
+  {
    "id": "misumi.lg.miniature-guide",
    "name": "MISUMI Economy miniature linear guide sets",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.52.0",
    "vendor": "MISUMI",
@@ -5042,7 +5322,7 @@
   {
    "id": "misumi.lg.miniature-wide-guide",
    "name": "MISUMI Economy miniature wide linear guide sets",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.52.0",
    "vendor": "MISUMI",
