@@ -128,7 +128,7 @@ class Shaft:
 
 _MRX = r"\d+(?:\.\d)?"
 
-def parse(code: str, *, _thread_family=None) -> Shaft:
+def parse(code: str, *, _thread_family=None, _thread_range=None) -> Shaft:
     raw = code
     c = code.strip().upper()
     m = CODE.match(c)
@@ -334,6 +334,9 @@ def parse(code: str, *, _thread_family=None) -> Shaft:
         s.length_tol = next(v for lim, v in LKC_TOL if L < lim)
     elif abs(L - round(L)) > 1e-9:
         raise CodeError(f"length {L:g} mm: lengths are in 1 mm steps; 0.1 mm steps need the LKC alteration")
+    # Threaded proxies reuse flat parsing, with their own cited family range.
+    if _thread_range is not None:
+        lrange = _thread_range
     if not (lrange[0] <= L <= lrange[1]):
         raise CodeError(f"length {L:g} mm outside {lrange[0]}-{lrange[1]} mm for {typ}{'T' if fam == 'T' else ''}{D} (p.{page} table)")
     if fam in ("T", "C", "AT") and 2 * s.M > L:

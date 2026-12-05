@@ -123,7 +123,8 @@ def parse(code):
     if fam == 'TN' and 'LKC' in plain and D == P: raise sh.CodeError('LKC is not applicable when D = P')
     # Reuse the existing flat construction; catalogue range checks above own this family's L.
     proxy = 'E-PSFJ' + str(D) + '-' + ls + ''.join('-'+t for t in plain)
-    s = sh.parse(proxy, _thread_family=fam)
+    s = sh.parse(proxy, _thread_family=fam,
+                 _thread_range=(num(row["lmin"]), num(row["lmax"])))
     s.code=code.strip().upper();s.type=typ;s.family=fam;s.F=F;s.P=P;s.ymax=num(row['ymax']) or None
     s.tolerance_class=tr['tolerance_class'];s.tol=sh.D_TABLE[D][1 if s.tolerance_class=='f8' else 0]
     s.material=tr['material'];s.hardness=tr['hardness'];s.surface=tr['surface']

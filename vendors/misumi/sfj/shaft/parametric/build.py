@@ -20,7 +20,8 @@ from runtime.parametric.kit import package_files_json
 from vendors.misumi.sfj.shaft.src.threaded import RULES as THREAD_RULES
 
 sh = importlib.import_module("vendors.misumi.sfj.shaft.src.shaft")
-PKG = "sfj-shaft"
+PKG_NAME = "sfj-shaft"
+PKG = HERE / PKG_NAME
 DATA = HERE.parent / "data"
 Dlist = sorted(sh.D_TABLE)
 
@@ -74,8 +75,8 @@ DEFAULT = {n: ("0" if n in ("F", "T", "m_left", "m_right", "md", "lkc") else "-1
 DEFAULT["fine_m"] = "0"; DEFAULT["ug"] = "0"; DEFAULT["J"] = "0"; DEFAULT["ext_m"] = "0"
 DEFAULT["part_type"] = "E-PSFJ"; DEFAULT["xw"] = "0"; DEFAULT["lfd"] = "1"
 
-def build(out: Path):
-    pkg = out / PKG; (pkg / "tables").mkdir(parents=True, exist_ok=True)
+def build(out: Path = HERE):
+    pkg = out / PKG_NAME; (pkg / "tables").mkdir(parents=True, exist_ok=True)
     wd = Path(tempfile.mkdtemp())
     from runtime.parametric.capabilities import supports_thread_expression
     expression_threads = supports_thread_expression()
@@ -193,7 +194,7 @@ def build(out: Path):
     from runtime.parametric import limit_rules
     cfg.append({"command": "config.rule", "params": {"rules": limit_rules(rules)}})
     cfg.append({"command": "config.activate", "params": {"row": "10"}})
-    run(cfg, src=wd / "stage1.sc", save=pkg / f"{PKG}.sc")
+    run(cfg, src=wd / "stage1.sc", save=pkg / f"{PKG_NAME}.sc")
     write_tables(pkg); write_toml(pkg)
     shutil.rmtree(wd, ignore_errors=True)
     package_files_json(pkg, out / "sfj-shaft.files.json")
@@ -220,13 +221,13 @@ def write_toml(pkg: Path):
     types = read_csv(DATA / "types.csv")
     type_names = [r["type"][2:] for r in types]
     type_names += [r["type"][2:] + "T" for r in types if r["family"] == "straight"]
-    lines = ['format = "solidcraft-generator/2"', f'id = "{PKG}"', 'name = "MISUMI Economy Series linear shafts (E- prefix): plain, tapped, stepped, flats"', 'license = "CC0-1.0"',
-             f'model = "{PKG}.sc"', "", "[parameters]", 'part_type = { type = "text", default = "E-PSFJ" }',
+    lines = ['format = "solidcraft-generator/2"', f'id = "{PKG_NAME}"', 'name = "MISUMI Economy Series linear shafts (E- prefix): plain, tapped, stepped, flats"', 'license = "CC0-1.0"',
+             f'model = "{PKG_NAME}.sc"', "", "[parameters]", 'part_type = { type = "text", default = "E-PSFJ" }',
              'd = { type = "int", min = 0, max = 99 }', 'length = { type = "decimal", min = 10, max = 1500, step = 0.1, unit = "mm" }', "",
              "# one template for the ordering code, a catch-all behind it so that the script gives the 'expected ...' refusal of the Python generator"]
     for p in TEMPLATES: lines += ["[[template]]", f"pattern = '{p}'", ""]
     for r in read_csv(DATA / "diameters.csv"):
-        lines += [f'[rows."{r["D"]}"]', f'source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), {r["page"]}"', f'page = "{r["page"]}"', 'status = "verified"',
+        lines += [f'[rows."{r["D"]}"]', f'source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), {r["page"]}"', f'page = "{r["page"]}"', 'status = "needs_review"',
                   'note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"', ""]
     from runtime.parametric.manifest import write_manifest
     write_manifest((pkg / "generator.toml"), "\n".join(lines), {'unknown_type': {'type': 'text', 'min': 1, 'max': 128, 'escape': '[A-Z]'}, 'type': {'type': 'choice', 'values': type_names}, 'raw': {'type': 'text', 'min': 1, 'max': 128, 'escape': '[A-Za-z0-9._ /-]'}})
@@ -234,6 +235,6 @@ def write_toml(pkg: Path):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(HERE)); ap.add_argument("--metadata-only", action="store_true"); a = ap.parse_args()
     if a.metadata_only:
-        pkg = Path(a.out) / PKG; (pkg / "tables").mkdir(parents=True, exist_ok=True)
+        pkg = Path(a.out) / PKG_NAME; (pkg / "tables").mkdir(parents=True, exist_ok=True)
         write_tables(pkg); write_toml(pkg); sys.exit(0)
-    ids = build(Path(a.out)); print(f"built {PKG}.sc with {len(ids)} named features")
+    ids = build(Path(a.out)); print(f"built {PKG_NAME}.sc with {len(ids)} named features")
