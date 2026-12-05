@@ -1,0 +1,35 @@
+id = "camcar.socket.set-screw"
+name = "Camcar inch set-screw"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "SS:1/4:UNC:cup:hex:1"
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["set-screw"]
+keywords = ["inch", "Camcar"]
+vendor = "STANLEY Engineered Fastening (Camcar)"
+[[declares.matches]]
+id = "set-screw"
+generator = "set-screw"
+pattern = '^SS:[^:]+:(?:UNC|UNF):(?:cup|flat|cone|oval|half-dog|external-knurled-cup|internal-knurled-cup):(?:hex|TORX[ -]PLUS):[^:]+$'
+flags = "i"
+confidence = "exact"
+examples = ["SS:1/4:UNC:cup:hex:1"]
+negative_examples = ["UNKNOWN", "SS:1/4:UNC:cup:hex:1:unknown"]
+[[declares.matches]]
+id = "catalogue-designation"
+generator = "set-screw"
+pattern = '^(?:#?[0-9./]+(?:-[0-9]+)? x [0-9./-]+ (?:UNC|UNF) (?:Hex|TORX PLUS) Socket Set Screw, (?:Cup|Flat|Cone|Oval|Half Dog|External Knurled Cup|Internal Knurled Cup) Point)$'
+flags = "i"
+confidence = "exact"
+examples = ["1/4 x 0.75 UNC Hex Socket Set Screw, Cup Point"]
+negative_examples = ["UNKNOWN"]
+
+[inputs]
+code = { type = "string" }
+[guarantee]
+not_guaranteed = ["TORX PLUS flank profile is appearance, approximate; only the reference recess diameter and applicable minimum engagement are published.", "Knurl count, depth and flank shape are appearance, approximate.", "Cup cavity depth, socket-end chamfer extent and short-screw socket engagement are appearance, approximate; short-screw engagement is not dimension-checked.", "Threads are cosmetic; physical thread flanks, root rounding, hardness, finish and manufacturing tolerances are not simulated."]
