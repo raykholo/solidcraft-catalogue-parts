@@ -1,0 +1,33 @@
+id = "misumi.lhb.l-shape"
+name = "MISUMI Economy bearings with housings: single bearing, L-shape, with retaining ring (E-LBGLK)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LBGLK6000ZZ-30"
+
+[entry]
+build  = "part:parse_build"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing with housing, single bearing, L-shape", "E-LBGLK"]
+keywords = ["bearing housing", "bearing unit", "bearing block", "housed ball bearing", "L bracket bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "lhb-l-shape"
+generator  = "l-shape"
+pattern    = '^E-LBGLK(?:SA|S|B|A)?(?P<brg>\d{3,4})ZZ-\d{1,3}(?:-(?:KKC|KCC))?(?:-NA)?$'
+flags      = "i"
+confidence = "exact"
+params     = { bearing = "{brg}" }
+examples          = ["E-LBGLK623ZZ-10", "E-LBGLK6000ZZ-30", "E-LBGLKA6200ZZ-30-KKC-NA"]
+negative_examples = ["E-LBGLK", "E-LBGLK6000", "E-LBGLK6000ZZ", "E-LBHG12-15", "C-E6000ZZ"]
+
+[inputs]
+type = { choices = ["E-LBGLK", "E-LBGLKB", "E-LBGLKA", "E-LBGLKSA", "E-LBGLKS"] }
+code = { description = "Exact ordering code; only the table sizes and the selections printed for each are accepted" }
+
+[guarantee]
+not_guaranteed = ["Bearing internals (balls, cage, raceways, shields) are omitted (appearance, approximate): each bearing is the nominal d x D x B envelope", "Retaining ring (thickness, groove, opening), its groove in the housing and the front land are not printed (appearance, approximate); the bearing has an approximate axial clearance behind the ring", "The ring and the bearing are on the front face, the face away from the foot (appearance, approximate)", "The foot is a plain plate of width L behind the bearing plate; the 2-d1 holes are placed W1 from the front face (reading of the labels; W1 is not dimension-checked)", "Alterations: KKC / KCC are 45 degree chamfers on the two top side edges; the position of loose parts with NA is appearance", "Tolerances (D H7, h +-0.02, B), bearing accuracy class, surface finish colours, loads and masses are not modelled"]

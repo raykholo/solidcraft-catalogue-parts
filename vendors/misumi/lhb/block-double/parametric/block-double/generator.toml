@@ -1,0 +1,159 @@
+format = "solidcraft-generator/2"
+id = "block-double"
+name = "MISUMI Economy bearings with housings: double bearings, bottom mounting (E-LBGBW)"
+license = "CC0-1.0"
+model = "block-double.sc"
+
+[parameters]
+brg = { type = "text", min = 3, max = 4, escape = "[0-9]" }
+h = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+t = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+hc = { type = "int", min = 10, max = 80, unit = "mm" }
+cc = { type = "int", min = 0, max = 12 }
+nl = { type = "int", min = 0, max = 1 }
+mtype = { type = "int", min = 0, max = 4 }
+bt = { type = "int", min = 15, max = 60, unit = "mm" }
+
+# Ordering code; the second template takes any other text so that generator.rhai can refuse it with the shape message.
+[[template]]
+pattern = 'E\-LBGBW[{mat: SA|S|B|A}]{brg}ZZ\-{t}\-{h}[\-{alt: KKC|KCC}][\-NA:na]'
+
+[[template]]
+pattern = '{raw}'
+
+[rows."B624"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B625"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B608"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6900"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6200"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6001"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6002"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6903"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6003"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6904"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6005"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6006"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6206"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B623"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B605"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B606"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B626"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B628"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6000"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6901"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6201"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6203"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6004"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6204"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6205"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6902"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
+[rows."B6202"]
+source = "MISUMI Economy catalogue 2025 (S1, sources.toml)"
+page = "p.840 (printed 09-067) table"
+status = "needs_review"
+
