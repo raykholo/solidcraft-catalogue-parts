@@ -309,6 +309,74 @@
    "sources_hash": "sha256:c8bd667b5ed4e1c62a19714259927fead508adcfd56f4fd305088b36e14713e8"
   },
   {
+   "id": "camcar.key.hex-key",
+   "name": "Camcar hex-key keys and bits, inch and metric",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "Camcar",
+   "labels": [
+    "Key",
+    "Bit",
+    "HEX"
+   ],
+   "keywords": [
+    "socket wrench",
+    "hand tool"
+   ],
+   "matches": [
+    {
+     "id": "hex-key",
+     "generator": "hex-key",
+     "pattern": "^HEX-(?:I|M)-[0-9IP._]+-(?:S|L|B)$",
+     "confidence": "exact",
+     "examples": [
+      "HEX-I-0.028-S"
+     ],
+     "negative_examples": [
+      "HEX-M-999-X"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/key/hex-key",
+   "level": "Checked",
+   "sources_hash": "sha256:85059b5f3db822779a72f5dd2f2f00f9e15c3c85b48dc140d5be9df18ce6c744"
+  },
+  {
+   "id": "camcar.key.torx-plus-key",
+   "name": "Camcar torx-plus-key keys and bits, inch and metric",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "Camcar",
+   "labels": [
+    "Key",
+    "Bit",
+    "TP"
+   ],
+   "keywords": [
+    "socket wrench",
+    "hand tool"
+   ],
+   "matches": [
+    {
+     "id": "torx-plus-key",
+     "generator": "torx-plus-key",
+     "pattern": "^TP-(?:I|M)-[0-9IP._]+-(?:S|L|B)$",
+     "confidence": "exact",
+     "examples": [
+      "TP-I-6IP-S"
+     ],
+     "negative_examples": [
+      "TP-M-999-X"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/key/torx-plus-key",
+   "level": "Checked",
+   "sources_hash": "sha256:bca344fe12b9ea26a2ffaa747722d1fa8a5198f2cb3ed51a4514dd6096a92f28"
+  },
+  {
    "id": "camcar.pin.dowel-pin",
    "name": "Camcar inch dowel-pin",
    "version": "0.1.0",
