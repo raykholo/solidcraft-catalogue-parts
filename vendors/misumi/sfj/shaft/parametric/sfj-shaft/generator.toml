@@ -6,7 +6,7 @@ model = "sfj-shaft.sc"
 
 [parameters]
 unknown_type = { type = "text", min = 1, max = 128, escape = "[A-Z]" }
-type = { type = "choice", values = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "PSFG", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "PSFGC", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "PSFGZ", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "PSFGW", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "PSFGT"] }
+type = { type = "choice", values = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "PSFG", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "PSFGC", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "PSFGZ", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "PSFGW", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH", "SFAT", "SSFAT", "SFAN", "SSFAN", "PSFAN", "PSSFAN", "PSFGN", "SFAS", "SSFAS", "PSFAS", "PSSFAS", "PSFGS", "SAFS", "SSAFS", "PSAFS", "PSSAFS", "PSAGS", "SFAD", "SSFAD", "PSFAD", "PSSFAD", "PSFGD", "SFAZ", "SSFAZ", "PSFAZ", "PSSFAZ", "PSGGZ", "SAFD", "SSAFD", "PSAFD", "PSSAFD", "PSAGD", "SAFZ", "SSAFZ", "PSAFZ", "PSSAFZ", "PSAGZ", "SFAQ", "SSFAQ", "PSFAQ", "PSSFAQ", "PSFGQ", "SFTN", "SSFTN", "PSFTN", "PSSFTN", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "PSFGT"] }
 raw = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9._ /-]" }
 part_type = { type = "text", min = 1, max = 128, default = "E-PSFJ" }
 d = { type = "int", min = 0, max = 99 }
@@ -25,95 +25,95 @@ pattern = '{raw}'
 [rows."3"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."4"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."5"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."6"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."8"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."10"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."12"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."13"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."15"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."16"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."20"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."25"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."30"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."35"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."40"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"
 
 [rows."50"]
 source = "MISUMI Economy Series catalogue 2025 (sources.toml S8), p.432 spec table"
 page = "p.432 spec table"
-status = "verified"
+status = "needs_review"
 note = "diameter row: g7 / f8 limits, flat depth and wrench flat of this D; the options are parameters"

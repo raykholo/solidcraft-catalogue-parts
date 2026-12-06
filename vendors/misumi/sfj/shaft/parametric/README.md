@@ -75,8 +75,10 @@ its raw text; the value is the ordered list `[[name, argument text | null], ...]
 (all 62 `raise` sites of `shaft.py`: type and diameter, the family tables, M / N / F / P / T / MD, the 30 cross-option checks: SC with WSC, FC with WFC, flats closer
 than 2 mm to each other or to a tap, `M x 2 + N x 2 <= L`, `SC + l1 <= L`, `LKC` with `D - P <= 2`, overall length (Y), D 35 to 50 on other types, ...).
 All data (ranges per D and family, the wrench and flat tables, the LKC tolerances, the MD limits) is read from `tables/*.csv`. The Rhai sandbox allows
-only a few nesting levels per function (`Expression exceeds maximum complexity`), so the script is a set of small flat functions; it is 28.5 KB of
-the 32 KiB allowed. `fields(configuration, parameters)` is the inverse (code printing, canonical option order): for all 42 valid codes
+only a few nesting levels per function (`Expression exceeds maximum complexity`), so the script is a set of small flat functions. Edit `resolver.rhai.in`;
+`build.py` emits `sfj-shaft/generator.rhai`, removes insignificant whitespace and comments,
+and stores long fixed messages in `tables/messages.csv`. The generated script is
+31,548 bytes of the 32 KiB allowed. `build.py --metadata-only` regenerates it without SolidCraft. `fields(configuration, parameters)` is the inverse (code printing, canonical option order): for all 42 valid codes
 resolve(print(fields(resolve(code)))) gives the same configuration and parameters.
 
 ## What was run
@@ -303,3 +305,22 @@ parts for geometry, threads and spec checks.
 
 `solid.thread` face points remain literal numeric coordinates. Only the supported
 SFJ `solid.hole` thread argument accepts a computed designation expression.
+
+## Threaded-end and short-type extension
+
+The resolver and builder now include the AN/AS/AFS/AD/AZ/AFD/AFZ, AQ and TN
+families, plus short AT coarse and MSC female threads. External threads, undercut
+profiles, right-end taper and perpendicular RC/WRC flats are optional native
+features, driven by the same cited CSV rows as Python. `run_codes.py` reconstructs
+the checker state from the resolver result, including the external-end fields.
+
+`build.py --metadata-only` refreshes the package tables and field-template manifest
+without building geometry. A full build also exports `sfj-shaft.files.json` through
+the shared package-file exporter, including the native model, resolver, manifest
+and tables. `ci.sh` already builds this package and runs every fixture through
+Python, Rhai, insertion, spec checking and the shared faithfulness verdict.
+
+The expanded fixtures also participate in `tools/test-parametric-runtime` and
+`tools/test-parametric-resolve`. Geometry, thread-origin rebuild behavior and
+faithfulness of this extension await SolidCraft execution. The previously recorded
+results above describe the earlier families only.

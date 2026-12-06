@@ -11848,8 +11848,8 @@
   },
   {
    "id": "misumi.sfj.shaft",
-   "name": "MISUMI Economy Series linear shafts (E- prefix, ASEAN catalogue 2025; g7 / f8): plain, tapped, stepped, with wrench flats and flat surfaces",
-   "version": "0.3.7",
+   "name": "MISUMI Economy Series linear shafts (E- prefix, ASEAN catalogue 2025; g7 / f8): plain, tapped, stepped and threaded, with wrench flats and flat surfaces",
+   "version": "0.5.1",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "MISUMI",
@@ -11874,7 +11874,7 @@
     {
      "id": "sfj-shaft",
      "generator": "shaft",
-     "pattern": "^E-(?:(?:PSSFJ|PSFJ|PSFG|SSFJ|SFJ)[TCZW]?|(?:PSSFPG|PSFPG|SSFPG|SFPG|PSSFPH|PSFPH|SSFPH|SFPH|PFPGH))(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
+     "pattern": "^E-(?:(?:PSSFJ|PSFJ|PSFG|SSFJ|SFJ)[TCZW]?|(?:SSFAT|SFAT|PSSFPG|PSFPG|SSFPG|SFPG|PSSFPH|PSFPH|SSFPH|SFPH|PFPGH))(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
      "flags": "i",
      "confidence": "exact",
      "params": {
@@ -11882,18 +11882,20 @@
       "length_mm": "{length}"
      },
      "examples": [
+      "E-SFAT6-20-M3",
+      "E-SSFAT20-149.9-M12-LKC",
       "E-PSFJ6-20",
-      "E-SSFJ10-123.4-LKC-WSC12-X8",
-      "E-PSFJT50-200-M30",
-      "E-PSFG16-250-FC20-A10",
+      "E-PSFJT6-30-M3",
       "E-PSFJC6-40-M3-SC0",
       "E-PSFJZ6-50-M3-N3-SC0",
       "E-PSFJW6-50-M3-N3",
       "E-PSFPG8-200-F4-P6-M3-SC0",
-      "E-PSFPH8-200-F5-P6-M3-T5-SC0",
-      "E-PFPGH30-800-F30-P20-M16-T25-SC40"
+      "E-PSFPH8-200-F5-P6-M3-T5-SC0"
      ],
      "negative_examples": [
+      "E-SFAN",
+      "E-PSFAQ3",
+      "E-PSAFZ8-",
       "E-SFJ",
       "E-SFJ20",
       "E-XYZ20-300",
@@ -11902,11 +11904,58 @@
       "E-PFPG8-200",
       "E-SFPK8-200-F4-P6-M3-SC0"
      ]
+    },
+    {
+     "id": "threaded-end",
+     "generator": "shaft",
+     "pattern": "^E-(?:SFAN|SSFAN|PSFAN|PSSFAN|PSFGN|SFAS|SSFAS|PSFAS|PSSFAS|PSFGS|SAFS|SSAFS|PSAFS|PSSAFS|PSAGS|SFAD|SSFAD|PSFAD|PSSFAD|PSFGD|SFAZ|SSFAZ|PSFAZ|PSSFAZ|PSGGZ|SAFD|SSAFD|PSAFD|PSSAFD|PSAGD|SAFZ|SSAFZ|PSAFZ|PSSAFZ|PSAGZ)(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSFAN4-200-F7-B5-P3",
+      "E-PSFAS6-200-F8-B5-P5-SC0",
+      "E-PSAFS8-200-F5-M6-SC0",
+      "E-PSFAD4-200-F6-B4-P3-N2",
+      "E-PSFAZ6-200-F7-B5-P4-N3-SC0",
+      "E-PSAFD8-200-F5-M6-N3",
+      "E-PSAFZ8-200-F5-M6-N3-SC0"
+     ],
+     "negative_examples": [
+      "E-SFAN",
+      "E-PSFAQ3",
+      "E-PSAFZ8-",
+      "E-XYZ8-100"
+     ]
+    },
+    {
+     "id": "threaded-special",
+     "generator": "shaft",
+     "pattern": "^E-(?:SFAQ|SSFAQ|PSFAQ|PSSFAQ|PSFGQ|SFTN|SSFTN|PSFTN|PSSFTN)(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSFAQ3-100-B5",
+      "E-PSSFTN6-100-F8-B5-P4-J5"
+     ],
+     "negative_examples": [
+      "E-SFAN",
+      "E-PSFAQ3",
+      "E-PSAFZ8-",
+      "E-XYZ8-100"
+     ]
     }
    ],
    "path": "vendors/misumi/sfj/shaft",
-   "level": "Reviewed",
-   "sources_hash": "sha256:c548450b5e0d6b73de3d6fdb0cbb933a6869ab7f09b40686dcbf938b3bc79eb8"
+   "level": "Checked",
+   "sources_hash": "sha256:aea8559c6b6dd22cd4d9bb222d743c6735bb9c6e19ca0f133cb0b77361802b74"
   },
   {
    "id": "misumi.shaft.rotary-shaft",

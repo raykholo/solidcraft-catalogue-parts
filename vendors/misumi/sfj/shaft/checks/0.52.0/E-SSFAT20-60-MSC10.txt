@@ -1,0 +1,13 @@
+== E-SSFAT20-60-MSC10
+PASS  one closed body                            spec         1  got          1           [S31]
+PASS  length (X)                                 spec        60  got    60.0000  +-0.005  [S31 p.460 L] 1 mm steps
+PASS  diameter D (bbox Y)                        spec        20  got    20.0000  +-0.005  [S31 p.460 D20]
+PASS  diameter D (bbox Z)                        spec        20  got    20.0000  +-0.005  [S31 p.460 D20]
+PASS  cylinder face O20                          spec       yes  got        yes           [S31 p.460]
+PASS  D tolerance g7 upper/lower                 spec (-0.007, -0.028)  got (-0.007, -0.028)           [S8 p.432 spec table] echoed into the description
+PASS  tolerance written in the part description  spec       yes  got        yes           [S8 p.432]
+PASS  L inside the table range 30-150            spec       yes  got        yes           [S31 p.460]
+PASS  left end: M10 thread, depth 20, x 0..20    spec       yes  got        yes           [S31 p.460 M selection] tap depth M x 2 (MD: M x 3)
+PASS  part number metadata                       spec E-SSFAT20-60-MSC10  got E-SSFAT20-60-MSC10           [-]
+PASS  design part number                         spec E-SSFAT20-60-MSC10  got E-SSFAT20-60-MSC10           [-]
+11/11 passed
