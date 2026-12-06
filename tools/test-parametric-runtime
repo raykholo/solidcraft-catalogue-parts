@@ -70,6 +70,29 @@ def misumi_pin_folders(adapter, also=()):
     return out
 
 class HarnessContracts(unittest.TestCase):
+    def test_idler_groove_bottom_excludes_same_radius_bearing_seats(self):
+        import math
+        from runtime.registry import Generator
+        for family, length in (("standard", 50), ("wide", 110)):
+            generator = Generator(ROOT / "vendors/misumi/conveyor" / ("idler-" + family))
+            checker = generator.module("check")
+            roller = generator.module("roller")
+            for row in roller.ROWS.values():
+                if row['mode'] != 'groove':
+                    continue
+                radius = row['D']/2 - row['Zmin']
+                def face(x, width, r=radius):
+                    return dict(cylinder=dict(radius=r), centroid=[x, 0, 0], area=2*math.pi*r*width)
+                bottom = face(length/2, 5)
+                seats = [face(row['B']/2, row['B']), face(length-row['B']/2, row['B'])]
+                faces = seats + [bottom, face(length/2, 9, radius+1)]
+                selected = checker.groove_bottom_faces(faces, radius, length)
+                self.assertEqual(selected, [bottom])
+                self.assertAlmostEqual(sum(f['area'] for f in selected)/(2*math.pi*radius), 5)
+                # Selection must still expose a genuinely incorrect bottom width.
+                wrong = face(length/2, 19)
+                self.assertEqual(checker.groove_bottom_faces(seats+[wrong], radius, length), [wrong])
+
     def test_lead_screw_catalogue_families_and_package(self):
         import importlib
         from runtime.package import Package, Refusal
