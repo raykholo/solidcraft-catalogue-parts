@@ -77,3 +77,7 @@ written into the part description. Refused with a message: a length or thread ou
 
 `HNTT5` alone is `HNTT5-5` (catalogue note). The other 5 series nut families (`HNTU5` spring, `HNST5` stoppers, ...) are recognised and refused as not modelled.
 
+
+## ISO metric fasteners (`iso.fastener.metric`)
+
+Case-insensitive `ISO 4762 M<d>x<l>`, `ISO 7380[-1] M<d>x<l>`, `ISO 10642 M<d>x<l>`, `ISO 4017 M<d>x<l>`, `ISO 4032 M<d>` and `ISO 7089 [M]<d>`. DIN 912, 933, 934 and 125 select the corresponding source rows, including DIN wrench widths and nut heights. DIN 7991 is refused because REYHER describes dimensional changes. Optional suffixes are `-8.8`, `-10.9`, `-12.9`, `-A2`, `-A4`, metadata only. Sizes must occur in the selected ISO/DIN table; lengths must occur in the explicitly assumed series. DIN-only reference sizes are refused for ISO designations.

@@ -2593,6 +2593,53 @@
    "sources_hash": "sha256:55500816cf5fa6f9b5bf802b7872238fe61266661a12be417d673b0d6978fdae"
   },
   {
+   "id": "iso.fastener.metric",
+   "name": "ISO metric screws, nuts and washers by designation",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "ISO standard parts (dimensions per REYHER Technical Information)",
+   "labels": [
+    "Socket head cap screw",
+    "Button head screw",
+    "Countersunk socket screw",
+    "Hexagon head screw",
+    "Hexagon nut style 1",
+    "Plain washer normal series"
+   ],
+   "keywords": [
+    "metric fastener",
+    "coarse thread",
+    "assembly hardware"
+   ],
+   "matches": [
+    {
+     "id": "iso-metric-designation",
+     "generator": "metric",
+     "pattern": "^(ISO (4762|7380(?:-1)?|10642|4017|4032|7089)|DIN (912|933|934|125)) M?\\d+(?:\\.\\d+)?(?:x\\d+(?:\\.\\d+)?)?(?:-(8\\.8|10\\.9|12\\.9|A2|A4))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "ISO 4762 M6x20",
+      "ISO 7380 M6x16",
+      "ISO 10642 M6x20",
+      "ISO 4017 M8x30",
+      "ISO 4032 M8",
+      "ISO 7089 8",
+      "DIN 933 M10x30"
+     ],
+     "negative_examples": [
+      "ISO 999 M8",
+      "M8",
+      "DIN 7991 M6x20"
+     ]
+    }
+   ],
+   "path": "vendors/iso/fastener/metric",
+   "level": "Reviewed",
+   "sources_hash": "sha256:59d2cc3b418c1249a07f41d0a92b459cdbf05f1b7807965e43ae08e20286cec9"
+  },
+  {
    "id": "misumi.actuator.ks40",
    "name": "MISUMI Economy C-KS40 single axis actuator",
    "version": "0.1.3",
