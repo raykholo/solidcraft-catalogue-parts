@@ -11,6 +11,6 @@ fn resolve(fields) {
     let found=false;
     for lead in r.lead_choices.to_string().split("|") { if a[2]=="L"+lead { found=true; } }
     if !found { bad(); }
-    #{configuration:raw,parameters:#{},properties:#{part_number:raw,description:raw+"; screw drive robot; simplified enclosure, cover and motor envelope (appearance, approximate); motor sold separately",material:"Aluminum alloy",surface:"",stroke:a[3]}}
+    #{configuration:a[4]+"-"+a[3]+"-"+table("interfaces",a[5]).geometry_interface,parameters:#{},properties:#{part_number:raw,description:raw+"; screw drive robot; simplified enclosure, cover and motor envelope (appearance, approximate); motor sold separately",material:"Aluminum alloy",surface:"",stroke:a[3]}}
 }
 fn fields(configuration, parameters) { #{raw:configuration} }
