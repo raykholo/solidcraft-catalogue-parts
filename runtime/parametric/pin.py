@@ -69,11 +69,11 @@ def resolver(p):
 fn cat(values) { let out=""; for value in values { out+=value.to_string(); } out }
 fn step(v,s) { ((v/s)-(v/s).round()).abs()<0.0000001 }
 fn g(v) { let n=v.to_float(); if n==n.floor() { n.to_int().to_string() } else { n.to_string() } }
-fn no_match(raw) { refuse("invalid", "Unsupported type, option or ordering syntax; use a catalogue code without alterations") }
+fn no_match(raw) { return refuse("invalid", "Unsupported type, option or ordering syntax; use a catalogue code without alterations") }
 fn resolve(f) {
- if !f.contains("typ") { no_match(f.raw); }
- let t=table("types",f.typ); if t==() { no_match(""); }
- let r=table("sizes",f.size); if r==() { refuse("invalid","Unsupported catalogue size"); }
+ if !f.contains("typ") { return no_match(f.raw); }
+ let t=table("types",f.typ); if t==() { return no_match(""); }
+ let r=table("sizes",f.size); if r==() { return refuse("invalid","Unsupported catalogue size"); }
  let code=f.typ+f.size;
  let params=#{};
 '''
@@ -84,8 +84,8 @@ fn resolve(f) {
 '''
     else:
         s += ' let P='+('r.pmin.to_float()' if p.CFG['fixed'] else 'f.bore.to_float()')+'; let L=f.len.to_float(); let W='+('f.width.to_float()' if p.CFG['slot'] else '0.0')+';\n'
-        s += ''' if P<r.pmin || P>r.pmax || !step(P,r.pstep) { refuse("invalid","P is outside the printed range or increment"); }
- if L<r.lmin || L>r.lmax || !step(L,r.lstep) { refuse("invalid","L is outside the printed range or increment"); }
+        s += ''' if P<r.pmin || P>r.pmax || !step(P,r.pstep) { return refuse("invalid","P is outside the printed range or increment"); }
+ if L<r.lmin || L>r.lmax || !step(L,r.lstep) { return refuse("invalid","L is outside the printed range or increment"); }
 '''
         if p.CFG['fixed']:
             s += ' let found=false; for x in r.lengths.to_string().split(" ") { if parse_float(x)==L {found=true;} } if !found {refuse("invalid","Length is not a catalogue selection");}\n'

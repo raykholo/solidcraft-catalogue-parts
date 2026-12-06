@@ -2,7 +2,7 @@
 import math
 from runtime.check import Rows,run_measure,cyl_groups
 from runtime.sc import slug
-from .screw import dimensions,POINT
+from .screw import dimensions,POINT,thread_designation
 
 def check(p,sc,out):
     m,f,t=run_measure(sc,[{'command':'inspect.measure','params':{}},{'command':'model.faces','params':{'body':p.code}},{'command':'model.threads','params':{}}],out,slug(p.code))
@@ -10,7 +10,7 @@ def check(p,sc,out):
     r=Rows();src='S1 p.32 Table I-24';b=m['bodies'][0]['bbox']
     r.eq('one closed body',1,m['body_count'] if m['bodies'][0]['closed'] else 0,src)
     for i,n in enumerate([p.length*25.4,p.diameter,p.diameter]):r.num(['L','D Y','D Z'][i],n,b['max'][i]-b['min'][i],0.0001,src)
-    designation=f"{('#' if '/' not in p.size and p.size!='1' else '')}{p.size}-{p.thread['tpi']} {p.series}"
+    designation=thread_designation(p)
     r.true('catalogue thread designation',any(x['designation']==designation for x in t['threads']),'S1 p.12 Table I-1; p.33 note 7')
     planes=[f for f in faces if f.get('plane_normal')]
     bottom=[f for f in planes if abs(f['centroid'][0]-v['depth'])<0.0001 and abs(abs(f['plane_normal'][0])-1)<1e-6]
