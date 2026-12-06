@@ -424,9 +424,243 @@
    "sources_hash": "sha256:77ef6ed5fe5cf54df0601beed075f4d8733f51a3d8bc6c6b272731a61948981c"
   },
   {
+   "id": "camcar.socket.button-head",
+   "name": "Camcar inch socket button-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "button-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-button-head",
+     "generator": "screw",
+     "pattern": "^CC-button-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-button-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-button-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-button-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Button Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Button Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/button-head",
+   "level": "Checked",
+   "sources_hash": "sha256:e030b05fece5d4dd6114219cc4f2549e799f1ef5105b4be1468aa6ad26bc4ad0"
+  },
+  {
+   "id": "camcar.socket.cap-screw",
+   "name": "STANLEY Engineered Fastening (Camcar) inch socket head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket Head Cap Screw",
+    "Inch socket screw"
+   ],
+   "keywords": [
+    "Camcar",
+    "hex socket",
+    "TORX PLUS",
+    "UNC",
+    "UNF"
+   ],
+   "matches": [
+    {
+     "id": "cap-screw-0",
+     "generator": "screw",
+     "pattern": "^CC:[N0-9./-]+:(?:UNC|UNF):[0-9./-]+:(?:HEX|IP):(?:ALLOY|SS)(?::ZINC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "CC:N6:UNC:3/4:HEX:ALLOY"
+     ],
+     "negative_examples": [
+      "ZZ:N6:UNC:3/4:HEX:ALLOY"
+     ]
+    },
+    {
+     "id": "cap-screw-1",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9./-]+)\\s+[xX]\\s+[0-9./-]+\\s+(?:Hex|TORX PLUS Drive) Socket Head Cap Screw,\\s*(?:Alloy Steel|(?:302 )?Stainless Steel)(?: Zinc Plated)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "#6 x 0.75 Hex Socket Head Cap Screw, Alloy Steel"
+     ],
+     "negative_examples": [
+      "M6 x 20 Hex Socket Head Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/cap-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:fca89f559b09d3a79c5233f0b71661ad41653d96cc42df58746c1c6218539d34"
+  },
+  {
+   "id": "camcar.socket.flange-button-head",
+   "name": "Camcar inch socket flange-button-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "flange-button-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-flange-button-head",
+     "generator": "screw",
+     "pattern": "^CC-flange-button-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-flange-button-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-flange-button-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-flange-button-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Flange Button Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Flange Button Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/flange-button-head",
+   "level": "Checked",
+   "sources_hash": "sha256:971781b35f9987b6b182d7664a7c01dcac2f8efb1f89057bda12cc4ce124d323"
+  },
+  {
+   "id": "camcar.socket.flat-head",
+   "name": "Camcar inch socket flat-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "flat-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-flat-head",
+     "generator": "screw",
+     "pattern": "^CC-flat-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-flat-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-flat-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-flat-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Flat Countersunk Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Flat Countersunk Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/flat-head",
+   "level": "Checked",
+   "sources_hash": "sha256:e427d142b780f93fb4c0be3d9ae633540d1813ef9280ea28437452fdfbb8e4d1"
+  },
+  {
+   "id": "camcar.socket.low-head",
+   "name": "Camcar inch socket low-head cap screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket screw",
+    "low-head"
+   ],
+   "keywords": [
+    "inch",
+    "Camcar"
+   ],
+   "matches": [
+    {
+     "id": "camcar-low-head",
+     "generator": "screw",
+     "pattern": "^CC-low-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\\.[0-9]+)?)-(?P<drive>HEX|IP)$",
+     "confidence": "exact",
+     "examples": [
+      "CC-low-head-#6-32-UNC-0.75-HEX"
+     ],
+     "negative_examples": [
+      "CC-low-head",
+      "M6x20"
+     ]
+    },
+    {
+     "id": "camcar-low-head-designation",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Low Head Cap Screw$",
+     "confidence": "exact",
+     "examples": [
+      "#6-32 x 0.75 Hex Socket Low Head Cap Screw"
+     ],
+     "negative_examples": [
+      "M6 Socket Cap Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/low-head",
+   "level": "Checked",
+   "sources_hash": "sha256:cfb9cadfca1d26f33d7362cedaebbc766c24dadf8b7c21d5d698943dc28b7edc"
+  },
+  {
    "id": "camcar.socket.screws-metric",
    "name": "Camcar metric socket head, button head, flat countersunk and cup-point set screws",
-   "version": "0.1.0",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "STANLEY Engineered Fastening (Camcar)",
@@ -498,7 +732,7 @@
   {
    "id": "camcar.socket.set-screw",
    "name": "Camcar inch set-screw",
-   "version": "0.1.0",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "STANLEY Engineered Fastening (Camcar)",
@@ -540,7 +774,99 @@
    ],
    "path": "vendors/camcar/socket/set-screw",
    "level": "Checked",
-   "sources_hash": "sha256:00d6a80d7d3b04621f125cf660f724c3e344a86e81dfa2370fc23fec9a2588f0"
+   "sources_hash": "sha256:4415ef2545cdc07da834189d91999313b3b65895fb74548e40c096365296f07c"
+  },
+  {
+   "id": "camcar.socket.shoulder-screw",
+   "name": "STANLEY Engineered Fastening (Camcar) inch socket head shoulder screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.50.0",
+   "vendor": "STANLEY Engineered Fastening (Camcar)",
+   "labels": [
+    "Socket Head Shoulder Screw",
+    "Inch socket screw"
+   ],
+   "keywords": [
+    "Camcar",
+    "hex socket",
+    "TORX PLUS",
+    "UNC",
+    "UNF"
+   ],
+   "matches": [
+    {
+     "id": "shoulder-screw-0",
+     "generator": "screw",
+     "pattern": "^CS:[N0-9./-]+:(?:UNC|UNF):[0-9./-]+:(?:HEX|IP):(?:ALLOY|SS)(?::ZINC)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "CS:1/4:UNC:3/4:HEX:ALLOY"
+     ],
+     "negative_examples": [
+      "ZZ:1/4:UNC:3/4:HEX:ALLOY"
+     ]
+    },
+    {
+     "id": "shoulder-screw-1",
+     "generator": "screw",
+     "pattern": "^(?:#[0-9]+|[0-9./-]+)\\s+[xX]\\s+[0-9./-]+\\s+(?:Hex|TORX PLUS Drive) Socket Head Shoulder Screw,\\s*(?:Alloy Steel|(?:302 )?Stainless Steel)(?: Zinc Plated)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "1/4 x 0.75 Hex Socket Head Shoulder Screw, Alloy Steel"
+     ],
+     "negative_examples": [
+      "M6 x 20 Hex Socket Head Shoulder Screw"
+     ]
+    }
+   ],
+   "path": "vendors/camcar/socket/shoulder-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:8160a2190500afb3eb2e914c146104ed4ed7cd521f843729937597e6ab89a4e9"
+  },
+  {
+   "id": "hiwin.af.support-unit",
+   "name": "HIWIN AF ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "AF"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "supported end"
+   ],
+   "matches": [
+    {
+     "id": "af-support",
+     "generator": "support-unit",
+     "pattern": "^AF(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "AF10",
+      "AF25C3N"
+     ],
+     "negative_examples": [
+      "AF1",
+      "AF12C9",
+      "AF12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/af/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:4ebf32b9abc26831938b226f115a26c7e4fb3f51c7154466795398b99c061b86"
   },
   {
    "id": "hiwin.ag.guideway",
@@ -591,6 +917,132 @@
    "path": "vendors/hiwin/ag/guideway",
    "level": "Checked",
    "sources_hash": "sha256:996249aaf564d27a075c2ea974a358d29d04645bff42be5e01b5dd8955410847"
+  },
+  {
+   "id": "hiwin.ak.support-unit",
+   "name": "HIWIN AK ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "AK"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "fixed end"
+   ],
+   "matches": [
+    {
+     "id": "ak-support",
+     "generator": "support-unit",
+     "pattern": "^AK(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "AK10",
+      "AK25C3N"
+     ],
+     "negative_examples": [
+      "AK1",
+      "AK12C9",
+      "AK12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ak/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:246522a837775b0e9301a4ebc0a00135da643b8ec62b158c5a0cb73a6d7a0392"
+  },
+  {
+   "id": "hiwin.bf.support-unit",
+   "name": "HIWIN BF ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "BF"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "supported end"
+   ],
+   "matches": [
+    {
+     "id": "bf-support",
+     "generator": "support-unit",
+     "pattern": "^BF(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "BF10",
+      "BF40C3N"
+     ],
+     "negative_examples": [
+      "BF1",
+      "BF12C9",
+      "BF12X",
+      "FK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/bf/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:091d38b0a065aa9fd6e23d6db103f1b4722ce406332f349a64f46d40a1887fe8"
+  },
+  {
+   "id": "hiwin.bk.support-unit",
+   "name": "HIWIN BK ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "BK"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "fixed end"
+   ],
+   "matches": [
+    {
+     "id": "bk-support",
+     "generator": "support-unit",
+     "pattern": "^BK(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "BK10",
+      "BK40C3N"
+     ],
+     "negative_examples": [
+      "BK1",
+      "BK12C9",
+      "BK12X",
+      "FK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/bk/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:bcd85042b317b00063781d784df2cef068add89e597cd440ea03bc5e36b43fa9"
   },
   {
    "id": "hiwin.bs.ballscrew",
@@ -894,6 +1346,48 @@
    "sources_hash": "sha256:b60e1ec1d16258736334ef0daadf757d6cb564f976b5f281dfd0390794c22765"
   },
   {
+   "id": "hiwin.ef.support-unit",
+   "name": "HIWIN EF ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "EF"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "supported end"
+   ],
+   "matches": [
+    {
+     "id": "ef-support",
+     "generator": "support-unit",
+     "pattern": "^EF(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "EF06",
+      "EF20C3N"
+     ],
+     "negative_examples": [
+      "EF1",
+      "EF12C9",
+      "EF12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ef/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:f79c04c2d07bfe6b061bb44552a9c84edff8f88f2bb387f5159f6212750ebf4a"
+  },
+  {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
    "version": "0.2.4",
@@ -993,6 +1487,132 @@
    "sources_hash": "sha256:9dfc0bc0ff6dfbdce189fa6fd26464bd2f68acfe082543b8e7687427c653fbfe"
   },
   {
+   "id": "hiwin.ek.support-unit",
+   "name": "HIWIN EK ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "EK"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "fixed end"
+   ],
+   "matches": [
+    {
+     "id": "ek-support",
+     "generator": "support-unit",
+     "pattern": "^EK(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "EK05C7",
+      "EK20C3N"
+     ],
+     "negative_examples": [
+      "EK1",
+      "EK12C9",
+      "EK12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ek/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:86146ec20cf16197408063181b564471c7e183931be451795ce68415400b6289"
+  },
+  {
+   "id": "hiwin.ff.support-unit",
+   "name": "HIWIN FF ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "FF"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "supported end"
+   ],
+   "matches": [
+    {
+     "id": "ff-support",
+     "generator": "support-unit",
+     "pattern": "^FF(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "FF06",
+      "FF30C3N"
+     ],
+     "negative_examples": [
+      "FF1",
+      "FF12C9",
+      "FF12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ff/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:1b881303764b70e4ac4949d7ee8cd9ca0e06f7481acad78036bbf652b86638d2"
+  },
+  {
+   "id": "hiwin.fk.support-unit",
+   "name": "HIWIN FK ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "FK"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "fixed end"
+   ],
+   "matches": [
+    {
+     "id": "fk-support",
+     "generator": "support-unit",
+     "pattern": "^FK(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "FK05C7",
+      "FK30C3N"
+     ],
+     "negative_examples": [
+      "FK1",
+      "FK12C9",
+      "FK12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fk/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:5f2e78b6f11728750fbba35b26e9f933ff2f1a1b52602a1f8f7a2dba0563096f"
+  },
+  {
    "id": "hiwin.hg.guideway",
    "name": "HIWIN HG heavy-load linear guideway: rail, block or rail with blocks",
    "version": "0.2.4",
@@ -1089,6 +1709,132 @@
    "path": "vendors/hiwin/hg/guideway",
    "level": "Reviewed",
    "sources_hash": "sha256:efde57d123ac29fb2d6f88a0ef5924d930e7ebc1401a3ae665ab2fefe529a707"
+  },
+  {
+   "id": "hiwin.lf.support-unit",
+   "name": "HIWIN LF ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "LF"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "supported end"
+   ],
+   "matches": [
+    {
+     "id": "lf-support",
+     "generator": "support-unit",
+     "pattern": "^LF(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "LF08",
+      "LF15C3N"
+     ],
+     "negative_examples": [
+      "LF1",
+      "LF12C9",
+      "LF12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/lf/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:ea105e92df920ea225889785acab69858363f0dfc30fb5ee3de8ef403905b39e"
+  },
+  {
+   "id": "hiwin.lfa.support-unit",
+   "name": "HIWIN LFA ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "LFA"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "supported end"
+   ],
+   "matches": [
+    {
+     "id": "lfa-support",
+     "generator": "support-unit",
+     "pattern": "^LFA(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "LFA12",
+      "LFA25C3N"
+     ],
+     "negative_examples": [
+      "LFA1",
+      "LFA12C9",
+      "LFA12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/lfa/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:e1c5b920d7e4afc02c12e96dcea5cb3fafd52dd5287e89a7c4949b05d1a8b5f0"
+  },
+  {
+   "id": "hiwin.lk.support-unit",
+   "name": "HIWIN LK ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ballscrew support unit",
+    "LK"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "fixed end"
+   ],
+   "matches": [
+    {
+     "id": "lk-support",
+     "generator": "support-unit",
+     "pattern": "^LK(?P<size>\\d{2})B?(?:C[357])?N?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "LK08",
+      "LK15C3N"
+     ],
+     "negative_examples": [
+      "LK1",
+      "LK12C9",
+      "LK12X",
+      "BK12"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/lk/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:c5377fb06890471a6f69e29f39a8ce800bd5169a97f7e0470f207f882b027b85"
   },
   {
    "id": "hiwin.mg.rail-set",
@@ -1705,6 +2451,50 @@
    "sources_hash": "sha256:0cdf2d70c40bfca7ba62f3c99e24247ee87be451449e586111192429bdcd00dc"
   },
   {
+   "id": "hiwin.wbk.support-unit",
+   "name": "HIWIN WBK heavy-load ballscrew support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "HIWIN",
+   "labels": [
+    "Heavy-load ballscrew support unit",
+    "WBK"
+   ],
+   "keywords": [
+    "ballscrew",
+    "support bearing",
+    "fixed end",
+    "heavy load"
+   ],
+   "matches": [
+    {
+     "id": "wbk-support",
+     "generator": "support-unit",
+     "pattern": "^WBK *(?P<size>\\d{2}) *(?:DF|DFD|DFF)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "WBK15DF",
+      "WBK25DFD",
+      "WBK40DFF"
+     ],
+     "negative_examples": [
+      "WBK25",
+      "WBK25DB",
+      "BK25",
+      "WBK25DFC7"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/wbk/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:a59837392b79aca8dadf0f70d913d6a002c13b0dece912337dffceb61f912e3e"
+  },
+  {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE heavy-load linear guideway: rail, block or rail with blocks",
    "version": "0.1.0",
@@ -1803,9 +2593,56 @@
    "sources_hash": "sha256:55500816cf5fa6f9b5bf802b7872238fe61266661a12be417d673b0d6978fdae"
   },
   {
+   "id": "iso.fastener.metric",
+   "name": "ISO metric screws, nuts and washers by designation",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "ISO standard parts (dimensions per REYHER Technical Information)",
+   "labels": [
+    "Socket head cap screw",
+    "Button head screw",
+    "Countersunk socket screw",
+    "Hexagon head screw",
+    "Hexagon nut style 1",
+    "Plain washer normal series"
+   ],
+   "keywords": [
+    "metric fastener",
+    "coarse thread",
+    "assembly hardware"
+   ],
+   "matches": [
+    {
+     "id": "iso-metric-designation",
+     "generator": "metric",
+     "pattern": "^(ISO (4762|7380(?:-1)?|10642|4017|4032|7089)|DIN (912|933|934|125)) M?\\d+(?:\\.\\d+)?(?:x\\d+(?:\\.\\d+)?)?(?:-(8\\.8|10\\.9|12\\.9|A2|A4))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "ISO 4762 M6x20",
+      "ISO 7380 M6x16",
+      "ISO 10642 M6x20",
+      "ISO 4017 M8x30",
+      "ISO 4032 M8",
+      "ISO 7089 8",
+      "DIN 933 M10x30"
+     ],
+     "negative_examples": [
+      "ISO 999 M8",
+      "M8",
+      "DIN 7991 M6x20"
+     ]
+    }
+   ],
+   "path": "vendors/iso/fastener/metric",
+   "level": "Reviewed",
+   "sources_hash": "sha256:59d2cc3b418c1249a07f41d0a92b459cdbf05f1b7807965e43ae08e20286cec9"
+  },
+  {
    "id": "misumi.actuator.ks40",
    "name": "MISUMI Economy C-KS40 single axis actuator",
-   "version": "0.1.3",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.53.0",
    "vendor": "MISUMI",
@@ -1837,12 +2674,12 @@
    ],
    "path": "vendors/misumi/actuator/ks40",
    "level": "Checked",
-   "sources_hash": "sha256:9c93290af7f5960493e5ad605081ddfae0f803de8d94700f9d38716dbe38cb65"
+   "sources_hash": "sha256:4afc03f75a10f62ba66db093d5d11167097b5eefe9d583d8deb41a81e5390d1a"
   },
   {
    "id": "misumi.actuator.ks50",
    "name": "MISUMI Economy C-KS50 single axis actuator",
-   "version": "0.1.3",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.53.0",
    "vendor": "MISUMI",
@@ -1874,7 +2711,7 @@
    ],
    "path": "vendors/misumi/actuator/ks50",
    "level": "Checked",
-   "sources_hash": "sha256:478c4a5084ee1713c979d9cdd9dccc76a1bbb8269bb7d96be82955edbac54205"
+   "sources_hash": "sha256:6be9d81f0d30920b97f06d623c43fe08b882f34a3c95e89c86225600de57cb87"
   },
   {
    "id": "misumi.actuator.ks60",
@@ -2027,7 +2864,7 @@
   {
    "id": "misumi.actuator.ksc60",
    "name": "MISUMI Economy C-KSC60 single axis actuator",
-   "version": "0.1.3",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.53.0",
    "vendor": "MISUMI",
@@ -2059,12 +2896,12 @@
    ],
    "path": "vendors/misumi/actuator/ksc60",
    "level": "Checked",
-   "sources_hash": "sha256:ddeadaa61084a99fef707199e93eb69a395f5904463030c42206d75ca99b9b0a"
+   "sources_hash": "sha256:ebd7fbf4e1b82c717eaa452441df3a1222e64ed94e634987c44436c1c6248dd1"
   },
   {
    "id": "misumi.actuator.ksc86",
    "name": "MISUMI Economy C-KSC86 single axis actuator",
-   "version": "0.1.3",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.53.0",
    "vendor": "MISUMI",
@@ -2096,7 +2933,7 @@
    ],
    "path": "vendors/misumi/actuator/ksc86",
    "level": "Checked",
-   "sources_hash": "sha256:b75b7482dad747cbff49ea23302613a202fbacc35f6db0172f555a892c4af662"
+   "sources_hash": "sha256:2740399c76941df3a73dc8c2a9fe97c90260207da5f8d115dbbda09db65aefcf"
   },
   {
    "id": "misumi.actuator.kua",
@@ -2171,6 +3008,393 @@
    "path": "vendors/misumi/actuator/kuac",
    "level": "Checked",
    "sources_hash": "sha256:5b840fd400d791fb728080848d39b1c1053b39c450a7f0e33f189e96e0bda683"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-raf6-s",
+   "name": "MISUMI Economy linear motor actuator RAF6-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAF6-S",
+    "E-RBF6-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "raf6-s",
+     "generator": "linear-motor-raf6-s",
+     "pattern": "^(?P<type>E-RAF6-S|E-RBF6-S)-(?P<stroke>\\d+)-(?P<driver>N|MA30|ME30|DE30|PA25|PE25)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAF6-S-40-N-N",
+      "E-RBF6-S-700-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAF6-S",
+      "E-RAF6-S-40-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-raf6-s",
+   "level": "Checked",
+   "sources_hash": "sha256:87a1ec6987a8076f4836cc5b38c3acb392b2b2deb600bd9fcca6e65ea37f9edc"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-raf8-m",
+   "name": "MISUMI Economy linear motor actuator RAF8-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAF8-M",
+    "E-RBF8-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "raf8-m",
+     "generator": "linear-motor-raf8-m",
+     "pattern": "^(?P<type>E-RAF8-M|E-RBF8-M)-(?P<stroke>\\d+)-(?P<driver>N|MA30|ME30|DE30|PA25|PE25)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAF8-M-80-N-N",
+      "E-RBF8-M-920-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAF8-M",
+      "E-RAF8-M-80-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-raf8-m",
+   "level": "Checked",
+   "sources_hash": "sha256:c36449f1d5821242b063f080064c5bd0af8fd51e22cd9751a99d7719f5616f23"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-raf8-s",
+   "name": "MISUMI Economy linear motor actuator RAF8-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAF8-S",
+    "E-RBF8-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "raf8-s",
+     "generator": "linear-motor-raf8-s",
+     "pattern": "^(?P<type>E-RAF8-S|E-RBF8-S)-(?P<stroke>\\d+)-(?P<driver>N|MA30|ME30|DE30|PA25|PE25)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAF8-S-60-N-N",
+      "E-RBF8-S-900-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAF8-S",
+      "E-RAF8-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-raf8-s",
+   "level": "Checked",
+   "sources_hash": "sha256:9d70bbe236c0fbe18e2f13501ff06c0fe406053292a23301b566e4700b0144de"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram14-m",
+   "name": "MISUMI Economy linear motor actuator RAM14-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM14-M",
+    "E-RBM14-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram14-m",
+     "generator": "linear-motor-ram14-m",
+     "pattern": "^(?P<type>E-RAM14-M|E-RBM14-M)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM14-M-60-N-N",
+      "E-RBM14-M-3660-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM14-M",
+      "E-RAM14-M-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram14-m",
+   "level": "Checked",
+   "sources_hash": "sha256:ebb7c36cbf055ce9af2ddc2b48d10c0b93aa6738e9f027d4c67265448ee6d532"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram14-s",
+   "name": "MISUMI Economy linear motor actuator RAM14-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM14-S",
+    "E-RBM14-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram14-s",
+     "generator": "linear-motor-ram14-s",
+     "pattern": "^(?P<type>E-RAM14-S|E-RBM14-S)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM14-S-60-N-N",
+      "E-RBM14-S-3720-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM14-S",
+      "E-RAM14-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram14-s",
+   "level": "Checked",
+   "sources_hash": "sha256:b0ca0701806ff0ae2861d3fcaea5c540b9ce16c550acf984cf0676bfce58d8b3"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram17-m",
+   "name": "MISUMI Economy linear motor actuator RAM17-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM17-M",
+    "E-RBM17-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram17-m",
+     "generator": "linear-motor-ram17-m",
+     "pattern": "^(?P<type>E-RAM17-M|E-RBM17-M)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM17-M-60-N-N",
+      "E-RBM17-M-3660-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM17-M",
+      "E-RAM17-M-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram17-m",
+   "level": "Checked",
+   "sources_hash": "sha256:714683840a31562f8ad7d46c30dd97abee692a7d23d20b8d7fb99fdbe8435d11"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram17-s",
+   "name": "MISUMI Economy linear motor actuator RAM17-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM17-S",
+    "E-RBM17-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram17-s",
+     "generator": "linear-motor-ram17-s",
+     "pattern": "^(?P<type>E-RAM17-S|E-RBM17-S)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM17-S-60-N-N",
+      "E-RBM17-S-3720-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM17-S",
+      "E-RAM17-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram17-s",
+   "level": "Checked",
+   "sources_hash": "sha256:7bcc12ef0b99938b6b6c95e39d250021a494a6d1cccd5c2d1524a23694dbda28"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram19-m",
+   "name": "MISUMI Economy linear motor actuator RAM19-M",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM19-M",
+    "E-RBM19-M"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram19-m",
+     "generator": "linear-motor-ram19-m",
+     "pattern": "^(?P<type>E-RAM19-M|E-RBM19-M)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM19-M-60-N-N",
+      "E-RBM19-M-3660-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM19-M",
+      "E-RAM19-M-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram19-m",
+   "level": "Checked",
+   "sources_hash": "sha256:fc897e6d1e1f1d7df81360e3f7d128761fc7b2e7d182fa25ffefbe7c3274abc3"
+  },
+  {
+   "id": "misumi.actuator.linear-motor-ram19-s",
+   "name": "MISUMI Economy linear motor actuator RAM19-S",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear motor actuator",
+    "E-RAM19-S",
+    "E-RBM19-S"
+   ],
+   "keywords": [
+    "linear motor",
+    "actuator",
+    "stroke"
+   ],
+   "matches": [
+    {
+     "id": "ram19-s",
+     "generator": "linear-motor-ram19-s",
+     "pattern": "^(?P<type>E-RAM19-S|E-RBM19-S)-(?P<stroke>\\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "stroke_mm": "{stroke}"
+     },
+     "examples": [
+      "E-RAM19-S-60-N-N",
+      "E-RBM19-S-3720-N-C3"
+     ],
+     "negative_examples": [
+      "E-RAM19-S",
+      "E-RAM19-S-60-N-N-B2",
+      "E-RMA30",
+      "E-RME30"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/actuator/linear-motor-ram19-s",
+   "level": "Checked",
+   "sources_hash": "sha256:9cc9ba91d31968a353fa9ba0c05e8e175218c250a7d6f6c95346c921f8aca938"
   },
   {
    "id": "misumi.bearing.angular-contact",
@@ -2769,6 +3993,59 @@
    "path": "vendors/misumi/bs/precision-ball-screw",
    "level": "Checked",
    "sources_hash": "sha256:c0b5ec93c7490ea7ac039cf72dae3fdc04241415422eaf1d26fb8ba25c646f95"
+  },
+  {
+   "id": "misumi.bss.support-unit",
+   "name": "MISUMI Economy ball screw support units",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Ball screw support unit",
+    "Fixed side support",
+    "Support side support"
+   ],
+   "keywords": [
+    "ball screw bearing housing",
+    "square support unit",
+    "round support unit",
+    "low profile support"
+   ],
+   "matches": [
+    {
+     "id": "bss-support",
+     "generator": "support-unit",
+     "pattern": "^(?P<type>C-T(?:EK|EF|BK|BF|FK|FF)|E-TL[KF])(?P<size>\\d{1,2}S?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "type": "{type}",
+      "size": "{size}"
+     },
+     "examples": [
+      "C-TEK12",
+      "C-TEF12",
+      "C-TBK12",
+      "C-TBF12",
+      "C-TFK12",
+      "C-TFF12",
+      "E-TLK12",
+      "E-TLF12",
+      "C-TEK8S"
+     ],
+     "negative_examples": [
+      "C-TEK12-SET",
+      "C-TEK12-P",
+      "E-TBMD42",
+      "C-TEK",
+      "C-TFK12-"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bss/support-unit",
+   "level": "Checked",
+   "sources_hash": "sha256:390b8b010c1ee97742ee92914617202be27eef3ac6f961356d161cbbdcff7c03"
   },
   {
    "id": "misumi.cable.cable-carrier",
@@ -4950,6 +6227,225 @@
    "sources_hash": "sha256:277f7e680ace0449579806891ccc44f08382b8e504cefd6b954eeadd79a56f1f"
   },
   {
+   "id": "misumi.gear.spur-gear",
+   "name": "MISUMI Economy spur gears, pressure angle 20 degrees",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Spur gear",
+    "Economy gear"
+   ],
+   "keywords": [
+    "involute",
+    "module",
+    "20 degree",
+    "hub",
+    "keyway"
+   ],
+   "matches": [
+    {
+     "id": "economy-spur-gear",
+     "generator": "spur-gear",
+     "pattern": "^E-GEA(?:HB[BGS]?|B[BG]?|S|KB[BG]?|KS|HS)(?P<module>1\\.0|1\\.5|2\\.0|2\\.5)-(?P<teeth>\\d+)-(?P<width>\\d+)-[ABK]-(?P<bore>\\d+(?:\\.\\d+)?N?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "module": "{module}",
+      "teeth": "{teeth}",
+      "width_mm": "{width}",
+      "bore_mm": "{bore}"
+     },
+     "examples": [
+      "E-GEAHBG1.0-12-10-K-6",
+      "E-GEAHBG1.5-12-15-A-6.35",
+      "E-GEAHB2.0-12-20-A-8",
+      "E-GEAHB2.5-12-25-A-8"
+     ],
+     "negative_examples": [
+      "E-GEAHB3.0-12-30-A-8",
+      "E-GEAHB2.0-12",
+      "GEAHB2.0-12-20-A-8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gear/spur-gear",
+   "level": "Checked",
+   "sources_hash": "sha256:1ddbc09a7a0b4968f69bcc698cff52559dfa8a4a36690e60434547bd65f1aa77"
+  },
+  {
+   "id": "misumi.gripper.brake-gripper",
+   "name": "MISUMI Economy brake gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGPPHS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "brake-gripper"
+   ],
+   "matches": [
+    {
+     "id": "brake-gripper",
+     "generator": "brake-gripper",
+     "pattern": "^E-ELGPPHS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGPPHS50-060-T1-L5",
+      "E-ELGPPHS26-050-T1-L1",
+      "E-ELGPPHS50-100-T1-L5"
+     ],
+     "negative_examples": [
+      "E-ELGPPHS",
+      "E-ELGPPHS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/brake-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:17b8b98de321cff4d80c0eb0393cbf9c4c03f9dd753354921442f297fd31a89d"
+  },
+  {
+   "id": "misumi.gripper.electric-gripper",
+   "name": "MISUMI Economy electric gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGPS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "electric-gripper"
+   ],
+   "matches": [
+    {
+     "id": "electric-gripper",
+     "generator": "electric-gripper",
+     "pattern": "^E-ELGPS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGPS40-050-T0-L5",
+      "E-ELGPS40-050-T0-L1",
+      "E-ELGPS50-100-T1-L5"
+     ],
+     "negative_examples": [
+      "E-ELGPS",
+      "E-ELGPS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/electric-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:7a2d6e817936dd4be6b273f212ba2ae83654c064d676bcf956f8643e4cab8792"
+  },
+  {
+   "id": "misumi.gripper.rotary-gripper",
+   "name": "MISUMI Economy rotary gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGPRS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "rotary-gripper"
+   ],
+   "matches": [
+    {
+     "id": "rotary-gripper",
+     "generator": "rotary-gripper",
+     "pattern": "^E-ELGPRS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGPRS32-100-T0-L5",
+      "E-ELGPRS8-023-T0-L1"
+     ],
+     "negative_examples": [
+      "E-ELGPRS",
+      "E-ELGPRS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/rotary-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:8288674fc4abb0482234ba73a8ba44df8dd379afcf8b57e73170bda71f203ae5"
+  },
+  {
+   "id": "misumi.gripper.vacuum-gripper",
+   "name": "MISUMI Economy vacuum gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGVS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "vacuum-gripper"
+   ],
+   "matches": [
+    {
+     "id": "vacuum-gripper",
+     "generator": "vacuum-gripper",
+     "pattern": "^E-ELGVS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGVS01-T1-L5",
+      "E-ELGVS01-T1-L1",
+      "E-ELGVS08-T1-L5"
+     ],
+     "negative_examples": [
+      "E-ELGVS",
+      "E-ELGVS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/vacuum-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:97dd6d8b64bbef06cc563ec9438d6c82ede7c899bd55252e1ea705531e1a0f55"
+  },
+  {
    "id": "misumi.hbl.bracket",
    "name": "MISUMI 5 series extruded brackets (HBLTS, HBLTV, HBLTSW, HBLTVW, HBLTF, HBKTS, HBKUS, HBLUS, HBLTH)",
    "version": "0.2.4",
@@ -6707,7 +8203,7 @@
   {
    "id": "misumi.pin.pusher-small-threaded-flat",
    "name": "MISUMI Economy pusher small threaded",
-   "version": "0.1.1",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "MISUMI",
@@ -6737,12 +8233,12 @@
    ],
    "path": "vendors/misumi/pin/pusher-small-threaded-flat",
    "level": "Checked",
-   "sources_hash": "sha256:b159bad0e6284a6336ef217e0ea9952ac8cc8e4df8b2512a2d7253ebb8e48940"
+   "sources_hash": "sha256:bd22f32904c81ed4d154abc40e8117baf9204d3147276d4244ecd7a48f097552"
   },
   {
    "id": "misumi.pin.pusher-small-threaded-round",
    "name": "MISUMI Economy pusher small threaded",
-   "version": "0.1.1",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "MISUMI",
@@ -6772,7 +8268,7 @@
    ],
    "path": "vendors/misumi/pin/pusher-small-threaded-round",
    "level": "Checked",
-   "sources_hash": "sha256:7412f82b74b0158b0573825e2b1a5772f7f4a552114227f295d14921616952c0"
+   "sources_hash": "sha256:c3ab5f6dd097bd134c006016fe12e80673301291f4868a37122cbe802ba1e9a6"
   },
   {
    "id": "misumi.pin.pusher-tapped-flat",
@@ -8491,7 +9987,7 @@
   {
    "id": "misumi.robot.mct12",
    "name": "MISUMI E-MCT12 guide built-in single axis robot",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.53.0",
    "vendor": "MISUMI",
@@ -8701,7 +10197,7 @@
   {
    "id": "misumi.robot.mgt8",
    "name": "MISUMI E-MGT8 guide built-in single axis robot",
-   "version": "0.1.4",
+   "version": "0.1.5",
    "kind": "generator",
    "min_host_version": "0.53.0",
    "vendor": "MISUMI",
@@ -9686,6 +11182,78 @@
    "sources_hash": "sha256:8186379f3d46243fb80b17cdc410c9ba4b12e9009031e377ebde31c8dd094c4f"
   },
   {
+   "id": "misumi.roundbelt.idler-narrow",
+   "name": "MISUMI Economy round belt idler, narrow",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Round belt idler"
+   ],
+   "keywords": [
+    "idler",
+    "round belt",
+    "narrow"
+   ],
+   "matches": [
+    {
+     "id": "idler-narrow",
+     "generator": "idler-narrow",
+     "pattern": "^E-MBF(?:N[MAS]?|[MAS]?)\\d+-\\d+(?:\\.\\d+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-MBF28-2.6",
+      "E-MBFNA28-2.6"
+     ],
+     "negative_examples": [
+      "E-MBF40",
+      "E-MBF40-2-BOLT"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roundbelt/idler-narrow",
+   "level": "Checked",
+   "sources_hash": "sha256:b5c0a5cf51d1b1d1909fa17a1541818082d03d71a556678cdc6f2ce3bc0dd0fe"
+  },
+  {
+   "id": "misumi.roundbelt.idler-wide",
+   "name": "MISUMI Economy round belt idler, wide",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.53.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Round belt idler"
+   ],
+   "keywords": [
+    "idler",
+    "round belt",
+    "wide"
+   ],
+   "matches": [
+    {
+     "id": "idler-wide",
+     "generator": "idler-wide",
+     "pattern": "^E-MBG(?:N[MAS]?|[MAS]?)\\d+-\\d+(?:\\.\\d+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-MBG40-2",
+      "E-MBGNA28-2"
+     ],
+     "negative_examples": [
+      "E-MBG40",
+      "E-MBG40-2-BOLT"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/roundbelt/idler-wide",
+   "level": "Checked",
+   "sources_hash": "sha256:c186bc692c3e22da0e696b93e4bdb4f8b1b6577f9d05457c90fcb4e8412ffd72"
+  },
+  {
    "id": "misumi.scs.collar",
    "name": "MISUMI Economy Series shaft collars: aluminium slit, split, slit with 2 through or 2 counterbored fixing holes, slit for bearing inner mount; steel / stainless slit and split collars with urethane",
    "version": "0.2.4",
@@ -10392,7 +11960,7 @@
   {
    "id": "misumi.sprocket.roller-chain",
    "name": "MISUMI Economy roller chains and attachment links",
-   "version": "0.1.5",
+   "version": "0.1.7",
    "kind": "generator",
    "min_host_version": "0.52.0",
    "vendor": "MISUMI",
@@ -10615,7 +12183,7 @@
   {
    "id": "misumi.stage.xy-linear-ball",
    "name": "MISUMI Economy XYSG manual positioning stages",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "kind": "generator",
    "min_host_version": "0.52.0",
    "vendor": "MISUMI",
@@ -10658,7 +12226,7 @@
   {
    "id": "misumi.stage.xy-thin-linear-ball",
    "name": "MISUMI Economy XYSSG manual positioning stages",
-   "version": "0.2.2",
+   "version": "0.2.4",
    "kind": "generator",
    "min_host_version": "0.52.0",
    "vendor": "MISUMI",
@@ -11172,6 +12740,46 @@
    "sources_hash": "sha256:6569f1d22b6af215321138d9d8b218b1010c872ad4f39bc05a944d4452339850"
   },
   {
+   "id": "nema.stepper.frame",
+   "name": "NEMA 17 and 23 stepper frame envelopes",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "NEMA stepper frame (mounting dimensions per Oriental Motor PKP catalogue)",
+   "labels": [
+    "Stepper motor",
+    "NEMA 17",
+    "NEMA 23"
+   ],
+   "keywords": [
+    "motor",
+    "mounting interface",
+    "stepper",
+    "envelope"
+   ],
+   "matches": [
+    {
+     "id": "stepper-frame",
+     "generator": "frame",
+     "pattern": "^NEMA\\s*(?:17|23)(?:\\s*[-X]\\s*|\\s+)\\d+(?:\\.\\d+)?\\s*(?:MM)?\\s*(?:-?\\s*(?:DS|D|R))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "NEMA17-40",
+      "NEMA23-56"
+     ],
+     "negative_examples": [
+      "NEMA14-40",
+      "NEMA17-40-Q"
+     ]
+    }
+   ],
+   "path": "vendors/nema/stepper/frame",
+   "level": "Reviewed",
+   "sources_hash": "sha256:025c89f4658325ba007dab7e381087d8342aca9f9889bd4ff8fc8f612ea92147"
+  },
+  {
    "id": "spirol.insert.series-10",
    "name": "SPIROL Series 10 threaded inserts for plastics",
    "version": "0.1.0",
@@ -11472,6 +13080,98 @@
    "path": "vendors/spirol/insert/series-51",
    "level": "Checked",
    "sources_hash": "sha256:d996eb5caf7f6c7d43ed06e1f55b3c5762b25725aa0a2612791452e2eb874b38"
+  },
+  {
+   "id": "thk.lmguide.shs",
+   "name": "THK SHS LM Guide blocks and rails by model number",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "THK",
+   "labels": [
+    "Linear guideway",
+    "SHS",
+    "LM Guide",
+    "Caged ball guide",
+    "Carriage"
+   ],
+   "keywords": [
+    "THK SHS",
+    "linear rail",
+    "flange block",
+    "SHS-C",
+    "SHS-V",
+    "SHS-R"
+   ],
+   "matches": [
+    {
+     "id": "shs",
+     "generator": "shs",
+     "pattern": "^SHS\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<type>LC|LV|LR|C|V|R)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "block_type": "{type}"
+     },
+     "examples": [
+      "SHS25LC2SSC0+1240LP",
+      "SHS15V1UU"
+     ],
+     "negative_examples": [
+      "HSR25C",
+      "SHS99C"
+     ]
+    }
+   ],
+   "path": "vendors/thk/lmguide/shs",
+   "level": "Reviewed",
+   "sources_hash": "sha256:5698a9d9466388e21125d61d0e4336d14198f568bdccc0021ddcee133cf20fe8"
+  },
+  {
+   "id": "thk.lmguide.sr",
+   "name": "THK SR LM Guide blocks and rails by model number",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "THK",
+   "labels": [
+    "Linear guideway",
+    "SR",
+    "LM Guide",
+    "Rail",
+    "Block"
+   ],
+   "keywords": [
+    "THK SR",
+    "ball guide",
+    "carriage",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "thk-sr-guideway",
+     "generator": "thk-sr-guideway",
+     "pattern": "^SR(?P<size>15|20|25|30|35|45|55|70|85|100)(?P<type>TB|SB|W|V|T)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "type": "{type}"
+     },
+     "examples": [
+      "SR25W2SSC0+1240LYP",
+      "SR15V1UU"
+     ],
+     "negative_examples": [
+      "SR10W1UU",
+      "HGW25CC"
+     ]
+    }
+   ],
+   "path": "vendors/thk/lmguide/sr",
+   "level": "Reviewed",
+   "sources_hash": "sha256:703058d7d5d18b70d340faa4d2970f3c731e9d7765ae2b1e5d5a58ba22f11f4c"
   }
  ]
 }
