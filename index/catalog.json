@@ -6228,6 +6228,177 @@
    "sources_hash": "sha256:1ddbc09a7a0b4968f69bcc698cff52559dfa8a4a36690e60434547bd65f1aa77"
   },
   {
+   "id": "misumi.gripper.brake-gripper",
+   "name": "MISUMI Economy brake gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGPPHS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "brake-gripper"
+   ],
+   "matches": [
+    {
+     "id": "brake-gripper",
+     "generator": "brake-gripper",
+     "pattern": "^E-ELGPPHS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGPPHS50-060-T1-L5",
+      "E-ELGPPHS26-050-T1-L1",
+      "E-ELGPPHS50-100-T1-L5"
+     ],
+     "negative_examples": [
+      "E-ELGPPHS",
+      "E-ELGPPHS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/brake-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:17b8b98de321cff4d80c0eb0393cbf9c4c03f9dd753354921442f297fd31a89d"
+  },
+  {
+   "id": "misumi.gripper.electric-gripper",
+   "name": "MISUMI Economy electric gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGPS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "electric-gripper"
+   ],
+   "matches": [
+    {
+     "id": "electric-gripper",
+     "generator": "electric-gripper",
+     "pattern": "^E-ELGPS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGPS40-050-T0-L5",
+      "E-ELGPS40-050-T0-L1",
+      "E-ELGPS50-100-T1-L5"
+     ],
+     "negative_examples": [
+      "E-ELGPS",
+      "E-ELGPS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/electric-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:7a2d6e817936dd4be6b273f212ba2ae83654c064d676bcf956f8643e4cab8792"
+  },
+  {
+   "id": "misumi.gripper.rotary-gripper",
+   "name": "MISUMI Economy rotary gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGPRS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "rotary-gripper"
+   ],
+   "matches": [
+    {
+     "id": "rotary-gripper",
+     "generator": "rotary-gripper",
+     "pattern": "^E-ELGPRS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGPRS32-100-T0-L5",
+      "E-ELGPRS8-023-T0-L1"
+     ],
+     "negative_examples": [
+      "E-ELGPRS",
+      "E-ELGPRS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/rotary-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:8288674fc4abb0482234ba73a8ba44df8dd379afcf8b57e73170bda71f203ae5"
+  },
+  {
+   "id": "misumi.gripper.vacuum-gripper",
+   "name": "MISUMI Economy vacuum gripper",
+   "version": "0.2.1",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Electric gripper",
+    "E-ELGVS"
+   ],
+   "keywords": [
+    "gripper",
+    "electric",
+    "vacuum-gripper"
+   ],
+   "matches": [
+    {
+     "id": "vacuum-gripper",
+     "generator": "vacuum-gripper",
+     "pattern": "^E-ELGVS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "model": "{model}",
+      "protocol": "{protocol}",
+      "cable": "{cable}"
+     },
+     "examples": [
+      "E-ELGVS01-T1-L5",
+      "E-ELGVS01-T1-L1",
+      "E-ELGVS08-T1-L5"
+     ],
+     "negative_examples": [
+      "E-ELGVS",
+      "E-ELGVS-INVALID"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/gripper/vacuum-gripper",
+   "level": "Checked",
+   "sources_hash": "sha256:97dd6d8b64bbef06cc563ec9438d6c82ede7c899bd55252e1ea705531e1a0f55"
+  },
+  {
    "id": "misumi.hbl.bracket",
    "name": "MISUMI 5 series extruded brackets (HBLTS, HBLTV, HBLTSW, HBLTVW, HBLTF, HBKTS, HBKUS, HBLUS, HBLTH)",
    "version": "0.2.4",

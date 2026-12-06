@@ -1,0 +1,26 @@
+format = "solidcraft-generator/2"
+id = "electric-gripper"
+name = "MISUMI Economy electric gripper"
+license = "CC0-1.0"
+model = "electric-gripper.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+opening = { type = "int", min = 0, max = 1 }
+[[template]]
+pattern = "{raw}"
+[rows."m40-050"]
+source = "S1"
+page = "p.290"
+status = "needs_review"
+[rows."m40-100"]
+source = "S1"
+page = "p.290"
+status = "needs_review"
+[rows."m50-060"]
+source = "S1"
+page = "p.291"
+status = "needs_review"
+[rows."m50-100"]
+source = "S1"
+page = "p.291"
+status = "needs_review"

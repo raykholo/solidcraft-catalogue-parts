@@ -1,0 +1,30 @@
+id = "misumi.gripper.electric-gripper"
+name = "MISUMI Economy electric gripper"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-ELGPS40-050-T0-L1"
+[entry]
+build = "gripper:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Electric gripper", "E-ELGPS"]
+keywords = ["gripper", "electric", "electric-gripper"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "electric-gripper"
+generator = "electric-gripper"
+pattern = '^E-ELGPS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$'
+flags = "i"
+confidence = "exact"
+params = { model = "{model}", protocol = "{protocol}", cable = "{cable}" }
+examples = ["E-ELGPS40-050-T0-L5", "E-ELGPS40-050-T0-L1", "E-ELGPS50-100-T1-L5"]
+negative_examples = ["E-ELGPS", "E-ELGPS-INVALID"]
+[inputs]
+open = { choices = [false, true] }
+model = { choices = ["40-050", "40-100", "50-060", "50-100"] }
+protocol = { choices = ["T0", "T1"] }
+cable = { choices = ["L1", "L3", "L5"] }
+[guarantee]
+not_guaranteed = ["Housing outline, jaw outline, separation, jaw engagement depth and undimensioned rotary carrier outline (appearance, approximate)", "Slot ends and lengths are not dimensioned; locating slots use round nominal-width bores (appearance, approximate)", "Motor, brake, rotary internals, pump, electronics, cable connectors and internal passages are omitted (appearance, approximate)", "Accessory fingers and suction cups are not supplied and are not modelled", "Rotary carrier is shown at the drawing angle; continuous rotation, loads, performance, fits, tolerances and electrical behaviour are not simulated", "Pneumatic ports carry the printed G1/8 designation and depth; thread-class and internal flow passages are not modelled"]
