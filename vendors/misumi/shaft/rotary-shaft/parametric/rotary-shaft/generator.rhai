@@ -33,7 +33,15 @@ fn resolve(fields) {
  for k in o.keys() {if !(k in allowed) {fail("unsupported options: "+k);}if k=="LKC" {if o[k]!=() {fail("LKC takes no value");}} else if o[k]==() {fail(k+" requires a value");}}
  for k in required {if !(k in o) {fail("missing required options: "+k);}}
  if L<r.Lmin || L>r.Lmax {fail("L outside catalogue row range");}inc(L,r.step);
- for k in required {let step=pn("integer_step");if k in ["M","N","MD"] || (k in ["F","T","H","Z"] && fam in ["steps","double"]) || (k in ["F","T","H","Z","B","S","KA","A","P"] && !(fam in ["tap","taps","steps","double"])) {step=pn("fractional_step");}inc(o[k],step);}
+ for k in required {
+  let fractional=k in ["M","N","MD"];
+  if k in ["F","T","H","Z"] && fam in ["steps","double"] {fractional=true;}
+  if k in ["F","T","H","Z","B","S","KA","A","P"] {
+   if !(fam in ["tap","taps","steps","double"]) {fractional=true;}
+  }
+  let step=pn(if fractional {"fractional_step"} else {"integer_step"});
+  inc(o[k],step);
+ }
  for group in groups {let a=group.split(":");if !(a[0] in o) {continue;}for k in a {if !(k in o) {fail(a[0]+" requires "+k);}if k!="LKC" {let st=table("alterations",fam+":"+a[0],"step");inc(o[k],if k=="AG" {pn("angle_step")} else {st});}}}
  for k in parents.keys() {if !(k in o) || k in required {continue;}let found=false;for group in groups {let a=group.split(":");if a[0] in o && k in a {found=true;}}if !found {fail("orphan option "+k);}}
  let seg=[[0,L,D]];let grooves=[];let slots=[];let taps=[];let chamfers=[];

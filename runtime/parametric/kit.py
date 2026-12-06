@@ -78,6 +78,7 @@ class Gen:
     pkg: Path                                  # parametric/<name>/
     model: str                                 # <name>.sc
     part_from_result: Callable                 # (runner, res, code) -> the object the generator's src/check.py takes, built from the Rhai result
+    primary_body: str = ""                    # local name replaced by insertion for the first body
     extra_refusals: list = field(default_factory=list)
     rebuilds: list = field(default_factory=list)      # (base code, parameter, expression, direct code)
     probes: dict = field(default_factory=dict)        # label -> function(host, wc) -> command list
@@ -153,7 +154,8 @@ class Runner:
         chk = self.gen.module("check")
         orig = chk.run_measure
         from runtime.parametric.body_names import measure_with_names
-        chk.run_measure = lambda sc, cmds, o, name: measure_with_names(orig, sc, subst(cmds, part.code, body), o, name)
+        chk.run_measure = lambda sc, cmds, o, name: measure_with_names(orig, sc, subst(cmds, part.code, body), o, name,
+            aliases={self.g.primary_body: body} if self.g.primary_body else None)
         try:
             R = chk.check(part, str(host_sc), str(out))
         finally:

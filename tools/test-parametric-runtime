@@ -2523,5 +2523,42 @@ class CatalogueGearContracts(unittest.TestCase):
                 offenders.append(f"{f.relative_to(ROOT)}: {n} bytes")
         self.assertEqual(offenders, [])
 
+class Faithfulness055Tests(unittest.TestCase):
+    def test_robot_primary_body_alias_preserves_local_check_labels(self):
+        from runtime.parametric.body_names import measure_with_names
+        def measure(sc, commands, out, tag):
+            replies=[]
+            for c in commands:
+                if c['command']=='inspect.measure':
+                    replies.append({'bodies':[{'name':'part.model'}, {'name':'Slider'}]})
+                else:
+                    self.assertEqual(c['params']['body'], 'part.model')
+                    replies.append({'faces':[]})
+            return replies
+        commands=[{'command':'inspect.measure','params':{}},
+                  {'command':'model.faces','params':{'body':'Body'}}]
+        reply=measure_with_names(measure,None,commands,None,'test',aliases={'Body':'part.model'})
+        self.assertEqual(reply[0]['bodies'][0]['name'],'Body')
+        self.assertEqual(commands[1]['params']['body'],'Body')
+
+    def test_parse_sweep_precedes_verdict(self):
+        for generator in ('misumi/bearing/shaft-screw','hiwin/bspline/ball-spline'):
+            script=(ROOT/'vendors'/generator/'parametric/ci.sh').read_text()
+            self.assertLess(script.index('runtime.parametric.native_parse'), script.index('tools/parametric-verdict'))
+
+    def test_ballscrew_option_runner_retains_all_catalogue_modes(self):
+        import runpy
+        module=runpy.run_path(str(ROOT/'vendors/hiwin/bs/ballscrew/parametric/run_codes.py'))
+        with patch('runtime.parametric.kit.Runner.__init__',
+                   lambda runner,g: setattr(runner,'gen',registry.Generator(ROOT/'vendors/hiwin/bs/ballscrew'))):
+            runner=module['OptionRunner'](module['GEN'])
+        from vendors.hiwin.bs.ballscrew.src import housing
+        for line in runner.gen.codes():
+            if line.valid:
+                part=housing.parse(line.code)
+                self.assertEqual(part.d['manufacturing']=='rolled',line.code.endswith(' rolled'))
+            else:
+                with self.assertRaises(ValueError): housing.parse(line.code)
+
 if __name__ == "__main__":
     unittest.main()

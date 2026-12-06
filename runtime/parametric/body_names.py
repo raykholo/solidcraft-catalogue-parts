@@ -2,15 +2,17 @@
 from copy import deepcopy
 
 
-def measure_with_names(run_measure, sc, commands, out, tag):
+def measure_with_names(run_measure, sc, commands, out, tag, aliases=None):
     requested = {c['params']['body'] for c in commands
                  if c['command'] == 'model.faces' and 'body' in c['params']}
     if not requested:
         return run_measure(sc, commands, out, tag)
     listing = run_measure(sc, [{'command': 'inspect.measure', 'params': {}}], out, tag+'-body-names')
     names = [b.get('name', b.get('body')) for b in listing[0]['bodies']]
-    mapping = {}
+    mapping = dict(aliases or {})
     for local in requested:
+        if local in mapping:
+            continue
         if local in names:
             continue
         matches = [name for name in names if isinstance(name, str) and name.endswith(local)
