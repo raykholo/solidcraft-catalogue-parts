@@ -13128,6 +13128,49 @@
    "sources_hash": "sha256:d996eb5caf7f6c7d43ed06e1f55b3c5762b25725aa0a2612791452e2eb874b38"
   },
   {
+   "id": "thk.lmguide.hsr",
+   "name": "THK HSR LM Guide blocks and rails by model number",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "THK",
+   "labels": [
+    "LM Guide",
+    "HSR",
+    "Linear rail",
+    "Linear guideway"
+   ],
+   "keywords": [
+    "THK HSR",
+    "ball guide",
+    "carriage",
+    "flanged block",
+    "side mount"
+   ],
+   "matches": [
+    {
+     "id": "hsr-set",
+     "generator": "hsr",
+     "pattern": "^HSR(?P<size>15|20|25|30|35|45|55|65)X?(?:CA|HA|CB|HB|LC|LR|YR|C|R)\\d+",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "HSR25C2SS C0 +1240L P"
+     ],
+     "negative_examples": [
+      "HSR85A2UU+1000L",
+      "HSR25-1240L"
+     ]
+    }
+   ],
+   "path": "vendors/thk/lmguide/hsr",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8c9a134df38a6898f22c67b990da956aa6305c259f84f56accd3ea1caea7953f"
+  },
+  {
    "id": "thk.lmguide.shs",
    "name": "THK SHS LM Guide blocks and rails by model number",
    "version": "0.1.0",

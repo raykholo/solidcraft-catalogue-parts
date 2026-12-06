@@ -1223,6 +1223,16 @@ class HarnessContracts(unittest.TestCase):
             self.assertEqual(result["parse"], [row])
             self.assertEqual(result["blocked"], [native.BLOCKED])
 
+    def test_native_parse_discovers_ci_topology_packages(self):
+        from runtime.parametric import native_parse as native
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "packages" / "hsr25c").mkdir(parents=True)
+            (out / "faithfulness.json").write_text(json.dumps({"blocked": [], "rejects": []}))
+            with patch.object(native, "supports_parse", return_value=False), patch.object(native, "packages_of", return_value=[]) as packages:
+                native.check_parse(ROOT / "vendors/thk/lmguide/hsr", out)
+            self.assertEqual(packages.call_args.args[1], out / "packages")
+
     def test_native_parse_sweeps_every_codes_line_and_ci_calls_it(self):
         from runtime.parametric import native_parse as native
         for generator in registry.generators():

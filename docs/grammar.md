@@ -110,3 +110,15 @@ Example: `1010-48`, `1515-36.5`. The supplied naming images establish only the
 profile numbers; hyphenated cut length is a generator convention. The minimum
 is assumed, the maximum is published. No supplied image shows finish suffixes;
 all suffixes are refused, including `-BLACK`. Unknown 1040 is refused.
+
+## THK HSR LM Guide (`thk.lmguide.hsr`)
+
+Printed assembly form: `HSR<size>[X]<type><blocks>[QZ]<seal>[clearance]+<length>L[accuracy][T][M][-II]`.
+Example: `HSR25C2SS C0 +1240L P`. Whitespace and case are ignored.
+Types C/LC, R/LR, YR, CA/HA and CB/HB are table-dependent, sizes 15–65.
+Seal symbols: UU, SS, DD, ZZ, KK, SSHH, DDHH, ZZHH, KKHH, optionally
+prefixed by QZ after the block count. Length L is from A1-523 (seals) or
+A1-544 (QZ); unprinted model/symbol combinations are refused. Clearance is absent/C1/C0; accuracy is absent/H/P/SP/UP.
+Stainless M, jointed T and tapped K/W rails are refused.
+A/LA/B/LB begin at size 85; standalone block/rail forms are not printed in the
+supplied pages. Every refusal carries a message.
