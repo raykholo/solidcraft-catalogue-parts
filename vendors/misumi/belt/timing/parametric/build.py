@@ -2,6 +2,7 @@
 
 Grouped sector cuts preserve the original polygon with at most 500 instances.
 """
+import json
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -21,6 +22,10 @@ def catalogue():
 def topology(teeth):
     k = (teeth + 499) // 500
     return k, teeth // k, teeth % k
+
+
+def configuration(k, r):
+    return f"Topology {k} {r}"
 
 
 def command_plan(parts):
@@ -89,13 +94,10 @@ def command_plan(parts):
         for name in reversed(names):
             add('timeline.suppress', feature=name, suppressed=True)
     rows = []
-    for b in parts:
-        k, q, r = topology(b.teeth)
+    for k, r in sorted({(topology(b.teeth)[0], topology(b.teeth)[2]) for b in parts}):
         active = set(groups[k]) | set(leftovers.get((k, r), ()))
-        values = {'param:'+n: f'{getattr(b,n):.17g} mm' for n in NAMES}
-        values.update({'param:teeth': str(b.teeth), 'param:repeats': str(q)})
-        values.update({'suppress:'+f: f not in active for f in features})
-        rows.append((b.code, values))
+        values = {'suppress:'+f: f not in active for f in features}
+        rows.append((configuration(k, r), values))
     return cmds, features, rows
 
 
@@ -104,7 +106,7 @@ def build():
     parts = list(catalogue())
     cmds, features, rows = command_plan(parts)
     build_model(PKG, 'timing-belt.sc', cmds, NAMES + ['teeth', 'repeats'],
-                features, rows, lambda ids: [], parts[0].code)
+                features, rows, lambda ids: [], rows[0][0])
     write_tables()
 
 def write_tables():
@@ -118,6 +120,14 @@ def write_tables():
     write_csv(PKG/'tables'/'widths.csv', ['key','width','source','page','status'],
               [[profile+':'+nominal,r['width'],r['source'],r['page'],r['status']] for (profile,nominal),r in belt.WIDTHS.items()])
     (PKG/'tables'/'codes.csv').unlink(missing_ok=True)
+    # Keep code-level citations even though geometry rows are shared.
+    manifest = PKG / 'generator.toml'
+    text = manifest.read_text().split('\n[rows.')[0].rstrip() + '\n'
+    for b in parts:
+        text += (f'\n[rows.{json.dumps(b.code)}]\n'
+                 f'source = {json.dumps(b.source)}\npage = {json.dumps(b.page)}\n'
+                 f'status = {json.dumps(belt.PROFILES[b.profile]["status"])}\n')
+    manifest.write_text(text)
 
 if __name__ == '__main__':
     build()

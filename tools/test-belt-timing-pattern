@@ -2,19 +2,38 @@
 """Offline command-plan and polygon equivalence checks for timing belts."""
 import math
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from vendors.misumi.belt.timing.parametric.build import catalogue, command_plan, topology
+from vendors.misumi.belt.timing.parametric.build import catalogue, command_plan, topology, configuration
 from vendors.misumi.belt.timing.src import belt
 
 
 class PatternPlan(unittest.TestCase):
+    def test_row_limit_and_provenance(self):
+        parts = list(catalogue())
+        _, features, rows = command_plan(parts)
+        self.assertLess(len(rows) + 1, 2000)
+        self.assertEqual(len(rows), len({(topology(b.teeth)[0], topology(b.teeth)[2]) for b in parts}))
+        manifest = Path(__file__).resolve().parents[1] / 'vendors/misumi/belt/timing/parametric/timing-belt/generator.toml'
+        citations = tomllib.loads(manifest.read_text())['rows']
+        self.assertEqual(set(citations), {b.code for b in parts})
+        for b in parts:
+            self.assertEqual(citations[b.code], dict(source=b.source, page=b.page, status=belt.PROFILES[b.profile]['status']))
+        for _, values in rows:
+            self.assertEqual(set(values), {'suppress:'+f for f in features})
+
     def test_catalogue(self):
         parts = list(catalogue())
         cmds, features, rows = command_plan(parts)
         self.assertLess(len(cmds), 200)
-        self.assertEqual(len(rows), len(parts))
+        self.assertEqual(len(rows), 9)
+        self.assertLess(len(rows) + 1, 2000)  # include the seeded Default
+        self.assertEqual(len(dict(rows)), len(rows))
+        for _, values in rows:
+            self.assertTrue(all(key.startswith('suppress:') for key in values))
+        by_topology = dict(rows)
         sketches = {}
         for c in cmds:
             if c['command'] == 'sketch.create':
@@ -22,12 +41,11 @@ class PatternPlan(unittest.TestCase):
             if c['command'] == 'sketch.line':
                 sketches[name] = c['params']['points']
         seen = set()
-        for b, (code, values) in zip(parts, rows):
+        for b in parts:
             k, q, r = topology(b.teeth)
             self.assertTrue(2 <= q <= 500)
             self.assertEqual(q*k+r, b.teeth)
-            self.assertEqual(values['param:teeth'], str(b.teeth))
-            self.assertEqual(values['param:repeats'], str(q))
+            values = by_topology[configuration(k, r)]
             active = {f for f in features if not values['suppress:'+f]}
             expected = {f'Group {k} section', f'Group {k} cut', f'Group {k} pattern'}
             if r:
