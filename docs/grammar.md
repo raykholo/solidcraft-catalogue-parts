@@ -86,7 +86,7 @@ Case-insensitive `ISO 4762 M<d>x<l>`, `ISO 7380[-1] M<d>x<l>`, `ISO 10642 M<d>x<
 
 `SHS<size><C|LC|V|LV|R|LR>[count][QZ]<UU|SS|DD|ZZ|KK|SSHH|DDHH|ZZHH|KKHH>[C0|C1][M][+<length>L[H|P|SP|UP][Z][T][M][-I|-II|-III|-IV][K|W]]`
 
-The printed full coding examples are on A1-98/100/102; A1-105 adds K/W tapped rails. A missing rail length denotes one block. Only size/type combinations in the dimension tables are accepted. Stainless applies to sizes 15–25, with separate rail length limits. Seal/LaCS lengths are tabulated on A1-521 and QZ-prefixed lengths on A1-543. The QZ symbol precedes the seal symbol and clearance, as shown on A1-548. Only printed combinations are accepted; UUHH and QZUUHH are unprinted and refused. Jointed rails remain refused. No rail-only syntax is invented. Accuracy, clearance, tape and parallel rail markings are metadata.
+The printed full coding examples are on A1-98/100/102; A1-105 adds K/W tapped rails. A missing rail length denotes one block. Only size/type combinations in the dimension tables are accepted. Stainless applies to sizes 15–25, with separate rail length limits. Seal/LaCS lengths are tabulated on A1-521 and QZ-prefixed lengths on A1-543. The QZ symbol precedes the seal symbol and clearance, as shown on A1-548. Only printed combinations are accepted; UUHH and QZUUHH are unprinted and refused. Jointed rails remain refused. A rail carries at most four blocks; a larger count is refused (not modelled). No rail-only syntax is invented. Accuracy, clearance, tape and parallel rail markings are metadata.
 
 ## thk.lmguide.sr
 
