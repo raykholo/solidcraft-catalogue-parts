@@ -808,13 +808,18 @@ class HarnessContracts(unittest.TestCase):
                     if command["command"] in {"solid.hole", "solid.thread"}:
                         designation = p.get("thread", p.get("designation"))
                         if designation is not None:
-                            expression = "/sfj/" in str(path) and snapshot_index == 2 and command["command"] == "solid.hole"
-                            if expression:
+                            # the short shafts' fine MSC taps (S31 p.460) are four printed sizes, one suppressible hole each: the
+                            # coarse-pitch expression cannot name a fine pitch
+                            fine = "/sfj/" in str(path) and command["command"] == "solid.hole" and p.get("name", "").startswith("Short MSC")
+                            expression = "/sfj/" in str(path) and snapshot_index == 2 and command["command"] == "solid.hole" and not fine
+                            if fine:
+                                self.assertRegex(designation, r"^M(?:8x1|10x1\.25|12x1\.5|14x1\.5)$")
+                            elif expression:
                                 self.assertRegex(designation, r"^'M' \+ number\(max\(m_(left|right), 2 mm\) / \(1 mm\), 0\)$")
                             else:
                                 self.assertIn(designation, literals | text, (str(path), p))
                             if adopted:
-                                if snapshot == snapshots[2] and not expression:
+                                if snapshot == snapshots[2] and not expression and not fine:
                                     self.assertIn(designation, text, (str(path), p))
 
         self.assertEqual(worktree(), before, "command capture must not write into the repository")
