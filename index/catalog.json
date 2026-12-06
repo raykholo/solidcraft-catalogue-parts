@@ -13087,6 +13087,51 @@
    "path": "vendors/thk/lmguide/shs",
    "level": "Reviewed",
    "sources_hash": "sha256:5698a9d9466388e21125d61d0e4336d14198f568bdccc0021ddcee133cf20fe8"
+  },
+  {
+   "id": "thk.lmguide.sr",
+   "name": "THK SR LM Guide blocks and rails by model number",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "THK",
+   "labels": [
+    "Linear guideway",
+    "SR",
+    "LM Guide",
+    "Rail",
+    "Block"
+   ],
+   "keywords": [
+    "THK SR",
+    "ball guide",
+    "carriage",
+    "linear motion"
+   ],
+   "matches": [
+    {
+     "id": "thk-sr-guideway",
+     "generator": "thk-sr-guideway",
+     "pattern": "^SR(?P<size>15|20|25|30|35|45|55|70|85|100)(?P<type>TB|SB|W|V|T)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "type": "{type}"
+     },
+     "examples": [
+      "SR25W2SSC0+1240LYP",
+      "SR15V1UU"
+     ],
+     "negative_examples": [
+      "SR10W1UU",
+      "HGW25CC"
+     ]
+    }
+   ],
+   "path": "vendors/thk/lmguide/sr",
+   "level": "Reviewed",
+   "sources_hash": "sha256:703058d7d5d18b70d340faa4d2970f3c731e9d7765ae2b1e5d5a58ba22f11f4c"
   }
  ]
 }

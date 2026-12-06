@@ -87,3 +87,13 @@ Case-insensitive `ISO 4762 M<d>x<l>`, `ISO 7380[-1] M<d>x<l>`, `ISO 10642 M<d>x<
 `SHS<size><C|LC|V|LV|R|LR>[count][QZ]<UU|SS|DD|ZZ|KK|SSHH|DDHH|ZZHH|KKHH>[C0|C1][M][+<length>L[H|P|SP|UP][Z][T][M][-I|-II|-III|-IV][K|W]]`
 
 The printed full coding examples are on A1-98/100/102; A1-105 adds K/W tapped rails. A missing rail length denotes one block. Only size/type combinations in the dimension tables are accepted. Stainless applies to sizes 15–25, with separate rail length limits. Seal/LaCS lengths are tabulated on A1-521 and QZ-prefixed lengths on A1-543. The QZ symbol precedes the seal symbol and clearance, as shown on A1-548. Only printed combinations are accepted; UUHH and QZUUHH are unprinted and refused. Jointed rails remain refused. No rail-only syntax is invented. Accuracy, clearance, tape and parallel rail markings are metadata.
+
+## thk.lmguide.sr
+
+`SR<size><W|V|T|TB|SB><blocks><UU|SS|DD|ZZ|KK|SSHH|DDHH|ZZHH|KKHH|QZUU|QZSS|QZDD|QZZZ|QZKK|QZSSHH|QZDDHH|QZZZHH|QZKKHH>[C0|C1][M][+<length>L[Y][H|P|SP|UP][T][M][-I|II|III|IV][K|W]]`.
+S1 A1-220/222 supplies the main coding; A1-225 supplies bottom-tapped K/W.
+Without the length suffix, builds blocks only. No rail-only form is printed.
+Rows determine valid type/size combinations. Unavailable accessory lengths,
+alternate holes, jointed rails and out-of-range lengths are refused.
+
+THK SR seal symbols follow block count, before clearance and material (S1 model coding). S2 A1-523 supplies UU/SS and DD/ZZ/KK for SR15–70; SR85/100 have UU/SS only. LaCS columns are dashes. S3 A1-543..546 has no SR rows, so QZ symbols are recognised but refused for missing published length. Superscript 1 on SR15/20 ZZ/KK lengths is the grease-nipple restriction, not a digit.
