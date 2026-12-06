@@ -2,6 +2,52 @@
  "schema": 1,
  "generators": [
   {
+   "id": "8020.tslot.extrusion",
+   "name": "80/20 10 and 15 series T-slot extrusions, cut to length",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "80/20",
+   "labels": [
+    "Aluminium extrusion",
+    "T-slot profile",
+    "10 series",
+    "15 series"
+   ],
+   "keywords": [
+    "8020",
+    "80/20",
+    "extrusion",
+    "inch",
+    "cut to length"
+   ],
+   "matches": [
+    {
+     "id": "cut-length",
+     "generator": "extrusion",
+     "pattern": "^(?P<profile>1010|1020|1030|2020|2040|1515|1530|1545|3030)-(?P<length>\\d+(?:\\.\\d+)?)$",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_in": "{length}",
+      "product_url": "https://8020.net/{profile}.html"
+     },
+     "examples": [
+      "1010-48",
+      "1515-36.5"
+     ],
+     "negative_examples": [
+      "1040-48",
+      "1010-Z",
+      "1010-48-BLACK"
+     ]
+    }
+   ],
+   "path": "vendors/8020/tslot/extrusion",
+   "level": "Reviewed",
+   "sources_hash": "sha256:d3d474d684bc3b4cfcc822bd848e5b7ae953cdfa2089226391b10b267113bbee"
+  },
+  {
    "id": "atlas.hss.rectangular",
    "name": "Atlas Tube ASTM A500 rectangular HSS",
    "version": "0.1.2",
@@ -2593,6 +2639,49 @@
    "sources_hash": "sha256:55500816cf5fa6f9b5bf802b7872238fe61266661a12be417d673b0d6978fdae"
   },
   {
+   "id": "iso.bearing.deep-groove",
+   "name": "ISO 15 single-row deep groove ball bearings by designation",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "ISO 15 deep groove ball bearings (dimensions per NSK catalogues)",
+   "labels": [
+    "Ball bearing",
+    "Deep groove ball bearing",
+    "Flanged bearing"
+   ],
+   "keywords": [
+    "ISO 15",
+    "miniature",
+    "MR",
+    "NSK",
+    "radial bearing"
+   ],
+   "matches": [
+    {
+     "id": "deep-groove",
+     "generator": "deep-groove",
+     "pattern": "^ *(?:(?:F *)?6(?: *[0-9]){2,3}|M *[RF] *(?:[0-9] *)+)[A-Z0-9 ]*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "6000ZZ",
+      "MR85ZZ",
+      "F608",
+      "6205C3"
+     ],
+     "negative_examples": [
+      "C-E6000ZZ",
+      "ABC"
+     ]
+    }
+   ],
+   "path": "vendors/iso/bearing/deep-groove",
+   "level": "Reviewed",
+   "sources_hash": "sha256:715e56a1fd978f3e11dafab73678d9c2737ae42003e39a846aa0a9bf2bf3ebdc"
+  },
+  {
    "id": "iso.fastener.metric",
    "name": "ISO metric screws, nuts and washers by designation",
    "version": "0.1.0",
@@ -4751,6 +4840,96 @@
    "sources_hash": "sha256:cc06bd16a29f7cd0ca84614c80337720919a915033fd761cc993eb54d99abed7"
   },
   {
+   "id": "misumi.conveyor.flat-belt-electronic",
+   "name": "MISUMI Economy flat belt electronic",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt",
+    "CFBEB",
+    "CFBEBD"
+   ],
+   "keywords": [
+    "conveyor",
+    "endless belt"
+   ],
+   "matches": [
+    {
+     "id": "flat-belt-electronic",
+     "generator": "conveyor-flat-belt-electronic",
+     "pattern": "^(?:CFBEB|CFBEBD)-(?P<w>\\d+)-(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_mm": "{w}",
+      "length_m": "{l}"
+     },
+     "examples": [
+      "CFBEB-20-0.8"
+     ],
+     "negative_examples": [
+      "CFBEB-20",
+      "CFBEB-20-0.8-X",
+      "UNKNOWN-20-0.8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/flat-belt-electronic",
+   "level": "Checked",
+   "sources_hash": "sha256:744ceb01c69b6f8fd118ec52f7350b3e383543f363170655cdd4440bbe1d92df"
+  },
+  {
+   "id": "misumi.conveyor.flat-belt-general",
+   "name": "MISUMI Economy flat belt general",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt",
+    "CFBUG",
+    "CFBUM",
+    "CFBUW",
+    "CFBUWH",
+    "CFBUGD",
+    "CFBUBD",
+    "CFBVG",
+    "CFBVW",
+    "CFBVGD",
+    "CFBVWD"
+   ],
+   "keywords": [
+    "conveyor",
+    "endless belt"
+   ],
+   "matches": [
+    {
+     "id": "flat-belt-general",
+     "generator": "conveyor-flat-belt-general",
+     "pattern": "^(?:CFBUG|CFBUM|CFBUW|CFBUWH|CFBUGD|CFBUBD|CFBVG|CFBVW|CFBVGD|CFBVWD)-(?P<w>\\d+)-(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "width_mm": "{w}",
+      "length_m": "{l}"
+     },
+     "examples": [
+      "CFBUG-20-0.8"
+     ],
+     "negative_examples": [
+      "CFBUG-20",
+      "CFBUG-20-0.8-X",
+      "UNKNOWN-20-0.8"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/flat-belt-general",
+   "level": "Checked",
+   "sources_hash": "sha256:5cccdb6635c0cf973e7907489954b23fdadddafee969a4f5e7ad0c40db39525c"
+  },
+  {
    "id": "misumi.conveyor.full-belt-center",
    "name": "MISUMI Economy flat belt conveyor: full-belt-center",
    "version": "0.1.4",
@@ -4950,6 +5129,193 @@
    "sources_hash": "sha256:978e34aa3cbd9fe5dfc46d93e349a1cf70ac80759495f178aa8f6e460e3e3c87"
   },
   {
+   "id": "misumi.conveyor.idler-medium",
+   "name": "MISUMI Economy medium-length flat belt idlers",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "C-ROFAN",
+    "C-ROFAC",
+    "Flat belt idler"
+   ],
+   "keywords": [
+    "conveyor",
+    "idler",
+    "roller"
+   ],
+   "matches": [
+    {
+     "id": "idler-medium",
+     "generator": "conveyor-idler-medium",
+     "pattern": "^C-ROFA[NC]\\d+-\\d+-L\\d+(?:-H0\\.8)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-ROFAC40-10-L30-H0.8",
+      "C-ROFAN15-5-L25"
+     ],
+     "negative_examples": [
+      "C-ROFAN15",
+      "E-ROFAN15-5-L25",
+      "C-ROFAC40-10-L30-H1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/idler-medium",
+   "level": "Checked",
+   "sources_hash": "sha256:385e1afbbdd90a8fc39538046358bd7a14b03e9d7806c7524141f7e74b51d13b"
+  },
+  {
+   "id": "misumi.conveyor.idler-narrow",
+   "name": "MISUMI Economy flat belt idlers narrow",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-HBG",
+    "E-HBGM",
+    "E-HBGA",
+    "E-HBGS",
+    "E-HBGC",
+    "E-HBGCM",
+    "E-HBGCA",
+    "E-HBGCS"
+   ],
+   "keywords": [
+    "conveyor",
+    "idler",
+    "flat belt"
+   ],
+   "matches": [
+    {
+     "id": "idler-narrow",
+     "generator": "conveyor-idler-narrow",
+     "pattern": "^(?:E-HBG|E-HBGM|E-HBGA|E-HBGS|E-HBGC|E-HBGCM|E-HBGCA|E-HBGCS)[0-9]+-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-HBG15-6"
+     ],
+     "negative_examples": [
+      "E-HBG15",
+      "E-HBG15-16-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/idler-narrow",
+   "level": "Checked",
+   "sources_hash": "sha256:8ab0411a002764d77488998cc93caf0a75d9a26f12bbe7dad643068f18c605c7"
+  },
+  {
+   "id": "misumi.conveyor.idler-short",
+   "name": "MISUMI Economy flat belt idlers short",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "C-HBGA",
+    "C-HBGCA"
+   ],
+   "keywords": [
+    "conveyor",
+    "idler",
+    "flat belt"
+   ],
+   "matches": [
+    {
+     "id": "idler-short",
+     "generator": "conveyor-idler-short",
+     "pattern": "^(?:C-HBGA|C-HBGCA)[0-9]+-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-HBGA15-6"
+     ],
+     "negative_examples": [
+      "C-HBGA15",
+      "C-HBGA15-16-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/idler-short",
+   "level": "Checked",
+   "sources_hash": "sha256:90319e35109d4ef47d8b55b5bc57575e3e923a3a033565d1426c0f6a4addf83a"
+  },
+  {
+   "id": "misumi.conveyor.idler-standard",
+   "name": "MISUMI Economy standard flat belt idlers",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt idler"
+   ],
+   "keywords": [
+    "conveyor",
+    "idler",
+    "roller"
+   ],
+   "matches": [
+    {
+     "id": "idler-standard",
+     "generator": "conveyor-idler-standard",
+     "pattern": "^E-ROFA[NCMF]\\d+-\\d+A?-L\\d+(?:-H[0-9.]+)?(?:-X[0-9.]+-Y[0-9.]+-Z[0-9.]+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-ROFAM30-8-L50-X7-Y5-Z2"
+     ],
+     "negative_examples": [
+      "E-ROFA00-8-L1",
+      "E-ROFAM30-8-L50-X7-Y5-Z2-BAD"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/idler-standard",
+   "level": "Checked",
+   "sources_hash": "sha256:6563ea8581c34dfeabfe5af3d17d52d11e234ea27bd9081b4a0c941888238ae0"
+  },
+  {
+   "id": "misumi.conveyor.idler-wide",
+   "name": "MISUMI Economy wide flat belt idlers",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flat belt idler"
+   ],
+   "keywords": [
+    "conveyor",
+    "idler",
+    "roller"
+   ],
+   "matches": [
+    {
+     "id": "idler-wide",
+     "generator": "conveyor-idler-wide",
+     "pattern": "^E-ROF[AMS]W[CTM]\\d+-\\d+A?-L\\d+(?:-H[0-9.]+)?(?:-X[0-9.]+-Y[0-9.]+-Z[0-9.]+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-ROFAWM30-8-L110-X7-Y5-Z2"
+     ],
+     "negative_examples": [
+      "E-ROFA00-8-L1",
+      "E-ROFAWM30-8-L110-X7-Y5-Z2-BAD"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/idler-wide",
+   "level": "Checked",
+   "sources_hash": "sha256:80966d57ba909570ac6d8fdb1ba063af40dac0793431b6f30901801549b19114"
+  },
+  {
    "id": "misumi.conveyor.motor-built-in",
    "name": "MISUMI Economy flat belt conveyor: motor-built-in",
    "version": "0.1.4",
@@ -4988,6 +5354,122 @@
    "path": "vendors/misumi/conveyor/motor-built-in",
    "level": "Checked",
    "sources_hash": "sha256:bb6972c4440602c830500dbcf075468f3496218e952d3bcc4925a47843e0f808"
+  },
+  {
+   "id": "misumi.conveyor.pulley-medium",
+   "name": "MISUMI Economy medium-length flat belt pulleys",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "C-ROBAC",
+    "Flat belt pulley"
+   ],
+   "keywords": [
+    "conveyor",
+    "pulley",
+    "roller"
+   ],
+   "matches": [
+    {
+     "id": "pulley-medium",
+     "generator": "conveyor-pulley-medium",
+     "pattern": "^C-ROBAC\\d+-N\\d+-\\d+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-ROBAC15-N8-25"
+     ],
+     "negative_examples": [
+      "C-ROBAC15-P8-25",
+      "C-ROBAC15-N8",
+      "C-ROBAC15-N8-25-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/pulley-medium",
+   "level": "Checked",
+   "sources_hash": "sha256:abbd7c242b4a065ac2ccfeafe3fde70da435fde17aeb5a7596429510095fa2e1"
+  },
+  {
+   "id": "misumi.conveyor.pulley-narrow",
+   "name": "MISUMI Economy flat belt pulleys narrow",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "E-HBPG",
+    "E-HBPM",
+    "E-HBPA",
+    "E-HBPS",
+    "E-HBPCG",
+    "E-HBPCM",
+    "E-HBPCA",
+    "E-HBPCS",
+    "E-HBPUS"
+   ],
+   "keywords": [
+    "conveyor",
+    "pulley",
+    "flat belt"
+   ],
+   "matches": [
+    {
+     "id": "pulley-narrow",
+     "generator": "conveyor-pulley-narrow",
+     "pattern": "^(?:E-HBPG|E-HBPM|E-HBPA|E-HBPS|E-HBPCG|E-HBPCM|E-HBPCA|E-HBPCS|E-HBPUS)[0-9]+-(?:P|N|NK)[0-9]+-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-HBPG15-P5-6"
+     ],
+     "negative_examples": [
+      "E-HBPG15",
+      "E-HBPG15-P6-11-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/pulley-narrow",
+   "level": "Checked",
+   "sources_hash": "sha256:b69c6b77108845e59e16dcbea3fbd5654da697a8a7779035a78e5ab09f4c9488"
+  },
+  {
+   "id": "misumi.conveyor.pulley-short",
+   "name": "MISUMI Economy flat belt pulleys short",
+   "version": "0.1.1",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "C-HBPA",
+    "C-HBPAH"
+   ],
+   "keywords": [
+    "conveyor",
+    "pulley",
+    "flat belt"
+   ],
+   "matches": [
+    {
+     "id": "pulley-short",
+     "generator": "conveyor-pulley-short",
+     "pattern": "^(?:C-HBPA|C-HBPAH)[0-9]+-(?:P|N|NK)[0-9]+-[0-9]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-HBPA20-P5-6"
+     ],
+     "negative_examples": [
+      "C-HBPA15",
+      "C-HBPA15-P6-11-X"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/conveyor/pulley-short",
+   "level": "Checked",
+   "sources_hash": "sha256:7ed986e95c01906fae321f846dfc6b133ff8465cdc35e0ad43e2835c790b5685"
   },
   {
    "id": "misumi.conveyor.ribbed-head",
@@ -7456,6 +7938,397 @@
    "path": "vendors/misumi/ls/round-support-unit",
    "level": "Checked",
    "sources_hash": "sha256:61ae373a4205148163fd5f219706ca6d354bd3e190043e643344a6d8a4e41c87"
+  },
+  {
+   "id": "misumi.ls.stop-plate-compact",
+   "name": "MISUMI Economy lead screw stop plate compact (C-MTSBB)",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTSBB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-compact",
+     "generator": "misumi-ls-stop-plate-compact",
+     "pattern": "^C-MTSBB(?P<size>\\d{1,2})-(?P<pitch>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTSBB8-20",
+      "C-MTSBB10-20",
+      "C-MTSBB10-30",
+      "C-MTSBB10-40",
+      "C-MTSBB12-20",
+      "C-MTSBB12-30",
+      "C-MTSBB12-40",
+      "C-MTSBB15-20",
+      "C-MTSBB15-30",
+      "C-MTSBB15-40"
+     ],
+     "negative_examples": [
+      "C-MTSBB",
+      "C-MTSBB12X",
+      "C-MTSBB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-compact",
+   "level": "Checked",
+   "sources_hash": "sha256:5b04d6582c7cf92b93927cff34748ed4a7ce47ae0199330910b82afef6e118e3"
+  },
+  {
+   "id": "misumi.ls.stop-plate-indicator",
+   "name": "MISUMI Economy lead screw stop plate indicator (C-DPNKB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-DPNKB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-indicator",
+     "generator": "misumi-ls-stop-plate-indicator",
+     "pattern": "^C-DPNKB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-DPNKB8",
+      "C-DPNKB10",
+      "C-DPNKB12"
+     ],
+     "negative_examples": [
+      "C-DPNKB",
+      "C-DPNKB12X",
+      "C-DPNKB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-indicator",
+   "level": "Checked",
+   "sources_hash": "sha256:921387c591c76c45e78eaebce41059cb4c647205df50320b938c6b3eaceeb7be"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-bearing",
+   "name": "MISUMI Economy lead screw stop plate round-bearing (C-MTQDB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTQDB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-bearing",
+     "generator": "misumi-ls-stop-plate-round-bearing",
+     "pattern": "^C-MTQDB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTQDB10",
+      "C-MTQDB12",
+      "C-MTQDB15"
+     ],
+     "negative_examples": [
+      "C-MTQDB",
+      "C-MTQDB12X",
+      "C-MTQDB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:039ecb735160842c5874c28e419f9cfd6e476f4466962aba889b0a5ced667863"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-flanged",
+   "name": "MISUMI Economy lead screw stop plate round-flanged (C-MTQAB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTQAB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-flanged",
+     "generator": "misumi-ls-stop-plate-round-flanged",
+     "pattern": "^C-MTQAB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTQAB8",
+      "C-MTQAB10",
+      "C-MTQAB12",
+      "C-MTQAB15"
+     ],
+     "negative_examples": [
+      "C-MTQAB",
+      "C-MTQAB12X",
+      "C-MTQAB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-flanged",
+   "level": "Checked",
+   "sources_hash": "sha256:4e212bd20666328801473b0cf3f636376b1b46d6b229eb474f29d65f9d201ebd"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-square",
+   "name": "MISUMI Economy lead screw stop plate round-square (C-DPNK)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-DPNK"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-square",
+     "generator": "misumi-ls-stop-plate-round-square",
+     "pattern": "^C-DPNK(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-DPNK8",
+      "C-DPNK10",
+      "C-DPNK12",
+      "C-DPNK14"
+     ],
+     "negative_examples": [
+      "C-DPNK",
+      "C-DPNK12X",
+      "C-DPNK12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-square",
+   "level": "Checked",
+   "sources_hash": "sha256:721cd1e0a491a1c4f1e4df614630535ccb501b851e2e249c9068a0fe48546e9f"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-support",
+   "name": "MISUMI Economy lead screw stop plate round-support (C-MRWZP)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MRWZP"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-support",
+     "generator": "misumi-ls-stop-plate-round-support",
+     "pattern": "^C-MRWZP(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MRWZP8",
+      "C-MRWZP10",
+      "C-MRWZP12",
+      "C-MRWZP15"
+     ],
+     "negative_examples": [
+      "C-MRWZP",
+      "C-MRWZP12X",
+      "C-MRWZP12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-support",
+   "level": "Checked",
+   "sources_hash": "sha256:d92a29c572f5b353c667875ccb6066b1ddabf8ce29441c3c60057856dab96053"
+  },
+  {
+   "id": "misumi.ls.stop-plate-side-handle",
+   "name": "MISUMI Economy lead screw stop plate side-handle (C-MTSWB)",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTSWB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-side-handle",
+     "generator": "misumi-ls-stop-plate-side-handle",
+     "pattern": "^C-MTSWB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTSWB8",
+      "C-MTSWB10",
+      "C-MTSWB12",
+      "C-MTSWB15"
+     ],
+     "negative_examples": [
+      "C-MTSWB",
+      "C-MTSWB12X",
+      "C-MTSWB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-side-handle",
+   "level": "Checked",
+   "sources_hash": "sha256:ee7e5a13547e2fb180922df8696dee14a492e72822b44031bc7488e3d0885741"
+  },
+  {
+   "id": "misumi.ls.stop-plate-square-support",
+   "name": "MISUMI Economy lead screw stop plate square-support (C-MDWZP)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MDWZP"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-square-support",
+     "generator": "misumi-ls-stop-plate-square-support",
+     "pattern": "^C-MDWZP(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MDWZP8",
+      "C-MDWZP10",
+      "C-MDWZP12",
+      "C-MDWZP15"
+     ],
+     "negative_examples": [
+      "C-MDWZP",
+      "C-MDWZP12X",
+      "C-MDWZP12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-square-support",
+   "level": "Checked",
+   "sources_hash": "sha256:fec9c4089520509435450f38b5b16f7b1934f67d60984c32d3ef804d4d0c7621"
+  },
+  {
+   "id": "misumi.ls.stop-plate-top-handle",
+   "name": "MISUMI Economy lead screw stop plate top-handle (C-MTTBB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTTBB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-top-handle",
+     "generator": "misumi-ls-stop-plate-top-handle",
+     "pattern": "^C-MTTBB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTTBB8",
+      "C-MTTBB10",
+      "C-MTTBB12",
+      "C-MTTBB15"
+     ],
+     "negative_examples": [
+      "C-MTTBB",
+      "C-MTTBB12X",
+      "C-MTTBB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-top-handle",
+   "level": "Checked",
+   "sources_hash": "sha256:3fc6fbf49ba94938612bda01d70584a3b0665a67cb51dbf7d9f16b7343dac596"
   },
   {
    "id": "misumi.ls.support-unit",
@@ -11409,8 +12282,8 @@
   },
   {
    "id": "misumi.sfj.shaft",
-   "name": "MISUMI Economy Series linear shafts (E- prefix, ASEAN catalogue 2025; g7 / f8): plain, tapped, stepped, with wrench flats and flat surfaces",
-   "version": "0.3.7",
+   "name": "MISUMI Economy Series linear shafts (E- prefix, ASEAN catalogue 2025; g7 / f8): plain, tapped, stepped and threaded, with wrench flats and flat surfaces",
+   "version": "0.5.1",
    "kind": "generator",
    "min_host_version": "0.49.1",
    "vendor": "MISUMI",
@@ -11435,7 +12308,7 @@
     {
      "id": "sfj-shaft",
      "generator": "shaft",
-     "pattern": "^E-(?:(?:PSSFJ|PSFJ|PSFG|SSFJ|SFJ)[TCZW]?|(?:PSSFPG|PSFPG|SSFPG|SFPG|PSSFPH|PSFPH|SSFPH|SFPH|PFPGH))(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
+     "pattern": "^E-(?:(?:PSSFJ|PSFJ|PSFG|SSFJ|SFJ)[TCZW]?|(?:SSFAT|SFAT|PSSFPG|PSFPG|SSFPG|SFPG|PSSFPH|PSFPH|SSFPH|SFPH|PFPGH))(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
      "flags": "i",
      "confidence": "exact",
      "params": {
@@ -11443,18 +12316,20 @@
       "length_mm": "{length}"
      },
      "examples": [
+      "E-SFAT6-20-M3",
+      "E-SSFAT20-149.9-M12-LKC",
       "E-PSFJ6-20",
-      "E-SSFJ10-123.4-LKC-WSC12-X8",
-      "E-PSFJT50-200-M30",
-      "E-PSFG16-250-FC20-A10",
+      "E-PSFJT6-30-M3",
       "E-PSFJC6-40-M3-SC0",
       "E-PSFJZ6-50-M3-N3-SC0",
       "E-PSFJW6-50-M3-N3",
       "E-PSFPG8-200-F4-P6-M3-SC0",
-      "E-PSFPH8-200-F5-P6-M3-T5-SC0",
-      "E-PFPGH30-800-F30-P20-M16-T25-SC40"
+      "E-PSFPH8-200-F5-P6-M3-T5-SC0"
      ],
      "negative_examples": [
+      "E-SFAN",
+      "E-PSFAQ3",
+      "E-PSAFZ8-",
       "E-SFJ",
       "E-SFJ20",
       "E-XYZ20-300",
@@ -11463,11 +12338,58 @@
       "E-PFPG8-200",
       "E-SFPK8-200-F4-P6-M3-SC0"
      ]
+    },
+    {
+     "id": "threaded-end",
+     "generator": "shaft",
+     "pattern": "^E-(?:SFAN|SSFAN|PSFAN|PSSFAN|PSFGN|SFAS|SSFAS|PSFAS|PSSFAS|PSFGS|SAFS|SSAFS|PSAFS|PSSAFS|PSAGS|SFAD|SSFAD|PSFAD|PSSFAD|PSFGD|SFAZ|SSFAZ|PSFAZ|PSSFAZ|PSGGZ|SAFD|SSAFD|PSAFD|PSSAFD|PSAGD|SAFZ|SSAFZ|PSAFZ|PSSAFZ|PSAGZ)(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSFAN4-200-F7-B5-P3",
+      "E-PSFAS6-200-F8-B5-P5-SC0",
+      "E-PSAFS8-200-F5-M6-SC0",
+      "E-PSFAD4-200-F6-B4-P3-N2",
+      "E-PSFAZ6-200-F7-B5-P4-N3-SC0",
+      "E-PSAFD8-200-F5-M6-N3",
+      "E-PSAFZ8-200-F5-M6-N3-SC0"
+     ],
+     "negative_examples": [
+      "E-SFAN",
+      "E-PSFAQ3",
+      "E-PSAFZ8-",
+      "E-XYZ8-100"
+     ]
+    },
+    {
+     "id": "threaded-special",
+     "generator": "shaft",
+     "pattern": "^E-(?:SFAQ|SSFAQ|PSFAQ|PSSFAQ|PSFGQ|SFTN|SSFTN|PSFTN|PSSFTN)(?P<d>\\d{1,2})-(?P<length>\\d+(?:\\.\\d+)?)(?P<options>(?:-[A-Z0-9.]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSFAQ3-100-B5",
+      "E-PSSFTN6-100-F8-B5-P4-J5"
+     ],
+     "negative_examples": [
+      "E-SFAN",
+      "E-PSFAQ3",
+      "E-PSAFZ8-",
+      "E-XYZ8-100"
+     ]
     }
    ],
    "path": "vendors/misumi/sfj/shaft",
-   "level": "Reviewed",
-   "sources_hash": "sha256:c548450b5e0d6b73de3d6fdb0cbb933a6869ab7f09b40686dcbf938b3bc79eb8"
+   "level": "Checked",
+   "sources_hash": "sha256:aea8559c6b6dd22cd4d9bb222d743c6735bb9c6e19ca0f133cb0b77361802b74"
   },
   {
    "id": "misumi.shaft.rotary-shaft",
@@ -13080,6 +14002,119 @@
    "path": "vendors/spirol/insert/series-51",
    "level": "Checked",
    "sources_hash": "sha256:d996eb5caf7f6c7d43ed06e1f55b3c5762b25725aa0a2612791452e2eb874b38"
+  },
+  {
+   "id": "spirol.pin.coiled-spring-pin",
+   "name": "SPIROL standard, heavy and light duty coiled spring pin envelopes",
+   "version": "0.2.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "SPIROL",
+   "labels": [
+    "Coiled spring pin",
+    "CLDP",
+    "316 stainless coiled pin"
+   ],
+   "keywords": [
+    "spring pin",
+    "coiled pin",
+    "standard duty",
+    "heavy duty",
+    "light duty",
+    "inch",
+    "metric"
+   ],
+   "matches": [
+    {
+     "id": "coiled-spring-pin",
+     "generator": "coiled-spring-pin",
+     "pattern": "^CLDP\\s*(?P<d>(?:\\d+(?:\\.\\d*)?|\\.\\d+))\\s*[Xx]\\s*(?P<l>(?:\\d+(?:\\.\\d*)?|\\.\\d+))\\s*[MHL]\\s*[BCDW]\\s*[KTRPF]$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter": "{d}",
+      "length": "{l}"
+     },
+     "examples": [
+      "CLDP8X32MBK",
+      "CLDP0.125X0.5HBK",
+      "CLDP3X16LCP",
+      "CLDP3X16MBR",
+      "CLDP3X16MDF"
+     ],
+     "negative_examples": [
+      "CLDP8",
+      "CLDP8X32XBK",
+      "CLDP8X32MBQ",
+      "CLDP3X16MBK-extra"
+     ]
+    },
+    {
+     "id": "316-catalogue-selection",
+     "generator": "coiled-spring-pin",
+     "pattern": "^SPIROL316:(?P<d>\\d+(?:\\.\\d+)?)X(?P<l>\\d+(?:\\.\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter": "{d}",
+      "length": "{l}"
+     },
+     "examples": [
+      "SPIROL316:2X8",
+      "SPIROL316:6X50"
+     ],
+     "negative_examples": [
+      "SPIROL316:2",
+      "SPIROL316:2X8MBK"
+     ]
+    }
+   ],
+   "path": "vendors/spirol/pin/coiled-spring-pin",
+   "level": "Checked",
+   "sources_hash": "sha256:d678e7845a818588948d795c91898863cc42681ca811e86668f2beb6f510e571"
+  },
+  {
+   "id": "thk.lmguide.hsr",
+   "name": "THK HSR LM Guide blocks and rails by model number",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "THK",
+   "labels": [
+    "LM Guide",
+    "HSR",
+    "Linear rail",
+    "Linear guideway"
+   ],
+   "keywords": [
+    "THK HSR",
+    "ball guide",
+    "carriage",
+    "flanged block",
+    "side mount"
+   ],
+   "matches": [
+    {
+     "id": "hsr-set",
+     "generator": "hsr",
+     "pattern": "^HSR(?P<size>15|20|25|30|35|45|55|65)X?(?:CA|HA|CB|HB|LC|LR|YR|C|R)\\d+",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}"
+     },
+     "examples": [
+      "HSR25C2SS C0 +1240L P"
+     ],
+     "negative_examples": [
+      "HSR85A2UU+1000L",
+      "HSR25-1240L"
+     ]
+    }
+   ],
+   "path": "vendors/thk/lmguide/hsr",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8c9a134df38a6898f22c67b990da956aa6305c259f84f56accd3ea1caea7953f"
   },
   {
    "id": "thk.lmguide.shs",
