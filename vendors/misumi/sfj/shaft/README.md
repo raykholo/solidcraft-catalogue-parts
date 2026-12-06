@@ -58,3 +58,51 @@ tools/provenance vendors/misumi/sfj/shaft   # re-write PROVENANCE.md (never edit
 Invalid codes stop with a message (`CodeError: ...`); valid options that are not drawn give `NotModelled`.
 
 See `PROVENANCE.md` (generated) for where every number comes from and how it was verified, and `sources.toml` for the full citations.
+
+## Threaded ends and short shafts (2025 catalogue extension)
+
+The supplied page drawings add these families to the existing generator:
+
+| Family | Types (prefix `E-`) | Catalogue page / printed page | Ordering fields after D-L |
+|---|---|---|---|
+| One end threaded | SFAN, SSFAN, PSFAN, PSSFAN, PSFGN | 449 / 04-064 | F, B, P |
+| Threaded with wrench flats | SFAS, SSFAS, PSFAS, PSSFAS, PSFGS | 450 / 04-065 | F, B, P, SC |
+| Threaded with undercut and flats | SAFS, SSAFS, PSAFS, PSSAFS, PSAGS | 451 / 04-066 | F, M, SC |
+| Threaded and tapped | SFAD, SSFAD, PSFAD, PSSFAD, PSFGD | 452 / 04-067 | F, B, P, N |
+| Threaded and tapped with flats | SFAZ, SSFAZ, PSFAZ, PSSFAZ, PSGGZ | 453 / 04-068 | F, B, P, N, SC |
+| Undercut threaded and tapped | SAFD, SSAFD, PSAFD, PSSAFD, PSAGD | 454 / 04-069 | F, M, N |
+| Undercut threaded and tapped with flats | SAFZ, SSAFZ, PSAFZ, PSSAFZ, PSAGZ | 455 / 04-070 | F, M, N, SC |
+| Tapered and threaded | SFTN, SSFTN, PSFTN, PSSFTN | 456–457 / 04-071–072 | F, B, P, J |
+| Thread diameter equals shaft diameter | SFAQ, SSFAQ, PSFAQ, PSSFAQ, PSFGQ | 458 / 04-073 | B |
+| Short, one end tapped | SFAT, SSFAT | 460 / 04-075 | M or MSC |
+
+`threaded.csv` contains each family/diameter row, its length range, thread choices,
+maximum overall length and required flats. `thread_pitch.csv` contains the printed
+coarse pitches and undercut dimensions. `thread_rules.csv` holds the printed
+machining constraints. `tap_short.csv` and `short_fine.csv` cover the short type,
+including every printed MSC diameter/pitch pair. Every row cites S31 or S32.
+
+Examples include `E-PSFAN4-200-F7-B5-P3`, `E-PSAFZ8-200-F5-M6-N3-SC0`,
+`E-PSFAQ3-100-B5` and `E-SFAT20-60-MSC14`. L is the main-body length; overall
+length includes F. For the equal-diameter thread, the effective thread length is
+B minus two pitches. B0 leaves an unthreaded end where offered. Taper length J is
+included in L. Threads use native cosmetic thread features, not helical solid cuts.
+
+SC/SX/WSC, FC/WFC and RC/WRC are restricted by family. RC/WRC cuts two
+perpendicular planes using the printed b1 and h. KC is explicitly refused because
+these pages do not dimension its keyway section. PMC/PMS/MMC/MMS/NSC are
+explicitly refused because their referenced pitch table (04-046) is outside the
+supplied pages. N2.6 is refused because no pitch is printed. These are source
+limitations, not guessed dimensions. Page 459 retaining-ring shafts and pages
+461–465 bushings are outside this threaded/short-shaft scope; tapered tapped-only
+SFTF/SFTG variants are also outside it.
+
+The existing icon is reused. Thread runout, end chamfers and the maximum R0.3
+shoulder blend are omitted (appearance, approximate). RC/WRC second-set orientation
+is 90 degrees (appearance, approximate). Existing flat-orientation limitations apply.
+
+The Python spec checker measures the main/step/undercut cylinders, overall length,
+shoulder positions, external and internal thread spans, flats, metadata, and the
+15-degree taper volume. The parametric model and resolver use the same catalogue
+tables. A successful identity verdict remains required; no tolerances or verdict
+rules are relaxed for this extension.
