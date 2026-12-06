@@ -9,7 +9,7 @@ from runtime.parametric import kit as pk
 NAME=HERE.parent.name
 PKG=HERE/NAME
 
-ANGLES={'tap_angle','angle'}   # parameters in degrees; every other numeric column is a length
+ANGLES={'tap_angle','plate_angle'}   # parameters in degrees (plate_angle: the clamp plate's mount angle); every other numeric column is a length
 
 def build(package_only=False):
     rows=list(support.ROWS.items())
