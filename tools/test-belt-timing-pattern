@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Offline command-plan and polygon equivalence checks for timing belts."""
+import math
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from vendors.misumi.belt.timing.parametric.build import catalogue, command_plan, topology
+from vendors.misumi.belt.timing.src import belt
+
+
+class PatternPlan(unittest.TestCase):
+    def test_catalogue(self):
+        parts = list(catalogue())
+        cmds, features, rows = command_plan(parts)
+        self.assertLess(len(cmds), 200)
+        self.assertEqual(len(rows), len(parts))
+        sketches = {}
+        for c in cmds:
+            if c['command'] == 'sketch.create':
+                name = c['params']['name']
+            if c['command'] == 'sketch.line':
+                sketches[name] = c['params']['points']
+        seen = set()
+        for b, (code, values) in zip(parts, rows):
+            k, q, r = topology(b.teeth)
+            self.assertTrue(2 <= q <= 500)
+            self.assertEqual(q*k+r, b.teeth)
+            self.assertEqual(values['param:teeth'], str(b.teeth))
+            self.assertEqual(values['param:repeats'], str(q))
+            active = {f for f in features if not values['suppress:'+f]}
+            expected = {f'Group {k} section', f'Group {k} cut', f'Group {k} pattern'}
+            if r:
+                expected |= {f'Remainder {k} {r} section', f'Remainder {k} {r} cut'}
+            self.assertEqual(active, expected)
+            if (b.profile, b.teeth) in seen:
+                continue
+            seen.add((b.profile, b.teeth))
+            env = {n: getattr(b, n) for n in ('pitch', 'width', 'thickness', 'tooth_height')}
+            env.update(teeth=b.teeth, repeats=q, cos=math.cos, sin=math.sin)
+            env['outer'] = b.length/(2*math.pi) + belt.APPEARANCE['pitch_depth_fraction']*(b.thickness-b.tooth_height)
+            def point(p):
+                return [eval(x.replace(' deg', ' * math.pi / 180'), {'__builtins__': {}, 'math': math}, env) if isinstance(x, str) else x for x in p]
+            group = [point(p) for p in sketches[f'Group {k} section']][1:]
+            boundary = []
+            for i in range(q):
+                a = 2*math.pi*k*i/b.teeth
+                boundary += [[x*math.cos(a)-y*math.sin(a), x*math.sin(a)+y*math.cos(a)] for x,y in group[:-1]]
+            if r:
+                boundary += [point(p) for p in sketches[f'Remainder {k} {r} section']][1:-1]
+            original = next(c['params']['points'] for c in belt.commands(b) if c['command'] == 'sketch.line')
+            self.assertEqual(len(boundary), len(original))
+            for actual, reference in zip(boundary, reversed(original)):
+                for x,y in zip(actual, reference):
+                    self.assertAlmostEqual(x, y, places=8)
+
+
+if __name__ == '__main__':
+    unittest.main()
