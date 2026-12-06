@@ -610,6 +610,9 @@ class HarnessContracts(unittest.TestCase):
         worktree = lambda: subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all", "--", "vendors"], cwd=root, text=True)
         before = worktree()
         CATALOGUE_EXTENSIONS = {"vendors/misumi/sth/flanged-shaft-support/parametric/build.py": "65dee76f"}  # aluminium short-sleeve types
+        # Builders that gained new families with new parameters after adopting thread parameters: no pre-adoption builder can
+        # read their tables, so the baseline is the current source (the supported/unsupported difference is still checked).
+        EXTENDED_SINCE_ADOPTION = {"vendors/misumi/sfj/shaft/parametric/build.py"}  # threaded-end and short shafts, S31/S32
         paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths and p.parents[1].name not in ("miniature-guide", "miniature-wide-guide"))
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
         # Every committed builder is exercised: the explicit adoption list exists and, with the shared guideway model and
@@ -636,6 +639,8 @@ class HarnessContracts(unittest.TestCase):
             relative = str(path.relative_to(root))
             if baseline and path.name == "gw_model.py":
                 source = guideway_model_at("5f4a533")
+            elif baseline and relative in EXTENDED_SINCE_ADOPTION:
+                source = path.read_text()
             elif baseline:
                 # The pre-adoption builder, carried forward over later commits that only grew the catalogue (and that are
                 # the only commits to touch the file since 5f4a533), so it can still read the current data tables.
