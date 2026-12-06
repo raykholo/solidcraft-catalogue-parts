@@ -46,12 +46,14 @@ def commands():
         add('sketch.finish')
         unit(name,on(p),lambda name:add('solid.revolve',axis='x',operation='cut',targets=['Shaft'],name=name))
     for i in range(16):
-        p=f'slots{i}_';name=f'Slot {i}'
-        add('sketch.create',plane={'origin':[p+'x',0,0],'x_dir':[0,p+'co',p+'si'],'y_dir':[0,'-'+p+'si',p+'co']},name=name+' sketch')
-        z=p+'d / 2 - '+p+'t'
-        add('sketch.line',points=[['-'+p+'b / 2',z],[p+'b / 2',z],[p+'b / 2',p+'d'],['-'+p+'b / 2',p+'d']],closed=True)
-        add('sketch.finish')
-        unit(name,on(p),lambda name,p=p:add('solid.extrude',distance=p+'n',operation='cut',targets=['Shaft'],name=name))
+        p=f'slots{i}_'
+        for co,si in ((1,0),(0,1)):
+            name=f'Slot {i} orientation {si}'
+            add('sketch.create',plane={'origin':[p+'x',0,0],'x_dir':[0,co,si],'y_dir':[0,-si,co]},name=name+' sketch')
+            z=p+'d / 2 - '+p+'t'
+            add('sketch.line',points=[['-'+p+'b / 2',z],[p+'b / 2',z],[p+'b / 2',p+'d'],['-'+p+'b / 2',p+'d']],closed=True)
+            add('sketch.finish')
+            unit(name,{'type':'all','conditions':[on(p),{'type':'parameter','parameter':p+'si','operator':'eq','expression':str(si)}]},lambda name,p=p:add('solid.extrude',distance=p+'n',operation='cut',targets=['Shaft'],name=name))
     sizes=sorted({float(m) for r in sh.FAMILIES.values() for m in r['tap_choices'].split('|') if m and m!='2.6'})
     for i in range(2):
         p=f'taps{i}_'

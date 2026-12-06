@@ -33,7 +33,7 @@ def build():
     from runtime.parametric.thread_table import adopt, write_plan
     adopted = supports_thread_parameter()
     if adopted:
-     cmds,columns,features,configs=adopt(cmds,columns,features,configs,[('thread_designation',list(thread_names.values()))])
+     cmds,columns,features,configs=adopt(cmds,columns,features,configs,[("metric_thread",[v for k,v in thread_names.items() if k.startswith('M')]), ("unified_thread",[v for k,v in thread_names.items() if not k.startswith('M')])])
     build_model(HERE/HERE.parent.name,HERE.parent.name+'.sc',cmds,columns,features,configs,lambda ids:[],rows[0]['code'])
     if adopted:
      write_plan(HERE/HERE.parent.name,cmds,configs)

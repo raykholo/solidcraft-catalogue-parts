@@ -54,7 +54,7 @@ pattern = '{raw}'
         for kind in ("RS", "FS"):
             for count in range(1, 5):
                 for grade in ("C", "H", "P"):
-                    text += f'\n[rows."{kind}-{size}-{count}-{grade}"]\nsource = "S1"\npage = "p.25"\nstatus = "verified"\n'
+                    text += f'\n[rows."{kind}-{size}-{count}-{grade}"]\nsource = "S1"\npage = "p.25"\nstatus = "needs_review"\n'
     digits = lambda maximum: dict(type="text", min=1, max=maximum, escape="[0-9]")
     write_manifest(PKG / "generator.toml", text, dict(size=digits(2), count=digits(8), groove=digits(12), length=digits(12),
         raw=dict(type="text", min=1, max=128, escape="[ -~]")))
@@ -84,9 +84,9 @@ def build():
                 for grade in ("C", "H", "P"):
                     rows.append((f"{kind}-{size}-{count}-{grade}", v))
     def rules(ids):
-        return [{"id": "positive-length", "name": "Positive total shaft length", "condition": {"type": "always"},
+        return [{"id": "positive-length", "name": "Positive total shaft length", "condition": {"type": "parameter", "parameter": "shaft_length", "operator": "eq", "expression": "shaft_length"},
                  "effect": {"type": "parameter_range", "parameter": "shaft_length", "minimum": "nut_count*nut_l"}},
-                {"id": "groove-fit", "name": "Nuts fit within the straight-groove region", "condition": {"type": "always"},
+                {"id": "groove-fit", "name": "Nuts fit within the straight-groove region", "condition": {"type": "parameter", "parameter": "shaft_length", "operator": "eq", "expression": "shaft_length"},
                  "effect": {"type": "parameter_range", "parameter": "groove_length", "minimum": "nut_count*nut_l", "maximum": "shaft_length"}}]
     kit.build_model(PKG, MODEL, c, COLUMNS, all_features, rows, rules, "FS-13-1-C")
 
