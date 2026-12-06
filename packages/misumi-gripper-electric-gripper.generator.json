@@ -1,0 +1,3104 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-gripper-electric-gripper",
+ "name": "MISUMI Economy electric gripper",
+ "description": "MISUMI Economy electric gripper. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.gripper.electric-gripper 0.2.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Housing outline, jaw outline, separation, jaw engagement depth and undimensioned rotary carrier outline (appearance, approximate); Slot ends and lengths are not dimensioned; locating slots use round nominal-width bores (appearance, approximate); Motor, brake, rotary internals, pump, electronics, cable connectors and internal passages are omitted (appearance, approximate); Accessory fingers and suction cups are not supplied and are not modelled; Rotary carrier is shown at the drawing angle; continuous rotation, loads, performance, fits, tolerances and electrical behaviour are not simulated; Pneumatic ports carry the printed G1/8 designation and depth; thread-class and internal flow passages are not modelled",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page290.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/290.jpg), https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page291.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/291.jpg)",
+   "pages": "p.290, printed 02-009, p.291, printed 02-010"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Electric gripper",
+   "E-ELGPS"
+  ],
+  "keywords": [
+   "gripper",
+   "electric",
+   "electric-gripper"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "electric-gripper",
+    "generator": "electric-gripper",
+    "pattern": "^E-ELGPS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "model": "{model}",
+     "protocol": "{protocol}",
+     "cable": "{cable}"
+    },
+    "examples": [
+     "E-ELGPS40-050-T0-L5",
+     "E-ELGPS40-050-T0-L1",
+     "E-ELGPS50-100-T1-L5"
+    ],
+    "negative": [
+     "E-ELGPS",
+     "E-ELGPS-INVALID"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "E-ELGPS40-050-T0-L",
+     "nocase": true
+    },
+    {
+     "field": "cable",
+     "enum": [
+      "1",
+      "3",
+      "5"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " OPEN",
+       "nocase": true
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "lit": "E-ELGPS40-100-T0-L",
+     "nocase": true
+    },
+    {
+     "field": "cable",
+     "enum": [
+      "1",
+      "3",
+      "5"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " OPEN",
+       "nocase": true
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "lit": "E-ELGPS50-060-T1-L",
+     "nocase": true
+    },
+    {
+     "field": "cable",
+     "enum": [
+      "1",
+      "3",
+      "5"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " OPEN",
+       "nocase": true
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "lit": "E-ELGPS50-100-T1-L",
+     "nocase": true
+    },
+    {
+     "field": "cable",
+     "enum": [
+      "1",
+      "3",
+      "5"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " OPEN",
+       "nocase": true
+      }
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+ },
+ "defaults": {
+  "raw": "upper(code_in)"
+ },
+ "tables": {
+  "models": {
+   "columns": {
+    "raw": "text",
+    "code": "text",
+    "L": "number",
+    "W": "number",
+    "H": "number",
+    "stroke": "number",
+    "opening": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,code,L,W,H,stroke,opening,source,page,status\nE-ELGPS40-050-T0-L1,E-ELGPS40-050-T0-L1,50,35,87,40,0,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,E-ELGPS40-050-T0-L1,50,35,87,40,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,E-ELGPS40-050-T0-L3,50,35,87,40,0,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,E-ELGPS40-050-T0-L3,50,35,87,40,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,E-ELGPS40-050-T0-L5,50,35,87,40,0,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,E-ELGPS40-050-T0-L5,50,35,87,40,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,E-ELGPS40-100-T0-L1,50,35,91.5,40,0,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,E-ELGPS40-100-T0-L1,50,35,91.5,40,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,E-ELGPS40-100-T0-L3,50,35,91.5,40,0,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,E-ELGPS40-100-T0-L3,50,35,91.5,40,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,E-ELGPS40-100-T0-L5,50,35,91.5,40,0,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,E-ELGPS40-100-T0-L5,50,35,91.5,40,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,E-ELGPS50-060-T1-L1,70,40,97,50,0,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,E-ELGPS50-060-T1-L1,70,40,97,50,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,E-ELGPS50-060-T1-L3,70,40,97,50,0,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,E-ELGPS50-060-T1-L3,70,40,97,50,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,E-ELGPS50-060-T1-L5,70,40,97,50,0,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,E-ELGPS50-060-T1-L5,70,40,97,50,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,E-ELGPS50-100-T1-L1,70,40,97,50,0,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,E-ELGPS50-100-T1-L1,70,40,97,50,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,E-ELGPS50-100-T1-L3,70,40,97,50,0,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,E-ELGPS50-100-T1-L3,70,40,97,50,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,E-ELGPS50-100-T1-L5,70,40,97,50,0,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,E-ELGPS50-100-T1-L5,70,40,97,50,1,S1,p.291,derived\n"
+  },
+  "c0": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c1": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "v4": "number",
+    "v5": "number",
+    "v6": "number",
+    "v7": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,v7,source,page,status\nE-ELGPS40-050-T0-L1,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-25,-17.5,25,-17.5,25,17.5,-25,17.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-35,-20,35,-20,35,20,-35,20,S1,p.291,derived\n"
+  },
+  "c2": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c3": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,77,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,77,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,77,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,77,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,77,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,77,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,81.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,81.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,81.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,81.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,81.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,81.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,87,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,87,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,87,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,87,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,87,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,87,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,87,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,87,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,87,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,87,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,87,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,87,S1,p.291,derived\n"
+  },
+  "c4": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c5": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c6": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,-24,-11,-11,-24,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-44,-31,-31,-44,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-24,-11,-11,-24,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-44,-31,-31,-44,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-24,-11,-11,-24,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-44,-31,-31,-44,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-24,-11,-11,-24,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-44,-31,-31,-44,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-24,-11,-11,-24,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-44,-31,-31,-44,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-24,-11,-11,-24,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-44,-31,-31,-44,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-33.6,-11.600000000000001,-11.600000000000001,-33.6,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-58.6,-36.6,-36.6,-58.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-33.6,-11.600000000000001,-11.600000000000001,-33.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-58.6,-36.6,-36.6,-58.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-33.6,-11.600000000000001,-11.600000000000001,-33.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-58.6,-36.6,-36.6,-58.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-33.6,-11.600000000000001,-11.600000000000001,-33.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-58.6,-36.6,-36.6,-58.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-33.6,-11.600000000000001,-11.600000000000001,-33.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-58.6,-36.6,-36.6,-58.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-33.6,-11.600000000000001,-11.600000000000001,-33.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-58.6,-36.6,-36.6,-58.6,S1,p.291,derived\n"
+  },
+  "c7": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c8": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c9": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c10": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c11": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,11,24,24,11,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,31,44,44,31,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,11,24,24,11,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,31,44,44,31,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,11,24,24,11,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,31,44,44,31,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,11,24,24,11,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,31,44,44,31,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,11,24,24,11,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,31,44,44,31,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,11,24,24,11,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,31,44,44,31,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,11.600000000000001,33.6,33.6,11.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,36.6,58.6,58.6,36.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,11.600000000000001,33.6,33.6,11.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,36.6,58.6,58.6,36.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,11.600000000000001,33.6,33.6,11.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,36.6,58.6,58.6,36.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,11.600000000000001,33.6,33.6,11.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,36.6,58.6,58.6,36.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,11.600000000000001,33.6,33.6,11.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,36.6,58.6,58.6,36.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,11.600000000000001,33.6,33.6,11.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,36.6,58.6,58.6,36.6,S1,p.291,derived\n"
+  },
+  "c12": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c13": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c14": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGPS40-050-T0-L1,1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,S1,p.291,derived\n"
+  },
+  "c15": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,97,S1,p.291,derived\n"
+  },
+  "c16": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,97,S1,p.291,derived\n"
+  },
+  "c17": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,97,S1,p.291,derived\n"
+  },
+  "c18": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,97,S1,p.291,derived\n"
+  },
+  "c19": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,97,S1,p.291,derived\n"
+  },
+  "c20": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,87,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,87,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,91.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,91.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,97,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,97,S1,p.291,derived\n"
+  },
+  "c21": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-20,-17.5,34.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-25,-20,40.5,S1,p.291,derived\n"
+  },
+  "c22": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-20,-17.5,60.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-25,-20,64.5,S1,p.291,derived\n"
+  },
+  "c23": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,20,-17.5,34.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,25,-20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,25,-20,40.5,S1,p.291,derived\n"
+  },
+  "c24": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,20,-17.5,60.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,25,-20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,25,-20,64.5,S1,p.291,derived\n"
+  },
+  "c25": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Wide dowel -1 -20.0,-20,-17.5,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Wide dowel -1 -25.0,-25,-20,52.5,S1,p.291,derived\n"
+  },
+  "c26": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Wide dowel -1 20.0,20,-17.5,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Wide dowel -1 25.0,25,-20,52.5,S1,p.291,derived\n"
+  },
+  "c27": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-20,17.5,34.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-25,20,40.5,S1,p.291,derived\n"
+  },
+  "c28": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-20,17.5,60.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-25,20,64.5,S1,p.291,derived\n"
+  },
+  "c29": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,20,17.5,34.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,25,20,40.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,25,20,40.5,S1,p.291,derived\n"
+  },
+  "c30": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,20,17.5,60.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,25,20,64.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,25,20,64.5,S1,p.291,derived\n"
+  },
+  "c31": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Wide dowel 1 -20.0,-20,17.5,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Wide dowel 1 -25.0,-25,20,52.5,S1,p.291,derived\n"
+  },
+  "c32": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Wide dowel 1 20.0,20,17.5,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Wide dowel 1 25.0,25,20,52.5,S1,p.291,derived\n"
+  },
+  "c33": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-25,-12,30,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-35,-14,35,S1,p.291,derived\n"
+  },
+  "c34": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-25,-12,65,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-35,-14,70,S1,p.291,derived\n"
+  },
+  "c35": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-25,12,30,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-35,14,35,S1,p.291,derived\n"
+  },
+  "c36": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-25,12,65,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-35,14,70,S1,p.291,derived\n"
+  },
+  "c37": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Narrow dowel -1 -12,-25,-12,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Narrow dowel -1 -14,-35,-14,52.5,S1,p.291,derived\n"
+  },
+  "c38": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Narrow dowel -1 12,-25,12,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Narrow dowel -1 14,-35,14,52.5,S1,p.291,derived\n"
+  },
+  "c39": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,25,-12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,25,-12,30,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,35,-14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,35,-14,35,S1,p.291,derived\n"
+  },
+  "c40": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,25,-12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,25,-12,65,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,35,-14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,35,-14,70,S1,p.291,derived\n"
+  },
+  "c41": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,25,12,30,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,25,12,30,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,25,12,30,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,35,14,35,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,35,14,35,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,35,14,35,S1,p.291,derived\n"
+  },
+  "c42": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,25,12,65,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,25,12,65,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,25,12,65,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,35,14,70,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,35,14,70,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,35,14,70,S1,p.291,derived\n"
+  },
+  "c43": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Narrow dowel 1 -12,25,-12,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Narrow dowel 1 -14,35,-14,52.5,S1,p.291,derived\n"
+  },
+  "c44": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,source,page,status\nE-ELGPS40-050-T0-L1,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,Narrow dowel 1 12,25,12,47.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,Narrow dowel 1 14,35,14,52.5,S1,p.291,derived\n"
+  },
+  "c45": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,source,page,status\nE-ELGPS40-050-T0-L1,1,6,-22,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,6,-42,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,6,-22,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,6,-42,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,6,-22,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,6,-42,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,6,-22,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,6,-42,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,6,-22,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,6,-42,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,6,-22,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,6,-42,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,5,-31.6,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,5,-56.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,5,-31.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,5,-56.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,5,-31.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,5,-56.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,5,-31.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,5,-56.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,5,-31.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,5,-56.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,5,-31.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,5,-56.6,S1,p.291,derived\n"
+  },
+  "c46": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,source,page,status\nE-ELGPS40-050-T0-L1,1,6,-13,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,6,-33,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,6,-13,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,6,-33,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,6,-13,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,6,-33,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,6,-13,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,6,-33,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,6,-13,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,6,-33,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,6,-13,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,6,-33,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,5,-22.6,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,5,-47.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,5,-22.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,5,-47.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,5,-22.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,5,-47.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,5,-22.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,5,-47.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,5,-22.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,5,-47.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,5,-22.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,5,-47.6,S1,p.291,derived\n"
+  },
+  "c47": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,-17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,-37.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,-17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,-37.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,-17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,-37.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,-17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,-37.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,-17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,-37.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,-17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,-37.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,0,-17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,0,-17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,0,-17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,0,-17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,0,-17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,0,-17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,0,-17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,0,-17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,0,-17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,0,-17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,0,-17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,0,-17.5,S1,p.291,derived\n"
+  },
+  "c48": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,-13.600000000000001,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-13.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-38.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-13.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-38.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-13.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-38.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-13.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-38.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-13.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-38.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-13.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-38.6,S1,p.291,derived\n"
+  },
+  "c49": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,22,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,42,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,22,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,42,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,22,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,42,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,22,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,42,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,22,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,42,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,22,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,42,S1,p.290,derived\nE-ELGPS50-060-T1-L1,0,22,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,0,22,S1,p.291,derived\nE-ELGPS50-060-T1-L3,0,22,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,0,22,S1,p.291,derived\nE-ELGPS50-060-T1-L5,0,22,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,0,22,S1,p.291,derived\nE-ELGPS50-100-T1-L1,0,22,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,0,22,S1,p.291,derived\nE-ELGPS50-100-T1-L3,0,22,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,0,22,S1,p.291,derived\nE-ELGPS50-100-T1-L5,0,22,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,0,22,S1,p.291,derived\n"
+  },
+  "c50": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,-27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,-27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,-27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,-27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,-27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,-27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,-27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,-27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,-27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,-27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,-27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,-27.1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-27.1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-52.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-27.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-52.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-27.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-52.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-27.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-52.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-27.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-52.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-27.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-52.1,S1,p.291,derived\n"
+  },
+  "c51": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,13,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,33,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,13,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,33,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,13,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,33,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,13,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,33,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,13,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,33,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,13,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,33,S1,p.290,derived\nE-ELGPS50-060-T1-L1,0,13,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,0,13,S1,p.291,derived\nE-ELGPS50-060-T1-L3,0,13,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,0,13,S1,p.291,derived\nE-ELGPS50-060-T1-L5,0,13,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,0,13,S1,p.291,derived\nE-ELGPS50-100-T1-L1,0,13,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,0,13,S1,p.291,derived\nE-ELGPS50-100-T1-L3,0,13,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,0,13,S1,p.291,derived\nE-ELGPS50-100-T1-L5,0,13,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,0,13,S1,p.291,derived\n"
+  },
+  "c52": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,-18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,-18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,-18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,-18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,-18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,-18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,-18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,-18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,-18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,-18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,-18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,-18.1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,-18.1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,-43.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,-18.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,-43.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,-18.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,-43.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,-18.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,-43.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,-18.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,-43.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,-18.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,-43.1,S1,p.291,derived\n"
+  },
+  "c53": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,1,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,37.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,37.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,17.5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,37.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,37.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,37.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,17.5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,37.5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,0,17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,0,17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3,0,17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,0,17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5,0,17.5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,0,17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,0,17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,0,17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3,0,17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,0,17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5,0,17.5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,0,17.5,S1,p.291,derived\n"
+  },
+  "c54": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,31.6,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,31.6,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,31.6,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,31.6,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,31.6,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,31.6,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,31.6,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,31.6,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,31.6,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,31.6,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,31.6,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,31.6,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,31.6,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,56.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,31.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,56.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,31.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,56.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,31.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,56.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,31.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,56.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,31.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,56.6,S1,p.291,derived\n"
+  },
+  "c55": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "v2": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,1,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,E-ELGPS40-050-T0-L3,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L3,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,E-ELGPS40-050-T0-L3,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L3,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,E-ELGPS40-050-T0-L5,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,E-ELGPS40-050-T0-L5,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,E-ELGPS40-100-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,E-ELGPS40-100-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,E-ELGPS40-100-T0-L3,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L3,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,E-ELGPS40-100-T0-L3,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L3,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,E-ELGPS40-100-T0-L5,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,E-ELGPS40-100-T0-L5,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,0,E-ELGPS40-050-T0-L1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\n"
+  },
+  "c56": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,22.6,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,22.6,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,22.6,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,22.6,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,22.6,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,22.6,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,22.6,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,22.6,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,22.6,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,22.6,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,22.6,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,22.6,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,22.6,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,47.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,22.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,47.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,22.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,47.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,22.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,47.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,22.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,47.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,22.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,47.6,S1,p.291,derived\n"
+  },
+  "c57": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,source,page,status\nE-ELGPS40-050-T0-L1,1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L3,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L3,S1,p.290,derived\nE-ELGPS40-050-T0-L5,1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L5,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L5,S1,p.290,derived\nE-ELGPS40-100-T0-L1,1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L3,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L3,S1,p.290,derived\nE-ELGPS40-100-T0-L5,1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L5,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS40-100-T0-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-100-T0-L5,S1,p.290,derived\nE-ELGPS50-060-T1-L1,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS40-050-T0-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS40-050-T0-L1,S1,p.291,derived\n"
+  },
+  "c58": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,13.600000000000001,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,13.600000000000001,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,13.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,38.6,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,13.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,38.6,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,13.600000000000001,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,38.6,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,13.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,38.6,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,13.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,38.6,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,13.600000000000001,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,38.6,S1,p.291,derived\n"
+  },
+  "c59": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,27.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,27.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,27.1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,27.1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,52.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,27.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,52.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,27.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,52.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,27.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,52.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,27.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,52.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,27.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,52.1,S1,p.291,derived\n"
+  },
+  "c60": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGPS40-050-T0-L1,0,18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,18.1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,18.1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,18.1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,18.1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,43.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,18.1,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,43.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,18.1,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,43.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,18.1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,43.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,18.1,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,43.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,18.1,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,43.1,S1,p.291,derived\n"
+  },
+  "c61": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "v2": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGPS40-050-T0-L1,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,E-ELGPS50-060-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,E-ELGPS50-060-T1-L3,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L3,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,E-ELGPS50-060-T1-L3,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L3,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,E-ELGPS50-060-T1-L5,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,E-ELGPS50-060-T1-L5,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,E-ELGPS50-100-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,E-ELGPS50-100-T1-L1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,E-ELGPS50-100-T1-L3,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L3,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,E-ELGPS50-100-T1-L3,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L3,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,E-ELGPS50-100-T1-L5,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,E-ELGPS50-100-T1-L5,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L5,S1,p.291,derived\n"
+  },
+  "c62": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,source,page,status\nE-ELGPS40-050-T0-L1,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L1 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L3,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L3 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L5,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-050-T0-L5 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L1,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L1 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L3,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L3 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L5,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS40-100-T0-L5 OPEN,0,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.290,derived\nE-ELGPS50-060-T1-L1,1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L1 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L1,S1,p.291,derived\nE-ELGPS50-060-T1-L3,1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L3,S1,p.291,derived\nE-ELGPS50-060-T1-L3 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L3,S1,p.291,derived\nE-ELGPS50-060-T1-L5,1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L5,S1,p.291,derived\nE-ELGPS50-060-T1-L5 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS50-060-T1-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-060-T1-L5,S1,p.291,derived\nE-ELGPS50-100-T1-L1,1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L1 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L1; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L1,S1,p.291,derived\nE-ELGPS50-100-T1-L3,1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L3,S1,p.291,derived\nE-ELGPS50-100-T1-L3 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L3; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L3,S1,p.291,derived\nE-ELGPS50-100-T1-L5,1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L5,S1,p.291,derived\nE-ELGPS50-100-T1-L5 OPEN,1,\"MISUMI Economy electric gripper E-ELGPS50-100-T1-L5; open total-travel endpoint; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGPS50-100-T1-L5,S1,p.291,derived\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "models",
+   "as": "model",
+   "key": {
+    "raw": "raw"
+   },
+   "missing": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "table": "c0",
+   "as": "c0",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c1",
+   "as": "c1",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c2",
+   "as": "c2",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c3",
+   "as": "c3",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c4",
+   "as": "c4",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c5",
+   "as": "c5",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c6",
+   "as": "c6",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c7",
+   "as": "c7",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c8",
+   "as": "c8",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c9",
+   "as": "c9",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c10",
+   "as": "c10",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c11",
+   "as": "c11",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c12",
+   "as": "c12",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c13",
+   "as": "c13",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c14",
+   "as": "c14",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c15",
+   "as": "c15",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c16",
+   "as": "c16",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c17",
+   "as": "c17",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c18",
+   "as": "c18",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c19",
+   "as": "c19",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c20",
+   "as": "c20",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c21",
+   "as": "c21",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c22",
+   "as": "c22",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c23",
+   "as": "c23",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c24",
+   "as": "c24",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c25",
+   "as": "c25",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c26",
+   "as": "c26",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c27",
+   "as": "c27",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c28",
+   "as": "c28",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c29",
+   "as": "c29",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c30",
+   "as": "c30",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c31",
+   "as": "c31",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c32",
+   "as": "c32",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c33",
+   "as": "c33",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c34",
+   "as": "c34",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c35",
+   "as": "c35",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c36",
+   "as": "c36",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c37",
+   "as": "c37",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c38",
+   "as": "c38",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c39",
+   "as": "c39",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c40",
+   "as": "c40",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c41",
+   "as": "c41",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c42",
+   "as": "c42",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c43",
+   "as": "c43",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c44",
+   "as": "c44",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c45",
+   "as": "c45",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c46",
+   "as": "c46",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c47",
+   "as": "c47",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c48",
+   "as": "c48",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c49",
+   "as": "c49",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c50",
+   "as": "c50",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c51",
+   "as": "c51",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c52",
+   "as": "c52",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c53",
+   "as": "c53",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c54",
+   "as": "c54",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c55",
+   "as": "c55",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c56",
+   "as": "c56",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c57",
+   "as": "c57",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c58",
+   "as": "c58",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c59",
+   "as": "c59",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c60",
+   "as": "c60",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c61",
+   "as": "c61",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c62",
+   "as": "c62",
+   "key": {
+    "raw": "raw"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "model.code"
+  },
+  {
+   "name": "L",
+   "expr": "model.L"
+  },
+  {
+   "name": "W",
+   "expr": "model.W"
+  },
+  {
+   "name": "H",
+   "expr": "model.H"
+  },
+  {
+   "name": "stroke",
+   "expr": "model.stroke"
+  },
+  {
+   "name": "opening",
+   "expr": "model.opening"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      10.0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Housing outline"
+   },
+   "when": "c0.enabled == 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${c1.v0}",
+      "${c1.v1}"
+     ],
+     [
+      "${c1.v2}",
+      "${c1.v3}"
+     ],
+     [
+      "${c1.v4}",
+      "${c1.v5}"
+     ],
+     [
+      "${c1.v6}",
+      "${c1.v7}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "c1.enabled == 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "c2.enabled == 1"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${c3.v0}",
+    "operation": "new",
+    "body_name": "Housing",
+    "name": "Housing (appearance, approximate)"
+   },
+   "when": "c3.enabled == 1"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Housing outline"
+    ],
+    "visible": false
+   },
+   "when": "c4.enabled == 1"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Left jaw outline"
+   },
+   "when": "c5.enabled == 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${c6.v0}",
+      -4.0
+     ],
+     [
+      "${c6.v1}",
+      -4.0
+     ],
+     [
+      "${c6.v2}",
+      4.0
+     ],
+     [
+      "${c6.v3}",
+      4.0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "c6.enabled == 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "c7.enabled == 1"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 10.0,
+    "operation": "new",
+    "body_name": "Left jaw",
+    "name": "Left jaw (appearance, approximate)"
+   },
+   "when": "c8.enabled == 1"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Left jaw outline"
+    ],
+    "visible": false
+   },
+   "when": "c9.enabled == 1"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Right jaw outline"
+   },
+   "when": "c10.enabled == 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${c11.v0}",
+      -4.0
+     ],
+     [
+      "${c11.v1}",
+      -4.0
+     ],
+     [
+      "${c11.v2}",
+      4.0
+     ],
+     [
+      "${c11.v3}",
+      4.0
+     ]
+    ],
+    "closed": true
+   },
+   "when": "c11.enabled == 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "c12.enabled == 1"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 10.0,
+    "operation": "new",
+    "body_name": "Right jaw",
+    "name": "Right jaw (appearance, approximate)"
+   },
+   "when": "c13.enabled == 1"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Right jaw outline"
+    ],
+    "visible": false
+   },
+   "when": "c14.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -15,
+     -12.5,
+     "${c15.v0}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Rear mounting 1-1",
+    "thread": "M3"
+   },
+   "when": "c15.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -15,
+     12.5,
+     "${c16.v0}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Rear mounting 1-2",
+    "thread": "M3"
+   },
+   "when": "c16.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     -12.5,
+     "${c17.v0}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Rear mounting 2-1",
+    "thread": "M3"
+   },
+   "when": "c17.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     12.5,
+     "${c18.v0}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Rear mounting 2-2",
+    "thread": "M3"
+   },
+   "when": "c18.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -15,
+     0,
+     "${c19.v0}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Rear dowel -15",
+    "diameter": 2.5
+   },
+   "when": "c19.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     0,
+     "${c20.v0}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Rear dowel 15",
+    "diameter": 2.5
+   },
+   "when": "c20.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c21.v0}",
+     "${c21.v1}",
+     "${c21.v2}"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting -1 1-1",
+    "thread": "M3"
+   },
+   "when": "c21.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c22.v0}",
+     "${c22.v1}",
+     "${c22.v2}"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting -1 1-2",
+    "thread": "M3"
+   },
+   "when": "c22.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c23.v0}",
+     "${c23.v1}",
+     "${c23.v2}"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting -1 2-1",
+    "thread": "M3"
+   },
+   "when": "c23.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c24.v0}",
+     "${c24.v1}",
+     "${c24.v2}"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting -1 2-2",
+    "thread": "M3"
+   },
+   "when": "c24.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c25.v1}",
+     "${c25.v2}",
+     "${c25.v3}"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c25.v0}",
+    "diameter": 2.5
+   },
+   "when": "c25.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c26.v1}",
+     "${c26.v2}",
+     "${c26.v3}"
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c26.v0}",
+    "diameter": 2.5
+   },
+   "when": "c26.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c27.v0}",
+     "${c27.v1}",
+     "${c27.v2}"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting 1 1-1",
+    "thread": "M3"
+   },
+   "when": "c27.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c28.v0}",
+     "${c28.v1}",
+     "${c28.v2}"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting 1 1-2",
+    "thread": "M3"
+   },
+   "when": "c28.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c29.v0}",
+     "${c29.v1}",
+     "${c29.v2}"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting 1 2-1",
+    "thread": "M3"
+   },
+   "when": "c29.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c30.v0}",
+     "${c30.v1}",
+     "${c30.v2}"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Wide mounting 1 2-2",
+    "thread": "M3"
+   },
+   "when": "c30.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c31.v1}",
+     "${c31.v2}",
+     "${c31.v3}"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c31.v0}",
+    "diameter": 2.5
+   },
+   "when": "c31.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c32.v1}",
+     "${c32.v2}",
+     "${c32.v3}"
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c32.v0}",
+    "diameter": 2.5
+   },
+   "when": "c32.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c33.v0}",
+     "${c33.v1}",
+     "${c33.v2}"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting -1 1-1",
+    "thread": "M3"
+   },
+   "when": "c33.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c34.v0}",
+     "${c34.v1}",
+     "${c34.v2}"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting -1 1-2",
+    "thread": "M3"
+   },
+   "when": "c34.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c35.v0}",
+     "${c35.v1}",
+     "${c35.v2}"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting -1 2-1",
+    "thread": "M3"
+   },
+   "when": "c35.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c36.v0}",
+     "${c36.v1}",
+     "${c36.v2}"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting -1 2-2",
+    "thread": "M3"
+   },
+   "when": "c36.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c37.v1}",
+     "${c37.v2}",
+     "${c37.v3}"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c37.v0}",
+    "diameter": 2.5
+   },
+   "when": "c37.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c38.v1}",
+     "${c38.v2}",
+     "${c38.v3}"
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c38.v0}",
+    "diameter": 2.5
+   },
+   "when": "c38.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c39.v0}",
+     "${c39.v1}",
+     "${c39.v2}"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting 1 1-1",
+    "thread": "M3"
+   },
+   "when": "c39.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c40.v0}",
+     "${c40.v1}",
+     "${c40.v2}"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting 1 1-2",
+    "thread": "M3"
+   },
+   "when": "c40.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c41.v0}",
+     "${c41.v1}",
+     "${c41.v2}"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting 1 2-1",
+    "thread": "M3"
+   },
+   "when": "c41.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c42.v0}",
+     "${c42.v1}",
+     "${c42.v2}"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 4,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Narrow mounting 1 2-2",
+    "thread": "M3"
+   },
+   "when": "c42.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c43.v1}",
+     "${c43.v2}",
+     "${c43.v3}"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c43.v0}",
+    "diameter": 2.5
+   },
+   "when": "c43.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c44.v1}",
+     "${c44.v2}",
+     "${c44.v3}"
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c44.v0}",
+    "diameter": 2.5
+   },
+   "when": "c44.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c45.v1}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": "${c45.v0}",
+    "targets": [
+     "Left jaw"
+    ],
+    "name": "Finger tap -1 0 0",
+    "thread": "M2.5"
+   },
+   "when": "c45.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c46.v1}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": "${c46.v0}",
+    "targets": [
+     "Left jaw"
+    ],
+    "name": "Finger tap -1 1 0",
+    "thread": "M2.5"
+   },
+   "when": "c46.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c47.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Left jaw"
+    ],
+    "name": "Finger dowel -1 0",
+    "diameter": 2.5
+   },
+   "when": "c47.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c48.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5,
+    "targets": [
+     "Left jaw"
+    ],
+    "name": "Finger tap -1 2 0",
+    "thread": "M2.5"
+   },
+   "when": "c48.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c49.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 6,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger tap 1 0 0",
+    "thread": "M2.5"
+   },
+   "when": "c49.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c50.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Left jaw"
+    ],
+    "name": "Finger dowel -1 0",
+    "diameter": 2.5
+   },
+   "when": "c50.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c51.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 6,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger tap 1 1 0",
+    "thread": "M2.5"
+   },
+   "when": "c51.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c52.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Left jaw"
+    ],
+    "name": "Finger dowel -1 1",
+    "diameter": 2.5
+   },
+   "when": "c52.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c53.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger dowel 1 0",
+    "diameter": 2.5
+   },
+   "when": "c53.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c54.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger tap 1 0 0",
+    "thread": "M2.5"
+   },
+   "when": "c54.enabled == 1"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${c55.v0}",
+    "part_number": "${c55.v2}",
+    "description": "${c55.v1}",
+    "material": "Aluminum alloy; anodized"
+   },
+   "when": "c55.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c56.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger tap 1 1 0",
+    "thread": "M2.5"
+   },
+   "when": "c56.enabled == 1"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${c57.v1}",
+     "description": "${c57.v0}"
+    }
+   },
+   "when": "c57.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c58.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger tap 1 2 0",
+    "thread": "M2.5"
+   },
+   "when": "c58.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c59.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger dowel 1 0",
+    "diameter": 2.5
+   },
+   "when": "c59.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c60.v0}",
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Right jaw"
+    ],
+    "name": "Finger dowel 1 1",
+    "diameter": 2.5
+   },
+   "when": "c60.enabled == 1"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${c61.v0}",
+    "part_number": "${c61.v2}",
+    "description": "${c61.v1}",
+    "material": "Aluminum alloy; anodized"
+   },
+   "when": "c61.enabled == 1"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${c62.v1}",
+     "description": "${c62.v0}"
+    }
+   },
+   "when": "c62.enabled == 1"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-ELGPS40-050-T0-L1",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 87.0,
+    "stroke": 40.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-050-T0-L3",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 87.0,
+    "stroke": 40.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-050-T0-L5",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 87.0,
+    "stroke": 40.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-100-T0-L1",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 91.5,
+    "stroke": 40.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-100-T0-L3",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 91.5,
+    "stroke": 40.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-100-T0-L5",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 91.5,
+    "stroke": 40.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-060-T1-L1",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-060-T1-L3",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-060-T1-L5",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-100-T1-L1",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-100-T1-L3",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-100-T1-L5",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-050-T0-L1 OPEN",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 87.0,
+    "stroke": 40.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-050-T0-L3 OPEN",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 87.0,
+    "stroke": 40.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-050-T0-L5 OPEN",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 87.0,
+    "stroke": 40.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-100-T0-L1 OPEN",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 91.5,
+    "stroke": 40.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-100-T0-L3 OPEN",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 91.5,
+    "stroke": 40.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-100-T0-L5 OPEN",
+   "dimensions": {
+    "L": 50.0,
+    "W": 35.0,
+    "H": 91.5,
+    "stroke": 40.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-060-T1-L1 OPEN",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-060-T1-L3 OPEN",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-060-T1-L5 OPEN",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-100-T1-L1 OPEN",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-100-T1-L3 OPEN",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS50-100-T1-L5 OPEN",
+   "dimensions": {
+    "L": 70.0,
+    "W": 40.0,
+    "H": 97.0,
+    "stroke": 50.0,
+    "opening": 1.0
+   }
+  },
+  {
+   "code": "E-ELGPS40-050-T9-L5",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGPS40-050-T0-L2",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGPS99-999-T0-L5",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGPS40-050-T1-L5",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGPS40-050-T0-L5 UNSUPPORTED",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.gripper.electric-gripper",
+  "version": "0.2.1",
+  "sources_hash": "sha256:7a2d6e817936dd4be6b273f212ba2ae83654c064d676bcf956f8643e4cab8792",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}
