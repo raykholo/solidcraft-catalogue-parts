@@ -85,7 +85,7 @@ def build():
                     rows.append((f"{kind}-{size}-{count}-{grade}", v))
     def rules(ids):
         return [{"id": "positive-length", "name": "Positive total shaft length", "condition": {"type": "parameter", "parameter": "shaft_length", "operator": "eq", "expression": "shaft_length"},
-                 "effect": {"type": "parameter_range", "parameter": "shaft_length", "minimum": "nut_count*nut_l"}},
+                 "effect": {"type": "parameter_range", "parameter": "shaft_length", "minimum": "nut_count*nut_l", "maximum": "999999999999 mm"}},
                 {"id": "groove-fit", "name": "Nuts fit within the straight-groove region", "condition": {"type": "parameter", "parameter": "shaft_length", "operator": "eq", "expression": "shaft_length"},
                  "effect": {"type": "parameter_range", "parameter": "groove_length", "minimum": "nut_count*nut_l", "maximum": "shaft_length"}}]
     kit.build_model(PKG, MODEL, c, COLUMNS, all_features, rows, rules, "FS-13-1-C")

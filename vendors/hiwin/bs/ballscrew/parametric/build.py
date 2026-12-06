@@ -31,7 +31,7 @@ def build():
     rows=[(r['key'],{'param:'+k:f'{r[k] if k!="length" else 300} mm' for k in COLUMNS} | {'param:deviation':'0.018'}) for r in h.ROWS.values()]
     # No declared edit rules substitute for the parser's unsupported-option checks.
     def rules(ids):
-        return [{'id':'shaft-contains-nut','name':'Complete nut fits on shaft','condition':{'type':'parameter','parameter':'length','operator':'eq','expression':'length'},'effect':{'type':'parameter_range','parameter':'length','minimum':'L'}}]
+        return [{'id':'shaft-contains-nut','name':'Complete nut fits on shaft','condition':{'type':'parameter','parameter':'length','operator':'eq','expression':'length'},'effect':{'type':'parameter_range','parameter':'length','minimum':'L','maximum':'1000000 mm'}}]
     pk.build_model(PKG,MODEL,cmds,COLUMNS+['deviation'],[],rows,rules,first['key'])
 
 if __name__=='__main__':
