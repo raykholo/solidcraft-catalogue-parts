@@ -125,13 +125,15 @@ def parameters(b):
                 fillet=float(FILLETS[b.d]['F_min']) if b.family=='socket-head' else float(b.row.get('F_min',0)))
 
 
-def geometry(style,drive,v,body='Screw'):
+def geometry(style,drive,v,body='Screw',fully_threaded=None):
     """One expression-driven shape definition, shared by Python and parametric.
 
     v maps geometry names to either numbers or SolidCraft expressions. No
     expression evaluation or substituted commands are used in the spec check.
     """
     symbolic=isinstance(v['D'],str)
+    if fully_threaded is None:
+        fully_threaded=not symbolic and v['tl']==(v['L']-v['H'] if style=='flat-head' else v['L'])
     def e(expr):
         if symbolic:
             return re.sub(r'\b[A-Za-z_]+\b',lambda m:v.get(m[0],m[0]),expr)
@@ -147,7 +149,8 @@ def geometry(style,drive,v,body='Screw'):
         pts=[[0,0],[0,e('Dt/2')],[e('L'),e('Dt/2')],[e('L'),0]]
     else:
         sh='L-H' if style=='flat-head' else 'L'
-        pts += [[e('tl'),e('D/2')],[e(sh),e('D/2')]]
+        pts += [[e('tl'),e('D/2')]]
+        if not fully_threaded:pts += [[e(sh),e('D/2')]]
         if style=='socket-head':
             pts += [[e('L'),e('A/2')],[e('L+H'),e('A/2')],[e('L+H'),0]]
         elif style=='flat-head':pts += [[e('L'),e('A/2')],[e('L'),0]]
@@ -164,7 +167,7 @@ def geometry(style,drive,v,body='Screw'):
     add('sketch.create',plane='XY',name='Outline')
     add('sketch.line',points=pts,closed=True)
     if style in ('socket-head','button-head'):
-        add('sketch.fillet',points=['l4.end'],radius=e('fillet'))
+        add('sketch.fillet',points=['l3.end' if fully_threaded else 'l4.end'],radius=e('fillet'))
     add('sketch.finish')
     add('solid.revolve',axis='x',name='Envelope',body_name=body)
     depth='T'
@@ -200,7 +203,7 @@ def commands(b):
     x=max(v['cup_bevel'],v['cup']/2)+(v['L']-b.T-max(v['cup_bevel'],v['cup']/2))/2 if b.family=='set' else v['tl']/2
     cmds.append({'command':'solid.thread','params':{'face':[x,v['Dt']/2,0],
         'designation':b.designation,'extent':'length','length':v['tl'],
-        'from':[0,v['Dt']/2,0],'name':'M-profile cosmetic thread'}})
+        'from':[max(v['cup_bevel'],v['cup']/2) if b.family=='set' else 0,v['Dt']/2,0],'name':'M-profile cosmetic thread'}})
     cmds += [{'command':'component.metadata.set','params':{'component':b.code,'part_number':b.code,'description':b.description,'material':'Alloy steel'}},
              {'command':'document.metadata.set','params':{'values':{'part_number':b.code,'description':b.description}}}]
     return cmds

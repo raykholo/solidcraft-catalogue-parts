@@ -2222,12 +2222,11 @@ class CamcarPackageContracts(unittest.TestCase):
                 self.assertEqual(package_for(found, code), found[0])
         model, config = batches
         rows = [c['params'] for c in config if c['command'] == 'config.row']
-        self.assertEqual([r['name'] for r in rows], codes)
-        selections = [{k for k, v in r['values'].items() if k.startswith('suppress:') and not v}
-                      for r in rows]
-        self.assertTrue(all(selections))
-        self.assertFalse(selections[0] & selections[1])
-        self.assertFalse(selections[1] & selections[2])
+        self.assertEqual([r['name'] for r in rows], ['1/4:UNC'])
+        self.assertLess(len(json.dumps(config).encode()), 1_000_000)
+        self.assertFalse(any(k.startswith('suppress:') for r in rows for k in r['values']))
+        rules = next(c['params']['rules'] for c in config if c['command']=='config.rule')
+        self.assertTrue(any(r['effect']['type']=='drive_suppression' for r in rules))
         for c in model:
             if c['command'] == 'sketch.line':
                 self.assertIsInstance(c['params']['closed'], bool)

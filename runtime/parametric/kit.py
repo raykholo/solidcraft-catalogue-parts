@@ -152,7 +152,8 @@ class Runner:
     def spec_check(self, part, host_sc, out, body):
         chk = self.gen.module("check")
         orig = chk.run_measure
-        chk.run_measure = lambda sc, cmds, o, name: orig(sc, subst(cmds, part.code, body), o, name)
+        from runtime.parametric.body_names import measure_with_names
+        chk.run_measure = lambda sc, cmds, o, name: measure_with_names(orig, sc, subst(cmds, part.code, body), o, name)
         try:
             R = chk.check(part, str(host_sc), str(out))
         finally:
