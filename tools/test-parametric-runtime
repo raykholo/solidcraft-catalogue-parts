@@ -808,12 +808,19 @@ class HarnessContracts(unittest.TestCase):
                     if command["command"] in {"solid.hole", "solid.thread"}:
                         designation = p.get("thread", p.get("designation"))
                         if designation is not None:
-                            # the short shafts' fine MSC taps (S31 p.460) are four printed sizes, one suppressible hole each: the
-                            # coarse-pitch expression cannot name a fine pitch
-                            fine = "/sfj/" in str(path) and command["command"] == "solid.hole" and p.get("name", "").startswith("Short MSC")
+                            # Per-size alternatives in the shaft, one suppressible feature per printed size: the short shafts'
+                            # fine MSC taps (S31 p.460; the coarse-pitch expression cannot name a fine pitch) and the threaded
+                            # ends' external threads (each picks its face by a point on that size's own diameter, so one
+                            # adopted command could not serve every size).
+                            name = p.get("name", "")
+                            fine = "/sfj/" in str(path) and (command["command"] == "solid.hole" and name.startswith("Short MSC")
+                                                             or command["command"] == "solid.thread" and name.startswith("External M"))
                             expression = "/sfj/" in str(path) and snapshot_index == 2 and command["command"] == "solid.hole" and not fine
-                            if fine:
+                            if fine and command["command"] == "solid.hole":
                                 self.assertRegex(designation, r"^M(?:8x1|10x1\.25|12x1\.5|14x1\.5)$")
+                            elif fine:
+                                self.assertEqual(name, "External " + designation)
+                                self.assertRegex(designation, r"^M[0-9]+(?:\.[0-9]+)?$")
                             elif expression:
                                 self.assertRegex(designation, r"^'M' \+ number\(max\(m_(left|right), 2 mm\) / \(1 mm\), 0\)$")
                             else:
