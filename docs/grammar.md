@@ -97,3 +97,7 @@ Rows determine valid type/size combinations. Unavailable accessory lengths,
 alternate holes, jointed rails and out-of-range lengths are refused.
 
 THK SR seal symbols follow block count, before clearance and material (S1 model coding). S2 A1-523 supplies UU/SS and DD/ZZ/KK for SR15–70; SR85/100 have UU/SS only. LaCS columns are dashes. S3 A1-543..546 has no SR rows, so QZ symbols are recognised but refused for missing published length. Superscript 1 on SR15/20 ZZ/KK lengths is the grease-nipple restriction, not a digit.
+
+## nema.stepper.frame
+
+`NEMA{17|23}-{length}[D|R|DS]`: case insensitive, spaces or dashes between frame and length, optional `x` and `mm`; shaft suffix may have a dash. Examples: `NEMA17-40`, `NEMA 17 x 40`, `NEMA17 40mm-D`, `NEMA23-56-DS`. Default R is round; D has one front flat; DS has two round shafts. Continuous body length is 17..93 mm for frame 17, 39..112.5 mm for frame 23. Intermediate lengths are envelopes only. Other frames, out-of-range lengths and unknown options are refused.

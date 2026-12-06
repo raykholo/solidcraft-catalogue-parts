@@ -12740,6 +12740,46 @@
    "sources_hash": "sha256:6569f1d22b6af215321138d9d8b218b1010c872ad4f39bc05a944d4452339850"
   },
   {
+   "id": "nema.stepper.frame",
+   "name": "NEMA 17 and 23 stepper frame envelopes",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "NEMA stepper frame (mounting dimensions per Oriental Motor PKP catalogue)",
+   "labels": [
+    "Stepper motor",
+    "NEMA 17",
+    "NEMA 23"
+   ],
+   "keywords": [
+    "motor",
+    "mounting interface",
+    "stepper",
+    "envelope"
+   ],
+   "matches": [
+    {
+     "id": "stepper-frame",
+     "generator": "frame",
+     "pattern": "^NEMA\\s*(?:17|23)(?:\\s*[-X]\\s*|\\s+)\\d+(?:\\.\\d+)?\\s*(?:MM)?\\s*(?:-?\\s*(?:DS|D|R))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "NEMA17-40",
+      "NEMA23-56"
+     ],
+     "negative_examples": [
+      "NEMA14-40",
+      "NEMA17-40-Q"
+     ]
+    }
+   ],
+   "path": "vendors/nema/stepper/frame",
+   "level": "Reviewed",
+   "sources_hash": "sha256:025c89f4658325ba007dab7e381087d8342aca9f9889bd4ff8fc8f612ea92147"
+  },
+  {
    "id": "spirol.insert.series-10",
    "name": "SPIROL Series 10 threaded inserts for plastics",
    "version": "0.1.0",
