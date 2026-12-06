@@ -1,0 +1,17 @@
+reviewer_kind = "ai"
+reviewer = "AI review lane, independent of the authoring lanes"
+author = "AI authoring lanes"
+date = "2026-12-06"
+commit = "9cfbf8ab0359843b1d52b73ad0e36b314d1e008b"
+sources_hash = "sha256:8c9a134df38a6898f22c67b990da956aa6305c259f84f56accd3ea1caea7953f"
+method = "Compared all 68 blocks.csv rows and all 8 rails.csv rows cell by cell against page images A1-192 through A1-203 and A1-208/209; compared all 1224 options.csv entries through their expanded model groups against images A1-523 and A1-544. Consulted thk-sections.txt and thk-options.txt for designation text, with images authoritative for tables. Checked assembly grammar, X prefixes, QZ and seals, preload, material, precision, jointed and tapped rail refusal claims against model-number panels and A1-209. Release geometry checks pending dispatcher."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "A1-192: HSR15LC L1 46.8 to 56.8; HSR25C/LC thread depth 10 to 11 (T). A1-196: HSR15LR L1 46.8 to 56.8 and C 26 to 34. A1-198: YR nipple offset N corrected for sizes 15,25,30,35,45,55 to 8.3,10,10,15,20,21; HSR25YR thread depth 9 to 6. A1-202: all 14 CB/HB rows have diameter H through holes, so removed S threads and zeroed unused thread depths; retained printed hole diameters. Remaining block and rail cells agree, including printed maxima and standard G. K/W, stainless and jointed variants are recognized but intentionally refused; count bounds and symmetric special-length margins are implementation limits."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "A1-544: HSR15C/R/YR QZZZ L 58.2 to 81.2 and QZKK L 63.4 to 89.2 (six expanded entries); these had repeated the non-QZ values from A1-523. All other expanded option lengths agree. Superscript 1 on A1-523 is a grease-nipple footnote, not a decimal digit."
