@@ -81,3 +81,9 @@ written into the part description. Refused with a message: a length or thread ou
 ## ISO metric fasteners (`iso.fastener.metric`)
 
 Case-insensitive `ISO 4762 M<d>x<l>`, `ISO 7380[-1] M<d>x<l>`, `ISO 10642 M<d>x<l>`, `ISO 4017 M<d>x<l>`, `ISO 4032 M<d>` and `ISO 7089 [M]<d>`. DIN 912, 933, 934 and 125 select the corresponding source rows, including DIN wrench widths and nut heights. DIN 7991 is refused because REYHER describes dimensional changes. Optional suffixes are `-8.8`, `-10.9`, `-12.9`, `-A2`, `-A4`, metadata only. Sizes must occur in the selected ISO/DIN table; lengths must occur in the explicitly assumed series. DIN-only reference sizes are refused for ISO designations.
+
+## THK SHS (`thk.lmguide.shs`)
+
+`SHS<size><C|LC|V|LV|R|LR>[count][QZ]<UU|SS|DD|ZZ|KK|SSHH|DDHH|ZZHH|KKHH>[C0|C1][M][+<length>L[H|P|SP|UP][Z][T][M][-I|-II|-III|-IV][K|W]]`
+
+The printed full coding examples are on A1-98/100/102; A1-105 adds K/W tapped rails. A missing rail length denotes one block. Only size/type combinations in the dimension tables are accepted. Stainless applies to sizes 15–25, with separate rail length limits. Seal/LaCS lengths are tabulated on A1-521 and QZ-prefixed lengths on A1-543. The QZ symbol precedes the seal symbol and clearance, as shown on A1-548. Only printed combinations are accepted; UUHH and QZUUHH are unprinted and refused. Jointed rails remain refused. No rail-only syntax is invented. Accuracy, clearance, tape and parallel rail markings are metadata.
