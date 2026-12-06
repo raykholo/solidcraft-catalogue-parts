@@ -79,6 +79,9 @@ def describe(gen):
                         'key': {axes[i]: axes[i] for i in deps}})
         return '${' + name + '.value}'
     for slot in slots:
+        # Package.run creates the insert component before expanding steps.
+        if slot[0] == 'component.create':
+            continue
         sample = next(entries[slot]['params'] for _, entries in mapped if slot in entries)
         def flatten(value, path=()):
             if isinstance(value, dict):
@@ -107,5 +110,5 @@ def describe(gen):
                {'lit': '-C' if radial else '-FA-C'},
                {'field': 'sensors', 'enum': list(map(str, range(4)))}]
     package = {'grammar': {'alternatives': [grammar], 'refuse': 'Unsupported catalogue configuration; reducers and accessories are not modelled'},
-               'tables': tables, 'lookups': lookups, 'vars': [], 'rules': [], 'steps': steps}
+               'tables': tables, 'lookups': lookups, 'vars': [], 'rules': [], 'steps': steps, 'insert': {'component': '${code_in}'}}
     return {'package': package, 'dimension_vars': []}

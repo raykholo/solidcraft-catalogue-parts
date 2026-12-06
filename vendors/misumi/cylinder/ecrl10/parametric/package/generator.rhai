@@ -1,12 +1,28 @@
+fn lookup_orders(key) {
+    let row = table("orders_0", key);
+    if row != () { return row; }
+    let row = table("orders_1", key);
+    if row != () { return row; }
+    let row = table("orders_2", key);
+    if row != () { return row; }
+    ()
+}
+fn lookup_values(key) {
+    let row = table("values_0", key);
+    if row != () { return row; }
+    let row = table("values_1", key);
+    if row != () { return row; }
+    ()
+}
 // Catalogue orders select stroke configurations and factored option parameters.
 fn resolve(fields) {
     let code = fields.raw;
     code.trim();
     code = code.to_upper();
-    let row = table("orders", code);
+    let row = lookup_orders(code);
     if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
-    let params = #{ order_code: table("orders", code, "order_id").to_string() };
-    for i in 0..398 {
+    let params = #{ order_code: lookup_orders(code).order_id.to_string() };
+    for i in 0..382 {
         let selector = table("selectors", i.to_string());
         let key = selector.parameter.to_string();
         let lookup = key;
@@ -16,7 +32,7 @@ fn resolve(fields) {
                 lookup += "|" + row[axis].to_string();
             }
         }
-        params[key] = table("values", lookup, "value").to_string();
+        params[key] = lookup_values(lookup).value.to_string();
     }
 
     let properties = #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, sensors: row.sensors, direction: row.direction, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" };

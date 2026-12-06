@@ -1,3 +1,4 @@
+
 // Catalogue orders select stroke configurations and factored option parameters.
 fn resolve(fields) {
     let code = fields.raw;
@@ -6,7 +7,7 @@ fn resolve(fields) {
     let row = table("orders", code);
     if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
     let params = #{ order_code: table("orders", code, "order_id").to_string() };
-    for i in 0..144 {
+    for i in 0..136 {
         let selector = table("selectors", i.to_string());
         let key = selector.parameter.to_string();
         let lookup = key;

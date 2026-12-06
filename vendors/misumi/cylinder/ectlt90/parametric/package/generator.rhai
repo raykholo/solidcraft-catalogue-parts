@@ -1,12 +1,21 @@
+fn lookup_orders(key) {
+    let row = table("orders_0", key);
+    if row != () { return row; }
+    let row = table("orders_1", key);
+    if row != () { return row; }
+    let row = table("orders_2", key);
+    if row != () { return row; }
+    ()
+}
 // Catalogue orders select stroke configurations and factored option parameters.
 fn resolve(fields) {
     let code = fields.raw;
     code.trim();
     code = code.to_upper();
-    let row = table("orders", code);
+    let row = lookup_orders(code);
     if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
-    let params = #{ order_code: table("orders", code, "order_id").to_string() };
-    for i in 0..144 {
+    let params = #{ order_code: lookup_orders(code).order_id.to_string() };
+    for i in 0..136 {
         let selector = table("selectors", i.to_string());
         let key = selector.parameter.to_string();
         let lookup = key;

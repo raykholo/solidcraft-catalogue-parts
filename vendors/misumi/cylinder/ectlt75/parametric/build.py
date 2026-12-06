@@ -12,6 +12,8 @@ def build(package_only=False):
     for name in ('dimensions', 'strokes'):
         with (HERE.parent / 'data' / (name + '.csv')).open() as source:
             records = list(csv.DictReader(source))
+        for row in records:
+            row['status'] = 'needs_review'
         pk.write_csv(PKG / 'tables' / (name + '.csv'), ['key'] + list(records[0]),
                      [[str(i) if name == 'dimensions' else row['stroke']] + list(row.values())
                       for i, row in enumerate(records)])

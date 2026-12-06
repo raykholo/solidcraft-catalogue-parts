@@ -114,7 +114,50 @@ fn fields(configuration, parameters) {
                  [[row[key] for key in header] + [order_ids[row['key']]] for row in orders])
     for code, row in rows:
         row['param:order_code'] = order_ids[code]
-    (pkg / 'generator.rhai').write_text(script)
+    # Workshop limits each table to 256 KiB and 5000 rows.
+    # Keep exact catalogue membership while partitioning large lookup tables.
+    import io
+    helpers = []
+    for name in ('orders', 'values', 'order_ids'):
+        path = pkg / 'tables' / (name + '.csv')
+        with path.open() as source:
+            records = list(csv.reader(source))
+        header, records = records[0], records[1:]
+        chunks, chunk, size = [], [], 0
+        for record in records:
+            buffer = io.StringIO()
+            csv.writer(buffer).writerow(record)
+            length = len(buffer.getvalue().encode())
+            if chunk and (size + length > 200000 or len(chunk) >= 4000):
+                chunks.append(chunk)
+                chunk, size = [], 0
+            chunk.append(record)
+            size += length
+        if chunk:
+            chunks.append(chunk)
+        for old in (pkg / 'tables').glob(name + '_*.csv'):
+            # order_ids is a separate table, not an orders shard.
+            if old.stem.removeprefix(name + '_').isdigit():
+                old.unlink()
+        if len(chunks) <= 1:
+            continue
+        path.unlink()
+        function = 'lookup_' + name
+        helpers.append('fn ' + function + '(key) {')
+        for i, chunk in enumerate(chunks):
+            shard = name + '_' + str(i)
+            pk.write_csv(pkg / 'tables' / (shard + '.csv'), header, chunk)
+            helpers.append('    let row = table("' + shard + '", key);')
+            helpers.append('    if row != () { return row; }')
+        helpers.append('    ()\n}')
+        script = script.replace('table("' + name + '", code, "order_id")',
+                                function + '(code).order_id')
+        script = script.replace('table("' + name + '", lookup, "value")',
+                                function + '(lookup).value')
+        script = script.replace('table("' + name + '", code)', function + '(code)')
+        script = script.replace('table("' + name + '", parameters.order_code.to_string(), "code")',
+                                function + '(parameters.order_code.to_string()).code')
+    (pkg / 'generator.rhai').write_text('\n'.join(helpers) + '\n' + script)
 
     def rules(ids):
         result = []
