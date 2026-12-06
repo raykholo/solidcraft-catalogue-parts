@@ -58,6 +58,8 @@ def run(cli, cmds, workdir, src=None, save=None):
 
 def build_model(spec: Spec, pkg: Path, cli: str, runner=None):
     """runner replaces run() (same arguments); a builder passes its own so a command capture can stub it."""
+    from .row_limit import check_rows
+    check_rows(spec.rows)
     run_ = runner or run
     from runtime.parametric.capabilities import supports_thread_parameter
     from runtime.parametric.thread_units import collapse_thread_units

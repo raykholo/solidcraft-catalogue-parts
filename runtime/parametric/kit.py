@@ -45,6 +45,9 @@ def build_model(pkg: Path, model: str, cmds, columns, feature_cols, rows, rules_
     """Stage 1: `cmds` (user parameters, geometry, suppression). Stage 2: the configuration table (columns = parameters and features, one
     row each, `rows` = [(name, {"param:x": "...", "suppress:Feature": bool})]), the rules (`rules_fn(ids)`, features by id) and the first row
     activated. Stage 3: the row SolidCraft seeds ("Default") is dropped when it can be."""
+    from .row_limit import check_rows
+    rows = list(rows)
+    check_rows(rows)
     wd = Path(tempfile.mkdtemp()); pkg.mkdir(parents=True, exist_ok=True)
     res = cli_or_exit(cmds, save=wd / "stage1.sc", workdir=wd / "a", what="model, stage 1")
     ids = feature_ids(cmds, res)

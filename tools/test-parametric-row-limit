@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Offline robot row census and exhaustive reduced-row faithfulness contracts.
+
+Only pure enumeration functions are extracted from builder ASTs; builders and
+CAD hosts are never executed. Shared builders enforce the budget for all vendors.
+"""
+import ast,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from runtime import registry
+from runtime.parametric.row_limit import check_rows
+ROOT = Path(__file__).resolve().parents[1]
+try:
+ check_rows(range(2000))
+except ValueError:
+ pass
+else:
+ raise AssertionError('oversized table accepted')
+check_rows(range(1999))
+from vendors.misumi.robot import belt
+for folder in sorted((ROOT/'vendors/misumi/robot').iterdir()):
+ p=folder/'parametric/build.py'
+ if not p.exists(): continue
+ tree=ast.parse(p.read_text())
+ funcs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('configurations','geometry_configurations','geometry_interface')]
+ if funcs:
+  ns={'M':registry.Generator(folder.resolve()).module('robot')}
+  exec(compile(ast.Module(body=funcs,type_ignores=[]),str(p),'exec'),ns)
+  before=len(list(ns['configurations']())); after=len(list(ns.get('geometry_configurations',ns['configurations'])()))
+ elif (folder/'data/strokes.csv').exists():
+  before=after=len(belt.load(folder)[0])
+ else:
+  before=after=len(registry.Generator(folder.resolve()).module('robot').TABLE)
+ check_rows(range(after))
+ if funcs and 'geometry_configurations' in ns:
+  M=ns['M']
+  geometries=dict(ns['geometry_configurations']())
+  for code,d in ns['configurations']():
+   a=code.split('-')
+   key=f"{a[4]}-{a[3]}-{ns['geometry_interface'](a[5])}"
+   other=geometries[key]
+   # All numeric parameters and mounting-dependent suppression are preserved.
+   assert {k:v for k,v in d.items() if isinstance(v,(int,float))} == {k:v for k,v in other.items() if isinstance(v,(int,float))}, code
+   assert d['mount']==other['mount'], code
+ print(folder.name,before,after)
