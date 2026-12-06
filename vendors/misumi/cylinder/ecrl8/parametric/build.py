@@ -2,9 +2,9 @@
 from pathlib import Path
 import sys,argparse,itertools
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from economy_options import factor_options
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[4]))
+from economy_options import factor_options
 sys.path.insert(0,str(HERE.parent/'src'))
 from cylinder import D,L,MOTOR,parse,commands as source_commands
 
@@ -72,7 +72,7 @@ def build(package_only=False):
     parameters, rows, rules = factor_options(PKG, parts, rows, parameters, features, D)
     lines=['format = "solidcraft-generator/2"','id = "'+HERE.parent.name+'"','name = "'+D['model']+'"','license = "CC0-1.0"','model = "cylinder.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }']
     lines.append('order_code = { type = "int", min = 0, max = 10000 }')
-    lines.extend(p['params']['name']+' = { type = "decimal", unit = "'+p['params']['unit']+'", min = -3000, max = 3000 }' for p in parameters if p['params']['name'] != 'order_code')
+    lines.extend(p['params']['name']+' = { type = "decimal", '+('unit = "'+p['params']['unit']+'", ' if p['params']['unit'] else '')+'min = -3000, max = 3000 }' for p in parameters if p['params']['name'] != 'order_code')
     lines.extend(['[[template]]',"pattern = '{raw}'"])
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')
     if not package_only:

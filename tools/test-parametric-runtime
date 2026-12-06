@@ -23,6 +23,20 @@ RHAI_AVAILABLE = bool(__import__("os").environ.get("RHAI_RUN") or __import__("sh
 NEEDS_RHAI = "requires the real Rhai host (set RHAI_RUN or put rhai-run on PATH)"
 
 
+def catalogue_rows(folder, name):
+    """Read a logical native table, including Workshop size-limited shards."""
+    import csv
+    direct = folder / (name + '.csv')
+    paths = [direct] if direct.exists() else sorted(folder.glob(name + '_[0-9]*.csv'))
+    if not paths:
+        raise FileNotFoundError(direct)
+    rows = []
+    for path in paths:
+        with path.open() as source:
+            rows.extend(csv.DictReader(source))
+    return rows
+
+
 def build_ci_packages(generator, built):
     """None when the generator commits its package manifest; otherwise the folder `built`, holding the manifests that
     ci.sh builds at CI time (no SolidCraft)."""
@@ -110,12 +124,10 @@ class HarnessContracts(unittest.TestCase):
                      patch('subprocess.run', side_effect=AssertionError('host execution forbidden')):
                     builder.build()
                 self.assertEqual(len(captured), 1)
-                if (Path(temporary) / 'tables/order_ids.csv').exists():
+                if list((Path(temporary) / 'tables').glob('order_ids*.csv')):
                     import csv
-                    with (Path(temporary) / 'tables/order_ids.csv').open() as source:
-                        inverse = {row['key']: row['code'] for row in csv.DictReader(source)}
-                    with (Path(temporary) / 'tables/orders.csv').open() as source:
-                        orders = list(csv.DictReader(source))
+                    inverse = {row['key']: row['code'] for row in catalogue_rows(Path(temporary) / 'tables', 'order_ids')}
+                    orders = catalogue_rows(Path(temporary) / 'tables', 'orders')
                     self.assertEqual(len(inverse), len(orders))
                     for order in orders:
                         self.assertEqual(inverse[order['order_id']], order['key'])
@@ -157,10 +169,8 @@ class HarnessContracts(unittest.TestCase):
                     builder.build()
                     import csv
                     package = Path(temporary)
-                    with (package / 'tables/values.csv').open() as source:
-                        factored = {r['key']: r['value'] for r in csv.DictReader(source)}
-                    with (package / 'tables/orders.csv').open() as source:
-                        orders = list(csv.DictReader(source))
+                    factored = {r['key']: r['value'] for r in catalogue_rows(package / 'tables', 'values')}
+                    orders = catalogue_rows(package / 'tables', 'orders')
                     with (package / 'tables/selectors.csv').open() as source:
                         selectors = list(csv.DictReader(source))
                 self.assertEqual(len(captured[0][5]), len(builder.L))
@@ -230,8 +240,7 @@ class HarnessContracts(unittest.TestCase):
             spec = importlib.util.spec_from_file_location('cylinder_proof_' + name, path)
             proof = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(proof)
-            with (folder / 'parametric/package/tables/orders.csv').open() as source:
-                rows = {row['key']: row for row in csv.DictReader(source)}
+            rows = {row['key']: row for row in catalogue_rows(folder / 'parametric/package/tables', 'orders')}
             runner = SimpleNamespace(gen=generator)
             for fixture in generator.codes():
                 with self.subTest(code=fixture.code):
