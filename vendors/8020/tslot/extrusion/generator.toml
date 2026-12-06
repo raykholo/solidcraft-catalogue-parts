@@ -1,0 +1,43 @@
+id = "8020.tslot.extrusion"
+name = "80/20 10 and 15 series T-slot extrusions, cut to length"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "1010-48"
+
+[entry]
+build = "ext:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+vendor = "80/20"
+labels = ["Aluminium extrusion", "T-slot profile", "10 series", "15 series"]
+keywords = ["8020", "80/20", "extrusion", "inch", "cut to length"]
+
+[[declares.matches]]
+id = "cut-length"
+generator = "extrusion"
+pattern = '^(?P<profile>1010|1020|1030|2020|2040|1515|1530|1545|3030)-(?P<length>\d+(?:\.\d+)?)$'
+confidence = "exact"
+params = { profile = "{profile}", length_in = "{length}", product_url = "https://8020.net/{profile}.html" }
+examples = ["1010-48", "1515-36.5"]
+negative_examples = ["1040-48", "1010-Z", "1010-48-BLACK"]
+
+[inputs]
+profile = { choices = ["1010", "1020", "1030", "2020", "2040", "1515", "1530", "1545", "3030"] }
+length_in = { min = 0.5, max = 242 }
+
+[guarantee]
+not_guaranteed = ["Not made, endorsed or checked by 80/20", "Minimum cut length not published; assumed 0.5 inch", "Cut-length code separator is a generator convention: the supplied naming images specify profile numbers only", "Align-a-grooves measured from raster end views; groove transitions require review. Drop-lock surface detail omitted (appearance, approximate)", "Clear anodize colour (appearance, approximate)", "Unprinted radii and void flats fitted to raster drawing contours (appearance, approximate; about 0.01 inch raster precision, not printed dimensions)"]
+
+# Product-page links (one per profile; also resolved from the captured profile).
+# "1010" = "https://8020.net/1010.html"
+# "1020" = "https://8020.net/1020.html"
+# "1030" = "https://8020.net/1030.html"
+# "2020" = "https://8020.net/2020.html"
+# "2040" = "https://8020.net/2040.html"
+# "1515" = "https://8020.net/1515.html"
+# "1530" = "https://8020.net/1530.html"
+# "1545" = "https://8020.net/1545.html"
+# "3030" = "https://8020.net/3030.html"

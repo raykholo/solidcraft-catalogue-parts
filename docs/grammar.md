@@ -101,3 +101,12 @@ THK SR seal symbols follow block count, before clearance and material (S1 model 
 ## nema.stepper.frame
 
 `NEMA{17|23}-{length}[D|R|DS]`: case insensitive, spaces or dashes between frame and length, optional `x` and `mm`; shaft suffix may have a dash. Examples: `NEMA17-40`, `NEMA 17 x 40`, `NEMA17 40mm-D`, `NEMA23-56-DS`. Default R is round; D has one front flat; DS has two round shafts. Continuous body length is 17..93 mm for frame 17, 39..112.5 mm for frame 23. Intermediate lengths are envelopes only. Other frames, out-of-range lengths and unknown options are refused.
+
+## 8020.tslot.extrusion
+
+`<profile>-<length in inches>`: profile is exactly 1010, 1020, 1030, 2020,
+2040, 1515, 1530, 1545 or 3030; decimal length 0.5 through 242 inclusive.
+Example: `1010-48`, `1515-36.5`. The supplied naming images establish only the
+profile numbers; hyphenated cut length is a generator convention. The minimum
+is assumed, the maximum is published. No supplied image shows finish suffixes;
+all suffixes are refused, including `-BLACK`. Unknown 1040 is refused.
