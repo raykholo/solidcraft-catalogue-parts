@@ -5,9 +5,9 @@ fn resolve(fields) {
     if cfg == () {
         let bits = code.split("-");
         if bits.len() >= 3 && table("stages", bits[0] + "-" + bits[1]) != () {
-            refuse("invalid", "Unsupported alteration; select a single option listed for this family");
+            return refuse("invalid", "Unsupported alteration; select a single option listed for this family");
         }
-        refuse("invalid", "Unsupported catalogue size or ordering code");
+        return refuse("invalid", "Unsupported catalogue size or ordering code");
     }
     let option = table("alterations", cfg.option);
     let info = table("family", "family");

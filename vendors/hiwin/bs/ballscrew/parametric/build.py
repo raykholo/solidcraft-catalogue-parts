@@ -19,7 +19,7 @@ def write_package():
     lines=['format = "solidcraft-generator/2"','id = "fsw-ballscrew"','name = "HIWIN FSW ballscrew"','license = "CC0-1.0"',f'model = "{MODEL}"','',
            '[parameters]','length = { type = "decimal", unit = "mm", min = 1, max = 1000000 }', 'deviation = { type = "decimal", min = 0, max = 1000000 }','', '[[template]]',"pattern = '{raw}'",'']
     for r in rows:
-        lines += [f'[rows."{r["key"]}"]','source = "S1: HIWIN S99TE22-2009"',f'page = "{r["page"]}"','status = "verified"','']
+        lines += [f'[rows."{r["key"]}"]','source = "S1: HIWIN S99TE22-2009"',f'page = "{r["page"]}"','status = "needs_review"','']
     write_manifest(PKG/'generator.toml','\n'.join(lines),{'raw':{'type':'text','min':1,'max':128,'escape':'[ -~]'}})
 
 
@@ -31,7 +31,7 @@ def build():
     rows=[(r['key'],{'param:'+k:f'{r[k] if k!="length" else 300} mm' for k in COLUMNS} | {'param:deviation':'0.018'}) for r in h.ROWS.values()]
     # No declared edit rules substitute for the parser's unsupported-option checks.
     def rules(ids):
-        return [{'id':'shaft-contains-nut','name':'Complete nut fits on shaft','condition':{'type':'always'},'effect':{'type':'parameter_range','parameter':'length','minimum':'L'}}]
+        return [{'id':'shaft-contains-nut','name':'Complete nut fits on shaft','condition':{'type':'parameter','parameter':'length','operator':'eq','expression':'length'},'effect':{'type':'parameter_range','parameter':'length','minimum':'L'}}]
     pk.build_model(PKG,MODEL,cmds,COLUMNS+['deviation'],[],rows,rules,first['key'])
 
 if __name__=='__main__':

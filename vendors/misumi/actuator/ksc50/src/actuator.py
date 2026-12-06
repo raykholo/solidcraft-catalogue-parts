@@ -16,8 +16,9 @@ def parse(code):
     if key not in ROWS: raise ValueError(ERROR)
     return Actuator(key, ROWS[key])
 
-PARAMS = ["L","total","stroke","W","t","Wt","H","Lt","px","py","hd","depth","mx","pitch","dh","cb","cbd","end","ml","mh","G","o"]
+PARAMS = ["L","total","stroke","W","t","Wt","H","Lt","px","py","hd","depth","mx","pitch","dh","cb","cbd","end","motor_length","mh","G","o"]
 def geometry(d, parameterized=False):
+    d = dict(d, motor_length=d["ml"])
     c=[]
     def add(cmd,**p): c.append({"command":cmd,"params":p})
     def e(expr):
@@ -38,7 +39,7 @@ def geometry(d, parameterized=False):
         box(f"Rail {side} (appearance, approximate)",f"{side}*W/4-W/20","end","t","W/10","L-2*end","H-depth-t")
     box("Table","-Wt/2","o+L/2-Lt/2","H-depth","Wt","Lt","depth")
     box("End block (appearance, approximate)","-W/2","0","t","W","end","mh-t")
-    box("Motor bracket envelope","-W/2","L+o","0","W","ml","mh")
+    box("Motor bracket envelope","-W/2","L+o","0","W","motor_length","mh")
     for i in range(int(d["n"])):
         for side in (-1,1):
             x=f"{side}*mx/2";y=f"o+G+{i}*pitch"

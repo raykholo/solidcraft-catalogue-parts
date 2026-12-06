@@ -88,11 +88,11 @@ fn resolve(f) {
  if L<r.lmin || L>r.lmax || !step(L,r.lstep) { return refuse("invalid","L is outside the printed range or increment"); }
 '''
         if p.CFG['fixed']:
-            s += ' let found=false; for x in r.lengths.to_string().split(" ") { if parse_float(x)==L {found=true;} } if !found {refuse("invalid","Length is not a catalogue selection");}\n'
+            s += ' let found=false; for x in r.lengths.to_string().split(" ") { if parse_float(x)==L {found=true;} } if !found {return refuse("invalid","Length is not a catalogue selection");}\n'
         else:
-            s += ' if L+r.T>P*(if P<=r.ratio_break {r.ratio_small} else {r.ratio_large})+0.00000001 {refuse("invalid","L plus T exceeds the catalogue bore-dependent length limit");}\n'
+            s += ' if L+r.T>P*(if P<=r.ratio_break {r.ratio_small} else {r.ratio_large})+0.00000001 {return refuse("invalid","L plus T exceeds the catalogue bore-dependent length limit");}\n'
         if p.CFG['slot']:
-            s += ' if W<r.wmin || W>=P || !step(W,r.wstep) {refuse("invalid","W must satisfy the printed minimum, W < P and increment");}\n'
+            s += ' if W<r.wmin || W>=P || !step(W,r.wstep) {return refuse("invalid","W must satisfy the printed minimum, W < P and increment");}\n'
         s += ' code+="-";\n'
         if p.CFG['fixed']:s += ' code+=g(L);\n'
         else:s += ' code+="P"+g(P)+'+('"-W"+g(W)+' if p.CFG['slot'] else '')+'"-L"+g(L);\n'
@@ -166,8 +166,16 @@ def model_plan(folder):
                 expression=f'round({k} / ({step} mm)) * ({step} mm)'
                 condition_step={'type':'all','conditions':[condition,pc(k,'ne',expression)]}
                 rule(f'row-{n}-{k}-increment',condition_step,{'type':'allow_parameter_values','parameter':k,'expressions':[expression]})
-    rule('catalogue-row',{'type':'always'},{'type':'allow_parameter_values','parameter':'rowno','expressions':[str(i+1) for i in range(len(keys))]})
-    return cmds,dims,rows,rules
+    rule('catalogue-row',{'type':'parameter','parameter':'rowno','operator':'eq','expression':'rowno'},{'type':'allow_parameter_values','parameter':'rowno','expressions':[str(i+1) for i in range(len(keys))]})
+    # Unit symbols are reserved model identifiers; catalogue column names stay intact.
+    import re
+    def alias(value):
+        if isinstance(value, str): return re.sub(r"\bm\b", "stud_length", value)
+        if isinstance(value, list): return [alias(x) for x in value]
+        if isinstance(value, tuple): return tuple(alias(x) for x in value)
+        if isinstance(value, dict): return {alias(k): alias(v) for k,v in value.items()}
+        return value
+    return alias(cmds),alias(dims),alias(rows),alias(rules)
 
 
 def build(folder, pkg=None):

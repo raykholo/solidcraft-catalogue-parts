@@ -15,7 +15,7 @@ def build(package_only=False):
     pk.write_csv(PKG/'tables/sizes.csv',['key']+header,[[key]+list(d.values()) for key,d in rows])
     text=['format = "solidcraft-generator/2"',f'id = "{NAME}"',f'name = "MISUMI Economy {NAME}"','license = "CC0-1.0"',f'model = "{NAME}.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }',"[[template]]","pattern = '{raw}'"]
     for key,d in rows:
-        text += [f'[rows."{key}"]','source = "S1, sources.toml"',f'page = "{d["page"]}"','status = "verified"']
+        text += [f'[rows."{key}"]','source = "S1, sources.toml"',f'page = "{d["page"]}"','status = "needs_review"']
     (PKG/'generator.toml').write_text('\n'.join(text)+'\n')
     if package_only: return
     first=support.dimensions(support.Support(rows[0][0],rows[0][1]))

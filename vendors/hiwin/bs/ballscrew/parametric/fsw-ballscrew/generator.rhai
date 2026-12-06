@@ -6,7 +6,7 @@ fn decimal(s) {
     for c in s.chars() { if c=='.' { dots+=1; } else if !"0123456789".contains(c) { return false; } }
     dots<=1
 }
-fn shape() { refuse("invalid", "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"); }
+fn shape() { return refuse("invalid", "Expected 1R<diameter>-<lead><turns>-FSW-<thread length>-<total length>-<deviation>; only unmachined, single-start, right-hand FSW is supported"); }
 fn describe(code, manufacturing) {
     `HIWIN FSW ${manufacturing} ballscrew ${code}; nominal unmachined shaft and single flanged nut. Nut position and bore (appearance, approximate). Ball circuits, grooves, tubes, wipers and oil hole omitted. Lead deviation is ordering metadata, not simulated.`
 }
@@ -21,10 +21,10 @@ fn resolve(fields) {
     let mode=if rolled { "rolled" } else { "ground" };
     let key=mode+"-"+model;
     let r=table("nuts",key);
-    if r==() { refuse("invalid", "FSW model is not tabulated for the selected manufacturing process"); }
+    if r==() { return refuse("invalid", "FSW model is not tabulated for the selected manufacturing process"); }
     let threaded_length=parse_float(p[3]); let length=parse_float(p[4]); let deviation=parse_float(p[5]);
-    if threaded_length!=length { refuse("not_modelled", "Unequal thread and total lengths require end machining; not supported"); }
-    if length<=0 || length<r.L.to_float() { refuse("invalid", "Shaft length must be positive and contain the complete nut"); }
+    if threaded_length!=length { return refuse("not_modelled", "Unequal thread and total lengths require end machining; not supported"); }
+    if length<=0 || length<r.L.to_float() { return refuse("invalid", "Shaft length must be positive and contain the complete nut"); }
     let code="1R"+model+"-FSW-"+g(threaded_length)+"-"+g(length)+"-"+g(deviation);
     #{configuration:key,parameters:#{length:g(length)+" mm",deviation:g(deviation)},properties:#{part_number:code,description:describe(code,mode),material:"",key:key,length:length,deviation:deviation,rolled:rolled}}
 }

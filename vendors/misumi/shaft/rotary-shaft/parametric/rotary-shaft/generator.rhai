@@ -1,7 +1,7 @@
 // Catalogue-only rotary-shaft resolver. Geometry is independent of the Python parser.
 fn g(v) { let f=v.to_float(); if f==f.floor() {f.to_int().to_string()} else {f.to_string()} }
 fn pn(k) {table("limits",k,"value").to_float()}
-fn fail(s) {refuse("invalid",s)}
+fn fail(s) {return refuse("invalid",s)}
 fn row(t,k,cols) {let r=#{}; for c in cols.split("|") {r[c]=table(t,k,c);} r}
 fn dim(d) {if table("dimensions",g(d))==() {fail("groove diameter has no published row");} row("dimensions",g(d),"D|groove_d|groove_m|key_b|key_t|flat_h|wrench_w|wrench_l|kwc_w|uc_d|uc_l")}
 fn inc(v,s) {if (v/s-(v/s).round()).abs()>0.0000001 {fail("catalogue increment violated");}}
