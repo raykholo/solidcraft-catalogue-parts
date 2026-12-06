@@ -1,0 +1,27 @@
+id = "misumi.ls.stop-plate-round-square"
+name = "MISUMI Economy lead screw stop plate round-square (C-DPNK)"
+version = "0.1.4"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-DPNK8"
+[entry]
+build = "plate:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Lead screw stop plate", "C-DPNK"]
+keywords = ["lead screw", "clamp", "stop plate"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "stop-plate-round-square"
+generator = "misumi-ls-stop-plate-round-square"
+pattern = '^C-DPNK(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { bore_mm = "{size}" }
+examples = ["C-DPNK8", "C-DPNK10", "C-DPNK12", "C-DPNK14"]
+negative_examples = ["C-DPNK", "C-DPNK12X", "C-DPNK12-SET"]
+[inputs]
+bore_mm = { choices = [8, 10, 12, 14] }
+[guarantee]
+not_guaranteed = ["Lever contour and hub, socket recess sizes, retaining-ring groove width and depth (appearance, approximate); screws, retaining rings and bearings omitted", "Undimensioned outline radii, upper relief diameter, transverse relief length and width, slit end shape and bearing seat depth (appearance, approximate)", "Nominal tapped holes omit thread helices", "Fits, surface finish and mass are not simulated"]

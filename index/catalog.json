@@ -7897,6 +7897,397 @@
    "sources_hash": "sha256:61ae373a4205148163fd5f219706ca6d354bd3e190043e643344a6d8a4e41c87"
   },
   {
+   "id": "misumi.ls.stop-plate-compact",
+   "name": "MISUMI Economy lead screw stop plate compact (C-MTSBB)",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTSBB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-compact",
+     "generator": "misumi-ls-stop-plate-compact",
+     "pattern": "^C-MTSBB(?P<size>\\d{1,2})-(?P<pitch>\\d{2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTSBB8-20",
+      "C-MTSBB10-20",
+      "C-MTSBB10-30",
+      "C-MTSBB10-40",
+      "C-MTSBB12-20",
+      "C-MTSBB12-30",
+      "C-MTSBB12-40",
+      "C-MTSBB15-20",
+      "C-MTSBB15-30",
+      "C-MTSBB15-40"
+     ],
+     "negative_examples": [
+      "C-MTSBB",
+      "C-MTSBB12X",
+      "C-MTSBB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-compact",
+   "level": "Checked",
+   "sources_hash": "sha256:5b04d6582c7cf92b93927cff34748ed4a7ce47ae0199330910b82afef6e118e3"
+  },
+  {
+   "id": "misumi.ls.stop-plate-indicator",
+   "name": "MISUMI Economy lead screw stop plate indicator (C-DPNKB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-DPNKB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-indicator",
+     "generator": "misumi-ls-stop-plate-indicator",
+     "pattern": "^C-DPNKB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-DPNKB8",
+      "C-DPNKB10",
+      "C-DPNKB12"
+     ],
+     "negative_examples": [
+      "C-DPNKB",
+      "C-DPNKB12X",
+      "C-DPNKB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-indicator",
+   "level": "Checked",
+   "sources_hash": "sha256:921387c591c76c45e78eaebce41059cb4c647205df50320b938c6b3eaceeb7be"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-bearing",
+   "name": "MISUMI Economy lead screw stop plate round-bearing (C-MTQDB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTQDB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-bearing",
+     "generator": "misumi-ls-stop-plate-round-bearing",
+     "pattern": "^C-MTQDB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTQDB10",
+      "C-MTQDB12",
+      "C-MTQDB15"
+     ],
+     "negative_examples": [
+      "C-MTQDB",
+      "C-MTQDB12X",
+      "C-MTQDB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-bearing",
+   "level": "Checked",
+   "sources_hash": "sha256:039ecb735160842c5874c28e419f9cfd6e476f4466962aba889b0a5ced667863"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-flanged",
+   "name": "MISUMI Economy lead screw stop plate round-flanged (C-MTQAB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTQAB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-flanged",
+     "generator": "misumi-ls-stop-plate-round-flanged",
+     "pattern": "^C-MTQAB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTQAB8",
+      "C-MTQAB10",
+      "C-MTQAB12",
+      "C-MTQAB15"
+     ],
+     "negative_examples": [
+      "C-MTQAB",
+      "C-MTQAB12X",
+      "C-MTQAB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-flanged",
+   "level": "Checked",
+   "sources_hash": "sha256:4e212bd20666328801473b0cf3f636376b1b46d6b229eb474f29d65f9d201ebd"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-square",
+   "name": "MISUMI Economy lead screw stop plate round-square (C-DPNK)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-DPNK"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-square",
+     "generator": "misumi-ls-stop-plate-round-square",
+     "pattern": "^C-DPNK(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-DPNK8",
+      "C-DPNK10",
+      "C-DPNK12",
+      "C-DPNK14"
+     ],
+     "negative_examples": [
+      "C-DPNK",
+      "C-DPNK12X",
+      "C-DPNK12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-square",
+   "level": "Checked",
+   "sources_hash": "sha256:721cd1e0a491a1c4f1e4df614630535ccb501b851e2e249c9068a0fe48546e9f"
+  },
+  {
+   "id": "misumi.ls.stop-plate-round-support",
+   "name": "MISUMI Economy lead screw stop plate round-support (C-MRWZP)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MRWZP"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-round-support",
+     "generator": "misumi-ls-stop-plate-round-support",
+     "pattern": "^C-MRWZP(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MRWZP8",
+      "C-MRWZP10",
+      "C-MRWZP12",
+      "C-MRWZP15"
+     ],
+     "negative_examples": [
+      "C-MRWZP",
+      "C-MRWZP12X",
+      "C-MRWZP12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-round-support",
+   "level": "Checked",
+   "sources_hash": "sha256:d92a29c572f5b353c667875ccb6066b1ddabf8ce29441c3c60057856dab96053"
+  },
+  {
+   "id": "misumi.ls.stop-plate-side-handle",
+   "name": "MISUMI Economy lead screw stop plate side-handle (C-MTSWB)",
+   "version": "0.1.3",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTSWB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-side-handle",
+     "generator": "misumi-ls-stop-plate-side-handle",
+     "pattern": "^C-MTSWB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTSWB8",
+      "C-MTSWB10",
+      "C-MTSWB12",
+      "C-MTSWB15"
+     ],
+     "negative_examples": [
+      "C-MTSWB",
+      "C-MTSWB12X",
+      "C-MTSWB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-side-handle",
+   "level": "Checked",
+   "sources_hash": "sha256:ee7e5a13547e2fb180922df8696dee14a492e72822b44031bc7488e3d0885741"
+  },
+  {
+   "id": "misumi.ls.stop-plate-square-support",
+   "name": "MISUMI Economy lead screw stop plate square-support (C-MDWZP)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MDWZP"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-square-support",
+     "generator": "misumi-ls-stop-plate-square-support",
+     "pattern": "^C-MDWZP(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MDWZP8",
+      "C-MDWZP10",
+      "C-MDWZP12",
+      "C-MDWZP15"
+     ],
+     "negative_examples": [
+      "C-MDWZP",
+      "C-MDWZP12X",
+      "C-MDWZP12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-square-support",
+   "level": "Checked",
+   "sources_hash": "sha256:fec9c4089520509435450f38b5b16f7b1934f67d60984c32d3ef804d4d0c7621"
+  },
+  {
+   "id": "misumi.ls.stop-plate-top-handle",
+   "name": "MISUMI Economy lead screw stop plate top-handle (C-MTTBB)",
+   "version": "0.1.4",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Lead screw stop plate",
+    "C-MTTBB"
+   ],
+   "keywords": [
+    "lead screw",
+    "clamp",
+    "stop plate"
+   ],
+   "matches": [
+    {
+     "id": "stop-plate-top-handle",
+     "generator": "misumi-ls-stop-plate-top-handle",
+     "pattern": "^C-MTTBB(?P<size>\\d{1,2})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "bore_mm": "{size}"
+     },
+     "examples": [
+      "C-MTTBB8",
+      "C-MTTBB10",
+      "C-MTTBB12",
+      "C-MTTBB15"
+     ],
+     "negative_examples": [
+      "C-MTTBB",
+      "C-MTTBB12X",
+      "C-MTTBB12-SET"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/stop-plate-top-handle",
+   "level": "Checked",
+   "sources_hash": "sha256:3fc6fbf49ba94938612bda01d70584a3b0665a67cb51dbf7d9f16b7343dac596"
+  },
+  {
    "id": "misumi.ls.support-unit",
    "name": "MISUMI Economy support unit fixed and supported sides",
    "version": "0.2.2",
