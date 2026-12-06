@@ -1,0 +1,28 @@
+id = "iso.fastener.metric"
+name = "ISO metric screws, nuts and washers by designation"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "ISO 4762 M6x20"
+[entry]
+build = "fastener:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "ISO standard parts (dimensions per REYHER Technical Information)"
+labels = ["Socket head cap screw", "Button head screw", "Countersunk socket screw", "Hexagon head screw", "Hexagon nut style 1", "Plain washer normal series"]
+keywords = ["metric fastener", "coarse thread", "assembly hardware"]
+[[declares.matches]]
+id = "iso-metric-designation"
+generator = "metric"
+pattern = '^(ISO (4762|7380(?:-1)?|10642|4017|4032|7089)|DIN (912|933|934|125)) M?\d+(?:\.\d+)?(?:x\d+(?:\.\d+)?)?(?:-(8\.8|10\.9|12\.9|A2|A4))?$'
+flags = "i"
+confidence = "exact"
+examples = ["ISO 4762 M6x20", "ISO 7380 M6x16", "ISO 10642 M6x20", "ISO 4017 M8x30", "ISO 4032 M8", "ISO 7089 8", "DIN 933 M10x30"]
+negative_examples = ["ISO 999 M8", "M8", "DIN 7991 M6x20"]
+[guarantee]
+not_guaranteed = ["No cosmetic thread on sizes without an ISO 261 coarse pitch (DIN 934 M1.7, M2.3, M2.6, M26, M28, M32, M35, M38, M76 to M95); the bore is plain", "Length series not published in the source; assumed preferred lengths 2 to 300 mm (appearance, approximate)", "Socket depth t, button crown, nut bore and thread runout (appearance, approximate)", "Under-head fillets, chamfers, washer-face and edge breaks omitted (appearance, approximate)", "Button screw full thread extent assumed (appearance, approximate)", "Cosmetic threads represent nomenclature only; flanks, roots and tolerances are not physical geometry", "Material and property class suffixes are metadata only; no strength, finish or availability guarantee", "Starred catalogue reference sizes retain their printed dimensions; DIN-only nut and washer sizes are refused under ISO designations", "DIN 7991 is refused: TI-6 reports changed head dimensions and discontinued M22/M24; replacement is not dimensional equivalence"]
+
+[inputs]
+diameter_mm = { min = 1, max = 120 }
+length_mm = { min = 2, max = 300 }
