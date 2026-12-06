@@ -1,0 +1,58 @@
+format = "solidcraft-generator/2"
+id = "extrusion"
+name = "80/20 cut-to-length extrusion"
+license = "CC0-1.0"
+model = "extrusion.sc"
+
+[parameters]
+profile = { type = "text", min = 4, max = 4, escape = "[0-9]" }
+length = { type = "decimal", min = 0.5, max = 242, unit = "in" }
+
+[[template]]
+pattern = "{profile}-{length: decimal 0..999999}"
+
+[rows."1010"]
+source = "S1"
+page = "1010"
+status = "needs_review"
+
+[rows."1020"]
+source = "S2"
+page = "1020"
+status = "needs_review"
+
+[rows."1030"]
+source = "S3"
+page = "1030"
+status = "needs_review"
+
+[rows."2020"]
+source = "S4"
+page = "2020"
+status = "needs_review"
+
+[rows."2040"]
+source = "S5"
+page = "2040"
+status = "needs_review"
+
+[rows."1515"]
+source = "S6"
+page = "1515"
+status = "needs_review"
+
+[rows."1530"]
+source = "S7"
+page = "1530"
+status = "needs_review"
+
+[rows."1545"]
+source = "S8"
+page = "1545"
+status = "needs_review"
+
+[rows."3030"]
+source = "S9"
+page = "3030"
+status = "needs_review"
+
