@@ -77,7 +77,7 @@ DEFAULT["part_type"] = "E-PSFJ"; DEFAULT["xw"] = "0"; DEFAULT["lfd"] = "1"
 
 def build(out: Path = HERE):
     pkg = out / PKG_NAME; (pkg / "tables").mkdir(parents=True, exist_ok=True)
-    wd = Path(tempfile.mkdtemp(dir=ROOT / ".lane"))
+    wd = Path(tempfile.mkdtemp(prefix="sfj-shaft-"))
     from runtime.parametric.capabilities import supports_thread_expression
     expression_threads = supports_thread_expression()
     cmds = []
