@@ -122,3 +122,7 @@ A1-544 (QZ); unprinted model/symbol combinations are refused. Clearance is absen
 Stainless M, jointed T and tapped K/W rails are refused.
 A/LA/B/LB begin at size 85; standalone block/rail forms are not printed in the
 supplied pages. Every refusal carries a message.
+
+## iso.bearing.deep-groove
+
+Case and spaces are ignored. Only the designations in grammar/designations.csv are accepted. NSK E126i printed pp. 32-35 and 38-41 supply the miniature open, size-specific ZZ/ZZ1, VV and DD designations; the single-shield remark permits Z corresponding to ZZ and Z1 corresponding to ZZ1. The printed internal-design letters are required (683A, 684A, 686A, 688A); the flange on pp. 38-39 is F684, not F684A. NSK Deep Groove pp. 10-15 supply standard basic numbers with open, Z, ZZ, V and VV closures: each row prints a limiting speed under Open, Z/ZZ, V/VV, and p. 8 defines the suffixes. DU and DDU are accepted only where the row prints a DU/DDU limiting speed (16013 on p. 14 is a catalogue example outside the listed size subset); blank cells, including 16004 and 16005 on p. 11, are refused. DW/DDW and other unlisted suffixes are refused. 2Z, RZ, 2RS and RS are refused throughout; DD and ZZ1 are accepted only for miniatures where printed. Trailing metadata is outside this supported subset and is refused, including repeated or contradictory attributes. Each designation maps to an unchanged dimension row; no other-maker suffix mappings are inferred.
