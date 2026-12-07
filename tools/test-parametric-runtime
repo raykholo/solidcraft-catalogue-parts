@@ -2107,6 +2107,13 @@ class HarnessContracts(unittest.TestCase):
         self.assertIn("raw", columns)
         self.assertTrue(all(c["params"].get("thread") != "M2.6"
                             for c in commands if c["command"] == "solid.hole"))
+        # SolidCraft's script engine has no trigonometry: the script carries Python's cos/sin of each 15 degree step
+        import math, re
+        script = (ROOT / "vendors/misumi/shaft/rotary-shaft/parametric/rotary-shaft/generator.rhai").read_text()
+        table = re.search(r"fn turn15\(\) \{ \[(.*)\] \}", script).group(1)
+        pairs = re.findall(r'\["([^"]+)","([^"]+)"\]', table)
+        self.assertEqual(pairs, [(str(math.cos(math.radians(15 * k))), str(math.sin(math.radians(15 * k)))) for k in range(24)])
+        self.assertNotRegex(script, r"[^a-z_](sin|cos|tan)\(")
 
     def test_camcar_catalogue_configurations_and_package(self):
         import importlib

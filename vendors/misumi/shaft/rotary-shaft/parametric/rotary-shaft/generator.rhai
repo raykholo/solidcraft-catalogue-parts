@@ -309,9 +309,14 @@ fn put_tag(p,s,tag) {
  p
 }
 // Slot angle is converted to unitless direction coefficients, not an angle expression.
+// SolidCraft's script engine has no trigonometry, and catalogue angles are whole 15 degree steps (limits
+// angle_step), so the coefficients are Python's math.cos/math.sin of each step, checked by the model contract test.
+fn turn15() { [["1.0","0.0"],["0.9659258262890683","0.25881904510252074"],["0.8660254037844387","0.49999999999999994"],["0.7071067811865476","0.7071067811865475"],["0.5000000000000001","0.8660254037844386"],["0.25881904510252074","0.9659258262890683"],["6.123233995736766e-17","1.0"],["-0.25881904510252085","0.9659258262890683"],["-0.4999999999999998","0.8660254037844387"],["-0.7071067811865475","0.7071067811865476"],["-0.8660254037844387","0.49999999999999994"],["-0.9659258262890682","0.258819045102521"],["-1.0","1.2246467991473532e-16"],["-0.9659258262890683","-0.2588190451025208"],["-0.8660254037844386","-0.5000000000000001"],["-0.7071067811865477","-0.7071067811865475"],["-0.5000000000000004","-0.8660254037844384"],["-0.25881904510252063","-0.9659258262890683"],["-1.8369701987210297e-16","-1.0"],["0.2588190451025203","-0.9659258262890684"],["0.5000000000000001","-0.8660254037844386"],["0.7071067811865474","-0.7071067811865477"],["0.8660254037844384","-0.5000000000000004"],["0.9659258262890683","-0.2588190451025207"]] }
 fn put_angle(p,i,degrees) {
- let a=degrees*pn("radians_per_degree");let pre="slots"+g(i);
- p[pre+"_co"]=cos(a).to_string();p[pre+"_si"]=sin(a).to_string();p
+ let step=degrees.to_float()/15.0;let pre="slots"+g(i);
+ if step!=step.floor() || step<0.0 || step>=24.0 {throw "slot angle "+g(degrees)+" is not a whole 15 degree step";}
+ let cs=turn15()[step.to_int()];
+ p[pre+"_co"]=cs[0];p[pre+"_si"]=cs[1];p
 }
 fn geometry_parameters(s) {
  let p=#{raw:"'"+s.code+"'"};
