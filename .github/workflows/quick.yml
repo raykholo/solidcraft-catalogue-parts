@@ -32,11 +32,11 @@ jobs:
         with:
           path: ~/rhai-target
           key: rhai-run-${{ hashFiles('runtime/rhai-run/**') }}
-      - name: Changed generator scripts compile within SolidCraft's Rhai limits
+      - name: Every generator script compiles within SolidCraft's Rhai limits
         if: github.event_name == 'pull_request'
         run: |
           (cd runtime/rhai-run && CARGO_TARGET_DIR=~/rhai-target cargo build --release --quiet)
-          RHAI_RUN=$HOME/rhai-target/release/rhai-run tools/check-rhai --changed "origin/${{ github.base_ref }}"
+          RHAI_RUN=$HOME/rhai-target/release/rhai-run tools/check-rhai
           RHAI_RUN=$HOME/rhai-target/release/rhai-run tools/test-rhai-trig
       - run: tools/workshop --check
       - run: tools/test-workshop

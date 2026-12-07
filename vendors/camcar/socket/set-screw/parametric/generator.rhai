@@ -48,8 +48,8 @@ fn resolve(fields) {
     let n=number(p[5]);
     let nominal=(n*100.0+0.5).floor()/100.0;
     if n!=nominal && !(n>=0.125 && n<=1.0 && n*32.0==(n*32.0).floor()) {return refuse("invalid","Length must be an inch decimal or fraction");}
-    if !STANDARD_LENGTHS.contains(nominal) && !(nominal>6.0 && nominal==nominal.floor()) {return refuse("invalid","Length is not a page 33 standard increment");}
-    let rules=RULES_MAP;
+    if !standard_lengths().contains(nominal) && !(nominal>6.0 && nominal==nominal.floor()) {return refuse("invalid","Length is not a page 33 standard increment");}
+    let rules=rules_map();
     let radius=row.diameter.to_float()*25.4/2.0;
     let length=nominal*25.4;
     let pitch=25.4/row.tpi.to_float();
@@ -64,7 +64,7 @@ fn resolve(fields) {
     if nominal<optimum.to_float() {depth=min(depth,length*rules.short_socket_fraction);}
     let socket=if drive==0 {row.hex.to_float()*25.4} else {row.recess.to_float()*25.4};
     let required=0.0;
-    if point==2 {required=radius/(angle*3.141592653589793/360.0).tan();}
+    if point==2 {required=radius/m_tan(angle*3.141592653589793/360.0);}
     if point==3 {required=oval-(oval*oval-radius*radius).sqrt();}
     if point==4 {required=dog_length+min(radius-dog,(length-dog_length)/4.0);}
     if required+depth>=length {return refuse("invalid","Catalogue point and socket dimensions do not fit this length; dimensional tables do not imply availability");}
@@ -74,3 +74,6 @@ fn resolve(fields) {
     parameters.drive=drive.to_string();parameters.knurl=point.to_string();
     #{configuration:row.configuration,parameters:parameters,properties:#{part_number:fields.raw}}
 }
+// build.py fills these two from the Python catalogue model when it packages the script.
+fn standard_lengths() { [] }
+fn rules_map() { #{} }

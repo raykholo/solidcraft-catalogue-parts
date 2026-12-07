@@ -47,6 +47,9 @@ def code_list(mod):
             if row['size'] not in mod.D or row['size'] in ('3/32','5/32'):continue
             for series in ['standard','oversize']:yield f"DP:{series}:{row['size']}:{row['length']}"
 
+TRIG = ('sin', 'cos', 'tan', 'asin', 'acos', 'atan')
+
+
 def coordinate_statements(expression):
     """Lower arithmetic in postorder, preserving every operation and its order.
 
@@ -64,9 +67,13 @@ def coordinate_statements(expression):
         elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             value = '-' + lower(node.operand)
         elif isinstance(node, ast.Call):
-            receiver = lower(node.func.value) if isinstance(node.func, ast.Attribute) else None
-            args = [lower(arg) for arg in node.args]
-            function = receiver + '.' + node.func.attr if receiver else node.func.id
+            name = node.func.attr if isinstance(node.func, ast.Attribute) else node.func.id
+            if isinstance(node.func, ast.Attribute) and not (isinstance(node.func.value, ast.Name) and node.func.value.id == 'math'):
+                args = [lower(node.func.value)] + [lower(arg) for arg in node.args]   # x.tan() -> m_tan(x)
+            else:
+                args = [lower(arg) for arg in node.args]
+            # SolidCraft's script engine has no trigonometry: runtime/rhai/trig.rhai, appended below, supplies it
+            function = 'm_' + name if name in TRIG else name
             value = function + '(' + ','.join(args) + ')'
         else:
             raise ValueError(f'Unsupported coordinate expression: {ast.dump(node)}')
@@ -189,10 +196,18 @@ pattern = '{raw}'
     for k,e in expressions.items():
         statements, result = coordinate_statements(e)
         script += ' {\n' + statements
-        script += f' p.{k}={result}.to_string()+" mm";\n }}\n'
-    script+=' p.length=length.to_string()+" mm"; p\n}\n'
-    script=script.replace('RULES_MAP',json.dumps({k:v for k,v in mod.RULES.items()}).replace('{','#{'))
-    script=script.replace('STANDARD_LENGTHS',json.dumps(mod.STANDARD))
+        script += f' p.{k}={result};\n }}\n'
+    # Numbers, not "<n> mm" strings: Rhai counts every string held in the map against its 4096-byte string limit,
+    # and ~240 of them pass it. SolidCraft takes a bare number as the parameter's own unit (mm).
+    script+=' p.length=length; p\n}\n'
+    def fill(name,empty,value):
+        nonlocal script
+        stub=f'fn {name}() {{ {empty} }}'
+        assert script.count(stub)==1,stub
+        script=script.replace(stub,f'fn {name}() {{ {value} }}')
+    fill('rules_map','#{}',json.dumps({k:v for k,v in mod.RULES.items()}).replace('{','#{'))
+    fill('standard_lengths','[]',json.dumps(mod.STANDARD))
+    script=script.rstrip('\n')+'\n\n'+(ROOT/'runtime/rhai/trig.rhai').read_text()
     (pkg/'generator.rhai').write_text(script)
     return {'screw':parts}
 
