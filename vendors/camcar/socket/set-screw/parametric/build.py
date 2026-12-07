@@ -3,7 +3,7 @@
 
 The resolver computes length-dependent coordinates; thread picks remain literal.
 """
-import argparse,csv,json,sys
+import argparse,ast,csv,json,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[4]
@@ -46,6 +46,36 @@ def code_list(mod):
         for row in mod.L:
             if row['size'] not in mod.D or row['size'] in ('3/32','5/32'):continue
             for series in ['standard','oversize']:yield f"DP:{series}:{row['size']}:{row['length']}"
+
+def coordinate_statements(expression):
+    """Lower arithmetic in postorder, preserving every operation and its order.
+
+    Each assignment has only one operation so the exported script stays within
+    the host's expression depth limit even for nested symbolic profiles.
+    """
+    statements = []
+    def lower(node):
+        if isinstance(node, (ast.Name, ast.Constant)):
+            return ast.unparse(node)
+        if isinstance(node, ast.BinOp):
+            left, right = lower(node.left), lower(node.right)
+            op = {ast.Add: '+', ast.Sub: '-', ast.Mult: '*', ast.Div: '/'}[type(node.op)]
+            value = f'{left}{op}{right}'
+        elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            value = '-' + lower(node.operand)
+        elif isinstance(node, ast.Call):
+            receiver = lower(node.func.value) if isinstance(node.func, ast.Attribute) else None
+            args = [lower(arg) for arg in node.args]
+            function = receiver + '.' + node.func.attr if receiver else node.func.id
+            value = function + '(' + ','.join(args) + ')'
+        else:
+            raise ValueError(f'Unsupported coordinate expression: {ast.dump(node)}')
+        name = f'c{len(statements)}'
+        statements.append(f' let {name}={value};\n')
+        return name
+    result = lower(ast.parse(expression, mode='eval').body)
+    return ''.join(statements), result
+
 
 def build(out=None, tables_only=False):
     expr = expr_module
@@ -135,6 +165,14 @@ def build(out=None, tables_only=False):
         cols=['key','configuration','status','thread']+socket_cols+['pt_'+k for k in point_cols]+['tpi']
         w=csv.writer(f);w.writerow(cols)
         for key,p in rows.items():w.writerow([normalized(key),key,'needs_review',mod.thread_designation(p)]+[p.row[k] for k in socket_cols]+[mod.POINT[p.size][k] for k in point_cols]+[p.thread['tpi']])
+    # Keep the Python catalogue refusals verbatim for the declared invalid codes.
+    with (pkg/'tables/rejects.csv').open('w') as f:
+        w=csv.writer(f);w.writerow(['key','message'])
+        for line in (HERE.parent/'codes.txt').read_text().splitlines():
+            if line.startswith('!'):
+                code=line[1:].split(' #',1)[0].strip()
+                try:mod.parse(code)
+                except ValueError as error:w.writerow([normalized(code),str(error)])
     manifest='''format = "solidcraft-generator/2"
 id = "camcar-screw"
 name = "Camcar set screw"
@@ -148,7 +186,10 @@ pattern = '{raw}'
     (pkg/'generator.toml').write_text(manifest)
     script=(HERE/'generator.rhai').read_text()
     script += '\nfn coordinates(radius,length,tip,dog,dog_length,oval,angle,depth,socket,chamfer,cup_depth,pitch) {\n let p=#{};\n'
-    for k,e in expressions.items():script+=f' p.{k}=({e}).to_string()+" mm";\n'
+    for k,e in expressions.items():
+        statements, result = coordinate_statements(e)
+        script += ' {\n' + statements
+        script += f' p.{k}={result}.to_string()+" mm";\n }}\n'
     script+=' p.length=length.to_string()+" mm"; p\n}\n'
     script=script.replace('RULES_MAP',json.dumps({k:v for k,v in mod.RULES.items()}).replace('{','#{'))
     script=script.replace('STANDARD_LENGTHS',json.dumps(mod.STANDARD))
