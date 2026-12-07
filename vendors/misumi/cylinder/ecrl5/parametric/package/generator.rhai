@@ -1,3 +1,17 @@
+fn invalid_order(code) {
+        let bits = code.split("-");
+        if bits.len() != 7 { return (); }
+            let model = bits[0] + "-" + bits[1];
+            let dims = table("dimensions", "0");
+            if dims == () { return (); }
+                if !(bits[2] in dims.leads.to_string().split("|")) { return refuse("invalid", "Lead is not offered for this model"); }
+                let stroke = bits[3].sub_string(1);
+                if table("strokes", stroke) == () { return refuse("invalid", "Stroke must be a listed 50 mm increment"); }
+                if !(bits[4] in ["BC", "BL", "BR", "BM"]) { return refuse("invalid", "Motor direction is not offered by this family"); }
+                if bits[5] == "Z" { return refuse("invalid", "Customized motor requires unpublished installation dimensions"); }
+                return refuse("invalid", "Motor power/brand combination is not offered");
+    ()
+}
 fn lookup_orders(key) {
     let row = table("orders_0", key);
     if row != () { return row; }
@@ -18,6 +32,7 @@ fn resolve(fields) {
     code.trim();
     code = code.to_upper();
     let row = lookup_orders(code);
+    if row == () { let error = invalid_order(code); if error != () { return error; } }
     if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
     let params = #{ order_code: lookup_orders(code).order_id.to_string() };
     for i in 0..370 {
@@ -30,6 +45,7 @@ fn resolve(fields) {
                 lookup += "|" + row[axis].to_string();
             }
         }
+        if axes == "" { continue; }
         params[key] = lookup_values(lookup).value.to_string();
     }
 

@@ -9,10 +9,10 @@ fn resolve(f) {
  let n=1; if f.n != () {n=f.n;}
  if n<1 {return refuse("invalid","Block count must be positive");}
  if len==0 && n!=1 {return refuse("invalid","A standalone block has count one; supply a rail length for a set");}
- let sm=parse_float(table("rails",f.size,"stainless_max"));
+ let sm=parse_float(table("rails",f.size,"stainless_max").to_string());
  if f.bm != () && sm==0.0 {return refuse("invalid","Stainless block is not listed for this size");}
  if f.rm != () && sm==0.0 {return refuse("invalid","Stainless rail is not listed for this size");}
- let maximum=parse_float(table("rails",f.size,"maximum")); if f.rm != () { maximum=sm; }
+ let maximum=parse_float(table("rails",f.size,"maximum").to_string()); if f.rm != () { maximum=sm; }
  if len>maximum {return refuse("invalid","Rail exceeds published maximum length");}
  if f.joint != () {return refuse("invalid","Jointed rail dimensions require THK consultation; not modelled");}
  if f.y != () && f.size!="15" && f.size!="25" {return refuse("invalid","Y applies only to SR15 and SR25");}
@@ -23,8 +23,8 @@ fn resolve(f) {
   if parse_int(f.size)>55 || (tap=="W" && f.size!="15" && f.size!="20") {return refuse("invalid","Tapped rail type unavailable for this size");}
   if f.prec=="SP" || f.prec=="UP" {return refuse("invalid","Tapped rails require precision or lower accuracy");}
  }
- if len>0 && len<n*parse_float(L) {return refuse("invalid","Blocks do not fit on rail");}
- let pitch=parse_float(table("rails",f.size,"P")); let E=parse_float(table("rails",f.size,"Es"));
+ if len>0 && len<n*parse_float(L.to_string()) {return refuse("invalid","Blocks do not fit on rail");}
+ let pitch=parse_float(table("rails",f.size,"P").to_string()); let E=parse_float(table("rails",f.size,"Es").to_string());
  if len>0 && len<2.0*E {return refuse("invalid","Rail too short for mounting holes");}
  let mode="block"; if len>0 {mode="set";}
  let material="steel"; if f.bm!=() {material="stainless steel";}
@@ -119,6 +119,6 @@ fn resolve(f) {
  if config=="85T-set-R" {rowno=83;}
  if config=="100T-block-R" {rowno=84;}
  if config=="100T-set-R" {rowno=85;}
- #{configuration:key+"-"+mode+"-"+tap,parameters:#{block_length:parse_float(L),rowno:rowno,length:if len>0 {len} else {1000},blocks:n},
+ #{configuration:key+"-"+mode+"-"+tap,parameters:#{block_length:parse_float(L.to_string()),rowno:rowno,length:if len>0 {len} else {1000},blocks:n},
  properties:#{part_number:code,description:"THK SR catalogue envelope; channel and outline (appearance, approximate). Not made or endorsed by THK.",material:material}}
 }

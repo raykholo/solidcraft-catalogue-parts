@@ -2504,15 +2504,40 @@ class CatalogueGearContracts(unittest.TestCase):
                     with self.assertRaises(ValueError) as caught:mod.parse(cl.code)
                     self.assertEqual(result['message'],str(caught.exception))
 
-    def test_package_scripts_do_not_chain_trim(self):
-        # Rhai's trim() changes the string in place and returns (), so `x.trim().f()` calls f on ().
+    def test_package_scripts_do_not_use_mutators_as_values(self):
         import re
-        offenders = []
-        for f in sorted(ROOT.glob("vendors/**/*.rhai")):
-            text = re.sub(r"//[^\n]*", "", f.read_text())
-            if re.search(r"\.trim\(\)\s*\.", text):
-                offenders.append(str(f.relative_to(ROOT)))
-        self.assertEqual(offenders, [])
+        def offenders(source):
+            # Mask literals and comments without changing offsets or statement boundaries.
+            text = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/',
+                          lambda m: ' ' * len(m[0]), source, flags=re.S)
+            bad = []
+            for call in re.finditer(r'\.(?:trim|replace|pad|truncate|crop|remove|clear)\s*\(', text):
+                # Array.remove(index) returns the removed element; only string remove is unit.
+                receiver = re.search(r'(\w+)\s*$', text[:call.start()])
+                if call[0].startswith('.remove') and receiver and re.search(
+                        r'let\s+' + re.escape(receiver[1]) + r'\s*=\s*[^;]*\.split\(', text):
+                    continue
+                begin = max(text.rfind(c, 0, call.start()) for c in ';{}') + 1
+                prefix = text[begin:call.start()].strip()
+                depth, end = 1, call.end()
+                while end < len(text) and depth:
+                    depth += (text[end] == '(') - (text[end] == ')')
+                    end += 1
+                # Only a standalone receiver.method(...); discards the unit result.
+                if not re.fullmatch(r'[A-Za-z_]\w*(?:\s*\.\s*\w+|\s*\[[^]();]+\])*', prefix) or not text[end:].lstrip().startswith(';'):
+                    bad.append(source[begin:end].strip())
+            return bad
+        for method in ('trim', 'replace', 'pad', 'truncate', 'crop', 'remove', 'clear'):
+            call = f's.{method}()'
+            for source in (f'let x = {call};', f'f({call});', f'return {call};', f'{call}.len();', call):
+                self.assertTrue(offenders(source), source)
+            self.assertFalse(offenders(call + ';'))
+        self.maxDiff = None
+        bad = []
+        for path in sorted(ROOT.glob("vendors/**/*.rhai")):
+            for expression in offenders(path.read_text()):
+                bad.append(f"{path.relative_to(ROOT)}: {expression}")
+        self.assertEqual(bad, [], "Rhai string mutators return (); use a standalone mutation statement, not a value")
 
     def test_package_scripts_fit_the_source_limit(self):
         # SolidCraft's generator engine refuses a script over 32 KiB.

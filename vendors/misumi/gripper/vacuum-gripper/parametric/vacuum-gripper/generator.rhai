@@ -1,6 +1,6 @@
 // OPEN is a presentation option, never a vendor ordering suffix.
 fn resolve(fields) {
-    let trimmed = fields.raw.trim();
+    let trimmed = fields.raw; trimmed.trim();
     let code = trimmed.to_upper();
     let row = table("codes", code);
     if row == () {

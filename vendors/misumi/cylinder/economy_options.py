@@ -84,6 +84,8 @@ fn resolve(fields) {
                 lookup += "|" + row[axis].to_string();
             }
         }
+        // Constant values are supplied by the selected configuration.
+        if axes == "" { continue; }
         params[key] = table("values", lookup, "value").to_string();
     }
 '''
@@ -97,6 +99,8 @@ fn fields(configuration, parameters) {
     #{ raw: parameters.order_code }
 }
 '''
+    if 'ECRL' in dimensions['model']:
+        script = 'fn invalid_order(code) {\n        let bits = code.split("-");\n        if bits.len() != 7 { return (); }\n            let model = bits[0] + "-" + bits[1];\n            let dims = table("dimensions", "0");\n            if dims == () { return (); }\n                if !(bits[2] in dims.leads.to_string().split("|")) { return refuse("invalid", "Lead is not offered for this model"); }\n                let stroke = bits[3].sub_string(1);\n                if table("strokes", stroke) == () { return refuse("invalid", "Stroke must be a listed 50 mm increment"); }\n                if !(bits[4] in ["BC", "BL", "BR", "BM"]) { return refuse("invalid", "Motor direction is not offered by this family"); }\n                if bits[5] == "Z" { return refuse("invalid", "Customized motor requires unpublished installation dimensions"); }\n                return refuse("invalid", "Motor power/brand combination is not offered");\n    ()\n}\n' + script.replace('    if row == ()', '    if row == () { let error = invalid_order(code); if error != () { return error; } }\n    if row == ()', 1)
     # Model parameters are numeric expressions: a quoted E-ECRL code is parsed
     # as a reference to E, not as text. Keep a dimensionless catalogue index
     # in the saved model and recover the order through the inverse table.

@@ -19,7 +19,7 @@ def alias(b):
     s=module()
     return f'M{b.d:g} x {b.L:g} '+('Hex' if b.drive=='HEX' else 'TORX PLUS Drive')+' '+s.TITLE[b.family]+(f', Cup Point Type {b.point}' if b.point else '')
 
-def write(pkg):
+def write(pkg, folder=None):
     pkg=Path(pkg);t=pkg/'tables';t.mkdir(parents=True,exist_ok=True)
     s=module();parts=list(s.all_parts());keys=list(s.parameters(parts[0]))
     for f in (GEN/'data').glob('*.csv'):shutil.copyfile(f,t/f.name)
