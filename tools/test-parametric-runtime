@@ -2096,7 +2096,10 @@ class HarnessContracts(unittest.TestCase):
         self.assertEqual(len(columns), len(set(columns)))
         self.assertLess(len(columns), 256)
         self.assertEqual(sum(c["command"] == "solid.cylinder" for c in commands), 5)
-        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 32)
+        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 16)  # one cut per slot
+        holes = [c["params"].get("direction") for c in commands if c["command"] == "solid.hole"]
+        self.assertEqual(holes.count([1, 0, 0]), holes.count([-1, 0, 0]))  # each tap drills into the shaft from either end
+        self.assertEqual(len(holes), 48)
         for c in commands:
             if c["command"] == "sketch.create" and isinstance(c["params"]["plane"], dict):
                 self.assertTrue(all(isinstance(x, (int, float)) for axis in ("x_dir", "y_dir") for x in c["params"]["plane"][axis]))
@@ -2104,6 +2107,13 @@ class HarnessContracts(unittest.TestCase):
         self.assertIn("raw", columns)
         self.assertTrue(all(c["params"].get("thread") != "M2.6"
                             for c in commands if c["command"] == "solid.hole"))
+        # SolidCraft's script engine has no trigonometry: the script carries Python's cos/sin of each 15 degree step
+        import math, re
+        script = (ROOT / "vendors/misumi/shaft/rotary-shaft/parametric/rotary-shaft/generator.rhai").read_text()
+        table = re.search(r"fn turn15\(\) \{ \[(.*)\] \}", script).group(1)
+        pairs = re.findall(r'\["([^"]+)","([^"]+)"\]', table)
+        self.assertEqual(pairs, [(str(math.cos(math.radians(15 * k))), str(math.sin(math.radians(15 * k)))) for k in range(24)])
+        self.assertNotRegex(script, r"[^a-z_](sin|cos|tan)\(")
 
     def test_camcar_catalogue_configurations_and_package(self):
         import importlib
@@ -2547,6 +2557,43 @@ class CatalogueGearContracts(unittest.TestCase):
             if n > 32 * 1024:
                 offenders.append(f"{f.relative_to(ROOT)}: {n} bytes")
         self.assertEqual(offenders, [])
+
+class Faithfulness055Tests(unittest.TestCase):
+    def test_robot_primary_body_alias_preserves_local_check_labels(self):
+        from runtime.parametric.body_names import measure_with_names
+        def measure(sc, commands, out, tag):
+            replies=[]
+            for c in commands:
+                if c['command']=='inspect.measure':
+                    replies.append({'bodies':[{'name':'part.model'}, {'name':'Slider'}]})
+                else:
+                    self.assertEqual(c['params']['body'], 'part.model')
+                    replies.append({'faces':[]})
+            return replies
+        commands=[{'command':'inspect.measure','params':{}},
+                  {'command':'model.faces','params':{'body':'Body'}}]
+        reply=measure_with_names(measure,None,commands,None,'test',aliases={'Body':'part.model'})
+        self.assertEqual(reply[0]['bodies'][0]['name'],'Body')
+        self.assertEqual(commands[1]['params']['body'],'Body')
+
+    def test_parse_sweep_precedes_verdict(self):
+        for generator in ('misumi/bearing/shaft-screw','hiwin/bspline/ball-spline'):
+            script=(ROOT/'vendors'/generator/'parametric/ci.sh').read_text()
+            self.assertLess(script.index('runtime.parametric.native_parse'), script.index('tools/parametric-verdict'))
+
+    def test_ballscrew_option_runner_retains_all_catalogue_modes(self):
+        import runpy
+        module=runpy.run_path(str(ROOT/'vendors/hiwin/bs/ballscrew/parametric/run_codes.py'))
+        with patch('runtime.parametric.kit.Runner.__init__',
+                   lambda runner,g: setattr(runner,'gen',registry.Generator(ROOT/'vendors/hiwin/bs/ballscrew'))):
+            runner=module['OptionRunner'](module['GEN'])
+        from vendors.hiwin.bs.ballscrew.src import housing
+        for line in runner.gen.codes():
+            if line.valid:
+                part=housing.parse(line.code)
+                self.assertEqual(part.d['manufacturing']=='rolled',line.code.endswith(' rolled'))
+            else:
+                with self.assertRaises(ValueError): housing.parse(line.code)
 
 if __name__ == "__main__":
     unittest.main()
