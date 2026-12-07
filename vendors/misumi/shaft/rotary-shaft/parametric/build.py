@@ -47,13 +47,15 @@ def commands():
         unit(name,on(p),lambda name:add('solid.revolve',axis='x',operation='cut',targets=['Shaft'],name=name))
     for i in range(16):
         p=f'slots{i}_'
-        for co,si in ((1,0),(0,1)):
-            name=f'Slot {i} orientation {si}'
-            add('sketch.create',plane={'origin':[p+'x',0,0],'x_dir':[0,co,si],'y_dir':[0,-si,co]},name=name+' sketch')
-            z=p+'d / 2 - '+p+'t'
-            add('sketch.line',points=[['-'+p+'b / 2',z],[p+'b / 2',z],[p+'b / 2',p+'d'],['-'+p+'b / 2',p+'d']],closed=True)
-            add('sketch.finish')
-            unit(name,{'type':'all','conditions':[on(p),{'type':'parameter','parameter':p+'si','operator':'eq','expression':str(si)}]},lambda name,p=p:add('solid.extrude',distance=p+'n',operation='cut',targets=['Shaft'],name=name))
+        # Plane directions take numbers only, so the slot is drawn on one plane with its corners
+        # rotated by the unitless direction coefficients co and si (the Python model's plane axes).
+        name=f'Slot {i}'
+        add('sketch.create',plane={'origin':[p+'x',0,0],'x_dir':[0,1,0],'y_dir':[0,0,1]},name=name+' sketch')
+        z=p+'d / 2 - '+p+'t'
+        def turn(u,v,p=p):return [f'({u}) * {p}co - ({v}) * {p}si',f'({u}) * {p}si + ({v}) * {p}co']
+        add('sketch.line',points=[turn('-'+p+'b / 2',z),turn(p+'b / 2',z),turn(p+'b / 2',p+'d'),turn('-'+p+'b / 2',p+'d')],closed=True)
+        add('sketch.finish')
+        unit(name,on(p),lambda name,p=p:add('solid.extrude',distance=p+'n',operation='cut',targets=['Shaft'],name=name))
     sizes=sorted({float(m) for r in sh.FAMILIES.values() for m in r['tap_choices'].split('|') if m and m!='2.6'})
     for i in range(2):
         p=f'taps{i}_'
