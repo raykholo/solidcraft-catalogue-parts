@@ -27,5 +27,5 @@ fn resolve(fields) {
     refuse("invalid","Unsupported ordering code: select a catalogue stroke, driver and cable; B2/B3/B4 and series without body drawings are unsupported");
 }
 fn fields(configuration,parameters) {
-    let raw = parameters.ordering; raw.replace("\\"", ""); #{raw:raw}
+    let raw = parameters.ordering; raw.replace("\"", ""); #{raw:raw}
 }
