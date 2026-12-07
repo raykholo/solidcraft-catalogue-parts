@@ -189,10 +189,17 @@ pattern = '{raw}'
     for k,e in expressions.items():
         statements, result = coordinate_statements(e)
         script += ' {\n' + statements
-        script += f' p.{k}={result}.to_string()+" mm";\n }}\n'
-    script+=' p.length=length.to_string()+" mm"; p\n}\n'
-    script=script.replace('RULES_MAP',json.dumps({k:v for k,v in mod.RULES.items()}).replace('{','#{'))
-    script=script.replace('STANDARD_LENGTHS',json.dumps(mod.STANDARD))
+        script += f' p.{k}={result};\n }}\n'
+    # Numbers, not "<n> mm" strings: Rhai counts every string held in the map against its 4096-byte string limit,
+    # and ~240 of them pass it. SolidCraft takes a bare number as the parameter's own unit (mm).
+    script+=' p.length=length; p\n}\n'
+    def fill(name,empty,value):
+        nonlocal script
+        stub=f'fn {name}() {{ {empty} }}'
+        assert script.count(stub)==1,stub
+        script=script.replace(stub,f'fn {name}() {{ {value} }}')
+    fill('rules_map','#{}',json.dumps({k:v for k,v in mod.RULES.items()}).replace('{','#{'))
+    fill('standard_lengths','[]',json.dumps(mod.STANDARD))
     (pkg/'generator.rhai').write_text(script)
     return {'screw':parts}
 
