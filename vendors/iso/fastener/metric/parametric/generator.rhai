@@ -1,6 +1,6 @@
-fn no_match(raw) { "No catalogue configuration: unsupported designation, size, length or suffix" }
+fn no_match(raw) { "No catalogue configuration: use ISO 4762/7380/10642/4017 M<size>x<length>, ISO 4032 M<size>, or ISO 7089 <size>; unsupported size, length or suffix" }
 fn resolve(fields) {
-    let raw = fields.raw.trim();
+    let raw = fields.raw; raw.trim();
     let code = raw.to_upper();
     let suffix = "";
     for opt in ["-8.8", "-10.9", "-12.9", "-A2", "-A4"] {

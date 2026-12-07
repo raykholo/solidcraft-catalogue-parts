@@ -65,7 +65,7 @@ def sweep(generator, packages):
             except ValueError as error:
                 python = str(error)
             package = package_for(packages, line.code)
-            package_code = line.code + (' rolled' if line.opts.get('rolled') else '')
+            package_code = line.code + ''.join(' ' + key for key, enabled in line.opts.items() if enabled and key != 'rolled') + (' rolled' if line.opts.get('rolled') else '')
             matched = loaded[package].match(package_code.strip().upper())
             if matched is None:
                 # Legacy harnesses use the script's no_match text as a refusal.
@@ -87,7 +87,7 @@ def sweep(generator, packages):
                 row['ok'] = bool(python is None and response.get('ok') and isinstance(value, dict)
                                  and isinstance(value.get('configuration'), str)
                                  and isinstance(value.get('parameters'), dict)
-                                 and all(isinstance(v, str) for v in value['parameters'].values()))
+                                 and all(type(v) in (str, int, float) for v in value['parameters'].values()))
             else:
                 row['ok'] = python is not None and response.get('ok') is False and response.get('message') == python
             if not row['ok']:

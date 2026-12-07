@@ -1,7 +1,7 @@
 fn resolve(fields) {
     let c = fields.raw.to_upper(); c.trim();
     if !c.starts_with("NEMA") { return refuse("invalid", "Use NEMA frames 17 and 23"); }
-    c = c.replace("NEMA", "").replace("MM", "").replace("X", " ").replace("-", " ");
+    c.replace("NEMA", ""); c.replace("MM", ""); c.replace("X", " "); c.replace("-", " ");
     let bits = []; for b in c.split(" ") { if b != "" { bits.push(b); } }
     if bits.len < 2 || bits.len > 3 { return refuse("invalid", "Use NEMA17-40 or NEMA23-56 with D/R/DS"); }
     let r = table("frames", bits[0]);
