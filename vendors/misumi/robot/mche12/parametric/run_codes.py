@@ -5,5 +5,5 @@ sys.path.insert(0,str(HERE.parents[4]))
 from runtime.parametric import kit as pk
 def part_from_result(R,res,code):
     return R.gen.module("robot").parse(code)
-GEN=pk.Gen(gid="misumi.robot.mche12",sample="E-MCHE12-L10-100-BC-P10-C",pkg=HERE/"robot",model="robot.sc",part_from_result=part_from_result,extra_refusals=[],rebuilds=[('E-MCHE12-L10-100-BC-P10-C', 'length', '419 mm', 'E-MCHE12-L10-150-BC-P10-C'), ('E-MCHE12-L10-150-BC-P10-C', 'length', '369 mm', 'E-MCHE12-L10-100-BC-P10-C')],probes={},free_param="length",free_value="100 mm",blocked=[])
+GEN=pk.Gen(gid="misumi.robot.mche12",sample="E-MCHE12-L10-100-BC-P10-C",pkg=HERE/"robot",model="robot.sc",part_from_result=part_from_result,extra_refusals=[],rebuilds=[('E-MCHE12-L10-150-BC-P10-C', 'length', '469 mm', 'E-MCHE12-L10-200-BC-P10-C'), ('E-MCHE12-L10-200-BC-P10-C', 'length', '419 mm', 'E-MCHE12-L10-150-BC-P10-C')],probes={},free_param="length",free_value="100 mm",blocked=[])
 if __name__=="__main__": pk.main(GEN)
