@@ -121,8 +121,10 @@ def write_tables():
     (PKG/'tables'/'codes.csv').unlink(missing_ok=True)
     # SolidCraft reads [rows] by configuration name, and the nine topology rows carry no catalogue dimension.
     # A code's citation is its profile's (profiles.csv); the resolver returns it with the code.
+    # (A capture run with the SolidCraft build stubbed out writes no manifest, so there is nothing to trim.)
     manifest = PKG / 'generator.toml'
-    manifest.write_text(manifest.read_text().split('\n[rows.')[0].rstrip() + '\n')
+    if manifest.exists():
+        manifest.write_text(manifest.read_text().split('\n[rows.')[0].rstrip() + '\n')
 
 if __name__ == '__main__':
     build()
