@@ -3,7 +3,7 @@
 //   table(name, key[, column])   one row (map) / cell (text) of tables/<name>.csv by first-column key; unknown key -> ()
 //   refuse(kind, message)        stop with a refusal
 //   code_template(fields)        the printed code: asks `python3 runtime/fieldtemplate.py print` (the template printer stand-in)
-// usage: rhai-run <generator dir> <function> ['<json argument>' ...]   (no argument on the command line: one JSON argument is read from stdin)
+// usage: rhai-run <generator dir> <function> ['<json argument>' ...]   or   rhai-run --compile <script>...   (no argument on the command line: one JSON argument is read from stdin)
 // prints {"ok": true, "value": ...} or {"ok": false, "reason": "invalid" | "not_modelled" | ..., "message": ...} (reason script_error for a script fault)
 // Shared by every generator's harness (MISUMI HFS, HIWIN MG). Limits as SolidCraft's generator engine (Limits::generator()): operations
 // 100_000, call levels 16, expression depth 32 (functions 16), string 4096 bytes, array 1024, map 256, variables 256, no modules, strict
@@ -63,17 +63,8 @@ fn fail(reason: &str, message: String) -> ! {
     std::process::exit(0)
 }
 
-fn main() {
-    let a: Vec<String> = std::env::args().collect();
-    let dir = Path::new(&a[1]).to_path_buf();
-    let func = a.get(2).map(String::as_str).unwrap_or("resolve").to_string();
-    let json_args: Vec<String> = if a.len() > 3 { a[3..].to_vec() } else {
-        let mut input = String::new();
-        std::io::stdin().read_to_string(&mut input).unwrap();
-        vec![input]
-    };
-    let tables: Tables = Rc::new(load_tables(&dir));
-    let mut engine = Engine::new();
+/// SolidCraft's generator script limits that apply when a script compiles.
+fn limits(engine: &mut Engine) {
     engine.set_max_operations(100_000);
     engine.set_max_call_levels(16);
     engine.set_max_expr_depths(32, 16);
@@ -84,6 +75,39 @@ fn main() {
     engine.set_max_modules(0);
     engine.set_strict_variables(true);
     engine.disable_symbol("eval");
+}
+
+/// `rhai-run --compile <script>...`: compile each script as SolidCraft's generator engine does and print
+/// `ok <script>` or `FAIL <script>: <error>`; exit 1 if any fails. Rhai stops at the first error in a script.
+fn compile_only(paths: &[String]) -> ! {
+    let mut engine = Engine::new();
+    limits(&mut engine);
+    let mut bad = 0;
+    for path in paths {
+        let src = match std::fs::read_to_string(path) { Ok(s) => s, Err(e) => { bad += 1; println!("FAIL {path}: {e}"); continue; } };
+        let result = if src.len() > SOURCE_BYTES { Err(format!("{} bytes; the limit is {SOURCE_BYTES}", src.len())) }
+                     else { engine.compile(&src).map(|_| ()).map_err(|e| e.to_string()) };
+        match result {
+            Ok(()) => println!("ok {path}"),
+            Err(e) => { bad += 1; println!("FAIL {path}: {e}"); }
+        }
+    }
+    std::process::exit(if bad > 0 { 1 } else { 0 })
+}
+
+fn main() {
+    let a: Vec<String> = std::env::args().collect();
+    if a.get(1).map(String::as_str) == Some("--compile") { compile_only(&a[2..]); }
+    let dir = Path::new(&a[1]).to_path_buf();
+    let func = a.get(2).map(String::as_str).unwrap_or("resolve").to_string();
+    let json_args: Vec<String> = if a.len() > 3 { a[3..].to_vec() } else {
+        let mut input = String::new();
+        std::io::stdin().read_to_string(&mut input).unwrap();
+        vec![input]
+    };
+    let tables: Tables = Rc::new(load_tables(&dir));
+    let mut engine = Engine::new();
+    limits(&mut engine);
     engine.set_module_resolver(rhai::module_resolvers::DummyModuleResolver::new());
     let calls = Rc::new(Cell::new(0u64));
     let start = cpu_time();
