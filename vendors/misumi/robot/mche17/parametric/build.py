@@ -49,7 +49,8 @@ def write_package():
     folded=list(csv.DictReader((HERE.parent/"data/folded.csv").open()))
     pk.write_csv(PKG/"tables/folded.csv",["key"]+list(folded[0]),[[r["mount"]+r["stroke"]]+list(r.values()) for r in folded])
     manifest='format = "solidcraft-generator/2"\nid = "robot"\nname = "MISUMI screw drive robot"\nlicense = "CC0-1.0"\nmodel = "robot.sc"\n\n[[template]]\npattern = "{raw}"\n'
-    for code, r in configurations(): manifest+=f'\n[rows."{code}"]\nsource = "{r["source"]}"\npage = "{r["page"]}"\nstatus = "verified"\n'
+    # SolidCraft reads [rows] by configuration name; every code of a geometry configuration cites the same row.
+    for name, r in geometry_configurations(): manifest+=f'\n[rows."{name}"]\nsource = "{r["source"]}"\npage = "{r["page"]}"\nstatus = "verified"\n'
     write_manifest(PKG/"generator.toml",manifest,{"raw":{"type":"text","min":1,"max":128,"escape":"[ -~]"}})
 def build():
     d=next(geometry_configurations())[1]
