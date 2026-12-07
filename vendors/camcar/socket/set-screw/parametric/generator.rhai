@@ -5,9 +5,19 @@ fn number(s) {
     if p.len()==2 {return p[0].parse_float()/p[1].parse_float();}
     s.parse_float()
 }
-fn normalize(s) {s.to_lower().replace(" ","").replace("\"","").replace("#","").replace("–","-")}
+fn normalize(s) {
+    s=s.to_lower();
+    s.replace(" ", "");
+    s.replace("\"", "");
+    s.replace("#", "");
+    s.replace("–", "-");
+    s
+}
 fn resolve(fields) {
-    let key=normalize(fields.raw).replace("torx-plus","torxplus");
+    let key=normalize(fields.raw);
+    key.replace("torx-plus","torxplus");
+    let bad=table("rejects",key);
+    if bad!=() {return refuse("invalid",bad.message);}
     let tpi="";
     if key.contains("socketsetscrew,") {
         let sides=key.split("socketsetscrew,");
@@ -18,7 +28,11 @@ fn resolve(fields) {
         if tail.len()!=2 {return refuse("invalid","Expected thread series");}
         let size=prefix[0].split("-");
         if size.len()==2 {tpi=size[1];}
-        let point=sides[1].replace("point","").replace("halfdog","half-dog").replace("externalknurledcup","external-knurled-cup").replace("internalknurledcup","internal-knurled-cup");
+        let point=sides[1];
+        point.replace("point","");
+        point.replace("halfdog","half-dog");
+        point.replace("externalknurledcup","external-knurled-cup");
+        point.replace("internalknurledcup","internal-knurled-cup");
         key="ss:";key+=size[0];key+=":";key+=series;key+=":";key+=point;key+=":";key+=tail[1];key+=":";key+=tail[0];
     }
     let p=key.split(":");

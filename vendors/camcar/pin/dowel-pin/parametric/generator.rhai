@@ -6,10 +6,18 @@ fn number(s) {
     s.parse_float()
 }
 fn g(n) { if n==n.floor() { n.to_int().to_string() } else { n.to_string() } }
-fn normalize(s) { s.to_lower().replace(" ", "").replace("\"", "").replace("#", "").replace("–", "-") }
+fn normalize(s) {
+    s=s.to_lower();
+    s.replace(" ", "");
+    s.replace("\"", "");
+    s.replace("#", "");
+    s.replace("–", "-");
+    s
+}
 fn resolve(fields) {
     let raw=fields.raw;
-    let key=normalize(raw).replace("torx-plus", "torxplus");
+    let key=normalize(raw);
+    key.replace("torx-plus", "torxplus");
     let original=key;
     key=alias(key);
     let pieces=key.split(":");
@@ -39,7 +47,8 @@ fn resolve(fields) {
     }
     if row==() { return refuse("invalid","No catalogue configuration for this code"); }
     let parameters=#{};
-    for (k,v) in row {
+    for k in row.keys() {
+        let v=row[k];
         if k.starts_with("v") {
             let value=v.to_float();
             if slope!=() { value+=delta*slope[k].to_float(); }
@@ -93,7 +102,7 @@ fn screw_alias(key) {
             let series=if prefix[1].contains("unc") {"unc"} else {"unf"};
             let tail=prefix[1].split(series);
             if tail.len()==2 {
-                let point=sides[1].replace("point","");
+                let point=sides[1]; point.replace("point","");
                 if point=="halfdog" {point="half-dog";}
                 if point=="externalknurledcup" {point="external-knurled-cup";}
                 if point=="internalknurledcup" {point="internal-knurled-cup";}
