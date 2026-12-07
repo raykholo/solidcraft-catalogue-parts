@@ -65,7 +65,7 @@ def sweep(generator, packages):
             except ValueError as error:
                 python = str(error)
             package = package_for(packages, line.code)
-            package_code = line.code + ''.join(' ' + key for key, enabled in line.opts.items() if enabled and key != 'rolled') + (' rolled' if line.opts.get('rolled') else '')
+            package_code = line.code + (' rolled' if line.opts.get('rolled') else '')
             matched = loaded[package].match(package_code.strip().upper())
             if matched is None:
                 # Legacy harnesses use the script's no_match text as a refusal.
