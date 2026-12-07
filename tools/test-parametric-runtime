@@ -2096,7 +2096,10 @@ class HarnessContracts(unittest.TestCase):
         self.assertEqual(len(columns), len(set(columns)))
         self.assertLess(len(columns), 256)
         self.assertEqual(sum(c["command"] == "solid.cylinder" for c in commands), 5)
-        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 32)
+        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 16)  # one cut per slot
+        holes = [c["params"].get("direction") for c in commands if c["command"] == "solid.hole"]
+        self.assertEqual(holes.count([1, 0, 0]), holes.count([-1, 0, 0]))  # each tap drills into the shaft from either end
+        self.assertEqual(len(holes), 48)
         for c in commands:
             if c["command"] == "sketch.create" and isinstance(c["params"]["plane"], dict):
                 self.assertTrue(all(isinstance(x, (int, float)) for axis in ("x_dir", "y_dir") for x in c["params"]["plane"][axis]))
