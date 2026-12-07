@@ -24,6 +24,6 @@ fn resolve(f) {
  if tap && ("acc" in f) && ["SP","UP"].contains(f.acc) {return refuse("invalid","Tapped rail is available only through precision grade P");}
  if tap && f.tap=="W" && ![15,20].contains(f.size) {return refuse("invalid","W tapped rail exists only for SHS15/20");}
  let on=if L>0{1}else{0};let t=if tap{on}else{0};let bore=if tap{0}else{on};let pat=if holes>1{1}else{0};
- let p=#{length:if L>0{L}else{1240},blocks:n,holes:if holes>1{holes}else{2},end:e,WR:r.WR,HR:r.HR,P:r.P,d:r.d,D:r.D,h:r.h,H:b.H,H1:b.H1,W:b.W,L:b.L,B:b.B,C:b.C,depth:b.M_depth,thread:b.M,rail_thread:r.S,tap_depth:if tap && f.tap=="W"{r.HR}else{r.hT},rail_on:on,tapped:t,block_pattern:if n>1{1}else{0},hole_pattern:pat,bore_on:bore,bore_pattern:bore*pat,tap_on:t,tap_pattern:t*pat};
+ let p=#{length:if L>0{L}else{1240},blocks:n,holes:if holes>1{holes}else{2},end:e,WR:r.WR,HR:r.HR,P:r.P,d:r.d,D:r.D,h:r.h,H:b.H,H1:b.H1,W:b.W,L:b.L,B:b.B,C:b.C,depth:b.M_depth,"thread":b.M,rail_thread:r.S,tap_depth:if tap && f.tap=="W"{r.HR}else{r.hT},rail_on:on,tapped:t,block_pattern:if n>1{1}else{0},hole_pattern:pat,bore_on:bore,bore_pattern:bore*pat,tap_on:t,tap_pattern:t*pat};
  #{configuration:"model",parameters:p}
 }

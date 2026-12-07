@@ -13,9 +13,17 @@ fn resolve(fields) {
   h=parse_float(tail[1].sub_string(1));
   if h!=r.Hmin && h!=r.Hmid && h!=r.Hmax { return refuse("invalid","Select a published crown H"); }
  } else if r.mode=="groove" {
-  if tail.len()!=4 || !tail[1].starts_with("X") || !tail[2].starts_with("Y") || !tail[3].starts_with("Z") { return refuse("invalid","Groove requires X/Y/Z"); }
+  let groove_shape=groove_shape(tail); if !groove_shape { return refuse("invalid","Groove requires X/Y/Z"); }
   x=parse_float(tail[1].sub_string(1)); y=parse_float(tail[2].sub_string(1));z=parse_float(tail[3].sub_string(1));
-  if x<r.Xmin || x>r.Xmax || y<r.Ymin || y>r.Ymax || z<r.Zmin || z>r.Zmax || abs(x*10-round(x*10))>0.000001 || abs(y*10-round(y*10))>0.000001 || abs(z*10-round(z*10))>0.000001 { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if x<r.Xmin { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if x>r.Xmax { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if y<r.Ymin { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if y>r.Ymax { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if z<r.Zmin { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if z>r.Zmax { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if abs(x*10-round(x*10))>0.000001 { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if abs(y*10-round(y*10))>0.000001 { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
+  if abs(z*10-round(z*10))>0.000001 { return refuse("invalid","Groove dimensions must use the catalogue ranges and 0.1 mm increments"); }
  } else if tail.len()!=1 { return refuse("invalid","Unsupported option"); }
  #{configuration:key, parameters:#{D:r.D,d:r.d,L:l,d1:r.d1,D1:r.D1,B:r.B,H:h,F:if r.F>0 {r.F}else{r.D+1},lip:if r.lip>0 {r.lip}else{2},X:x,Y:y,Z:z},properties:#{part_number:code,description:"MISUMI flat belt idler; crown interpolation, bearing internals and flange fasteners (appearance, approximate)",material:r.material},provenance:#{source:r.source,page:r.page}}
 }
@@ -26,3 +34,5 @@ fn fields(configuration,parameters) {
  if r.mode=="groove" {code+="-X"+parameters.X.to_string()+"-Y"+parameters.Y.to_string()+"-Z"+parameters.Z.to_string();}
  #{raw:code}
 }
+
+fn groove_shape(tail) { if tail.len()!=4 {return false;} let labels=["X","Y","Z"]; for i in 1..4 { let token=tail[i]; let label=labels[i-1]; if !token.starts_with(label) {return false;} } true }

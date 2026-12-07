@@ -177,7 +177,8 @@ fn tap_family(s) {                // T, C, Z, W: M (and N) after the length
         let fine=table("short_fine",D+"_"+a);
         if fine==() {return refuse("invalid","MSC thread not offered for this short shaft diameter (p.460)");}
         let mm=parse_float(a);s.tapped=true;s.M=mm;
-        s.taps.push(#{M:mm,face:0.0,dir:1,depth:2.0*mm,label:"left",designation:"M"+g(mm)+"x"+g(fine.pitch)});
+        let designation="M"+g(mm); designation+="x"; designation+=g(fine.pitch);
+        let tap=#{M:mm,face:0.0,dir:1,depth:2.0*mm,label:"left",designation:designation}; s.taps.push(tap);
         return s;
     }
     let ma = tok_arg(s, "M"); s.toks = tok_rest(s, "M");
@@ -588,20 +589,12 @@ fn fields(configuration, parameters) {
     let fam = "T"; if row != () { fam = row.family; }
     let o = positional_opts(p, fam);
     if has(["AN","AS","AFS","AD","AZ","AFD","AFZ","AQ","TN"],fam) {
-        o=[];
-        if fam=="AQ" {o.push(["B",ival(p.F)]);}
-        else {
-            o.push(["F",ival(p.F)]);
-            if has(["AFS","AFD","AFZ"],fam) {o.push(["M",ival(p.P)]);}
-            else {o.push(["B",if fam=="TN" && val(p.P)==to_i(configuration).to_float() && val(p.B)>0.0 {ival(p.F)} else {ival(p.B)}]);o.push(["P",ival(p.P)]);}
-        }
-        if has(["AD","AZ","AFD","AFZ"],fam) {o.push(["N",gv(p.m_right)]);}
-        if fam=="TN" {o.push(["J",ival(p.J)]);}
+        o=thread_opts(p,fam,configuration);
     }
     for x in flat_opts(p) { o.push(x); }
     if val(p.rc)>=0.0 {
-        if val(p.ry)>=0.0 {o.push(["WRC",ival(p.rc)]);o.push(["Y",g(val(p.L)-val(p.ry)-val(p.rb))]);}
-        else {o.push(["RC",ival(p.rc)]);}
+        if val(p.ry)>=0.0 {let rc=ival(p.rc); o.push(["WRC",rc]); let y=val(p.L)-val(p.ry)-val(p.rb); let gy=g(y); o.push(["Y",gy]);}
+        else {let rc=ival(p.rc); o.push(["RC",rc]);}
     }
     #{ type: name.sub_string(2), d: to_i(configuration), length: val(p.L), opts: option_text(o) }
 }
@@ -640,10 +633,8 @@ fn threaded_family(s) {
         F=B.to_int();B-=2.0*pitch.pitch;
     } else {
         if F<trule("fmin") || F>trule("fmax_factor")*P { return refuse("invalid", "F outside 2 <= F <= P x 5"); }
-        let gap=if P<=6 {trule("b_gap_small")} else if P<=10 {trule("b_gap_medium")} else {trule("b_gap_large")};
-        if B!=0.0 && (B<trule("pitch_min_factor")*pitch.pitch || B>F-gap) {
-            if !(fam=="TN" && D==P && B==F.to_float()) { return refuse("invalid", "B requires pitch x 3 <= B <= F minus the catalogue thread relief allowance, or B0"); }
-        }
+        let gap=thread_gap(P);
+        check_thread_b(B,F,gap,pitch,fam,D,P);
         if fam=="TN" && D==P && B==F.to_float() {B=F-2.0*pitch.pitch;}
     }
     let N=0;
@@ -665,6 +656,13 @@ fn threaded_family(s) {
     s=thread_alterations(s,row);
     s
 }
+
+fn check_thread_b(B,F,gap,pitch,fam,D,P) {
+        if B!=0.0 && (B<trule("pitch_min_factor")*pitch.pitch || B>F-gap) {
+            if !full_taper(fam,D,P,B,F) { return refuse("invalid", "B requires pitch x 3 <= B <= F minus the catalogue thread relief allowance, or B0"); }
+        }
+}
+
 fn thread_alterations(s,row) {
     let plain=[];let rc=[];let rcseen=false;let toks=s.toks;let i=0;
     while i<toks.len() {
@@ -672,20 +670,7 @@ fn thread_alterations(s,row) {
         if rt.starts_with("PMC") || rt.starts_with("PMS") || rt.starts_with("MMC") || rt.starts_with("MMS") || rt.starts_with("NSC") {return refuse("not_modelled","fine-thread alteration requires the pitch selection table referenced at printed page 04-046, absent from the supplied pages");}
         if rt.starts_with("KC") {return refuse("not_modelled","KC keyway section dimensions are not printed on these pages; no inferred keyway geometry");}
         if t[0]=="RC" || t[0]=="WRC" {
-            if rcseen {return refuse("invalid","RC and WRC cannot be combined or repeated");}rcseen=true;
-            if s.D<10 || s.D>30 {return refuse("invalid","RC/WRC applies only to D10-30");}
-            let both=t[0]=="WRC";let pos=to_i(t[1]);let positions=[pos.to_float()];
-            if both {
-                if i>=toks.len() || toks[i][0]!="Y" {return refuse("invalid","WRC needs Y<position>");}
-                positions.push(s.L-to_i(toks[i][1]));i+=1;
-            }
-            let b1=if s.D<=20 {trule("rc_b1_small")} else if s.D==25 {trule("rc_b1_25")} else {trule("rc_b1_30")};
-            let h=if s.D==10 {trule("rc_h_small")} else {trule("rc_h_large")};
-            for k in 0..positions.len() {
-                let p=positions[k];let xx=if k==0 {p}else{p-b1};
-                if xx<0.0 || xx+b1>s.L || ((row.flat==1 || both) && (if k==0 {pos.to_float()} else{s.L-p})<2.0) {return refuse("invalid","RC/WRC position does not fit in L or violates minimum position 2");}
-                for axis in ["Y","Z"] {rc.push(#{kind:"rc",x0:xx,x1:xx+b1,axis:axis,depth:h,r:s.D.to_float()/2.0});}
-            }
+            let result=thread_rc(s,row,t,toks,i,rc,rcseen); rc=result.rc;i=result.i;rcseen=true;
         } else {plain.push(t);}
     }
     s.toks=plain;
@@ -698,7 +683,7 @@ fn thread_alterations(s,row) {
     if fam=="AQ" && has(names,"LKC") {return refuse("invalid","LKC is not offered for equal-diameter threaded shafts");}
     if row.flat==1 && !has(names,"SC") {return refuse("invalid","this threaded family requires SC<position>");}
     if has(["AN","AD","AZ","AFD","AFZ","AQ"],fam) {
-        for t in plain {if fam!="AQ" && (t[0]=="FC" || t[0]=="WFC") && to_i(t[1])>3*D {return refuse("invalid","FC/WFC must not exceed 3 x D for this family");}}
+        for t in plain {check_thread_flat(t,fam,D);}
         if has(names,"A") && !has(names,"WFC") {return refuse("invalid","FC is positioned from the right end with E");}
     }
     if has(["AS","AFS","AZ","AFZ","AD"],fam) && has(names,"WSC") {return refuse("invalid","WSC is not offered for this threaded family");}
@@ -713,11 +698,63 @@ fn thread_alterations(s,row) {
     for f in rc {s.flats.push(f);}
     let spans=[];
     for f in s.flats {
-        let exists=false;for pair in spans {if pair[0]==f.x0.to_float() && pair[1]==f.x1.to_float() {exists=true;}}
-        if !exists {spans.push([f.x0.to_float(),f.x1.to_float(),"flat"]);}
+        spans=add_flat_span(spans,f);
     }
     for t in s.taps {spans.push([s.L-t.depth,s.L,"tap"]);}
     spans.sort(|a,b| cmp_span(a,b));
-    for i in 0..(spans.len()-1) {if spans[i+1][0]-spans[i][1]<=2.0 {return refuse("invalid","machined parts require more than 2 mm spacing");}}
+    for i in 0..(spans.len()-1) {check_thread_spacing(spans,i);}
     s
 }
+
+fn thread_opts(p,fam,configuration) { let o=[];
+        o=[];
+        if fam=="AQ" {o.push(["B",ival(p.F)]);}
+        else {
+            o.push(["F",ival(p.F)]);
+            if has(["AFS","AFD","AFZ"],fam) {let pp=ival(p.P);o.push(["M",pp]);}
+            else { let b=thread_b(p,fam,configuration); o.push(["B",b]); let pp=ival(p.P); o.push(["P",pp]); }
+        }
+        if has(["AD","AZ","AFD","AFZ"],fam) {o.push(["N",gv(p.m_right)]);}
+        if fam=="TN" {o.push(["J",ival(p.J)]);}
+
+o
+}
+
+fn thread_b(p,fam,configuration) { let d=to_i(configuration).to_float(); if fam=="TN" && val(p.P)==d && val(p.B)>0.0 {ival(p.F)} else {ival(p.B)} }
+
+fn thread_gap(P) {if P<=6 {return trule("b_gap_small");} if P<=10 {return trule("b_gap_medium");} trule("b_gap_large")}
+
+fn full_taper(fam,D,P,B,F) {fam=="TN" && D==P && B==F.to_float()}
+
+fn thread_rc(s,row,t,toks,i,rc,rcseen) {
+            if rcseen {return refuse("invalid","RC and WRC cannot be combined or repeated");}rcseen=true;
+            if s.D<10 || s.D>30 {return refuse("invalid","RC/WRC applies only to D10-30");}
+            let both=t[0]=="WRC";let pos=to_i(t[1]);let positions=[pos.to_float()];
+            if both {
+                if i>=toks.len() || toks[i][0]!="Y" {return refuse("invalid","WRC needs Y<position>");}
+                positions.push(s.L-to_i(toks[i][1]));i+=1;
+            }
+            let b1=if s.D<=20 {trule("rc_b1_small")} else if s.D==25 {trule("rc_b1_25")} else {trule("rc_b1_30")};
+            let h=if s.D==10 {trule("rc_h_small")} else {trule("rc_h_large")};
+            for k in 0..positions.len() {
+                rc=rc_position(rc,s,row,positions,k,pos,b1,h,both);
+            }
+#{rc:rc,i:i}
+}
+
+fn rc_position(rc,s,row,positions,k,pos,b1,h,both) {
+                let p=positions[k];let xx=if k==0 {p}else{p-b1};
+                let edge=if k==0 {pos.to_float()} else {s.L-p}; let too_close=(row.flat==1 || both) && edge<2.0; if xx<0.0 || xx+b1>s.L || too_close {return refuse("invalid","RC/WRC position does not fit in L or violates minimum position 2");}
+                let end=xx+b1; let radius=s.D.to_float()/2.0; for axis in ["Y","Z"] {let flat=#{kind:"rc",x0:xx,x1:end,axis:axis,depth:h,r:radius};rc.push(flat); }
+rc
+}
+
+fn check_thread_flat(t,fam,D) {if fam!="AQ" && (t[0]=="FC" || t[0]=="WFC") && to_i(t[1])>3*D {return refuse("invalid","FC/WFC must not exceed 3 x D for this family");}}
+
+fn add_flat_span(spans,f) {
+        let exists=false;for pair in spans {if pair[0]==f.x0.to_float() && pair[1]==f.x1.to_float() {exists=true;}}
+        if !exists {spans.push([f.x0.to_float(),f.x1.to_float(),"flat"]);}
+spans
+}
+
+fn check_thread_spacing(spans,i) {let a=spans[i]; let b=spans[i+1]; if b[0]-a[1]<=2.0 {return refuse("invalid","machined parts require more than 2 mm spacing");}}
