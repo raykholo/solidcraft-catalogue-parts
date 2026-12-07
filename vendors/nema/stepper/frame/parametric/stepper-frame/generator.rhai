@@ -13,7 +13,8 @@ fn resolve(fields) {
     let p = #{};
     for key in ["square","spacing","pilot","pilot_h","shaft","shaft_l","flat_l","flat_height","rear_l","hole","hole_depth"] { p[key] = r[key]; }
     p.length = l; p.flat = if opt == "D" { 1 } else { 0 }; p.rear = if opt == "DS" { 1 } else { 0 };
-    #{configuration: bits[0], parameters: p, properties: #{part_number: `NEMA${bits[0]}-${l}-${opt}`, description: "NEMA mounting interface; plain body envelope", material: "Unspecified", surface: ""}}
+    let part_number=`NEMA${bits[0]}-${l}-${opt}`;
+    #{configuration: bits[0], parameters: p, properties: #{part_number: part_number, description: "NEMA mounting interface; plain body envelope", material: "Unspecified", surface: ""}}
 }
 fn fields(configuration, parameters) { #{raw: `NEMA${configuration}-${parameters.length}-R`} }
 fn no_match(raw) { return refuse("invalid", "Use NEMA frames 17 and 23"); }

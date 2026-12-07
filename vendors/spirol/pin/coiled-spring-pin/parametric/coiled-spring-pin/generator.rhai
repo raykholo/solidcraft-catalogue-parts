@@ -26,7 +26,7 @@ fn selected(key, length, material, finish) {
     let L=length*factor;
     let name=""; let finish_name="";
     if special {
-        name="SPIROL316:"+g(r.nominal)+"X"+g(length);
+        name="SPIROL316:";name+=g(r.nominal);name+="X";name+=g(length);
         finish_name="Special 316 selection; no ordering identifier printed";
     } else {
         let f=table("finishes",finish);
@@ -37,7 +37,7 @@ fn selected(key, length, material, finish) {
         if finish=="T" && r.nominal.to_float()>=table("finish_limits",r.units,"zinc_diameter_exclusive").to_float() {
             return refuse("invalid","Electroplated zinc is unavailable at or above 8 mm or .312 inch (p.13).");
         }
-        name="CLDP"+g(r.nominal)+"X"+g(length)+r.duty+material+finish;
+        name="CLDP";name+=g(r.nominal);name+="X";name+=g(length);name+=r.duty;name+=material;name+=finish;
         finish_name=f.name;
     }
     let mat=table("materials",material,"name");
@@ -47,7 +47,8 @@ fn selected(key, length, material, finish) {
     }
     let description="SPIROL "+name+"; "+mat+"; "+finish_name+". Pre-installation solid envelope at D maximum; recommended hole "+outputs.hole_min+" to "+outputs.hole_max+" mm. Coil and bore omitted; swaged blend replaced by straight cones (appearance, approximate).";
     outputs.description=description;
-    #{configuration:key+"-"+material,parameters:#{length:g(L)+" mm",finish_index:if special {"-1"} else {table("finishes",finish,"index").to_string()}},
+    let finish_index="-1"; if !special { finish_index=table("finishes",finish,"index").to_string(); }
+    #{configuration:key+"-"+material,parameters:#{length:g(L)+" mm",finish_index:finish_index},
       properties:#{part_number:name,description:description,material:mat,outputs:outputs,
                    facts:#{size_key:key,length:g(length),material:material,finish:finish}}}
 }

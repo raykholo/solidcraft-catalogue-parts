@@ -19,7 +19,7 @@ fn resolve(fields) {
         let size=prefix[0].split("-");
         if size.len()==2 {tpi=size[1];}
         let point=sides[1].replace("point","").replace("halfdog","half-dog").replace("externalknurledcup","external-knurled-cup").replace("internalknurledcup","internal-knurled-cup");
-        key="ss:"+size[0]+":"+series+":"+point+":"+tail[1]+":"+tail[0];
+        key="ss:";key+=size[0];key+=":";key+=series;key+=":";key+=point;key+=":";key+=tail[1];key+=":";key+=tail[0];
     }
     let p=key.split(":");
     if p.len()!=6 || p[0]!="ss" {return refuse("invalid","Expected SS:size:series:point:drive:length");}
@@ -55,7 +55,7 @@ fn resolve(fields) {
     if point==4 {required=dog_length+min(radius-dog,(length-dog_length)/4.0);}
     if required+depth>=length {return refuse("invalid","Catalogue point and socket dimensions do not fit this length; dimensional tables do not imply availability");}
     let parameters=coordinates(radius,length,tip,dog,dog_length,oval,angle,depth,socket,min(pitch*rules.chamfer_pitch_fraction,length/8.0),tip*rules.cup_depth_fraction,pitch);
-    parameters.thread=row.thread;
+    parameters["thread"]=row["thread"];
     parameters.point=if point>=5 {"0"} else {point.to_string()};
     parameters.drive=drive.to_string();parameters.knurl=point.to_string();
     #{configuration:row.configuration,parameters:parameters,properties:#{part_number:fields.raw}}

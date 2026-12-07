@@ -43,10 +43,10 @@ fn resolve(fields) {
         else { fail(expected()); }
         if table("head",size)==() && size.contains("-") {
             let parts=size.split("-");let ts=parts[0];
-            if parts.len()==3 { ts=parts[0]+"-"+parts[1]; }
-            if table("head",ts)==() && !ts.starts_with("N") { let nominal=table("nominals",g(number(ts))); if nominal!=() { ts=nominal.size; } }
+            if parts.len()==3 { ts=parts[0];ts+="-";ts+=parts[1]; }
+            ts=normalize_size(ts);
             let tpi=parts[parts.len()-1];
-            let threadsize=ts; if shoulder { let n=table("neck_index",ts); if n!=() { threadsize=n.thread_size; } }
+            let threadsize=thread_size(ts,shoulder);
             let t=table("tpi_index",threadsize+"|"+tpi);
             if t==() { fail("Thread designation is not published for this size"); }
             size=ts;series=t.series;
@@ -68,7 +68,7 @@ fn resolve(fields) {
     if shoulder {
         ok=ok && ((tick>=4 && tick<=12 && tick%2==0) || (tick>12 && tick<=80 && tick%4==0) || (tick>80 && tick%8==0));
     }
-    let key=size+"|"+series+"|"+drive;
+    let key=size;key+="|";key+=series;key+="|";key+=drive;
     if !shoulder { key+="|"+tick.to_string(); }
     let row=table("catalog",key);
     if !ok || row==() { fail("Length is not on the catalogue standard-length increments"); }
@@ -79,7 +79,7 @@ fn resolve(fields) {
     let divisor=gcd(tick,16);let frac=(tick/divisor).to_string()+"/"+(16/divisor).to_string();
     let dr=if drive=="HEX" { "Hex" } else { "TORX PLUS Drive" };
     let t=table("thread_index",ts+"|"+series);
-    let desc=dr+" "+table("meta","product","value")+"; "+size+"; "+t.designation+"; "+frac+" in; "+material+"; "+surface;
+    let desc=dr;desc+=" ";desc+=table("meta","product","value");desc+="; "+size+"; "+t.designation+"; "+frac+" in; "+material+"; "+surface;
     #{configuration:row.configuration,parameters:parameters,properties:#{part_number:raw,description:desc,material:material,surface:surface,size:size,series:series,drive:drive,mat:mat,zinc:zinc,length:L}}
 }
 fn fields(configuration,parameters) {
@@ -87,6 +87,10 @@ fn fields(configuration,parameters) {
     let parts=configuration.split("|");let prefix=table("meta","prefix","value");
     let l="0.75";
     if prefix=="CC" { l=g(parse_float(parts[3])/16.0); }
-    else if parameters.length!=() { l=g(parse_float(parameters.length.split(" ")[0])/25.4); }
-    #{raw:prefix+":"+parts[0]+":"+parts[1]+":"+l+":"+parts[2]+":ALLOY"}
+    else if parameters.length!=() { let length_parts=parameters.length.split(" "); l=g(parse_float(length_parts[0])/25.4); }
+    let raw=prefix+":";raw+=parts[0];raw+=":";raw+=parts[1];raw+=":";raw+=l;raw+=":";raw+=parts[2];raw+=":ALLOY"; #{raw:raw}
 }
+
+fn normalize_size(ts) { if table("head",ts)==() && !ts.starts_with("N") { let key=g(number(ts)); let row=table("nominals",key); if row!=() {return row.size;} } ts }
+
+fn thread_size(ts,shoulder) { if shoulder {let row=table("neck_index",ts); if row!=() {return row.thread_size;}} ts }
