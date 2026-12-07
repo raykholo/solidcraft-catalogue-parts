@@ -56,7 +56,8 @@ fn resolve(f) {
             if value<10 || value>6*row.d { return fail(); }
             if head=="F" {params.left=value;} else {params.right=value;}
         } else if (option=="SP" || option=="SH") && family=="sprocket-roller" {
-            if option=="SH" && !row.type.ends_with("SS") {return fail();}
+            let stainless=row.type.ends_with("SS");
+            if option=="SH" && !stainless {return fail();}
             params[option]=1;
         } else if (option=="ML" || option=="MR") && family=="free-roller" && row.mode!="C" {
             params[option]=1;
@@ -75,7 +76,9 @@ fn fields(configuration,parameters) {
     if family=="placon-roller" {code+="-"+parameters.length;}
     if family=="free-roller" || family=="sprocket-roller" {
         let words=configuration.split("-");
-        code=words[0]+"-"+words[1]+"-"+parameters.length+"-"+words[2]+"-"+words[3];
+        code=words[0]+"-"+words[1];
+        code+="-"+parameters.length;
+        code+="-"+words[2]+"-"+words[3];
         let row=table("configs",configuration);
         if parameters.left!=g(row.left) {code+="-F"+parameters.left;}
         if parameters.right!=g(row.right) {code+="-T"+parameters.right;}
