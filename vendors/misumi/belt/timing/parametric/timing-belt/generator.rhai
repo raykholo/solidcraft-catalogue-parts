@@ -54,6 +54,7 @@ fn resolve(fields) {
       pitch: g(row.pitch) + " mm", width: g(width.width) + " mm",
       thickness: g(row.thickness) + " mm", tooth_height: g(row.tooth_height) + " mm",
       teeth: teeth.to_string(), repeats: repeats.to_string()}, properties: #{part_number: code,
-      description: description, material: "Chloroprene rubber; glass fiber core", surface: ""}}
+      description: description, material: "Chloroprene rubber; glass fiber core", surface: "",
+      source: row.source, page: row.page}}
 }
 fn fields(configuration, parameters) { #{raw: configuration} }

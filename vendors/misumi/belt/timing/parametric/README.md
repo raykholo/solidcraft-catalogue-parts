@@ -5,7 +5,8 @@ configuration table and the cited resolver tables, then runs the standard
 faithfulness harness. The 9,847 catalogue length/width combinations share nine suppression configurations
 (ten rows if Default remains). Rows select only the group size and remainder.
 The resolver supplies all four section dimensions, tooth count and repeat count
-as per-code parameter expressions. Code-level citations remain in generator.toml. Five grouped sector alternatives
+as per-code parameter expressions, and returns the code's citation (its profile's source and page
+in profiles.csv) with it; generator.toml has no per-code rows. Five grouped sector alternatives
 and only the catalogue remainder variants replace the per-count rings. Each
 solid circular pattern has at most 500 instances; sector cuts retain the original
 root chords and tooth vertices.

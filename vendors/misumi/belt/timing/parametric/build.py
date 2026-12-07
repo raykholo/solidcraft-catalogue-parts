@@ -2,7 +2,6 @@
 
 Grouped sector cuts preserve the original polygon with at most 500 instances.
 """
-import json
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -120,14 +119,10 @@ def write_tables():
     write_csv(PKG/'tables'/'widths.csv', ['key','width','source','page','status'],
               [[profile+':'+nominal,r['width'],r['source'],r['page'],r['status']] for (profile,nominal),r in belt.WIDTHS.items()])
     (PKG/'tables'/'codes.csv').unlink(missing_ok=True)
-    # Keep code-level citations even though geometry rows are shared.
+    # SolidCraft reads [rows] by configuration name, and the nine topology rows carry no catalogue dimension.
+    # A code's citation is its profile's (profiles.csv); the resolver returns it with the code.
     manifest = PKG / 'generator.toml'
-    text = manifest.read_text().split('\n[rows.')[0].rstrip() + '\n'
-    for b in parts:
-        text += (f'\n[rows.{json.dumps(b.code)}]\n'
-                 f'source = {json.dumps(b.source)}\npage = {json.dumps(b.page)}\n'
-                 f'status = {json.dumps(belt.PROFILES[b.profile]["status"])}\n')
-    manifest.write_text(text)
+    manifest.write_text(manifest.read_text().split('\n[rows.')[0].rstrip() + '\n')
 
 if __name__ == '__main__':
     build()

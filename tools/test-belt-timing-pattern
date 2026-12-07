@@ -17,10 +17,13 @@ class PatternPlan(unittest.TestCase):
         self.assertLess(len(rows) + 1, 2000)
         self.assertEqual(len(rows), len({(topology(b.teeth)[0], topology(b.teeth)[2]) for b in parts}))
         manifest = Path(__file__).resolve().parents[1] / 'vendors/misumi/belt/timing/parametric/timing-belt/generator.toml'
-        citations = tomllib.loads(manifest.read_text())['rows']
-        self.assertEqual(set(citations), {b.code for b in parts})
+        # SolidCraft reads [rows] by configuration name and refuses a package file over 256 KB.
+        self.assertLessEqual(len(manifest.read_bytes()), 256 * 1024)
+        self.assertNotIn('rows', tomllib.loads(manifest.read_text()))
+        # A code's citation is its profile's, which the resolver returns from profiles.csv.
         for b in parts:
-            self.assertEqual(citations[b.code], dict(source=b.source, page=b.page, status=belt.PROFILES[b.profile]['status']))
+            profile = belt.PROFILES[b.profile]
+            self.assertEqual((b.source, b.page), (profile['source'], profile['page']))
         for _, values in rows:
             self.assertEqual(set(values), {'suppress:'+f for f in features})
 
