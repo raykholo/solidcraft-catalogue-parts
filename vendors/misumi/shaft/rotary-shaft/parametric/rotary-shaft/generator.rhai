@@ -20,9 +20,10 @@ fn keyway(a,x,n,d,label) {let r=dim(d);if r.key_b==0 {fail("keyway diameter has 
 fn floats(text) {let out=[];for a in text.split("|") {out.push(parse_float(a));}out}
 fn add_option(o,s) {let t=token(s);let k=t[0];if k=="G" && "KFC" in o {k="KG";}if k in o {fail("duplicate option "+k);}o[k]=t[1];o}
 fn split_required(r) {let required=[];for k in r.required.to_string().split("|") {if k!="" {required.push(k);}}required}
+fn add_parents(parents,a) {for i in 1..a.len() {let child=a[i];parents[child]=a[0];}parents}
 fn option_rules(fam,required) {
  let groups=table("rules",fam,"groups").split(" ");let allowed=required;let parents=#{};
- for group in groups {let a=group.split(":");allowed.push(a[0]);for i in 1..a.len() {allowed.push(a[i]);parents[a[i]]=a[0];}}
+ for group in groups {let a=group.split(":");allowed+=a;parents=add_parents(parents,a);}
  #{groups:groups,allowed:allowed,parents:parents}
 }
 fn tap_required(required) {let rr=[];for k in required {let kk=k;if k=="M" {kk="MD";}rr.push(kk);}rr}
@@ -40,9 +41,15 @@ fn required_step(k,fam) {
  pn("integer_step")
 }
 fn alteration_step(fam,head,k) {let st=table("alterations",fam+":"+head,"step");if k=="AG" {return pn("angle_step");}st}
+fn check_group_key(o,fam,head,k) {
+ if !(k in o) {fail(head+" requires "+k);}
+ if k=="LKC" {return;}
+ let step=alteration_step(fam,head,k);
+ inc(o[k],step);
+}
 fn check_group(o,fam,group) {
  let a=group.split(":");if !(a[0] in o) {return;}
- for k in a {if !(k in o) {fail(a[0]+" requires "+k);}if k!="LKC" {inc(o[k],alteration_step(fam,a[0],k));}}
+ for k in a {check_group_key(o,fam,a[0],k);}
 }
 fn check_orphan(o,required,groups,k) {
  if !(k in o) || k in required {return;}
@@ -180,12 +187,14 @@ fn wrench(s) {
  let sl=main_slot(s.slots,x,n,D,(D-w)/2,D,"SC upper",0,L);
  s.slots=main_slot(sl,x,n,D,(D-w)/2,D,"SC lower",180,L);s
 }
+fn kwc_pair(sl,x,n,D,t,L) {sl=main_slot(sl,x,n,D,t,D,"KWC",0,L);main_slot(sl,x,n,D,t,D,"KWC",180,L)}
 fn kwc(s) {
  let o=s.o;if !("KWC" in o) {return s;}
  let D=s.D;let L=s.L;let n=o.KWC;let w=s.d.kwc_w;
- if w==0 || L>pn("kwc_length_max") || n>min(o.B,o.S)-s.d.groove_m {fail("KWC outside catalogue limits");}
- let sl=s.slots;
- for x in [0,L-n] {sl=main_slot(sl,x,n,D,(D-w)/2,D,"KWC",0,L);sl=main_slot(sl,x,n,D,(D-w)/2,D,"KWC",180,L);}
+ let room=min(o.B,o.S)-s.d.groove_m;
+ if w==0 || L>pn("kwc_length_max") || n>room {fail("KWC outside catalogue limits");}
+ let t=(D-w)/2;let sl=s.slots;
+ for x in [0,L-n] {sl=kwc_pair(sl,x,n,D,t,L);}
  s.slots=sl;s
 }
 fn undercut(s) {
@@ -214,22 +223,38 @@ fn end_tap(s,k) {
 fn end_taps(s) {for k in ["PM","QM"] {if k in s.o {s.taps=end_tap(s,k);}}s}
 // Stable insertion sort by start, end, then label, matching Python's tuple sort.
 fn span_before(a,b) {if a[0]!=b[0] {return a[0]<b[0];}if a[1]!=b[1] {return a[1]<b[1];}a[2]<=b[2]}
-fn sort_spans(spans) {
- for i in 1..spans.len() {let j=i;while j>0 && !span_before(spans[j-1],spans[j]) {let a=spans[j-1];spans[j-1]=spans[j];spans[j]=a;j-=1;}}
+fn swap_back(spans,j) {let a=spans[j-1];spans[j-1]=spans[j];spans[j]=a;spans}
+fn in_order(spans,j) {let a=spans[j-1];let b=spans[j];span_before(a,b)}
+fn sink(spans,i) {
+ let j=i;
+ while j>0 {if in_order(spans,j) {break;}spans=swap_back(spans,j);j-=1;}
  spans
 }
+fn sort_spans(spans) {for i in 1..spans.len() {spans=sink(spans,i);}spans}
 fn check_gap(fam,a,b) {
  if a[2].starts_with("SC") && b[2].starts_with("SC") {return;}
  if b[0]-a[1]>=pn("clearance") {return;}
  if fam=="keys" && (a[2].ends_with("base") || b[2].ends_with("base")) {return;}
  fail("machining needs at least 2 mm clearance");
 }
+fn span_of(a,label) {let start=a[0];let end=start+a[1];[start,end,label]}
+fn spaced_slot(D,a) {
+ if a[4]!=D {return false;}
+ let label=a[5];
+ !(label in ["SC lower","SFC angled","KWC"])
+}
+fn add_slot_span(spans,D,a) {
+ if !spaced_slot(D,a) {return spans;}
+ let span=span_of(a,a[5]);spans.push(span);spans
+}
+fn add_groove_span(spans,a) {let span=span_of(a,a[4]);spans.push(span);spans}
+fn check_pair(fam,spans,i) {let a=spans[i-1];let b=spans[i];check_gap(fam,a,b);}
 fn check_spacing(s) {
  let spans=[];
- for a in s.slots {if a[4]==s.D && !(a[5] in ["SC lower","SFC angled","KWC"]) {spans.push([a[0],a[0]+a[1],a[5]]);}}
- for a in s.grooves {spans.push([a[0],a[0]+a[1],a[4]]);}
+ for a in s.slots {spans=add_slot_span(spans,s.D,a);}
+ for a in s.grooves {spans=add_groove_span(spans,a);}
  spans=sort_spans(spans);
- for i in 1..spans.len() {check_gap(s.fam,spans[i-1],spans[i]);}
+ for i in 1..spans.len() {check_pair(s.fam,spans,i);}
 }
 fn resolve(fields) {
  let code=fields.raw; code.trim(); code=code.to_upper();let tokens=code.split("-");
@@ -260,18 +285,28 @@ fn resolve(fields) {
  let parameters=geometry_parameters(shape);
  #{configuration:"base",parameters:parameters,properties:#{part_number:code,material:r.material,surface:r.surface,description:description(shape),shape:shape}}
 }
-fn put_item(p,pre,cols,a) {for j in 0..cols.len() {p[pre+cols[j]]=g(a[j])+" mm";}p}
+fn put_cell(p,key,v) {let text=g(v)+" mm";p[key]=text;p}
+fn put_item(p,pre,cols,a) {for j in 0..cols.len() {let key=pre+cols[j];p=put_cell(p,key,a[j]);}p}
+fn put_slot(p,pre,cols,items,i) {
+ let key=pre+"on";
+ if i>=items.len() {p[key]="0";return p;}
+ p[key]="1";
+ put_item(p,pre,cols,items[i])
+}
+fn put_tag(p,s,tag) {
+ let cols=table("model",tag,"columns").split("|");let count=table("model",tag,"count").to_int();let items=s[tag];
+ for i in 0..count {let pre=tag+g(i)+"_";p=put_slot(p,pre,cols,items,i);}
+ p
+}
+// Slot angle is converted to unitless direction coefficients, not an angle expression.
+fn put_angle(p,i,degrees) {
+ let a=degrees*pn("radians_per_degree");let pre="slots"+g(i);
+ p[pre+"_co"]=cos(a).to_string();p[pre+"_si"]=sin(a).to_string();p
+}
 fn geometry_parameters(s) {
  let p=#{raw:"'"+s.code+"'"};
- for tag in ["segments","grooves","slots","taps","chamfers"] {
-  let cols=table("model",tag,"columns").split("|");let count=table("model",tag,"count").to_int();let items=s[tag];
-  for i in 0..count {
-   let pre=tag+g(i)+"_";let on="0";if i<items.len() {on="1";}p[pre+"on"]=on;
-   if i<items.len() {p=put_item(p,pre,cols,items[i]);}
-  }
- }
- // Slot angle is converted to unitless direction coefficients, not an angle expression.
- for i in 0..s.slots.len() {let a=s.slots[i][6]*pn("radians_per_degree");p["slots"+g(i)+"_co"]=cos(a).to_string();p["slots"+g(i)+"_si"]=sin(a).to_string();}
+ for tag in ["segments","grooves","slots","taps","chamfers"] {p=put_tag(p,s,tag);}
+ for i in 0..s.slots.len() {let slot=s.slots[i];p=put_angle(p,i,slot[6]);}
  p
 }
 fn fields(configuration,p) {#{raw:p.raw.sub_string(1,p.raw.len()-2)}}
@@ -281,9 +316,17 @@ fn fmt3(x) {
  let sign="+";if x<0 {sign="-";}
  sign+v.sub_string(0,v.len()-3)+"."+v.sub_string(v.len()-3,3)
 }
+fn lkc_tolerance(L) {
+ let key="lkc_long";if L<pn("lkc_break") {key="lkc_short";}
+ let v=g(pn(key));
+ "; LKC length tolerance +/-"+v+" mm"
+}
 fn description(s) {
  let r=s.row;
  let tolerance="";
- if "LKC" in s.options {let key="lkc_long";if s.L<pn("lkc_break") {key="lkc_short";}tolerance="; LKC length tolerance +/-"+g(pn(key))+" mm";}
- "MISUMI rotary shaft "+s.code+"; "+r.material+"; "+r.surface+"; D "+r.tolerance+" "+fmt3(r.tol_upper)+"/"+fmt3(r.tol_lower)+" mm"+tolerance+"; unspecified edges (appearance, approximate) omitted"
+ if "LKC" in s.options {tolerance=lkc_tolerance(s.L);}
+ let text="MISUMI rotary shaft "+s.code+"; "+r.material+"; "+r.surface;
+ text+="; D "+r.tolerance+" "+fmt3(r.tol_upper)+"/"+fmt3(r.tol_lower)+" mm";
+ text+=tolerance+"; unspecified edges (appearance, approximate) omitted";
+ text
 }
