@@ -307,8 +307,14 @@ fn geometry_parameters(s) {
  let p=#{raw:"'"+s.code+"'"};
  for tag in ["segments","grooves","slots","taps","chamfers"] {p=put_tag(p,s,tag);}
  for i in 0..s.slots.len() {let slot=s.slots[i];p=put_angle(p,i,slot[6]);}
+ let lo=near_end(s.segments);
+ for i in 0..s.taps.len() {p=put_dir(p,i,s.taps[i],lo);}
  p
 }
+// Taps sit at an end of the shaft: 1 drills +X from the near end, -1 drills -X from the far end.
+fn lower(lo,v) {if v<lo {v} else {lo}}
+fn near_end(segments) {let lo=segments[0][0];for seg in segments {lo=lower(lo,seg[0]);}lo}
+fn put_dir(p,i,tap,lo) {let key="taps"+g(i)+"_dir";p[key]=if tap[0]<=lo {"1"} else {"-1"};p}
 fn fields(configuration,p) {#{raw:p.raw.sub_string(1,p.raw.len()-2)}}
 fn no_match(raw) {fail("expected E-<type><D>-<L>[-options]")}
 fn fmt3(x) {

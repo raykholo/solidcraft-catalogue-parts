@@ -33,6 +33,7 @@ def commands():
                 value={'x':0,'n':100 if tag=='segments' else 1,'d':50,'outer':50,'b':2,'t':1.2,'m':3,'depth':6,'c':2}[col]
                 param(p+col,value)
             if tag=='slots':param(p+'co',1,'');param(p+'si',0,'')
+            if tag=='taps':param(p+'dir',1,'')
     def on(p):return {'type':'parameter','parameter':p+'on','operator':'eq','expression':'1'}
     # The first cylinder is permanent; every valid code contains at least one section.
     add('solid.cylinder',diameter='segments0_d',height='segments0_n',base=['segments0_x',0,0],axis='X',operation='new',body_name='Shaft',name='Section 0')
@@ -59,10 +60,14 @@ def commands():
     sizes=sorted({float(m) for r in sh.FAMILIES.values() for m in r['tap_choices'].split('|') if m and m!='2.6'})
     for i in range(2):
         p=f'taps{i}_'
+        # A hole keeps the direction it was built with, so each end has its own: dir 1 drills +X from
+        # the near end, -1 drills -X from the far end (a far-end tap may be the only one).
         for m in sizes:
-            name=f'Tap {i} M{m:g}'
-            cond={'type':'all','conditions':[on(p),{'type':'parameter','parameter':p+'m','operator':'eq','expression':f'{m:g} mm'}]}
-            unit(name,cond,lambda name,p=p,m=m:add('solid.hole',position=[p+'x',0,0],thread=f'M{m:g}',depth=p+'depth',targets=['Shaft'],name=name))
+            for d in (1,-1):
+                name=f'Tap {i} M{m:g}'+('' if d==1 else ' far end')
+                cond={'type':'all','conditions':[on(p),{'type':'parameter','parameter':p+'m','operator':'eq','expression':f'{m:g} mm'},
+                    {'type':'parameter','parameter':p+'dir','operator':'eq','expression':str(d)}]}
+                unit(name,cond,lambda name,p=p,m=m,d=d:add('solid.hole',position=[p+'x',0,0],direction=[d,0,0],thread=f'M{m:g}',depth=p+'depth',targets=['Shaft'],name=name))
     for i in range(2):
         p=f'chamfers{i}_';name=f'Chamfer {i}'
         add('sketch.create',plane='XY',name=name+' sketch')
