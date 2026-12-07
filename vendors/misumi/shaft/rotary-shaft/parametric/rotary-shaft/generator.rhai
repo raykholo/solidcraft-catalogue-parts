@@ -27,6 +27,15 @@ fn option_rules(fam,required) {
  #{groups:groups,allowed:allowed,parents:parents}
 }
 fn tap_required(required) {let rr=[];for k in required {let kk=k;if k=="M" {kk="MD";}rr.push(kk);}rr}
+// Every unsupported option is named, sorted, as the Python generator does.
+fn add_unknown(bad,allowed,k) {if !(k in allowed) {bad.push(k);}bad}
+fn join_one(t,x) {if t=="" {x} else {t+", "+x}}
+fn check_unknown(o,allowed) {
+ let bad=[];for k in o.keys() {bad=add_unknown(bad,allowed,k);}
+ if bad.len()==0 {return;}
+ bad.sort();let t="";for x in bad {t=join_one(t,x);}
+ fail("unsupported options: "+t);
+}
 fn check_option(o,allowed,k) {
  if !(k in allowed) {fail("unsupported options: "+k);}
  let v=o[k];
@@ -270,6 +279,7 @@ fn resolve(fields) {
  let rules=option_rules(fam,required);
  if fam=="tap" && "MD" in o {required=tap_required(required);}
  if "M" in o && "MD" in o {fail("M and MD are mutually exclusive");}
+ check_unknown(o,rules.allowed);
  for k in o.keys() {check_option(o,rules.allowed,k);}
  for k in required {if !(k in o) {fail("missing required options: "+k);}}
  if L<r.Lmin || L>r.Lmax {fail("L outside catalogue row range");}inc(L,r.step);
