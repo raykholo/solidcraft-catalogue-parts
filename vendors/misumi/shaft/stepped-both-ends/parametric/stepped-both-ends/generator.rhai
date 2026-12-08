@@ -36,7 +36,10 @@ fn thread_choice(name, v, list, D) {
   if shown != "" { shown += ", "; }
   shown += c;
  }
- if !found { name + g(v) + " is not in the D=" + g(D) + " thread selection " + shown } else { "" }
+ if found { return ""; }
+ let msg = name + g(v) + " is not in the D=" + g(D);
+ msg += " thread selection " + shown;
+ msg
 }
 fn resolve(fields) {
  let code = fields.raw;
@@ -116,7 +119,9 @@ fn resolve(fields) {
   if problem != "" { return fail(problem); }
   let high = rule("step_ratio") * P;
   if v < rule("step_min") || v > high {
-   let msg = k + "=" + g(v) + " is outside " + g(rule("step_min"));
+   let lowest = g(rule("step_min"));
+   let msg = k + "=" + g(v);
+   msg += " is outside " + lowest;
    msg += " to 4xP=" + g(high);
    return fail(msg);
   }
@@ -131,10 +136,25 @@ fn resolve(fields) {
  }
  let M = if "M" in values { values.M } else { 0.0 };
  let N = if "N" in values { values.N } else { 0.0 };
- if M > 0.0 && M + rule("m_p_clearance") > P { return fail("M+3=" + g(M + rule("m_p_clearance")) + " exceeds P=" + g(P)); }
+ let m_need = M + rule("m_p_clearance");
+ if M > 0.0 && m_need > P {
+  let msg = "M+3=" + g(m_need);
+  msg += " exceeds P=" + g(P);
+  return fail(msg);
+ }
  let Y = F + L + T;
- if Y > size.Ymax { return fail("overall Y=" + g(Y) + " exceeds the catalogue maximum " + g(size.Ymax) + " for D=" + g(D)); }
- if form == "NA" && N * rule("n_l_ratio") > L { return fail("Nx3=" + g(N * rule("n_l_ratio")) + " exceeds L=" + g(L)); }
+ if Y > size.Ymax {
+  let msg = "overall Y=" + g(Y);
+  msg += " exceeds the catalogue maximum " + g(size.Ymax);
+  msg += " for D=" + g(D);
+  return fail(msg);
+ }
+ let n_need = N * rule("n_l_ratio");
+ if form == "NA" && n_need > L {
+  let msg = "Nx3=" + g(n_need);
+  msg += " exceeds L=" + g(L);
+  return fail(msg);
+ }
  s.F = F;
  s.P = P;
  s.T = T;
@@ -147,15 +167,28 @@ fn resolve(fields) {
  if M > 0.0 { taps.push([-F, M, factor * M, "Left tap", 1]); }
  if form == "H" {
   taps.push([L + T, M, factor * M, "Right tap", 1]);
-  if 2.0 * factor * M >= Y { return fail("tap depths Mx2 from both ends meet within Y=" + g(Y) + "; that depth is not published"); }
+  if 2.0 * factor * M >= Y {
+   let msg = "tap depths Mx2 from both ends meet within Y=" + g(Y);
+   msg += "; that depth is not published";
+   return fail(msg);
+  }
  }
- if form == "G" && factor * M >= Y { return fail("tap depth Mx2=" + g(factor * M) + " reaches the far end of Y=" + g(Y) + "; that depth is not published"); }
+ if form == "G" && factor * M >= Y {
+  let msg = "tap depth Mx2=" + g(factor * M);
+  msg += " reaches the far end of Y=" + g(Y);
+  msg += "; that depth is not published";
+  return fail(msg);
+ }
  if N > 0.0 { taps.push([L, N, factor * N, "Right tap", 1]); }
  if form == "A" && factor * (M + N) >= Y {
   let big = if M >= N { M } else { N };
   let small = if M >= N { N } else { M };
   let need = rule("overlap_big") * big + rule("overlap_add") + small;
-  if Y < need { return fail("tap depths overlap: Y=" + g(Y) + " is below the required " + g(need)); }
+  if Y < need {
+   let msg = "tap depths overlap: Y=" + g(Y);
+   msg += " is below the required " + g(need);
+   return fail(msg);
+  }
   let index = if N <= M { 1 } else { 0 };
   let limit = Y - factor * big - 1.0;
   if limit < taps[index][2] { taps[index][2] = limit; }
@@ -199,7 +232,9 @@ fn fmt3(x) {
  let v = (x.to_float().abs() * 1000.0).round().to_int().to_string();
  while v.len() < 4 { v = "0" + v; }
  let sign = if x < 0 { "-" } else { "+" };
- sign + v.sub_string(0, v.len() - 3) + "." + v.sub_string(v.len() - 3, 3)
+ let ints = v.sub_string(0, v.len() - 3);
+ let frac = v.sub_string(v.len() - 3, 3);
+ sign + ints + "." + frac
 }
 fn description(s) {
  let r = s.row;
