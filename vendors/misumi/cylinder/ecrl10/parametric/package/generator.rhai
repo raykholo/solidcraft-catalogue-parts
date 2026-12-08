@@ -1,30 +1,61 @@
-fn digits(s) { if s == "" { return false; } for c in s.chars() { if !"0123456789".contains(c) { return false; } } true }
-fn resolve(fields) {
-    let code = fields.raw; code.trim(); code = code.to_upper();
-    let a = code.split("-");
-    let d = table("dimensions", "0");
-    if a.len()!=7 { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    let motor = a[5];
-    if a[0]+"-"+a[1]!=d.model { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    if a[2].len()!=2 { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    if !digits(a[2]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    if !a[3].starts_with("S") { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    if !digits(a[3].sub_string(1)) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    if !(a[4] in ["BC","RC","BL","BR","BM"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    if !(a[6] in ["C0","C1","C2","C3"]) { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    // Split into steps: as one expression this nests past SolidCraft's in-function depth limit (16).
-    let motor_ok = motor=="Z";
-    let motor_pm = motor.starts_with("P") || motor.starts_with("M");
-    if !motor_ok && motor.len()>2 && motor_pm && motor.ends_with("W") { motor_ok = digits(motor.sub_string(1,motor.len()-2)); }
-    if !motor_ok { refuse("invalid", "Expected catalogue ordering fields: model-lead-Sstroke-direction-motor-Csensors"); }
-    if !(a[2] in d.leads.to_string().split("|")) { refuse("invalid", "Lead is not offered for this model"); }
-    if table("strokes", parse_int(a[3].sub_string(1)).to_string())==() { refuse("invalid", "Stroke must be a listed 50 mm increment"); }
-    if a[4]!="BC" { refuse("invalid", "Folded motor mounting is unsupported"); }
-    if motor=="Z" { refuse("invalid", "Customized motor requires unpublished installation dimensions"); }
-    if !(motor.sub_string(1,motor.len()-2) in d.powers.to_string().split("|")) || motor=="M2000W" { refuse("invalid", "Motor power/brand combination is not offered"); }
-    if a[6]!="C0" { refuse("invalid", "Sensor geometry is unsupported; select C0"); }
-    let row = table("codes", code);
-    if row == () { refuse("unsupported", "Unsupported code: use a listed stroke, direct connection, body mounting, no reducer and C0; custom motors require installation dimensions"); }
-    #{ configuration: row.configuration.to_string(), parameters: #{}, properties: #{ part_number: code, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" } }
+fn invalid_order(code) {
+        let bits = code.split("-");
+        if bits.len() != 7 { return (); }
+            let model = bits[0] + "-" + bits[1];
+            let dims = table("dimensions", "0");
+            if dims == () { return (); }
+                if !(bits[2] in dims.leads.to_string().split("|")) { return refuse("invalid", "Lead is not offered for this model"); }
+                let stroke = bits[3].sub_string(1);
+                if table("strokes", stroke) == () { return refuse("invalid", "Stroke must be a listed 50 mm increment"); }
+                if !(bits[4] in ["BC", "BL", "BR", "BM"]) { return refuse("invalid", "Motor direction is not offered by this family"); }
+                if bits[5] == "Z" { return refuse("invalid", "Customized motor requires unpublished installation dimensions"); }
+                return refuse("invalid", "Motor power/brand combination is not offered");
+    ()
 }
-fn fields(configuration, parameters) { #{ raw: configuration } }
+fn lookup_orders(key) {
+    let row = table("orders_0", key);
+    if row != () { return row; }
+    let row = table("orders_1", key);
+    if row != () { return row; }
+    let row = table("orders_2", key);
+    if row != () { return row; }
+    ()
+}
+fn lookup_values(key) {
+    let row = table("values_0", key);
+    if row != () { return row; }
+    let row = table("values_1", key);
+    if row != () { return row; }
+    ()
+}
+// Catalogue orders select stroke configurations and factored option parameters.
+fn resolve(fields) {
+    let code = fields.raw;
+    code.trim();
+    code = code.to_upper();
+    let row = lookup_orders(code);
+    if row == () { let error = invalid_order(code); if error != () { return error; } }
+    if row == () { return refuse("unsupported", "Unsupported code: use a listed stroke, catalogue motor direction, body mounting, no reducer and C0 through C3; custom motors require installation dimensions"); }
+    let params = #{ order_code: lookup_orders(code).order_id.to_string() };
+    for i in 0..382 {
+        let selector = table("selectors", i.to_string());
+        let key = selector.parameter.to_string();
+        let lookup = key;
+        let axes = selector.axes.to_string();
+        if axes != "" {
+            for axis in axes.split("|") {
+                lookup += "|" + row[axis].to_string();
+            }
+        }
+        if axes == "" { continue; }
+        params[key] = lookup_values(lookup).value.to_string();
+    }
+
+    let properties = #{ part_number: code, stroke: row.stroke, lead: row.lead, motor: row.motor, sensors: row.sensors, direction: row.direction, description: row.description, material: "Aluminum alloy; chrome plated S45C rod" };
+    #{ configuration: row.configuration.to_string(), parameters: params, properties: properties }
+}
+fn fields(configuration, parameters) {
+    let row = table("codes", configuration);
+    // Find the exact order through the selector parameters retained by resolve.
+    #{ raw: table("order_ids", parameters.order_code.to_string(), "code") }
+}

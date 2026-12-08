@@ -1,0 +1,44 @@
+[meta]
+clean_room = "Only manufacturer catalogue text and drawings; no vendor CAD or third-party dimensions."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page296.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/296.jpg), https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page297.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/297.jpg)"
+pages = "p.296, printed 02-015, p.297, printed 02-016"
+[[dimension]]
+id = 1
+item = "Envelope L/W/H and tool datum"
+source = ["S1"]
+page = "p.296, p.297"
+status = "labelled"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 2
+item = "Rear, side and edge mounting thread locations and depths"
+source = ["S1"]
+page = "p.296, p.297"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 3
+item = "Locating holes and nominal slot widths, depths and locations"
+source = ["S1"]
+page = "p.296, p.297"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 4
+item = "Finger mounting faces, threads and dowels"
+source = ["S1"]
+page = "p.296, p.297"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 5
+item = "Printed total jaw travel and its symmetric endpoint displacement"
+source = ["S1"]
+page = "p.296, p.297"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[note]]
+text = "The brake 50-060 is explicitly the standard E-ELGPS50-060 product. Its 3-M2.5 leader is read per jaw, consistent with the standard drawing's 6-M2.5 total. Jaw and housing outline details are approximate and not dimension-checked."

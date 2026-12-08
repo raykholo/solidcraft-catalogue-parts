@@ -12,7 +12,7 @@ def check(b,sc,out):
     m=result[0];body=m['bodies'][0];bb=body['bbox'];R=Rows();cite=f'S1 {b.r["page"]}'
     response=result[1];faces=response['faces'] if isinstance(response,dict) else response[0]['faces']
     R.eq('one closed body',1,m['body_count'] if body['closed'] else 0,cite)
-    for axis,value in enumerate([b.r['L']+b.r['m'],b.r['D'],b.r['D']]):
+    for axis,value in enumerate([b.r['L']+b.r['stud_length'],b.r['D'],b.r['D']]):
         R.num('nominal envelope '+str(axis),value,bb['max'][axis]-bb['min'][axis],.005,cite)
     R.num('nose datum',0,bb['min'][0],.005,cite)
     def planes(axis):
@@ -26,7 +26,7 @@ def check(b,sc,out):
     thread=[(o,a) for o,a in g.get(round(b.r['M']/2,3),[]) if abs(abs(a[0])-1)<1e-6 and math.hypot(o[1],o[2])<.005]
     R.true('nominal thread diameter M',bool(thread),cite+' M')
     if CFG['threaded']:
-        R.true('stud end L+m',atx(b.r['L']+b.r['m']),cite+' m')
+        R.true('stud end L+m',atx(b.r['L']+b.r['stud_length']),cite+' m')
     else:
         R.true('tapped bore depth',atx(b.r['L']-b.r['depth']),cite+' depth')
     # Volume independently integrates the printed axial outline. Cutting two flat
@@ -44,7 +44,7 @@ def check(b,sc,out):
     half=b.r['W']/2
     segment=radius*radius*math.acos(half/radius)-half*math.sqrt(radius*radius-half*half)
     volume-=2*segment*b.r['l2']
-    volume+=math.pi*b.r['M']**2/4*(b.r['m'] if CFG['threaded'] else -b.r['depth'])
+    volume+=math.pi*b.r['M']**2/4*(b.r['stud_length'] if CFG['threaded'] else -b.r['depth'])
     R.num(label+' and independent nominal volume',volume,body['volume_mm3'],max(1e-4,volume*1e-5),cite+' D/L/R/SR/W/l2/M/depth/m')
     R.eq('part number',b.code,find_key(result[2],'part_number'),'-')
     return R

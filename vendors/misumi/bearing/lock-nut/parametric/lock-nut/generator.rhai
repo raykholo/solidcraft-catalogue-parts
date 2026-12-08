@@ -19,13 +19,13 @@ fn resolve(fields) {
         raw=fields.raw.to_upper();key=raw;
         if family=="outer-ring-spacer" {
             let chunks=raw.split("-");
-            if chunks.len()!=3 || !decimal(chunks[2]) { return refuse("invalid", "Unsupported ordering code or option"); }
-            key=chunks[0]+"-"+chunks[1];length=parse_float(chunks[2]);
+            let valid_chunks=valid_chunks(chunks); if !valid_chunks { return refuse("invalid", "Unsupported ordering code or option"); }
+            key=chunks[0];key+="-";key+=chunks[1];length=parse_float(chunks[2]);
         }
     } else if family=="lock-nut" {
         key=fields.type+fields.size;raw=key;
     } else if family=="shaft-screw" {
-        key=fields.type+g(fields.diameter)+"-"+g(fields.length);raw=key;
+        key=fields.type;key+=g(fields.diameter);key+="-";key+=g(fields.length);raw=key;
     } else {
         let variant=if "variant" in fields { fields.variant } else { "" };
         key=fields.type+g(fields.diameter)+variant;length=fields.length.to_float();
@@ -54,10 +54,12 @@ fn fields(configuration, parameters) {
     let size=configuration.sub_string(row.type.len());
     let variant=if size.ends_with("A") { "A" } else { "" };
     let number=if variant=="A" { size.sub_string(0,size.len()-1) } else { size };
-    let length=if "L" in parameters { parse_float(parameters.L.to_string().split(" ")[0]) } else { row.L.to_float() };
+    let length=0.0; if "L" in parameters { let parts=parameters.L.to_string().split(" "); length=parse_float(parts[0]); } else {length=row.L.to_float();}
     let result=#{type:row.type,diameter:parse_int(number),length:length};
     if variant=="A" { result.variant=variant; }
     result
 }
 
 fn no_match(raw) { "Unsupported ordering code or option" }
+
+fn valid_chunks(chunks) { if chunks.len()!=3 {return false;} decimal(chunks[2]) }

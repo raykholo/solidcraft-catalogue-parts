@@ -1,0 +1,64 @@
+[meta]
+clean_room = "Only the manufacturer publication supplied for this change was consulted. No vendor CAD, logos, photographs or third-party dimensions were used."
+
+[[source]]
+id = "S1"
+catalogue = "STANLEY Engineered Fastening (Camcar), Camcar Socket Screws Technical Manual, Rev 2024"
+url = "https://www.stanleyengineeredfastening.com/-/media/Web/SEF/Resources/Docs/Other/Socket_Screw_Tech_Manual_Rev2024.pdf"
+pages = "Printed pages 12-22; PDF page N equals printed page N throughout this range"
+
+[[dimension]]
+id = 1
+item = "fillets.csv: inch catalogue values, including printed limits"
+source = ["S1"]
+page = "14 Table I-4"
+status = "published"
+note = "Values remain in inches. Empty cells mean no value published; they are not zero. Selected nominal or limit geometry is documented in README.md; unused limits and application data are not claimed as measured geometry."
+
+[[dimension]]
+id = 2
+item = "grip.csv: inch catalogue values, including printed limits"
+source = ["S1"]
+page = "15 Table I-5"
+status = "published"
+note = "Values remain in inches. Empty cells mean no value published; they are not zero. Selected nominal or limit geometry is documented in README.md; unused limits and application data are not claimed as measured geometry."
+
+[[dimension]]
+id = 3
+item = "head.csv: inch catalogue values, including printed limits"
+source = ["S1"]
+page = "13 Table I-3"
+status = "published"
+note = "Values remain in inches. Empty cells mean no value published; they are not zero. Selected nominal or limit geometry is documented in README.md; unused limits and application data are not claimed as measured geometry."
+
+[[dimension]]
+id = 4
+item = "length-increments.csv: inch catalogue values, including printed limits"
+source = ["S1"]
+page = "14 Standard Lengths"
+status = "published"
+note = "Values remain in inches. Empty cells mean no value published; they are not zero. Selected nominal or limit geometry is documented in README.md; unused limits and application data are not claimed as measured geometry."
+
+[[dimension]]
+id = 5
+item = "long-thread.csv: inch catalogue values, including printed limits"
+source = ["S1"]
+page = "16 Table I-6"
+status = "published"
+note = "Values remain in inches. Empty cells mean no value published; they are not zero. Selected nominal or limit geometry is documented in README.md; unused limits and application data are not claimed as measured geometry."
+
+[[dimension]]
+id = 6
+item = "materials.csv: inch catalogue values, including printed limits"
+source = ["S1"]
+page = "17 note 20, 19 Table I-11 and material note"
+status = "published"
+note = "Values remain in inches. Empty cells mean no value published; they are not zero. Selected nominal or limit geometry is documented in README.md; unused limits and application data are not claimed as measured geometry."
+
+[[dimension]]
+id = 7
+item = "threads.csv: inch catalogue values, including printed limits"
+source = ["S1"]
+page = "12 Table I-1, 12 Table I-2"
+status = "published"
+note = "Values remain in inches. Empty cells mean no value published; they are not zero. Selected nominal or limit geometry is documented in README.md; unused limits and application data are not claimed as measured geometry."

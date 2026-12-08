@@ -20,8 +20,8 @@ def check(b,sc,out):
     if b.kind=='thrust': R.true('housing washer bore D1',round(b.D1/2,3) in g,src)
     if b.kind=='needle':
         for label in ('Lower thrust ring','Upper thrust ring'):
-            bs=[x for x in bodies if x.get('name')==label]
-            if bs:
-                R.num(label+' thickness B1',b.B1,bs[0]['bbox']['max'][0]-bs[0]['bbox']['min'][0],.005,src)
+            bs=[x for x in bodies if x.get('name') in (label, label+' '+b.kind)]
+            R.num(label+' thickness B1',b.B1,
+                  bs[0]['bbox']['max'][0]-bs[0]['bbox']['min'][0] if len(bs)==1 else float('nan'),.005,src)
         R.true('ring bore d1',round(b.d1/2,3) in g,src)
     return R

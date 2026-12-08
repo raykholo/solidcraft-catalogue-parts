@@ -1,0 +1,13 @@
+== E-SSFAT15-60-MSC8
+PASS  one closed body                            spec         1  got          1           [S31]
+PASS  length (X)                                 spec        60  got    60.0000  +-0.005  [S31 p.460 L] 1 mm steps
+PASS  diameter D (bbox Y)                        spec        15  got    15.0000  +-0.005  [S31 p.460 D15]
+PASS  diameter D (bbox Z)                        spec        15  got    15.0000  +-0.005  [S31 p.460 D15]
+PASS  cylinder face O15                          spec       yes  got        yes           [S31 p.460]
+PASS  D tolerance g7 upper/lower                 spec (-0.006, -0.024)  got (-0.006, -0.024)           [S8 p.432 spec table] echoed into the description
+PASS  tolerance written in the part description  spec       yes  got        yes           [S8 p.432]
+PASS  L inside the table range 25-150            spec       yes  got        yes           [S31 p.460]
+PASS  left end: M8 thread, depth 16, x 0..16     spec       yes  got        yes           [S31 p.460 M selection] tap depth M x 2 (MD: M x 3)
+PASS  part number metadata                       spec E-SSFAT15-60-MSC8  got E-SSFAT15-60-MSC8           [-]
+PASS  design part number                         spec E-SSFAT15-60-MSC8  got E-SSFAT15-60-MSC8           [-]
+11/11 passed

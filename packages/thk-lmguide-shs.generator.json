@@ -1,0 +1,2221 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "thk-lmguide-shs",
+ "name": "THK SHS LM Guide blocks and rails by model number",
+ "description": "THK SHS LM Guide blocks and rails by model number. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "reviewed",
+ "provenance": "Generated from the catalogue generator thk.lmguide.shs 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-06); not reviewed by a person. Not guaranteed (appearance, approximate): Not made or endorsed by THK.; Product family: https://www.thk.com/; Block outline, flange profile and rail channel (appearance, approximate); unified envelope includes end plates and the selected seals/LaCS/QZ option; Ball rows, raceways, recirculation, grease nipple and separate seal shapes are omitted (appearance, approximate); 10 mm block spacing is an illustration choice (appearance, approximate); No printed rail-only ordering form is present in the supplied pages; Accuracy, preload, steel tape and parallel-rail symbols are metadata; jointed rails are refused",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "THK General Catalog, LM Guide (A1), English, 515-2E",
+   "url": "https://tech.thk.com/en/products/pdfs/en_a01_094.pdf",
+   "pages": "A1-94 to A1-105"
+  },
+  {
+   "id": "S2",
+   "title": "THK General Catalog, LM Guide options, English, 515-2E",
+   "url": "https://tech.thk.com/en/products/pdfs/en_a01_521.pdf",
+   "pages": "A1-521 to A1-539"
+  },
+  {
+   "id": "S3",
+   "title": "THK General Catalog, LM Guide options, English, 515-2E",
+   "url": "https://tech.thk.com/en/products/pdfs/en_a01_540.pdf",
+   "pages": "A1-540 to A1-550"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Linear guideway",
+   "SHS",
+   "LM Guide",
+   "Caged ball guide",
+   "Carriage"
+  ],
+  "keywords": [
+   "THK SHS",
+   "linear rail",
+   "flange block",
+   "SHS-C",
+   "SHS-V",
+   "SHS-R"
+  ],
+  "vendor": "THK",
+  "matches": [
+   {
+    "id": "shs",
+    "generator": "shs",
+    "pattern": "^SHS\\s*(?P<size>15|20|25|30|35|45|55|65)\\s*(?P<type>LC|LV|LR|C|V|R)",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "size": "{size}",
+     "block_type": "{type}"
+    },
+    "examples": [
+     "SHS25LC2SSC0+1240LP",
+     "SHS15V1UU"
+    ],
+    "negative": [
+     "HSR25C",
+     "SHS99C"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "SHS"
+    },
+    {
+     "field": "size",
+     "enum": [
+      "15",
+      "20",
+      "25",
+      "30",
+      "35",
+      "45",
+      "55",
+      "65"
+     ]
+    },
+    {
+     "field": "type",
+     "enum": [
+      "LC",
+      "LV",
+      "LR",
+      "C",
+      "V",
+      "R"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "field": "n",
+       "int": {
+        "min": 0,
+        "max": 9999
+       }
+      }
+     ],
+     "default": {
+      "n": 1
+     }
+    },
+    {
+     "optional": [
+      {
+       "field": "qz",
+       "enum": [
+        "QZ"
+       ]
+      }
+     ],
+     "default": {
+      "qz": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "field": "seal",
+       "enum": [
+        "KKHH",
+        "DDHH",
+        "ZZHH",
+        "SSHH",
+        "UU",
+        "SS",
+        "DD",
+        "ZZ",
+        "KK"
+       ]
+      }
+     ],
+     "default": {
+      "seal": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "field": "pre",
+       "enum": [
+        "C0",
+        "C1"
+       ]
+      }
+     ],
+     "default": {
+      "pre": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "field": "bm",
+       "enum": [
+        "M"
+       ]
+      }
+     ],
+     "default": {
+      "bm": ""
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "+"
+      },
+      {
+       "field": "length",
+       "int": {
+        "min": 0,
+        "max": 99999
+       }
+      },
+      {
+       "lit": "L"
+      },
+      {
+       "optional": [
+        {
+         "field": "acc",
+         "enum": [
+          "UP",
+          "SP",
+          "H",
+          "P"
+         ]
+        }
+       ],
+       "default": {
+        "acc": ""
+       }
+      },
+      {
+       "optional": [
+        {
+         "field": "tape",
+         "enum": [
+          "Z"
+         ]
+        }
+       ],
+       "default": {
+        "tape": ""
+       }
+      },
+      {
+       "optional": [
+        {
+         "field": "joint",
+         "enum": [
+          "T"
+         ]
+        }
+       ],
+       "default": {
+        "joint": ""
+       }
+      },
+      {
+       "optional": [
+        {
+         "field": "rm",
+         "enum": [
+          "M"
+         ]
+        }
+       ],
+       "default": {
+        "rm": ""
+       }
+      },
+      {
+       "optional": [
+        {
+         "field": "parallel",
+         "enum": [
+          "-IV",
+          "-III",
+          "-II",
+          "-I"
+         ]
+        }
+       ],
+       "default": {
+        "parallel": ""
+       }
+      },
+      {
+       "optional": [
+        {
+         "field": "tap",
+         "enum": [
+          "K",
+          "W"
+         ]
+        }
+       ],
+       "default": {
+        "tap": ""
+       }
+      }
+     ],
+     "default": {
+      "length": 0,
+      "acc": "",
+      "tape": "",
+      "joint": "",
+      "rm": "",
+      "parallel": "",
+      "tap": ""
+     }
+    }
+   ]
+  ],
+  "refuse": "Expected a printed SHS block or assembly model number"
+ },
+ "tables": {
+  "blocks": {
+   "columns": {
+    "key": "text",
+    "size": "text",
+    "type": "text",
+    "H": "number",
+    "W": "number",
+    "L": "number",
+    "B": "number",
+    "C": "number",
+    "M": "text",
+    "M_depth": "number",
+    "L1": "number",
+    "H1": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "size",
+    "type"
+   ],
+   "csv": "key,size,type,H,W,L,B,C,M,M_depth,L1,H1,source,page,status\n15C,15,C,24,47,64.4,38,30,M5,5.9,48,3,S1,A1-98,published\n15LC,15,LC,24,47,79.4,38,30,M5,5.9,63,3,S1,A1-98,published\n20C,20,C,30,63,79,53,40,M6,7.2,59,4.6,S1,A1-98,published\n20LC,20,LC,30,63,98,53,40,M6,7.2,78,4.6,S1,A1-98,published\n25C,25,C,36,70,92,57,45,M8,9.1,71,5.8,S1,A1-98,published\n25LC,25,LC,36,70,109,57,45,M8,9.1,88,5.8,S1,A1-98,published\n30C,30,C,42,90,106,72,52,M10,11.5,80,7,S1,A1-98,published\n30LC,30,LC,42,90,131,72,52,M10,11.5,105,7,S1,A1-98,published\n35C,35,C,48,100,122,82,62,M10,11.5,93,7.5,S1,A1-98,published\n35LC,35,LC,48,100,152,82,62,M10,11.5,123,7.5,S1,A1-98,published\n45C,45,C,60,120,140,100,80,M12,14.1,106,8.9,S1,A1-98,published\n45LC,45,LC,60,120,174,100,80,M12,14.1,140,8.9,S1,A1-98,published\n55C,55,C,70,140,171,116,95,M14,16,131,12.7,S1,A1-98,published\n55LC,55,LC,70,140,213,116,95,M14,16,173,12.7,S1,A1-98,published\n65C,65,C,90,170,221,142,110,M16,18.8,175,19,S1,A1-98,published\n65LC,65,LC,90,170,272,142,110,M16,18.8,226,19,S1,A1-98,published\n15V,15,V,24,34,64.4,26,26,M4,4,48,3,S1,A1-100,published\n15LV,15,LV,24,34,79.4,26,34,M4,4,63,3,S1,A1-100,published\n20V,20,V,30,44,79,32,36,M5,5,59,4.6,S1,A1-100,published\n20LV,20,LV,30,44,98,32,50,M5,5,78,4.6,S1,A1-100,published\n25V,25,V,36,48,92,35,35,M6,6.5,71,5.8,S1,A1-100,published\n25LV,25,LV,36,48,109,35,50,M6,6.5,88,5.8,S1,A1-100,published\n30V,30,V,42,60,106,40,40,M8,8,80,7,S1,A1-100,published\n30LV,30,LV,42,60,131,40,60,M8,8,105,7,S1,A1-100,published\n35V,35,V,48,70,122,50,50,M8,10,93,7.5,S1,A1-100,published\n35LV,35,LV,48,70,152,50,72,M8,10,123,7.5,S1,A1-100,published\n45V,45,V,60,86,140,60,60,M10,15,106,8.9,S1,A1-100,published\n45LV,45,LV,60,86,174,60,80,M10,15,140,8.9,S1,A1-100,published\n55V,55,V,70,100,171,75,75,M12,15,131,12.7,S1,A1-100,published\n55LV,55,LV,70,100,213,75,95,M12,15,173,12.7,S1,A1-100,published\n65V,65,V,90,126,221,76,70,M16,20,175,19,S1,A1-100,published\n65LV,65,LV,90,126,272,76,120,M16,20,226,19,S1,A1-100,published\n15R,15,R,28,34,64.4,26,26,M4,5,48,3,S1,A1-102,published\n25R,25,R,40,48,92,35,35,M6,8,71,5.8,S1,A1-102,published\n25LR,25,LR,40,48,109,35,50,M6,8,88,5.8,S1,A1-102,published\n30R,30,R,45,60,106,40,40,M8,10,80,7,S1,A1-102,published\n30LR,30,LR,45,60,131,40,60,M8,10,105,7,S1,A1-102,published\n35R,35,R,55,70,122,50,50,M8,12,93,7.5,S1,A1-102,published\n35LR,35,LR,55,70,152,50,72,M8,12,123,7.5,S1,A1-102,published\n45R,45,R,70,86,140,60,60,M10,17,106,8.9,S1,A1-102,published\n45LR,45,LR,70,86,174,60,80,M10,17,140,8.9,S1,A1-102,published\n55R,55,R,80,100,171,75,75,M12,18,131,12.7,S1,A1-102,published\n55LR,55,LR,80,100,213,75,95,M12,18,173,12.7,S1,A1-102,published\n"
+  },
+  "rails": {
+   "columns": {
+    "size": "text",
+    "WR": "number",
+    "HR": "number",
+    "P": "number",
+    "Es": "number",
+    "d": "number",
+    "D": "number",
+    "h": "number",
+    "max_length": "number",
+    "stainless_max": "number",
+    "S": "text",
+    "hT": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "size"
+   ],
+   "csv": "size,WR,HR,P,Es,d,D,h,max_length,stainless_max,S,hT,source,page,status\n15,15,13,60,20,4.5,7.5,5.3,3000,1240,M5,8,S1,A1-99; A1-104; A1-105,published\n20,20,16.5,60,20,6,9.5,8.5,3000,1480,M6,10,S1,A1-99; A1-104; A1-105,published\n25,23,20,60,20,7,11,9,3000,2020,M6,12,S1,A1-99; A1-104; A1-105,published\n30,28,23,80,20,9,14,12,3000,0,M8,15,S1,A1-99; A1-104; A1-105,published\n35,34,26,80,20,9,14,12,3000,0,M8,17,S1,A1-99; A1-104; A1-105,published\n45,45,32,105,22.5,14,20,17,3090,0,M12,20,S1,A1-99; A1-104; A1-105,published\n55,53,38,120,30,16,23,20,3060,0,M14,24,S1,A1-99; A1-104; A1-105,published\n65,63,53,150,35,18,26,22,3000,0,M20,30,S1,A1-99; A1-104; A1-105,published\n"
+  },
+  "options": {
+   "columns": {
+    "size": "text",
+    "type": "text",
+    "qz": "text",
+    "seal": "text",
+    "L": "number"
+   },
+   "key": [
+    "size",
+    "type",
+    "qz",
+    "seal"
+   ],
+   "csv": "size,type,qz,seal,L\n15,C,,UU,64.4\n15,C,,SS,64.4\n15,C,,DD,69.8\n15,C,,ZZ,66.8\n15,C,,KK,72.2\n15,C,,SSHH,78.6\n15,C,,DDHH,84\n15,C,,ZZHH,79.8\n15,C,,KKHH,85.2\n15,V,,UU,64.4\n15,V,,SS,64.4\n15,V,,DD,69.8\n15,V,,ZZ,66.8\n15,V,,KK,72.2\n15,V,,SSHH,78.6\n15,V,,DDHH,84\n15,V,,ZZHH,79.8\n15,V,,KKHH,85.2\n15,R,,UU,64.4\n15,R,,SS,64.4\n15,R,,DD,69.8\n15,R,,ZZ,66.8\n15,R,,KK,72.2\n15,R,,SSHH,78.6\n15,R,,DDHH,84\n15,R,,ZZHH,79.8\n15,R,,KKHH,85.2\n15,LC,,UU,79.4\n15,LC,,SS,79.4\n15,LC,,DD,84.8\n15,LC,,ZZ,81.8\n15,LC,,KK,87.2\n15,LC,,SSHH,93.6\n15,LC,,DDHH,99\n15,LC,,ZZHH,94.8\n15,LC,,KKHH,100.2\n15,LV,,UU,79.4\n15,LV,,SS,79.4\n15,LV,,DD,84.8\n15,LV,,ZZ,81.8\n15,LV,,KK,87.2\n15,LV,,SSHH,93.6\n15,LV,,DDHH,99\n15,LV,,ZZHH,94.8\n15,LV,,KKHH,100.2\n20,C,,UU,79\n20,C,,SS,79\n20,C,,DD,85.4\n20,C,,ZZ,83\n20,C,,KK,89.4\n20,C,,SSHH,93.6\n20,C,,DDHH,100\n20,C,,ZZHH,96\n20,C,,KKHH,102.4\n20,V,,UU,79\n20,V,,SS,79\n20,V,,DD,85.4\n20,V,,ZZ,83\n20,V,,KK,89.4\n20,V,,SSHH,93.6\n20,V,,DDHH,100\n20,V,,ZZHH,96\n20,V,,KKHH,102.4\n20,LC,,UU,98\n20,LC,,SS,98\n20,LC,,DD,104.4\n20,LC,,ZZ,102\n20,LC,,KK,108.4\n20,LC,,SSHH,112.6\n20,LC,,DDHH,119\n20,LC,,ZZHH,115\n20,LC,,KKHH,121.4\n20,LV,,UU,98\n20,LV,,SS,98\n20,LV,,DD,104.4\n20,LV,,ZZ,102\n20,LV,,KK,108.4\n20,LV,,SSHH,112.6\n20,LV,,DDHH,119\n20,LV,,ZZHH,115\n20,LV,,KKHH,121.4\n25,C,,UU,92\n25,C,,SS,92\n25,C,,DD,101.6\n25,C,,ZZ,100.4\n25,C,,KK,107.6\n25,C,,SSHH,112\n25,C,,DDHH,119.2\n25,C,,ZZHH,114.4\n25,C,,KKHH,121.6\n25,V,,UU,92\n25,V,,SS,92\n25,V,,DD,101.6\n25,V,,ZZ,100.4\n25,V,,KK,107.6\n25,V,,SSHH,112\n25,V,,DDHH,119.2\n25,V,,ZZHH,114.4\n25,V,,KKHH,121.6\n25,R,,UU,92\n25,R,,SS,92\n25,R,,DD,101.6\n25,R,,ZZ,100.4\n25,R,,KK,107.6\n25,R,,SSHH,112\n25,R,,DDHH,119.2\n25,R,,ZZHH,114.4\n25,R,,KKHH,121.6\n25,LC,,UU,109\n25,LC,,SS,109\n25,LC,,DD,118.6\n25,LC,,ZZ,117.4\n25,LC,,KK,124.6\n25,LC,,SSHH,129\n25,LC,,DDHH,136.2\n25,LC,,ZZHH,131.4\n25,LC,,KKHH,138.6\n25,LV,,UU,109\n25,LV,,SS,109\n25,LV,,DD,118.6\n25,LV,,ZZ,117.4\n25,LV,,KK,124.6\n25,LV,,SSHH,129\n25,LV,,DDHH,136.2\n25,LV,,ZZHH,131.4\n25,LV,,KKHH,138.6\n25,LR,,UU,109\n25,LR,,SS,109\n25,LR,,DD,118.6\n25,LR,,ZZ,117.4\n25,LR,,KK,124.6\n25,LR,,SSHH,129\n25,LR,,DDHH,136.2\n25,LR,,ZZHH,131.4\n25,LR,,KKHH,138.6\n30,C,,UU,106\n30,C,,SS,106\n30,C,,DD,116\n30,C,,ZZ,113.8\n30,C,,KK,122.4\n30,C,,SSHH,129.4\n30,C,,DDHH,138\n30,C,,ZZHH,131.8\n30,C,,KKHH,140.4\n30,V,,UU,106\n30,V,,SS,106\n30,V,,DD,116\n30,V,,ZZ,113.8\n30,V,,KK,122.4\n30,V,,SSHH,129.4\n30,V,,DDHH,138\n30,V,,ZZHH,131.8\n30,V,,KKHH,140.4\n30,R,,UU,106\n30,R,,SS,106\n30,R,,DD,116\n30,R,,ZZ,113.8\n30,R,,KK,122.4\n30,R,,SSHH,129.4\n30,R,,DDHH,138\n30,R,,ZZHH,131.8\n30,R,,KKHH,140.4\n30,LC,,UU,131\n30,LC,,SS,131\n30,LC,,DD,141\n30,LC,,ZZ,138.8\n30,LC,,KK,147.4\n30,LC,,SSHH,154.4\n30,LC,,DDHH,163\n30,LC,,ZZHH,156.8\n30,LC,,KKHH,165.4\n30,LV,,UU,131\n30,LV,,SS,131\n30,LV,,DD,141\n30,LV,,ZZ,138.8\n30,LV,,KK,147.4\n30,LV,,SSHH,154.4\n30,LV,,DDHH,163\n30,LV,,ZZHH,156.8\n30,LV,,KKHH,165.4\n30,LR,,UU,131\n30,LR,,SS,131\n30,LR,,DD,141\n30,LR,,ZZ,138.8\n30,LR,,KK,147.4\n30,LR,,SSHH,154.4\n30,LR,,DDHH,163\n30,LR,,ZZHH,156.8\n30,LR,,KKHH,165.4\n35,C,,UU,122\n35,C,,SS,122\n35,C,,DD,134.8\n35,C,,ZZ,132.4\n35,C,,KK,142.2\n35,C,,SSHH,148\n35,C,,DDHH,157.8\n35,C,,ZZHH,150.4\n35,C,,KKHH,160.2\n35,V,,UU,122\n35,V,,SS,122\n35,V,,DD,134.8\n35,V,,ZZ,132.4\n35,V,,KK,142.2\n35,V,,SSHH,148\n35,V,,DDHH,157.8\n35,V,,ZZHH,150.4\n35,V,,KKHH,160.2\n35,R,,UU,122\n35,R,,SS,122\n35,R,,DD,134.8\n35,R,,ZZ,132.4\n35,R,,KK,142.2\n35,R,,SSHH,148\n35,R,,DDHH,157.8\n35,R,,ZZHH,150.4\n35,R,,KKHH,160.2\n35,LC,,UU,152\n35,LC,,SS,152\n35,LC,,DD,164.8\n35,LC,,ZZ,162.4\n35,LC,,KK,172.2\n35,LC,,SSHH,178\n35,LC,,DDHH,187.8\n35,LC,,ZZHH,180.4\n35,LC,,KKHH,190.2\n35,LV,,UU,152\n35,LV,,SS,152\n35,LV,,DD,164.8\n35,LV,,ZZ,162.4\n35,LV,,KK,172.2\n35,LV,,SSHH,178\n35,LV,,DDHH,187.8\n35,LV,,ZZHH,180.4\n35,LV,,KKHH,190.2\n35,LR,,UU,152\n35,LR,,SS,152\n35,LR,,DD,164.8\n35,LR,,ZZ,162.4\n35,LR,,KK,172.2\n35,LR,,SSHH,178\n35,LR,,DDHH,187.8\n35,LR,,ZZHH,180.4\n35,LR,,KKHH,190.2\n45,C,,UU,140\n45,C,,SS,140\n45,C,,DD,152.8\n45,C,,ZZ,151.2\n45,C,,KK,161\n45,C,,SSHH,169\n45,C,,DDHH,178.8\n45,C,,ZZHH,172.2\n45,C,,KKHH,182\n45,V,,UU,140\n45,V,,SS,140\n45,V,,DD,152.8\n45,V,,ZZ,151.2\n45,V,,KK,161\n45,V,,SSHH,169\n45,V,,DDHH,178.8\n45,V,,ZZHH,172.2\n45,V,,KKHH,182\n45,R,,UU,140\n45,R,,SS,140\n45,R,,DD,152.8\n45,R,,ZZ,151.2\n45,R,,KK,161\n45,R,,SSHH,169\n45,R,,DDHH,178.8\n45,R,,ZZHH,172.2\n45,R,,KKHH,182\n45,LC,,UU,174\n45,LC,,SS,174\n45,LC,,DD,186.8\n45,LC,,ZZ,185.2\n45,LC,,KK,195\n45,LC,,SSHH,203\n45,LC,,DDHH,212.8\n45,LC,,ZZHH,206.2\n45,LC,,KKHH,216\n45,LV,,UU,174\n45,LV,,SS,174\n45,LV,,DD,186.8\n45,LV,,ZZ,185.2\n45,LV,,KK,195\n45,LV,,SSHH,203\n45,LV,,DDHH,212.8\n45,LV,,ZZHH,206.2\n45,LV,,KKHH,216\n45,LR,,UU,174\n45,LR,,SS,174\n45,LR,,DD,186.8\n45,LR,,ZZ,185.2\n45,LR,,KK,195\n45,LR,,SSHH,203\n45,LR,,DDHH,212.8\n45,LR,,ZZHH,206.2\n45,LR,,KKHH,216\n55,C,,UU,171\n55,C,,SS,171\n55,C,,DD,186.6\n55,C,,ZZ,184.2\n55,C,,KK,195.4\n55,C,,SSHH,202\n55,C,,DDHH,213.2\n55,C,,ZZHH,205.2\n55,C,,KKHH,216.4\n55,V,,UU,171\n55,V,,SS,171\n55,V,,DD,186.6\n55,V,,ZZ,184.2\n55,V,,KK,195.4\n55,V,,SSHH,202\n55,V,,DDHH,213.2\n55,V,,ZZHH,205.2\n55,V,,KKHH,216.4\n55,R,,UU,171\n55,R,,SS,171\n55,R,,DD,186.6\n55,R,,ZZ,184.2\n55,R,,KK,195.4\n55,R,,SSHH,202\n55,R,,DDHH,213.2\n55,R,,ZZHH,205.2\n55,R,,KKHH,216.4\n55,LC,,UU,213\n55,LC,,SS,213\n55,LC,,DD,228.6\n55,LC,,ZZ,226.2\n55,LC,,KK,237.4\n55,LC,,SSHH,244\n55,LC,,DDHH,255.2\n55,LC,,ZZHH,247.2\n55,LC,,KKHH,258.4\n55,LV,,UU,213\n55,LV,,SS,213\n55,LV,,DD,228.6\n55,LV,,ZZ,226.2\n55,LV,,KK,237.4\n55,LV,,SSHH,244\n55,LV,,DDHH,255.2\n55,LV,,ZZHH,247.2\n55,LV,,KKHH,258.4\n55,LR,,UU,213\n55,LR,,SS,213\n55,LR,,DD,228.6\n55,LR,,ZZ,226.2\n55,LR,,KK,237.4\n55,LR,,SSHH,244\n55,LR,,DDHH,255.2\n55,LR,,ZZHH,247.2\n55,LR,,KKHH,258.4\n65,C,,UU,221\n65,C,,SS,221\n65,C,,DD,238.6\n65,C,,ZZ,236.2\n65,C,,KK,248.6\n65,C,,SSHH,258\n65,C,,DDHH,270.4\n65,C,,ZZHH,261.2\n65,C,,KKHH,273.6\n65,V,,UU,221\n65,V,,SS,221\n65,V,,DD,238.6\n65,V,,ZZ,236.2\n65,V,,KK,248.6\n65,V,,SSHH,258\n65,V,,DDHH,270.4\n65,V,,ZZHH,261.2\n65,V,,KKHH,273.6\n65,LC,,UU,272\n65,LC,,SS,272\n65,LC,,DD,289.6\n65,LC,,ZZ,287.2\n65,LC,,KK,299.6\n65,LC,,SSHH,309\n65,LC,,DDHH,321.4\n65,LC,,ZZHH,312.2\n65,LC,,KKHH,324.6\n65,LV,,UU,272\n65,LV,,SS,272\n65,LV,,DD,289.6\n65,LV,,ZZ,287.2\n65,LV,,KK,299.6\n65,LV,,SSHH,309\n65,LV,,DDHH,321.4\n65,LV,,ZZHH,312.2\n65,LV,,KKHH,324.6\n15,C,QZ,UU,84.4\n15,C,QZ,SS,84.4\n15,C,QZ,DD,89.8\n15,C,QZ,ZZ,86.8\n15,C,QZ,KK,92.2\n15,C,QZ,SSHH,100\n15,C,QZ,DDHH,105.4\n15,C,QZ,ZZHH,101.2\n15,C,QZ,KKHH,106.6\n15,V,QZ,UU,84.4\n15,V,QZ,SS,84.4\n15,V,QZ,DD,89.8\n15,V,QZ,ZZ,86.8\n15,V,QZ,KK,92.2\n15,V,QZ,SSHH,100\n15,V,QZ,DDHH,105.4\n15,V,QZ,ZZHH,101.2\n15,V,QZ,KKHH,106.6\n15,R,QZ,UU,84.4\n15,R,QZ,SS,84.4\n15,R,QZ,DD,89.8\n15,R,QZ,ZZ,86.8\n15,R,QZ,KK,92.2\n15,R,QZ,SSHH,100\n15,R,QZ,DDHH,105.4\n15,R,QZ,ZZHH,101.2\n15,R,QZ,KKHH,106.6\n15,LC,QZ,UU,99.4\n15,LC,QZ,SS,99.4\n15,LC,QZ,DD,104.8\n15,LC,QZ,ZZ,101.8\n15,LC,QZ,KK,107.2\n15,LC,QZ,SSHH,115\n15,LC,QZ,DDHH,120.4\n15,LC,QZ,ZZHH,116.2\n15,LC,QZ,KKHH,121.6\n15,LV,QZ,UU,99.4\n15,LV,QZ,SS,99.4\n15,LV,QZ,DD,104.8\n15,LV,QZ,ZZ,101.8\n15,LV,QZ,KK,107.2\n15,LV,QZ,SSHH,115\n15,LV,QZ,DDHH,120.4\n15,LV,QZ,ZZHH,116.2\n15,LV,QZ,KKHH,121.6\n20,C,QZ,UU,99\n20,C,QZ,SS,99\n20,C,QZ,DD,105.4\n20,C,QZ,ZZ,103\n20,C,QZ,KK,109.4\n20,C,QZ,SSHH,115.4\n20,C,QZ,DDHH,121.8\n20,C,QZ,ZZHH,117.8\n20,C,QZ,KKHH,124.2\n20,V,QZ,UU,99\n20,V,QZ,SS,99\n20,V,QZ,DD,105.4\n20,V,QZ,ZZ,103\n20,V,QZ,KK,109.4\n20,V,QZ,SSHH,115.4\n20,V,QZ,DDHH,121.8\n20,V,QZ,ZZHH,117.8\n20,V,QZ,KKHH,124.2\n20,LC,QZ,UU,118\n20,LC,QZ,SS,118\n20,LC,QZ,DD,124.4\n20,LC,QZ,ZZ,122\n20,LC,QZ,KK,128.4\n20,LC,QZ,SSHH,134.4\n20,LC,QZ,DDHH,140.8\n20,LC,QZ,ZZHH,136.8\n20,LC,QZ,KKHH,143.2\n20,LV,QZ,UU,118\n20,LV,QZ,SS,118\n20,LV,QZ,DD,124.4\n20,LV,QZ,ZZ,122\n20,LV,QZ,KK,128.4\n20,LV,QZ,SSHH,134.4\n20,LV,QZ,DDHH,140.8\n20,LV,QZ,ZZHH,136.8\n20,LV,QZ,KKHH,143.2\n25,C,QZ,UU,114.4\n25,C,QZ,SS,114.4\n25,C,QZ,DD,121.6\n25,C,QZ,ZZ,120.4\n25,C,QZ,KK,127.6\n25,C,QZ,SSHH,132\n25,C,QZ,DDHH,139.2\n25,C,QZ,ZZHH,134.4\n25,C,QZ,KKHH,141.6\n25,V,QZ,UU,114.4\n25,V,QZ,SS,114.4\n25,V,QZ,DD,121.6\n25,V,QZ,ZZ,120.4\n25,V,QZ,KK,127.6\n25,V,QZ,SSHH,132\n25,V,QZ,DDHH,139.2\n25,V,QZ,ZZHH,134.4\n25,V,QZ,KKHH,141.6\n25,R,QZ,UU,114.4\n25,R,QZ,SS,114.4\n25,R,QZ,DD,121.6\n25,R,QZ,ZZ,120.4\n25,R,QZ,KK,127.6\n25,R,QZ,SSHH,132\n25,R,QZ,DDHH,139.2\n25,R,QZ,ZZHH,134.4\n25,R,QZ,KKHH,141.6\n25,LC,QZ,UU,131.4\n25,LC,QZ,SS,131.4\n25,LC,QZ,DD,138.6\n25,LC,QZ,ZZ,137.4\n25,LC,QZ,KK,144.6\n25,LC,QZ,SSHH,149\n25,LC,QZ,DDHH,156.2\n25,LC,QZ,ZZHH,151.4\n25,LC,QZ,KKHH,158.6\n25,LV,QZ,UU,131.4\n25,LV,QZ,SS,131.4\n25,LV,QZ,DD,138.6\n25,LV,QZ,ZZ,137.4\n25,LV,QZ,KK,144.6\n25,LV,QZ,SSHH,149\n25,LV,QZ,DDHH,156.2\n25,LV,QZ,ZZHH,151.4\n25,LV,QZ,KKHH,158.6\n25,LR,QZ,UU,131.4\n25,LR,QZ,SS,131.4\n25,LR,QZ,DD,138.6\n25,LR,QZ,ZZ,137.4\n25,LR,QZ,KK,144.6\n25,LR,QZ,SSHH,149\n25,LR,QZ,DDHH,156.2\n25,LR,QZ,ZZHH,151.4\n25,LR,QZ,KKHH,158.6\n30,C,QZ,UU,127.4\n30,C,QZ,SS,127.4\n30,C,QZ,DD,136\n30,C,QZ,ZZ,133.8\n30,C,QZ,KK,142.4\n30,C,QZ,SSHH,149.4\n30,C,QZ,DDHH,158\n30,C,QZ,ZZHH,151.8\n30,C,QZ,KKHH,160.4\n30,V,QZ,UU,127.4\n30,V,QZ,SS,127.4\n30,V,QZ,DD,136\n30,V,QZ,ZZ,133.8\n30,V,QZ,KK,142.4\n30,V,QZ,SSHH,149.4\n30,V,QZ,DDHH,158\n30,V,QZ,ZZHH,151.8\n30,V,QZ,KKHH,160.4\n30,R,QZ,UU,127.4\n30,R,QZ,SS,127.4\n30,R,QZ,DD,136\n30,R,QZ,ZZ,133.8\n30,R,QZ,KK,142.4\n30,R,QZ,SSHH,149.4\n30,R,QZ,DDHH,158\n30,R,QZ,ZZHH,151.8\n30,R,QZ,KKHH,160.4\n30,LC,QZ,UU,152.4\n30,LC,QZ,SS,152.4\n30,LC,QZ,DD,161\n30,LC,QZ,ZZ,158.8\n30,LC,QZ,KK,167.4\n30,LC,QZ,SSHH,174.4\n30,LC,QZ,DDHH,183\n30,LC,QZ,ZZHH,176.8\n30,LC,QZ,KKHH,185.4\n30,LV,QZ,UU,152.4\n30,LV,QZ,SS,152.4\n30,LV,QZ,DD,161\n30,LV,QZ,ZZ,158.8\n30,LV,QZ,KK,167.4\n30,LV,QZ,SSHH,174.4\n30,LV,QZ,DDHH,183\n30,LV,QZ,ZZHH,176.8\n30,LV,QZ,KKHH,185.4\n30,LR,QZ,UU,152.4\n30,LR,QZ,SS,152.4\n30,LR,QZ,DD,161\n30,LR,QZ,ZZ,158.8\n30,LR,QZ,KK,167.4\n30,LR,QZ,SSHH,174.4\n30,LR,QZ,DDHH,183\n30,LR,QZ,ZZHH,176.8\n30,LR,QZ,KKHH,185.4\n35,C,QZ,UU,145\n35,C,QZ,SS,145\n35,C,QZ,DD,154.8\n35,C,QZ,ZZ,152.4\n35,C,QZ,KK,162.2\n35,C,QZ,SSHH,168\n35,C,QZ,DDHH,177.8\n35,C,QZ,ZZHH,170.4\n35,C,QZ,KKHH,180.2\n35,V,QZ,UU,145\n35,V,QZ,SS,145\n35,V,QZ,DD,154.8\n35,V,QZ,ZZ,152.4\n35,V,QZ,KK,162.2\n35,V,QZ,SSHH,168\n35,V,QZ,DDHH,177.8\n35,V,QZ,ZZHH,170.4\n35,V,QZ,KKHH,180.2\n35,R,QZ,UU,145\n35,R,QZ,SS,145\n35,R,QZ,DD,154.8\n35,R,QZ,ZZ,152.4\n35,R,QZ,KK,162.2\n35,R,QZ,SSHH,168\n35,R,QZ,DDHH,177.8\n35,R,QZ,ZZHH,170.4\n35,R,QZ,KKHH,180.2\n35,LC,QZ,UU,175\n35,LC,QZ,SS,175\n35,LC,QZ,DD,184.8\n35,LC,QZ,ZZ,182.4\n35,LC,QZ,KK,192.2\n35,LC,QZ,SSHH,198\n35,LC,QZ,DDHH,207.8\n35,LC,QZ,ZZHH,200.4\n35,LC,QZ,KKHH,210.2\n35,LV,QZ,UU,175\n35,LV,QZ,SS,175\n35,LV,QZ,DD,184.8\n35,LV,QZ,ZZ,182.4\n35,LV,QZ,KK,192.2\n35,LV,QZ,SSHH,198\n35,LV,QZ,DDHH,207.8\n35,LV,QZ,ZZHH,200.4\n35,LV,QZ,KKHH,210.2\n35,LR,QZ,UU,175\n35,LR,QZ,SS,175\n35,LR,QZ,DD,184.8\n35,LR,QZ,ZZ,182.4\n35,LR,QZ,KK,192.2\n35,LR,QZ,SSHH,198\n35,LR,QZ,DDHH,207.8\n35,LR,QZ,ZZHH,200.4\n35,LR,QZ,KKHH,210.2\n45,C,QZ,UU,173\n45,C,QZ,SS,173\n45,C,QZ,DD,182.8\n45,C,QZ,ZZ,181.2\n45,C,QZ,KK,191\n45,C,QZ,SSHH,199\n45,C,QZ,DDHH,208.8\n45,C,QZ,ZZHH,202.2\n45,C,QZ,KKHH,212\n45,V,QZ,UU,173\n45,V,QZ,SS,173\n45,V,QZ,DD,182.8\n45,V,QZ,ZZ,181.2\n45,V,QZ,KK,191\n45,V,QZ,SSHH,199\n45,V,QZ,DDHH,208.8\n45,V,QZ,ZZHH,202.2\n45,V,QZ,KKHH,212\n45,R,QZ,UU,173\n45,R,QZ,SS,173\n45,R,QZ,DD,182.8\n45,R,QZ,ZZ,181.2\n45,R,QZ,KK,191\n45,R,QZ,SSHH,199\n45,R,QZ,DDHH,208.8\n45,R,QZ,ZZHH,202.2\n45,R,QZ,KKHH,212\n45,LC,QZ,UU,207\n45,LC,QZ,SS,207\n45,LC,QZ,DD,216.8\n45,LC,QZ,ZZ,215.2\n45,LC,QZ,KK,225\n45,LC,QZ,SSHH,233\n45,LC,QZ,DDHH,242.8\n45,LC,QZ,ZZHH,236.2\n45,LC,QZ,KKHH,246\n45,LV,QZ,UU,207\n45,LV,QZ,SS,207\n45,LV,QZ,DD,216.8\n45,LV,QZ,ZZ,215.2\n45,LV,QZ,KK,225\n45,LV,QZ,SSHH,233\n45,LV,QZ,DDHH,242.8\n45,LV,QZ,ZZHH,236.2\n45,LV,QZ,KKHH,246\n45,LR,QZ,UU,207\n45,LR,QZ,SS,207\n45,LR,QZ,DD,216.8\n45,LR,QZ,ZZ,215.2\n45,LR,QZ,KK,225\n45,LR,QZ,SSHH,233\n45,LR,QZ,DDHH,242.8\n45,LR,QZ,ZZHH,236.2\n45,LR,QZ,KKHH,246\n55,C,QZ,UU,205.4\n55,C,QZ,SS,205.4\n55,C,QZ,DD,216.6\n55,C,QZ,ZZ,214.2\n55,C,QZ,KK,225.4\n55,C,QZ,SSHH,232\n55,C,QZ,DDHH,243.2\n55,C,QZ,ZZHH,235.2\n55,C,QZ,KKHH,246.4\n55,V,QZ,UU,205.4\n55,V,QZ,SS,205.4\n55,V,QZ,DD,216.6\n55,V,QZ,ZZ,214.2\n55,V,QZ,KK,225.4\n55,V,QZ,SSHH,232\n55,V,QZ,DDHH,243.2\n55,V,QZ,ZZHH,235.2\n55,V,QZ,KKHH,246.4\n55,R,QZ,UU,205.4\n55,R,QZ,SS,205.4\n55,R,QZ,DD,216.6\n55,R,QZ,ZZ,214.2\n55,R,QZ,KK,225.4\n55,R,QZ,SSHH,232\n55,R,QZ,DDHH,243.2\n55,R,QZ,ZZHH,235.2\n55,R,QZ,KKHH,246.4\n55,LC,QZ,UU,247.4\n55,LC,QZ,SS,247.4\n55,LC,QZ,DD,258.6\n55,LC,QZ,ZZ,256.2\n55,LC,QZ,KK,267.4\n55,LC,QZ,SSHH,274\n55,LC,QZ,DDHH,285.2\n55,LC,QZ,ZZHH,277.2\n55,LC,QZ,KKHH,288.4\n55,LV,QZ,UU,247.4\n55,LV,QZ,SS,247.4\n55,LV,QZ,DD,258.6\n55,LV,QZ,ZZ,256.2\n55,LV,QZ,KK,267.4\n55,LV,QZ,SSHH,274\n55,LV,QZ,DDHH,285.2\n55,LV,QZ,ZZHH,277.2\n55,LV,QZ,KKHH,288.4\n55,LR,QZ,UU,247.4\n55,LR,QZ,SS,247.4\n55,LR,QZ,DD,258.6\n55,LR,QZ,ZZ,256.2\n55,LR,QZ,KK,267.4\n55,LR,QZ,SSHH,274\n55,LR,QZ,DDHH,285.2\n55,LR,QZ,ZZHH,277.2\n55,LR,QZ,KKHH,288.4\n65,C,QZ,UU,256.2\n65,C,QZ,SS,256.2\n65,C,QZ,DD,268.6\n65,C,QZ,ZZ,266.2\n65,C,QZ,KK,278.6\n65,C,QZ,SSHH,288\n65,C,QZ,DDHH,300.4\n65,C,QZ,ZZHH,291.2\n65,C,QZ,KKHH,303.6\n65,V,QZ,UU,256.2\n65,V,QZ,SS,256.2\n65,V,QZ,DD,268.6\n65,V,QZ,ZZ,266.2\n65,V,QZ,KK,278.6\n65,V,QZ,SSHH,288\n65,V,QZ,DDHH,300.4\n65,V,QZ,ZZHH,291.2\n65,V,QZ,KKHH,303.6\n65,LC,QZ,UU,307.2\n65,LC,QZ,SS,307.2\n65,LC,QZ,DD,319.6\n65,LC,QZ,ZZ,317.2\n65,LC,QZ,KK,329.6\n65,LC,QZ,SSHH,339\n65,LC,QZ,DDHH,351.4\n65,LC,QZ,ZZHH,342.2\n65,LC,QZ,KKHH,354.6\n65,LV,QZ,UU,307.2\n65,LV,QZ,SS,307.2\n65,LV,QZ,DD,319.6\n65,LV,QZ,ZZ,317.2\n65,LV,QZ,KK,329.6\n65,LV,QZ,SSHH,339\n65,LV,QZ,DDHH,351.4\n65,LV,QZ,ZZHH,342.2\n65,LV,QZ,KKHH,354.6\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "blocks",
+   "as": "b",
+   "key": {
+    "size": "size",
+    "type": "type"
+   },
+   "missing": "Size and block type absent from the SHS dimensional tables"
+  },
+  {
+   "table": "rails",
+   "as": "r",
+   "key": {
+    "size": "size"
+   },
+   "missing": "Size absent from SHS rail table"
+  },
+  {
+   "table": "options",
+   "as": "o",
+   "key": {
+    "size": "size",
+    "type": "type",
+    "qz": "qz",
+    "seal": "seal"
+   },
+   "missing": "Seal option not printed for this size and block type in A1-521/543"
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "code_in"
+  },
+  {
+   "name": "holes",
+   "expr": "length > 0 ? floor((length-2*r.Es)/r.P)+1 : 0"
+  },
+  {
+   "name": "end",
+   "expr": "length > 0 ? (length-(holes-1)*r.P)/2 : 0"
+  },
+  {
+   "name": "cx",
+   "expr": "length/2-(n-1)*(o.L+10)/2"
+  },
+  {
+   "name": "depth",
+   "expr": "tap == \"W\" ? r.HR : r.hT"
+  },
+  {
+   "name": "limit",
+   "expr": "rm == \"M\" ? r.stainless_max : r.max_length"
+  }
+ ],
+ "rules": [
+  {
+   "when": "n > 4",
+   "refuse": "More than 4 blocks per rail is not modelled"
+  },
+  {
+   "when": "joint != \"\"",
+   "refuse": "Jointed rail geometry is not dimensioned in the supplied pages"
+  },
+  {
+   "when": "(bm != \"\" || rm != \"\") && size != \"15\" && size != \"20\" && size != \"25\"",
+   "refuse": "Stainless SHS is printed only for sizes 15–25"
+  },
+  {
+   "when": "n < 1",
+   "refuse": "Block count must be positive"
+  },
+  {
+   "when": "length <= 0 && (n < 1 || n > 1)",
+   "refuse": "Without a rail length only a single block is supported"
+  },
+  {
+   "when": "length > limit",
+   "refuse": "Rail length exceeds printed maximum"
+  },
+  {
+   "when": "length > 0 && length < 2*r.Es",
+   "refuse": "Rail too short for recommended end distances"
+  },
+  {
+   "when": "length > 0 && n*o.L+(n-1)*10 > length",
+   "refuse": "Blocks do not fit on the rail with illustration spacing"
+  },
+  {
+   "when": "tap != \"\" && (acc == \"SP\" || acc == \"UP\")",
+   "refuse": "Tapped rail is available only through precision grade P"
+  },
+  {
+   "when": "tap == \"W\" && size != \"15\" && size != \"20\"",
+   "refuse": "W tapped rail exists only for SHS15/20"
+  }
+ ],
+ "steps": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${length}",
+    "width": "${r.WR}",
+    "height": "${r.HR}",
+    "corner": [
+     0,
+     "${-r.WR/2}",
+     0
+    ],
+    "operation": "new",
+    "body_name": "Rail",
+    "name": "Rail"
+   },
+   "when": "length > 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${r.HR}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Rail hole"
+   },
+   "when": "length > 0 && tap == \"\""
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${end}",
+     0
+    ]
+   },
+   "when": "length > 0 && tap == \"\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "length > 0 && tap == \"\""
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Rail hole",
+    "diameter": "${r.d}",
+    "type": "counterbore",
+    "cb_diameter": "${r.D}",
+    "cb_depth": "${r.h}",
+    "name": "Rail hole 1"
+   },
+   "when": "length > 0 && tap == \"\""
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Rail hole"
+   },
+   "when": "length > 0 && tap != \"\""
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${end}",
+     0
+    ]
+   },
+   "when": "length > 0 && tap != \"\""
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "length > 0 && tap != \"\""
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Rail hole",
+    "thread": "${r.S}",
+    "depth": "${depth}",
+    "targets": [
+     "Rail"
+    ],
+    "name": "Rail hole 1"
+   },
+   "when": "length > 0 && tap != \"\""
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Rail hole 1"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": "${holes}",
+    "spacing1": "${r.P}",
+    "name": "Rail holes"
+   },
+   "when": "length > 0 && holes > 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${(cx+0*(o.L+10))-o.L/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 1",
+    "name": "Block 1"
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${(cx+0*(o.L+10))-o.L/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 1"
+    ],
+    "name": "Block 1 channel (appearance, approximate)"
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 1 holes"
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+0*(o.L+10))-b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+0*(o.L+10))-b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+0*(o.L+10))+b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+0*(o.L+10))+b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "n > 0"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 1 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 1"
+    ],
+    "name": "Block 1 mounting threads"
+   },
+   "when": "n > 0"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${(cx+1*(o.L+10))-o.L/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 2",
+    "name": "Block 2"
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${(cx+1*(o.L+10))-o.L/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 2"
+    ],
+    "name": "Block 2 channel (appearance, approximate)"
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 2 holes"
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+1*(o.L+10))-b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+1*(o.L+10))-b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+1*(o.L+10))+b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+1*(o.L+10))+b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "n > 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 2 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 2"
+    ],
+    "name": "Block 2 mounting threads"
+   },
+   "when": "n > 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${(cx+2*(o.L+10))-o.L/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 3",
+    "name": "Block 3"
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${(cx+2*(o.L+10))-o.L/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 3"
+    ],
+    "name": "Block 3 channel (appearance, approximate)"
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 3 holes"
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+2*(o.L+10))-b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+2*(o.L+10))-b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+2*(o.L+10))+b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+2*(o.L+10))+b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "n > 2"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 3 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 3"
+    ],
+    "name": "Block 3 mounting threads"
+   },
+   "when": "n > 2"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L}",
+    "width": "${b.W}",
+    "height": "${b.H-b.H1}",
+    "corner": [
+     "${(cx+3*(o.L+10))-o.L/2}",
+     "${-b.W/2}",
+     "${b.H1}"
+    ],
+    "operation": "new",
+    "body_name": "Block 4",
+    "name": "Block 4"
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${o.L+2}",
+    "width": "${r.WR}",
+    "height": "${r.HR-b.H1}",
+    "corner": [
+     "${(cx+3*(o.L+10))-o.L/2-1}",
+     "${-r.WR/2}",
+     "${b.H1}"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Block 4"
+    ],
+    "name": "Block 4 channel (appearance, approximate)"
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      "${b.H}"
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Block 4 holes"
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+3*(o.L+10))-b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+3*(o.L+10))-b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+3*(o.L+10))+b.C/2}",
+     "${-b.B/2}"
+    ]
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     "${(cx+3*(o.L+10))+b.C/2}",
+     "${b.B/2}"
+    ]
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "n > 3"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "Block 4 holes",
+    "thread": "${b.M}",
+    "depth": "${b.M_depth}",
+    "targets": [
+     "Block 4"
+    ],
+    "name": "Block 4 mounting threads"
+   },
+   "when": "n > 3"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "THK SHS catalogue envelope. Outline and rail channel (appearance, approximate). Not made or endorsed by THK."
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "SHS15C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15LC2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS20C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS20C2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS20LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS20LC2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS25C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS25LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25LC2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS30C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS30C2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS30LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS30LC2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS35C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS35C2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS35LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS35LC2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS45C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS45C2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 12.0,
+    "end": 57.5
+   }
+  },
+  {
+   "code": "SHS45LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS45LC2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 12.0,
+    "end": 57.5
+   }
+  },
+  {
+   "code": "SHS55C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS55C2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 11.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS55LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS55LC2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 11.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS65C1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS65C2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 9.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS65LC1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS65LC2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 9.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS15V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15V2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15LV2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS20V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS20V2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS20LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS20LV2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS25V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25V2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS25LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25LV2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS30V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS30V2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS30LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS30LV2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS35V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS35V2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS35LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS35LV2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS45V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS45V2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 12.0,
+    "end": 57.5
+   }
+  },
+  {
+   "code": "SHS45LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS45LV2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 12.0,
+    "end": 57.5
+   }
+  },
+  {
+   "code": "SHS55V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS55V2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 11.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS55LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS55LV2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 11.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS65V1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS65V2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 9.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS65LV1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS65LV2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 9.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS15R1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15R2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS25R1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25R2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS25LR1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25LR2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 11.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS30R1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS30R2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS30LR1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS30LR2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS35R1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS35R2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS35LR1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS35LR2SS+640L",
+   "dimensions": {
+    "length": 640.0,
+    "holes": 8.0,
+    "end": 40.0
+   }
+  },
+  {
+   "code": "SHS45R1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS45R2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 12.0,
+    "end": 57.5
+   }
+  },
+  {
+   "code": "SHS45LR1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS45LR2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 12.0,
+    "end": 57.5
+   }
+  },
+  {
+   "code": "SHS55R1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS55R2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 11.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS55LR1UU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS55LR2SS+1270L",
+   "dimensions": {
+    "length": 1270.0,
+    "holes": 11.0,
+    "end": 35.0
+   }
+  },
+  {
+   "code": "SHS15C2UUC0+1240LP",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15C2UUC1+1240LH",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15C2UU+1240LSP",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15C2UU+1240LUP",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15C2UUM+1240LPM",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15C2UU+1240LPZ-II",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15C2UU+1240LPK",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS15C2UU+1240LPW",
+   "dimensions": {
+    "length": 1240.0,
+    "holes": 21.0,
+    "end": 20.0
+   }
+  },
+  {
+   "code": "SHS45LC2UU+3090L",
+   "dimensions": {
+    "length": 3090.0,
+    "holes": 30.0,
+    "end": 22.5
+   }
+  },
+  {
+   "code": "SHS55LV2SS+3060L",
+   "dimensions": {
+    "length": 3060.0,
+    "holes": 26.0,
+    "end": 30.0
+   }
+  },
+  {
+   "code": "SHS25C2SS+1241L",
+   "dimensions": {
+    "length": 1241.0,
+    "holes": 21.0,
+    "end": 20.5
+   }
+  },
+  {
+   "code": "SHS15C1DD",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1DD",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1ZZ",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1ZZ",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1KK",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1KK",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1SSHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1SSHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1DDHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1DDHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1ZZHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1ZZHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1KKHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1KKHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZUU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZUU",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZSS",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZSS",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZDD",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZDD",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZZZ",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZZZ",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZKK",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZKK",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZSSHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZSSHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZDDHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZDDHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZZZHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZZZHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS15C1QZKKHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS25C1QZKKHH",
+   "dimensions": {
+    "length": 0,
+    "holes": 0.0,
+    "end": 0.0
+   }
+  },
+  {
+   "code": "SHS20R1UU",
+   "invalid": true,
+   "message_contains": "Size and block type absent from the SHS dimensional tables"
+  },
+  {
+   "code": "SHS65LR1SS",
+   "invalid": true,
+   "message_contains": "Size and block type absent from the SHS dimensional tables"
+  },
+  {
+   "code": "SHS15LR1UU",
+   "invalid": true,
+   "message_contains": "Size and block type absent from the SHS dimensional tables"
+  },
+  {
+   "code": "SHS99C1UU",
+   "invalid": true,
+   "message_contains": "Expected a printed SHS block or assembly model number"
+  },
+  {
+   "code": "SHS25A1SS",
+   "invalid": true,
+   "message_contains": "Expected a printed SHS block or assembly model number"
+  },
+  {
+   "code": "SHS25C0UU",
+   "invalid": true,
+   "message_contains": "Block count must be positive"
+  },
+  {
+   "code": "SHS25C1UU+3001L",
+   "invalid": true,
+   "message_contains": "Rail length exceeds printed maximum"
+  },
+  {
+   "code": "SHS35C1UUM",
+   "invalid": true,
+   "message_contains": "Stainless SHS is printed only for sizes 15–25"
+  },
+  {
+   "code": "SHS25C1UU+1240LPW",
+   "invalid": true,
+   "message_contains": "W tapped rail exists only for SHS15/20"
+  },
+  {
+   "code": "SHS15C1UU+1240LSPK",
+   "invalid": true,
+   "message_contains": "Tapped rail is available only through precision grade P"
+  },
+  {
+   "code": "SHS25-1240L",
+   "invalid": true,
+   "message_contains": "Expected a printed SHS block or assembly model number"
+  },
+  {
+   "code": "SHS25C1XX",
+   "invalid": true,
+   "message_contains": "Expected a printed SHS block or assembly model number"
+  },
+  {
+   "code": "SHS20R1QZSS",
+   "invalid": true,
+   "message_contains": "Size and block type absent from the SHS dimensional tables"
+  },
+  {
+   "code": "SHS65LR1DDHH",
+   "invalid": true,
+   "message_contains": "Size and block type absent from the SHS dimensional tables"
+  },
+  {
+   "code": "SHS15LR1QZKKHH",
+   "invalid": true,
+   "message_contains": "Size and block type absent from the SHS dimensional tables"
+  },
+  {
+   "code": "SHS25C1UUHH",
+   "invalid": true,
+   "message_contains": "Expected a printed SHS block or assembly model number"
+  },
+  {
+   "code": "SHS25C1QZUUHH",
+   "invalid": true,
+   "message_contains": "Expected a printed SHS block or assembly model number"
+  },
+  {
+   "code": "SHS25C1QZ",
+   "invalid": true,
+   "message_contains": "Seal option not printed for this size and block type in A1-521/543"
+  }
+ ],
+ "x-generator": {
+  "id": "thk.lmguide.shs",
+  "version": "0.1.1",
+  "sources_hash": "sha256:5698a9d9466388e21125d61d0e4336d14198f568bdccc0021ddcee133cf20fe8",
+  "level": "Reviewed",
+  "checked_on": "0.53.0",
+  "review": {
+   "reviewer_kind": "ai",
+   "reviewer": "AI review lane, independent of the authoring lanes",
+   "author": "AI authoring lanes",
+   "date": "2026-12-06",
+   "sources_hash": "sha256:5698a9d9466388e21125d61d0e4336d14198f568bdccc0021ddcee133cf20fe8"
+  }
+ }
+}

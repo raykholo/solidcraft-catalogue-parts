@@ -42,7 +42,7 @@ def write_package():
     title='MISUMI Economy '+stage.INFO['type']+' manual positioning stages'
     lines=['format = "solidcraft-generator/2"','id = "x-cross-roller-stage"',f'name = {json.dumps(title)}','license = "CC0-1.0"','model = "stage.sc"','[parameters]','raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }','[[template]]','pattern = "{raw}"']
     for s in parts:
-        lines += [f'[rows."{s.code}"]','source = "MISUMI Economy catalogue 2025; sources.toml"',f'page = "{stage.INFO["page"]}"','status = "verified"']
+        lines += [f'[rows."{s.code}"]','source = "MISUMI Economy catalogue 2025; sources.toml"',f'page = "{stage.INFO["page"]}"','status = "needs_review"']
     (PKG/'generator.toml').write_text('\n'.join(lines)+'\n')
 
 def build():
@@ -51,11 +51,13 @@ def build():
     values=parameters(first)
     c=[{"command":"parameters.add","params":{"name":k,"expression":str(v),"unit":"" if k in UNITLESS else "mm"}} for k,v in values.items()]
     geometry,features=stage.commands(first,symbolic=True)
+    from runtime.parametric.planes import catalogue_planes
+    geometry,features,active_for = catalogue_planes(geometry,features,parts,parameters)
     c+=geometry
     rows=[]
     for s in parts:
         v={"param:"+k:str(x)+('' if k in UNITLESS else ' mm') for k,x in parameters(s).items()}
-        active=stage.enabled(s)
+        active=active_for(stage.enabled(s),s)
         v.update({"suppress:"+name:name not in active for name in features})
         rows.append((s.code,v))
     pk.build_model(PKG,'stage.sc',c,list(values),features,rows,lambda ids:[],first.code)

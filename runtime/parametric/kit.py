@@ -45,6 +45,9 @@ def build_model(pkg: Path, model: str, cmds, columns, feature_cols, rows, rules_
     """Stage 1: `cmds` (user parameters, geometry, suppression). Stage 2: the configuration table (columns = parameters and features, one
     row each, `rows` = [(name, {"param:x": "...", "suppress:Feature": bool})]), the rules (`rules_fn(ids)`, features by id) and the first row
     activated. Stage 3: the row SolidCraft seeds ("Default") is dropped when it can be."""
+    from .row_limit import check_rows
+    rows = list(rows)
+    check_rows(rows)
     wd = Path(tempfile.mkdtemp()); pkg.mkdir(parents=True, exist_ok=True)
     res = cli_or_exit(cmds, save=wd / "stage1.sc", workdir=wd / "a", what="model, stage 1")
     ids = feature_ids(cmds, res)
@@ -78,6 +81,7 @@ class Gen:
     pkg: Path                                  # parametric/<name>/
     model: str                                 # <name>.sc
     part_from_result: Callable                 # (runner, res, code) -> the object the generator's src/check.py takes, built from the Rhai result
+    primary_body: str = ""                    # local name replaced by insertion for the first body
     extra_refusals: list = field(default_factory=list)
     rebuilds: list = field(default_factory=list)      # (base code, parameter, expression, direct code)
     probes: dict = field(default_factory=dict)        # label -> function(host, wc) -> command list
@@ -152,7 +156,9 @@ class Runner:
     def spec_check(self, part, host_sc, out, body):
         chk = self.gen.module("check")
         orig = chk.run_measure
-        chk.run_measure = lambda sc, cmds, o, name: orig(sc, subst(cmds, part.code, body), o, name)
+        from runtime.parametric.body_names import measure_with_names
+        chk.run_measure = lambda sc, cmds, o, name: measure_with_names(orig, sc, subst(cmds, part.code, body), o, name,
+            aliases={self.g.primary_body: body} if self.g.primary_body else None)
         try:
             R = chk.check(part, str(host_sc), str(out))
         finally:
@@ -230,8 +236,11 @@ def rebuild_and_probes(g: Gen, R: Runner, results, work):
             st = R.resolve(base); res = st[1]
             dres = R.resolve(direct)[1]
             wc = work / f"pc_{scrun.slug(base)}.sc"
-            cmds = R.code_row_cmds(res) + [{"command": "config.activate", "params": {"row": res["properties"]["part_number"]}},
-                                           {"command": "parameters.change", "params": {"name": param, "expression": expr}}]
+            edit = ({"command": "config.activate", "params": {"row": expr}}
+                    if param == "configuration" else
+                    {"command": "parameters.change", "params": {"name": param, "expression": expr}})
+            target_rows = R.code_row_cmds(dres) if param == "configuration" else []
+            cmds = target_rows + R.code_row_cmds(res) + [{"command": "config.activate", "params": {"row": res["properties"]["part_number"]}}, edit]
             r, err = cli(cmds, src=g.pkg / g.model, save=wc)
             if err: ent["error"] = json.dumps(err)[:600]
             else:

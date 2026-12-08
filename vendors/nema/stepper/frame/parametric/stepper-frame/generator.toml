@@ -1,0 +1,17 @@
+format = "solidcraft-generator/2"
+id = "stepper-frame"
+name = "NEMA stepper frame envelopes"
+license = "CC0-1.0"
+model = "stepper-frame.sc"
+[parameters]
+raw = { type = "text", min = 1, max = 64, escape = "[A-Za-z0-9. -]" }
+[[template]]
+pattern = '{raw}'
+[rows."17"]
+source = "S1"
+page = "21"
+status = "needs_review"
+[rows."23"]
+source = "S2"
+page = "26"
+status = "needs_review"

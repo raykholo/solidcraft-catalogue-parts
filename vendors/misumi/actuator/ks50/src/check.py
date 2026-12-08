@@ -6,7 +6,7 @@ def check(s, sc, out):
     cmds=[{"command":"inspect.measure","params":{}}]+[{"command":"model.faces","params":{"body":n}} for n in names[:2]]
     r=run_measure(sc,cmds,out,slug(s.code)); R=Rows();d=s.d
     bodies={b["name"]:b for b in r[0]["bodies"]}
-    for name, dims in [("Base",[d["W"],d["L"]+d["o"],d["t"]]),("Table",[d["Wt"],d["Lt"],d["depth"]]),("Motor bracket envelope",[d["W"],d["ml"],d["mh"]])]:
+    for name, dims in [("Base",[d["W"],d["L"]+d["o"],d["t"]]),("Table",[d["Wt"],d["Lt"],d["depth"]]),("Motor bracket envelope",[d["W"],d["motor_length"],d["mh"]])]:
         bb=bodies[name]["bbox"]
         for axis,want in enumerate(dims):R.num(f"{name} extent {axis}",want,bb["max"][axis]-bb["min"][axis],0.005,"S1 p."+str(d["page"]))
     R.num("table top height H",d["H"],bodies["Table"]["bbox"]["max"][2],0.005,"S1")

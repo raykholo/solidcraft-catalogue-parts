@@ -1,0 +1,26 @@
+id = "misumi.conveyor.idler-narrow"
+name = "MISUMI Economy flat belt idlers narrow"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-HBG15-6"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["E-HBG", "E-HBGM", "E-HBGA", "E-HBGS", "E-HBGC", "E-HBGCM", "E-HBGCA", "E-HBGCS"]
+keywords = ["conveyor", "idler", "flat belt"]
+[[declares.matches]]
+id = "idler-narrow"
+generator = "conveyor-idler-narrow"
+pattern = '^(?:E-HBG|E-HBGM|E-HBGA|E-HBGS|E-HBGC|E-HBGCM|E-HBGCA|E-HBGCS)[0-9]+-[0-9]+$'
+flags = "i"
+confidence = "exact"
+examples = ["E-HBG15-6"]
+negative_examples = ["E-HBG15", "E-HBG15-16-X"]
+[inputs]
+code = {type = "text"}
+[guarantee]
+not_guaranteed = ["Crown interpolation (appearance, approximate)", "Bearing internals, retaining rings, surface finish and edge breaks (appearance, approximate); fits, accuracy and tolerances"]

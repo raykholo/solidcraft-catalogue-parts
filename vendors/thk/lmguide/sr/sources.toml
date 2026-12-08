@@ -1,0 +1,36 @@
+[meta]
+clean_room = "Only supplied THK catalogue pages were consulted. No vendor CAD, photos or logos used."
+[[source]]
+id = "S1"
+catalogue = "THK General Catalog, LM Guide (A1), English"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_214.pdf"
+pages = "A1-214..225"
+[[dimension]]
+id = 1
+item = "SR block envelopes, mounting holes, rail sections, hole dimensions, pitches, lengths and model coding"
+value = "data/blocks.csv and data/rails.csv"
+source = ["S1"]
+source_text = "THK General Catalog LM Guide"
+page = "A1-220..225"
+status = "published"
+note = "Labelled numbers read from rendered pages; UU/SS block length only. TB/SB have through holes H (A1-222..223), not mounting threads: blank thread and zero depth mean not applicable. Zero C means the single longitudinal hole station shown for V/SB; zero hole_d means threaded W/V/T. Zero stainless_max and blank tap mean unavailable, not measured dimensions."
+
+[[source]]
+id = "S2"
+catalogue = "THK General Catalog, LM Guide options, English"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_521.pdf"
+pages = "A1-521..539"
+[[source]]
+id = "S3"
+catalogue = "THK General Catalog, QZ Lubricator, English"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_540.pdf"
+pages = "A1-540..550"
+[[dimension]]
+id = 2
+item = "SR block length by seal symbol"
+value = "data/options.csv"
+source = ["S2", "S3"]
+source_text = "THK General Catalog LM Guide options"
+page = "A1-523, A1-543..546"
+status = "published"
+note = "SR LaCS columns are dashes; QZ dimension tables contain no SR rows. No QZ lengths inferred."

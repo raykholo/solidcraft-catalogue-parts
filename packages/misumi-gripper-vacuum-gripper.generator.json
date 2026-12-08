@@ -1,0 +1,2725 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.52.0",
+ "id": "misumi-gripper-vacuum-gripper",
+ "name": "MISUMI Economy vacuum gripper",
+ "description": "MISUMI Economy vacuum gripper. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.gripper.vacuum-gripper 0.2.2 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Housing outline, jaw outline, separation, jaw engagement depth and undimensioned rotary carrier outline (appearance, approximate); Slot ends and lengths are not dimensioned; locating slots use round nominal-width bores (appearance, approximate); Motor, brake, rotary internals, pump, electronics, cable connectors and internal passages are omitted (appearance, approximate); Accessory fingers and suction cups are not supplied and are not modelled; Rotary carrier is shown at the drawing angle; continuous rotation, loads, performance, fits, tolerances and electrical behaviour are not simulated; Pneumatic ports carry the printed G1/8 designation and depth; thread-class and internal flow passages are not modelled",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Thailand",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page294.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/294.jpg), https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page295.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/295.jpg)",
+   "pages": "p.294, printed 02-013, p.295, printed 02-014"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Electric gripper",
+   "E-ELGVS"
+  ],
+  "keywords": [
+   "gripper",
+   "electric",
+   "vacuum-gripper"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "vacuum-gripper",
+    "generator": "vacuum-gripper",
+    "pattern": "^E-ELGVS(?P<model>[0-9]+(?:-[0-9]{3})?)-(?P<protocol>T[01])-(?P<cable>L[135])$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "model": "{model}",
+     "protocol": "{protocol}",
+     "cable": "{cable}"
+    },
+    "examples": [
+     "E-ELGVS01-T1-L5",
+     "E-ELGVS01-T1-L1",
+     "E-ELGVS08-T1-L5"
+    ],
+    "negative": [
+     "E-ELGVS",
+     "E-ELGVS-INVALID"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "E-ELGVS01-T1-L",
+     "nocase": true
+    },
+    {
+     "field": "cable",
+     "enum": [
+      "1",
+      "3",
+      "5"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " OPEN",
+       "nocase": true
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "lit": "E-ELGVS08-T1-L",
+     "nocase": true
+    },
+    {
+     "field": "cable",
+     "enum": [
+      "1",
+      "3",
+      "5"
+     ]
+    },
+    {
+     "optional": [
+      {
+       "lit": " OPEN",
+       "nocase": true
+      }
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+ },
+ "defaults": {
+  "raw": "upper(code_in)"
+ },
+ "tables": {
+  "models": {
+   "columns": {
+    "raw": "text",
+    "code": "text",
+    "L": "number",
+    "W": "number",
+    "H": "number",
+    "stroke": "number",
+    "opening": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,code,L,W,H,stroke,opening,source,page,status\nE-ELGVS01-T1-L1,E-ELGVS01-T1-L1,45,45,97,0,0,S1,p.294,derived\nE-ELGVS01-T1-L3,E-ELGVS01-T1-L3,45,45,97,0,0,S1,p.294,derived\nE-ELGVS01-T1-L5,E-ELGVS01-T1-L5,45,45,97,0,0,S1,p.294,derived\nE-ELGVS08-T1-L1,E-ELGVS08-T1-L1,115,100,87.7,0,0,S1,p.295,derived\nE-ELGVS08-T1-L3,E-ELGVS08-T1-L3,115,100,87.7,0,0,S1,p.295,derived\nE-ELGVS08-T1-L5,E-ELGVS08-T1-L5,115,100,87.7,0,0,S1,p.295,derived\n"
+  },
+  "c0": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,S1,p.294,derived\nE-ELGVS01-T1-L5,1,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c1": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "v4": "number",
+    "v5": "number",
+    "v6": "number",
+    "v7": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,v7,source,page,status\nE-ELGVS01-T1-L1,1,-22.5,-22.5,22.5,-22.5,22.5,22.5,-22.5,22.5,S1,p.294,derived\nE-ELGVS01-T1-L3,1,-22.5,-22.5,22.5,-22.5,22.5,22.5,-22.5,22.5,S1,p.294,derived\nE-ELGVS01-T1-L5,1,-22.5,-22.5,22.5,-22.5,22.5,22.5,-22.5,22.5,S1,p.294,derived\nE-ELGVS08-T1-L1,1,-57.5,-50,57.5,-50,57.5,50,-57.5,50,S1,p.295,derived\nE-ELGVS08-T1-L3,1,-57.5,-50,57.5,-50,57.5,50,-57.5,50,S1,p.295,derived\nE-ELGVS08-T1-L5,1,-57.5,-50,57.5,-50,57.5,50,-57.5,50,S1,p.295,derived\n"
+  },
+  "c2": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,S1,p.294,derived\nE-ELGVS01-T1-L5,1,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c3": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,source,page,status\nE-ELGVS01-T1-L1,1,97,S1,p.294,derived\nE-ELGVS01-T1-L3,1,97,S1,p.294,derived\nE-ELGVS01-T1-L5,1,97,S1,p.294,derived\nE-ELGVS08-T1-L1,1,87.7,S1,p.295,derived\nE-ELGVS08-T1-L3,1,87.7,S1,p.295,derived\nE-ELGVS08-T1-L5,1,87.7,S1,p.295,derived\n"
+  },
+  "c4": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,S1,p.294,derived\nE-ELGVS01-T1-L5,1,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c5": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "v4": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,source,page,status\nE-ELGVS01-T1-L1,1,Rear mounting 1-1,-15,-11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L3,1,Rear mounting 1-1,-15,-11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L5,1,Rear mounting 1-1,-15,-11.5,97,M2.5,S1,p.294,derived\nE-ELGVS08-T1-L1,1,Rear mounting 0,31.81980515339464,31.819805153394636,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L3,1,Rear mounting 0,31.81980515339464,31.819805153394636,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L5,1,Rear mounting 0,31.81980515339464,31.819805153394636,87.7,M6,S1,p.295,derived\n"
+  },
+  "c6": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "v4": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,source,page,status\nE-ELGVS01-T1-L1,1,Rear mounting 1-2,-15,11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L3,1,Rear mounting 1-2,-15,11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L5,1,Rear mounting 1-2,-15,11.5,97,M2.5,S1,p.294,derived\nE-ELGVS08-T1-L1,1,Rear mounting 1,-31.819805153394636,31.81980515339464,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L3,1,Rear mounting 1,-31.819805153394636,31.81980515339464,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L5,1,Rear mounting 1,-31.819805153394636,31.81980515339464,87.7,M6,S1,p.295,derived\n"
+  },
+  "c7": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "v4": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,source,page,status\nE-ELGVS01-T1-L1,1,Rear mounting 2-1,15,-11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L3,1,Rear mounting 2-1,15,-11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L5,1,Rear mounting 2-1,15,-11.5,97,M2.5,S1,p.294,derived\nE-ELGVS08-T1-L1,1,Rear mounting 2,-31.819805153394647,-31.819805153394636,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L3,1,Rear mounting 2,-31.819805153394647,-31.819805153394636,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L5,1,Rear mounting 2,-31.819805153394647,-31.819805153394636,87.7,M6,S1,p.295,derived\n"
+  },
+  "c8": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "v4": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,source,page,status\nE-ELGVS01-T1-L1,1,Rear mounting 2-2,15,11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L3,1,Rear mounting 2-2,15,11.5,97,M2.5,S1,p.294,derived\nE-ELGVS01-T1-L5,1,Rear mounting 2-2,15,11.5,97,M2.5,S1,p.294,derived\nE-ELGVS08-T1-L1,1,Rear mounting 3,31.81980515339463,-31.819805153394647,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L3,1,Rear mounting 3,31.81980515339463,-31.819805153394647,87.7,M6,S1,p.295,derived\nE-ELGVS08-T1-L5,1,Rear mounting 3,31.81980515339463,-31.819805153394647,87.7,M6,S1,p.295,derived\n"
+  },
+  "c9": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "number",
+    "v4": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,source,page,status\nE-ELGVS01-T1-L1,1,3.5,2.5,-11.5,15,97,S1,p.294,derived\nE-ELGVS01-T1-L3,1,3.5,2.5,-11.5,15,97,S1,p.294,derived\nE-ELGVS01-T1-L5,1,3.5,2.5,-11.5,15,97,S1,p.294,derived\nE-ELGVS08-T1-L1,1,4,6,-17.677669529663685,17.677669529663685,87.7,S1,p.295,derived\nE-ELGVS08-T1-L3,1,4,6,-17.677669529663685,17.677669529663685,87.7,S1,p.295,derived\nE-ELGVS08-T1-L5,1,4,6,-17.677669529663685,17.677669529663685,87.7,S1,p.295,derived\n"
+  },
+  "c10": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "text",
+    "v4": "number",
+    "v5": "number",
+    "v6": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,source,page,status\nE-ELGVS01-T1-L1,1,4,0,1,Tool mounting 1-1,-14.14,-14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L3,1,4,0,1,Tool mounting 1-1,-14.14,-14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L5,1,4,0,1,Tool mounting 1-1,-14.14,-14.14,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,5,1,0,Long side mounting -1 1-1,-34.75,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L3,1,5,1,0,Long side mounting -1 1-1,-34.75,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L5,1,5,1,0,Long side mounting -1 1-1,-34.75,-50,7.2,S1,p.295,derived\n"
+  },
+  "c11": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "text",
+    "v4": "number",
+    "v5": "number",
+    "v6": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,source,page,status\nE-ELGVS01-T1-L1,1,4,0,1,Tool mounting 1-2,-14.14,14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L3,1,4,0,1,Tool mounting 1-2,-14.14,14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L5,1,4,0,1,Tool mounting 1-2,-14.14,14.14,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,5,1,0,Long side mounting -1 2-1,-14.75,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L3,1,5,1,0,Long side mounting -1 2-1,-14.75,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L5,1,5,1,0,Long side mounting -1 2-1,-14.75,-50,7.2,S1,p.295,derived\n"
+  },
+  "c12": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "text",
+    "v4": "number",
+    "v5": "number",
+    "v6": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,source,page,status\nE-ELGVS01-T1-L1,1,4,0,1,Tool mounting 2-1,14.14,-14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L3,1,4,0,1,Tool mounting 2-1,14.14,-14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L5,1,4,0,1,Tool mounting 2-1,14.14,-14.14,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,5,1,0,Long side mounting -1 3-1,-10,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L3,1,5,1,0,Long side mounting -1 3-1,-10,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L5,1,5,1,0,Long side mounting -1 3-1,-10,-50,7.2,S1,p.295,derived\n"
+  },
+  "c13": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "text",
+    "v4": "number",
+    "v5": "number",
+    "v6": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,source,page,status\nE-ELGVS01-T1-L1,1,4,0,1,Tool mounting 2-2,14.14,14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L3,1,4,0,1,Tool mounting 2-2,14.14,14.14,0,S1,p.294,derived\nE-ELGVS01-T1-L5,1,4,0,1,Tool mounting 2-2,14.14,14.14,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,5,1,0,Long side mounting -1 4-1,10,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L3,1,5,1,0,Long side mounting -1 4-1,10,-50,7.2,S1,p.295,derived\nE-ELGVS08-T1-L5,1,5,1,0,Long side mounting -1 4-1,10,-50,7.2,S1,p.295,derived\n"
+  },
+  "c14": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,S1,p.294,derived\nE-ELGVS01-T1-L5,1,S1,p.294,derived\nE-ELGVS08-T1-L1,0,S1,p.295,derived\nE-ELGVS08-T1-L3,0,S1,p.295,derived\nE-ELGVS08-T1-L5,0,S1,p.295,derived\n"
+  },
+  "c15": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c16": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,S1,p.294,derived\nE-ELGVS01-T1-L5,1,S1,p.294,derived\nE-ELGVS08-T1-L1,0,S1,p.295,derived\nE-ELGVS08-T1-L3,0,S1,p.295,derived\nE-ELGVS08-T1-L5,0,S1,p.295,derived\n"
+  },
+  "c17": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c18": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "number",
+    "v3": "text",
+    "v4": "number",
+    "v5": "number",
+    "v6": "number",
+    "v7": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,v7,source,page,status\nE-ELGVS01-T1-L1,1,7.8,0,1,Vacuum port,0,0,0,G1/8,S1,p.294,derived\nE-ELGVS01-T1-L3,1,7.8,0,1,Vacuum port,0,0,0,G1/8,S1,p.294,derived\nE-ELGVS01-T1-L5,1,7.8,0,1,Vacuum port,0,0,0,G1/8,S1,p.294,derived\nE-ELGVS08-T1-L1,1,5,1,0,Short side mounting -1 1-1,-57.5,-34.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L3,1,5,1,0,Short side mounting -1 1-1,-57.5,-34.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L5,1,5,1,0,Short side mounting -1 1-1,-57.5,-34.75,7.2,M4,S1,p.295,derived\n"
+  },
+  "c19": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "text",
+    "v3": "number",
+    "v4": "number",
+    "v5": "number",
+    "v6": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,source,page,status\nE-ELGVS01-T1-L1,1,0,1,Side mounting 1-1,-10,-22.5,6.5,M3,S1,p.294,derived\nE-ELGVS01-T1-L3,1,0,1,Side mounting 1-1,-10,-22.5,6.5,M3,S1,p.294,derived\nE-ELGVS01-T1-L5,1,0,1,Side mounting 1-1,-10,-22.5,6.5,M3,S1,p.294,derived\nE-ELGVS08-T1-L1,1,1,0,Short side mounting -1 2-1,-57.5,-14.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L3,1,1,0,Short side mounting -1 2-1,-57.5,-14.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L5,1,1,0,Short side mounting -1 2-1,-57.5,-14.75,7.2,M4,S1,p.295,derived\n"
+  },
+  "c20": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "text",
+    "v3": "number",
+    "v4": "number",
+    "v5": "number",
+    "v6": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,source,page,status\nE-ELGVS01-T1-L1,1,0,1,Side mounting 1-2,-10,-22.5,93,M3,S1,p.294,derived\nE-ELGVS01-T1-L3,1,0,1,Side mounting 1-2,-10,-22.5,93,M3,S1,p.294,derived\nE-ELGVS01-T1-L5,1,0,1,Side mounting 1-2,-10,-22.5,93,M3,S1,p.294,derived\nE-ELGVS08-T1-L1,1,1,0,Short side mounting -1 3-1,-57.5,14.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L3,1,1,0,Short side mounting -1 3-1,-57.5,14.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L5,1,1,0,Short side mounting -1 3-1,-57.5,14.75,7.2,M4,S1,p.295,derived\n"
+  },
+  "c21": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "number",
+    "v2": "text",
+    "v3": "number",
+    "v4": "number",
+    "v5": "number",
+    "v6": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,v6,source,page,status\nE-ELGVS01-T1-L1,1,0,1,Side mounting 2-1,10,-22.5,6.5,M3,S1,p.294,derived\nE-ELGVS01-T1-L3,1,0,1,Side mounting 2-1,10,-22.5,6.5,M3,S1,p.294,derived\nE-ELGVS01-T1-L5,1,0,1,Side mounting 2-1,10,-22.5,6.5,M3,S1,p.294,derived\nE-ELGVS08-T1-L1,1,1,0,Short side mounting -1 4-1,-57.5,34.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L3,1,1,0,Short side mounting -1 4-1,-57.5,34.75,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L5,1,1,0,Short side mounting -1 4-1,-57.5,34.75,7.2,M4,S1,p.295,derived\n"
+  },
+  "c22": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "number",
+    "v1": "text",
+    "v2": "number",
+    "v3": "number",
+    "v4": "number",
+    "v5": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,v3,v4,v5,source,page,status\nE-ELGVS01-T1-L1,1,1,Side mounting 2-2,10,-22.5,93,M3,S1,p.294,derived\nE-ELGVS01-T1-L3,1,1,Side mounting 2-2,10,-22.5,93,M3,S1,p.294,derived\nE-ELGVS01-T1-L5,1,1,Side mounting 2-2,10,-22.5,93,M3,S1,p.294,derived\nE-ELGVS08-T1-L1,1,-1,Long side mounting 1 1-1,-34.75,50,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L3,1,-1,Long side mounting 1 1-1,-34.75,50,7.2,M4,S1,p.295,derived\nE-ELGVS08-T1-L5,1,-1,Long side mounting 1 1-1,-34.75,50,7.2,M4,S1,p.295,derived\n"
+  },
+  "c23": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,S1,p.294,derived\nE-ELGVS01-T1-L5,1,S1,p.294,derived\nE-ELGVS08-T1-L1,0,S1,p.295,derived\nE-ELGVS08-T1-L3,0,S1,p.295,derived\nE-ELGVS08-T1-L5,0,S1,p.295,derived\n"
+  },
+  "c24": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c25": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,S1,p.294,derived\nE-ELGVS01-T1-L5,1,S1,p.294,derived\nE-ELGVS08-T1-L1,0,S1,p.295,derived\nE-ELGVS08-T1-L3,0,S1,p.295,derived\nE-ELGVS08-T1-L5,0,S1,p.295,derived\n"
+  },
+  "c26": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c27": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "v2": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGVS01-T1-L1,1,E-ELGVS01-T1-L1,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,E-ELGVS01-T1-L3,\"MISUMI Economy electric gripper E-ELGVS01-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L3,S1,p.294,derived\nE-ELGVS01-T1-L5,1,E-ELGVS01-T1-L5,\"MISUMI Economy electric gripper E-ELGVS01-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L5,S1,p.294,derived\nE-ELGVS08-T1-L1,0,E-ELGVS01-T1-L1,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.295,derived\nE-ELGVS08-T1-L3,0,E-ELGVS01-T1-L1,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.295,derived\nE-ELGVS08-T1-L5,0,E-ELGVS01-T1-L1,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.295,derived\n"
+  },
+  "c28": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c29": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,source,page,status\nE-ELGVS01-T1-L1,1,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.294,derived\nE-ELGVS01-T1-L3,1,\"MISUMI Economy electric gripper E-ELGVS01-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L3,S1,p.294,derived\nE-ELGVS01-T1-L5,1,\"MISUMI Economy electric gripper E-ELGVS01-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L5,S1,p.294,derived\nE-ELGVS08-T1-L1,0,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.295,derived\nE-ELGVS08-T1-L3,0,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.295,derived\nE-ELGVS08-T1-L5,0,\"MISUMI Economy electric gripper E-ELGVS01-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS01-T1-L1,S1,p.295,derived\n"
+  },
+  "c30": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c31": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c32": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c33": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c34": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c35": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c36": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c37": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c38": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c39": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c40": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c41": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c42": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c43": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c44": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c45": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c46": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c47": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c48": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c49": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c50": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c51": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c52": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c53": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c54": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c55": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,source,page,status\nE-ELGVS01-T1-L1,0,S1,p.294,derived\nE-ELGVS01-T1-L3,0,S1,p.294,derived\nE-ELGVS01-T1-L5,0,S1,p.294,derived\nE-ELGVS08-T1-L1,1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,S1,p.295,derived\nE-ELGVS08-T1-L5,1,S1,p.295,derived\n"
+  },
+  "c56": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "v2": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,v2,source,page,status\nE-ELGVS01-T1-L1,0,E-ELGVS08-T1-L1,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.294,derived\nE-ELGVS01-T1-L3,0,E-ELGVS08-T1-L1,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.294,derived\nE-ELGVS01-T1-L5,0,E-ELGVS08-T1-L1,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.294,derived\nE-ELGVS08-T1-L1,1,E-ELGVS08-T1-L1,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,E-ELGVS08-T1-L3,\"MISUMI Economy electric gripper E-ELGVS08-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L3,S1,p.295,derived\nE-ELGVS08-T1-L5,1,E-ELGVS08-T1-L5,\"MISUMI Economy electric gripper E-ELGVS08-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L5,S1,p.295,derived\n"
+  },
+  "c57": {
+   "columns": {
+    "raw": "text",
+    "enabled": "number",
+    "v0": "text",
+    "v1": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "raw"
+   ],
+   "csv": "raw,enabled,v0,v1,source,page,status\nE-ELGVS01-T1-L1,0,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.294,derived\nE-ELGVS01-T1-L3,0,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.294,derived\nE-ELGVS01-T1-L5,0,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.294,derived\nE-ELGVS08-T1-L1,1,\"MISUMI Economy electric gripper E-ELGVS08-T1-L1; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L1,S1,p.295,derived\nE-ELGVS08-T1-L3,1,\"MISUMI Economy electric gripper E-ELGVS08-T1-L3; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L3,S1,p.295,derived\nE-ELGVS08-T1-L5,1,\"MISUMI Economy electric gripper E-ELGVS08-T1-L5; drawn pose; housing and jaw outline (appearance, approximate); no accessory fingers or cups\",E-ELGVS08-T1-L5,S1,p.295,derived\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "models",
+   "as": "model",
+   "key": {
+    "raw": "raw"
+   },
+   "missing": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "table": "c0",
+   "as": "c0",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c1",
+   "as": "c1",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c2",
+   "as": "c2",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c3",
+   "as": "c3",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c4",
+   "as": "c4",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c5",
+   "as": "c5",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c6",
+   "as": "c6",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c7",
+   "as": "c7",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c8",
+   "as": "c8",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c9",
+   "as": "c9",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c10",
+   "as": "c10",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c11",
+   "as": "c11",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c12",
+   "as": "c12",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c13",
+   "as": "c13",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c14",
+   "as": "c14",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c15",
+   "as": "c15",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c16",
+   "as": "c16",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c17",
+   "as": "c17",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c18",
+   "as": "c18",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c19",
+   "as": "c19",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c20",
+   "as": "c20",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c21",
+   "as": "c21",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c22",
+   "as": "c22",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c23",
+   "as": "c23",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c24",
+   "as": "c24",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c25",
+   "as": "c25",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c26",
+   "as": "c26",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c27",
+   "as": "c27",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c28",
+   "as": "c28",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c29",
+   "as": "c29",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c30",
+   "as": "c30",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c31",
+   "as": "c31",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c32",
+   "as": "c32",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c33",
+   "as": "c33",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c34",
+   "as": "c34",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c35",
+   "as": "c35",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c36",
+   "as": "c36",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c37",
+   "as": "c37",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c38",
+   "as": "c38",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c39",
+   "as": "c39",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c40",
+   "as": "c40",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c41",
+   "as": "c41",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c42",
+   "as": "c42",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c43",
+   "as": "c43",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c44",
+   "as": "c44",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c45",
+   "as": "c45",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c46",
+   "as": "c46",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c47",
+   "as": "c47",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c48",
+   "as": "c48",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c49",
+   "as": "c49",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c50",
+   "as": "c50",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c51",
+   "as": "c51",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c52",
+   "as": "c52",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c53",
+   "as": "c53",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c54",
+   "as": "c54",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c55",
+   "as": "c55",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c56",
+   "as": "c56",
+   "key": {
+    "raw": "raw"
+   }
+  },
+  {
+   "table": "c57",
+   "as": "c57",
+   "key": {
+    "raw": "raw"
+   }
+  }
+ ],
+ "vars": [
+  {
+   "name": "code",
+   "expr": "model.code"
+  },
+  {
+   "name": "L",
+   "expr": "model.L"
+  },
+  {
+   "name": "W",
+   "expr": "model.W"
+  },
+  {
+   "name": "H",
+   "expr": "model.H"
+  },
+  {
+   "name": "stroke",
+   "expr": "model.stroke"
+  },
+  {
+   "name": "opening",
+   "expr": "model.opening"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Housing outline"
+   },
+   "when": "c0.enabled == 1"
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "${c1.v0}",
+      "${c1.v1}"
+     ],
+     [
+      "${c1.v2}",
+      "${c1.v3}"
+     ],
+     [
+      "${c1.v4}",
+      "${c1.v5}"
+     ],
+     [
+      "${c1.v6}",
+      "${c1.v7}"
+     ]
+    ],
+    "closed": true
+   },
+   "when": "c1.enabled == 1"
+  },
+  {
+   "command": "sketch.finish",
+   "params": {},
+   "when": "c2.enabled == 1"
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "${c3.v0}",
+    "operation": "new",
+    "body_name": "Housing",
+    "name": "Housing (appearance, approximate)"
+   },
+   "when": "c3.enabled == 1"
+  },
+  {
+   "command": "browser.visibility",
+   "params": {
+    "items": [
+     "Housing outline"
+    ],
+    "visible": false
+   },
+   "when": "c4.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c5.v1}",
+     "${c5.v2}",
+     "${c5.v3}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c5.v0}",
+    "thread": "${c5.v4}"
+   },
+   "when": "c5.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c6.v1}",
+     "${c6.v2}",
+     "${c6.v3}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c6.v0}",
+    "thread": "${c6.v4}"
+   },
+   "when": "c6.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c7.v1}",
+     "${c7.v2}",
+     "${c7.v3}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c7.v0}",
+    "thread": "${c7.v4}"
+   },
+   "when": "c7.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c8.v1}",
+     "${c8.v2}",
+     "${c8.v3}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c8.v0}",
+    "thread": "${c8.v4}"
+   },
+   "when": "c8.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c9.v2}",
+     "${c9.v3}",
+     "${c9.v4}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "depth": "${c9.v0}",
+    "targets": [
+     "Housing"
+    ],
+    "name": "Rear dowel",
+    "diameter": "${c9.v1}"
+   },
+   "when": "c9.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c10.v4}",
+     "${c10.v5}",
+     "${c10.v6}"
+    ],
+    "direction": [
+     0,
+     "${c10.v1}",
+     "${c10.v2}"
+    ],
+    "depth": "${c10.v0}",
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c10.v3}",
+    "thread": "M4"
+   },
+   "when": "c10.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c11.v4}",
+     "${c11.v5}",
+     "${c11.v6}"
+    ],
+    "direction": [
+     0,
+     "${c11.v1}",
+     "${c11.v2}"
+    ],
+    "depth": "${c11.v0}",
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c11.v3}",
+    "thread": "M4"
+   },
+   "when": "c11.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c12.v4}",
+     "${c12.v5}",
+     "${c12.v6}"
+    ],
+    "direction": [
+     0,
+     "${c12.v1}",
+     "${c12.v2}"
+    ],
+    "depth": "${c12.v0}",
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c12.v3}",
+    "thread": "M4"
+   },
+   "when": "c12.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c13.v4}",
+     "${c13.v5}",
+     "${c13.v6}"
+    ],
+    "direction": [
+     0,
+     "${c13.v1}",
+     "${c13.v2}"
+    ],
+    "depth": "${c13.v0}",
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c13.v3}",
+    "thread": "M4"
+   },
+   "when": "c13.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     -15,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.2,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool dowel -15",
+    "diameter": 5
+   },
+   "when": "c14.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     14.75,
+     -50.0,
+     7.2
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Long side mounting -1 5-1",
+    "thread": "M4"
+   },
+   "when": "c15.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     15,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 3.2,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool dowel 15",
+    "diameter": 5
+   },
+   "when": "c16.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     34.75,
+     -50.0,
+     7.2
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Long side mounting -1 6-1",
+    "thread": "M4"
+   },
+   "when": "c17.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c18.v4}",
+     "${c18.v5}",
+     "${c18.v6}"
+    ],
+    "direction": [
+     "${c18.v1}",
+     0,
+     "${c18.v2}"
+    ],
+    "depth": "${c18.v0}",
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c18.v3}",
+    "thread": "${c18.v7}"
+   },
+   "when": "c18.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c19.v3}",
+     "${c19.v4}",
+     "${c19.v5}"
+    ],
+    "direction": [
+     "${c19.v0}",
+     "${c19.v1}",
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c19.v2}",
+    "thread": "${c19.v6}"
+   },
+   "when": "c19.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c20.v3}",
+     "${c20.v4}",
+     "${c20.v5}"
+    ],
+    "direction": [
+     "${c20.v0}",
+     "${c20.v1}",
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c20.v2}",
+    "thread": "${c20.v6}"
+   },
+   "when": "c20.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c21.v3}",
+     "${c21.v4}",
+     "${c21.v5}"
+    ],
+    "direction": [
+     "${c21.v0}",
+     "${c21.v1}",
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c21.v2}",
+    "thread": "${c21.v6}"
+   },
+   "when": "c21.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "${c22.v2}",
+     "${c22.v3}",
+     "${c22.v4}"
+    ],
+    "direction": [
+     0,
+     "${c22.v0}",
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "${c22.v1}",
+    "thread": "${c22.v5}"
+   },
+   "when": "c22.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     -22.5,
+     6.5
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Side dowel 6.5",
+    "diameter": 2.5
+   },
+   "when": "c23.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -14.75,
+     50.0,
+     7.2
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Long side mounting 1 2-1",
+    "thread": "M4"
+   },
+   "when": "c24.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     -22.5,
+     93
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "depth": 3.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Side dowel 93",
+    "diameter": 2.5
+   },
+   "when": "c25.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -10,
+     50.0,
+     7.2
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Long side mounting 1 3-1",
+    "thread": "M4"
+   },
+   "when": "c26.enabled == 1"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${c27.v0}",
+    "part_number": "${c27.v2}",
+    "description": "${c27.v1}",
+    "material": "Aluminum alloy; anodized"
+   },
+   "when": "c27.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     10,
+     50.0,
+     7.2
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Long side mounting 1 4-1",
+    "thread": "M4"
+   },
+   "when": "c28.enabled == 1"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${c29.v1}",
+     "description": "${c29.v0}"
+    }
+   },
+   "when": "c29.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     14.75,
+     50.0,
+     7.2
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Long side mounting 1 5-1",
+    "thread": "M4"
+   },
+   "when": "c30.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     34.75,
+     50.0,
+     7.2
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Long side mounting 1 6-1",
+    "thread": "M4"
+   },
+   "when": "c31.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     57.5,
+     -34.75,
+     7.2
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Short side mounting 1 1-1",
+    "thread": "M4"
+   },
+   "when": "c32.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     57.5,
+     -14.75,
+     7.2
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Short side mounting 1 2-1",
+    "thread": "M4"
+   },
+   "when": "c33.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     57.5,
+     14.75,
+     7.2
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Short side mounting 1 3-1",
+    "thread": "M4"
+   },
+   "when": "c34.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     57.5,
+     34.75,
+     7.2
+    ],
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "depth": 5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Short side mounting 1 4-1",
+    "thread": "M4"
+   },
+   "when": "c35.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -52.5,
+     -24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool outer mounting 1-1",
+    "thread": "M4"
+   },
+   "when": "c36.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -52.5,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool outer mounting 1-2",
+    "thread": "M4"
+   },
+   "when": "c37.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -52.5,
+     24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool outer mounting 1-3",
+    "thread": "M4"
+   },
+   "when": "c38.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     52.5,
+     -24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool outer mounting 2-1",
+    "thread": "M4"
+   },
+   "when": "c39.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     52.5,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool outer mounting 2-2",
+    "thread": "M4"
+   },
+   "when": "c40.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     52.5,
+     24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool outer mounting 2-3",
+    "thread": "M4"
+   },
+   "when": "c41.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -24.75,
+     -45,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool end mounting 1-1",
+    "thread": "M4"
+   },
+   "when": "c42.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -24.75,
+     45,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool end mounting 1-2",
+    "thread": "M4"
+   },
+   "when": "c43.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     24.75,
+     -45,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool end mounting 2-1",
+    "thread": "M4"
+   },
+   "when": "c44.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     24.75,
+     45,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool end mounting 2-2",
+    "thread": "M4"
+   },
+   "when": "c45.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -14.14,
+     -14.14,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool inner mounting 1-1",
+    "thread": "M4"
+   },
+   "when": "c46.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -14.14,
+     14.14,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool inner mounting 1-2",
+    "thread": "M4"
+   },
+   "when": "c47.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     14.14,
+     -14.14,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool inner mounting 2-1",
+    "thread": "M4"
+   },
+   "when": "c48.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     14.14,
+     14.14,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool inner mounting 2-2",
+    "thread": "M4"
+   },
+   "when": "c49.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -7.5,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool centre mounting 1-1",
+    "thread": "M4"
+   },
+   "when": "c50.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     7.5,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 5.5,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Tool centre mounting 2-1",
+    "thread": "M4"
+   },
+   "when": "c51.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -24.75,
+     -24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 6,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Vacuum port 1-1",
+    "thread": "G1/8"
+   },
+   "when": "c52.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -24.75,
+     24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 6,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Vacuum port 1-2",
+    "thread": "G1/8"
+   },
+   "when": "c53.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     24.75,
+     -24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 6,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Vacuum port 2-1",
+    "thread": "G1/8"
+   },
+   "when": "c54.enabled == 1"
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     24.75,
+     24.75,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "depth": 6,
+    "targets": [
+     "Housing"
+    ],
+    "name": "Vacuum port 2-2",
+    "thread": "G1/8"
+   },
+   "when": "c55.enabled == 1"
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${c56.v0}",
+    "part_number": "${c56.v2}",
+    "description": "${c56.v1}",
+    "material": "Aluminum alloy; anodized"
+   },
+   "when": "c56.enabled == 1"
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${c57.v1}",
+     "description": "${c57.v0}"
+    }
+   },
+   "when": "c57.enabled == 1"
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "E-ELGVS01-T1-L1",
+   "dimensions": {
+    "L": 45.0,
+    "W": 45.0,
+    "H": 97.0,
+    "stroke": 0.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGVS01-T1-L3",
+   "dimensions": {
+    "L": 45.0,
+    "W": 45.0,
+    "H": 97.0,
+    "stroke": 0.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGVS01-T1-L5",
+   "dimensions": {
+    "L": 45.0,
+    "W": 45.0,
+    "H": 97.0,
+    "stroke": 0.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGVS08-T1-L1",
+   "dimensions": {
+    "L": 115.0,
+    "W": 100.0,
+    "H": 87.7,
+    "stroke": 0.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGVS08-T1-L3",
+   "dimensions": {
+    "L": 115.0,
+    "W": 100.0,
+    "H": 87.7,
+    "stroke": 0.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGVS08-T1-L5",
+   "dimensions": {
+    "L": 115.0,
+    "W": 100.0,
+    "H": 87.7,
+    "stroke": 0.0,
+    "opening": 0.0
+   }
+  },
+  {
+   "code": "E-ELGVS01-T9-L5",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGVS01-T1-L2",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGVS99-999-T0-L5",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGVS01-T0-L5",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGVS01-T1-L5 UNSUPPORTED",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  },
+  {
+   "code": "E-ELGVS01-T1-L5 OPEN",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue combination; select a listed model, its printed protocol, and L1, L3 or L5"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.gripper.vacuum-gripper",
+  "version": "0.2.2",
+  "sources_hash": "sha256:97dd6d8b64bbef06cc563ec9438d6c82ede7c899bd55252e1ea705531e1a0f55",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

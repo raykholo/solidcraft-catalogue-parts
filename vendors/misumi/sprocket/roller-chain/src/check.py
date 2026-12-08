@@ -5,13 +5,10 @@ from .chain import CHAINS
 
 def check(e, sc, out):
     r=e.spec
-    cmds=[{'command':'inspect.measure','params':{}},
-          {'command':'model.faces','params':{'body':'Roller 1'+(' (appearance, approximate)' if e.number in ('50','60') else '')}},
-          {'command':'model.faces','params':{'body':'Pin 1'+(' (appearance, approximate)' if e.number in ('50','60') else '')}}]
-    m,rf,pf=run_measure(sc,cmds,out,slug(e.code))
+    m=run_measure(sc,[{'command':'inspect.measure','params':{}}],out,slug(e.code))[0]
     R=Rows(); src=r['source']+' '+r['page']
     bodies=m['bodies']
-    def body(prefix): return next((b for b in bodies if b.get('name')==prefix), None)
+    def body(prefix): return next((b for b in bodies if b.get('name')==prefix or b.get('name')==prefix+' (appearance, approximate)'), None)
     def extent(b,axis):
         return b['bbox']['max'][axis]-b['bbox']['min'][axis] if b else None
     def dim(label,expected,b,axis): R.num(label,expected,extent(b,axis),.01,src)

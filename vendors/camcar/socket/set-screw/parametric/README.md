@@ -1,15 +1,25 @@
 # Parameter-driven catalogue form
 
-Run `bash parametric/ci.sh OUTPUT` from the repository root (with the generator's full path).
-Use an output directory under `.lane/`. The builder creates one screw package with suppressed point/drive alternatives;
-all dimensions across the alternatives are named parameters and catalogue configuration rows.
-Coordinates are exported without rounding. Thread selections use runtime/parametric/thread_table.py.
-A thread face selection remains literal as required by the host API; its reference must survive rebuilds.
+Run `bash parametric/ci.sh OUTPUT` from the repository root, using the generator's
+full path and an output directory under `.lane/`.
 
-The Rhai resolver uses compiled catalogue rows, including the explicit rejection battery. Lengths
-over six inches use the catalogue's one-inch increment and coordinate slopes derived at seven and
-eight inches. Changing configurations applies all parameter values atomically. run_codes.py measures
-independent Python and parametric builds and writes the shared faithfulness format; ci.sh invokes
-tools/parametric-verdict without changing its criteria. Model files and results are CI artifacts.
+The package has one configuration per thread size and series. `sizes.csv` contains
+catalogue dimensions, thread designations and `needs_review` status. Length, point
+and drive are resolver parameters. Suppression rules select five shared point
+profiles, two socket cuts and two knurl patterns. One thread feature is shared.
+Knurled cups use the ordinary cup profile. Thread picking coordinates remain
+literal as required by the host API.
 
-No SolidCraft or Rhai result is claimed before this harness runs.
+`expressions.py` exports arithmetic from the existing Python geometry function;
+the resolver calculates coordinates at the requested length, including short
+socket engagement, chamfer limits and cone-angle thresholds. Duplicate coordinate
+expressions share parameters to stay within the generator's map and source limits.
+No coordinate table grows with the number of lengths or point/drive combinations.
+
+Run `python3 vendors/camcar/socket/set-screw/parametric/check_size.py` for an offline
+command capture, table-size check, fixture coverage and coordinate parity check.
+With `RHAI_RUN` or `rhai-run` available it also resolves every fixture through the
+real Rhai engine. Without that host, it reports that resolution is still pending.
+`run_codes.py` compares independent Python and saved parametric builds, including
+configuration changes; `ci.sh` retains the native parser and faithfulness checks.
+SolidCraft build and rebuild results remain release-check artifacts.

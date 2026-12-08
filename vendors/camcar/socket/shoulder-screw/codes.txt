@@ -1,0 +1,24 @@
+CS:1/4:UNC:3/4:HEX:ALLOY
+CS:1/4:UNC:3/4:IP:ALLOY
+CS:5/16:UNC:3/4:HEX:ALLOY
+CS:5/16:UNC:3/4:IP:ALLOY
+CS:3/8:UNC:3/4:HEX:ALLOY
+CS:3/8:UNC:3/4:IP:ALLOY
+CS:1/2:UNC:3/4:HEX:ALLOY
+CS:1/2:UNC:3/4:IP:ALLOY
+CS:5/8:UNC:3/4:HEX:ALLOY
+CS:5/8:UNC:3/4:IP:ALLOY
+CS:3/4:UNC:3/4:HEX:ALLOY
+CS:3/4:UNC:3/4:IP:ALLOY
+CS:1/4:UNC:1/4:HEX:ALLOY
+CS:1/4:UNC:5:IP:ALLOY
+CS:3/4:UNC:5-1/2:HEX:ALLOY
+CS:1/2:UNC:10:IP:ALLOY
+!CS:1/4:UNF:3/4:HEX:ALLOY  # Invalid catalogue combination; parser must explain rejection
+!CS:1/4:UNC:3/4:HEX:SS  # Invalid catalogue combination; parser must explain rejection
+!CS:1/4:UNC:0.3:HEX:ALLOY  # Invalid catalogue combination; parser must explain rejection
+!CS:1/4:UNC:5-1/4:HEX:ALLOY  # Invalid catalogue combination; parser must explain rejection
+!CS:1/4:UNC:3/4:HEX:ALLOY:ZINC  # Invalid catalogue combination; parser must explain rejection
+!CS:7/8:UNC:3/4:HEX:ALLOY  # Invalid catalogue combination; parser must explain rejection
+!CS:1/4:UNC:0:HEX:ALLOY  # Invalid catalogue combination; parser must explain rejection
+!CS:1/4:UNC:3/4:BAD:ALLOY  # Invalid catalogue combination; parser must explain rejection

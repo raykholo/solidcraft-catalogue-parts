@@ -11,7 +11,7 @@ def build():
     feats=[f"{kind} {i} {side}" for i in range(int(first["n"])) for side in (-1,1) for kind in ("Mount","Counterbore")]
     configs=[]
     for r in rows:
-        v={"param:"+k:str(r[k])+" mm" for k in m.PARAMS}
+        v={"param:"+k:str(r["ml" if k == "motor_length" else k])+" mm" for k in m.PARAMS}
         for i in range(int(first["n"])):
             for side in (-1,1):
                 for kind in ("Mount","Counterbore"):v[f"suppress:{kind} {i} {side}"] = i >= r["n"]
