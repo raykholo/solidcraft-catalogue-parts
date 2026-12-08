@@ -1,8 +1,9 @@
 fn message() { "Unsupported ordering code or option: select an exact catalogue row from codes.txt" }
 fn no_match(raw) { message() }
 fn canonical(raw) {
-    let trimmed=raw.trim();
+    let trimmed = raw; trimmed.trim();
     let s=trimmed.to_upper();
+    if table("sizes", s) != () { return s; }
     let bits=s.split("-");
     if bits.len()==3 && !bits[1].ends_with("W") && !bits[1].contains("FB") {
         return bits[0]+"-"+bits[1]+bits[2];

@@ -1,0 +1,11 @@
+format = "solidcraft-generator/2"
+id = "cap-screw"
+name = "Camcar inch socket screw"
+license = "CC0-1.0"
+model = "socket-screw.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = "{raw}"

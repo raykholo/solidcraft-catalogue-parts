@@ -1,0 +1,26 @@
+id = "misumi.conveyor.idler-short"
+name = "MISUMI Economy flat belt idlers short"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-HBGA15-6"
+[entry]
+build = "roller:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["C-HBGA", "C-HBGCA"]
+keywords = ["conveyor", "idler", "flat belt"]
+[[declares.matches]]
+id = "idler-short"
+generator = "conveyor-idler-short"
+pattern = '^(?:C-HBGA|C-HBGCA)[0-9]+-[0-9]+$'
+flags = "i"
+confidence = "exact"
+examples = ["C-HBGA15-6"]
+negative_examples = ["C-HBGA15", "C-HBGA15-16-X"]
+[inputs]
+code = {type = "text"}
+[guarantee]
+not_guaranteed = ["Crown interpolation (appearance, approximate)", "Bearing internals, retaining rings, surface finish and edge breaks (appearance, approximate); fits, accuracy and tolerances"]

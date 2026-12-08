@@ -1,0 +1,2322 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "nema-stepper-frame",
+ "name": "NEMA 17 and 23 stepper frame envelopes",
+ "description": "NEMA 17 and 23 stepper frame envelopes. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "reviewed",
+ "provenance": "Generated from the catalogue generator nema.stepper.frame 0.1.2 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-06); not reviewed by a person. Not guaranteed (appearance, approximate): Intermediate body lengths are envelope requests, not catalogue motor availability; Brake, encoder, rotor, winding, tolerances and performance are omitted; Lead exit and corner shape (appearance, approximate); M3 holes use nominal thread envelopes, not physical threads or tap drill geometry; NEMA 23 clearance holes stop at the front plate; Round shaft options omit the printed flats; DS uses round shafts; Colours and material (appearance, approximate)",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Oriental Motor PKP Series 2-Phase/5-Phase Stepper Motors and Drivers, 2018-2019",
+   "url": "https://www.orientalmotor.com/products/pdfs/2018-2019/A/PKP-Series-2-Phase-5-Phase-Stepper-Motors-Drivers.pdf",
+   "pages": "printed 21"
+  },
+  {
+   "id": "S2",
+   "title": "Oriental Motor PKP Series 2-Phase/5-Phase Stepper Motors and Drivers, 2018-2019",
+   "url": "https://www.orientalmotor.com/products/pdfs/2018-2019/A/PKP-Series-2-Phase-5-Phase-Stepper-Motors-Drivers.pdf",
+   "pages": "printed 26"
+  },
+  {
+   "id": "S3",
+   "title": "Oriental Motor PKP Series 2-Phase/5-Phase Stepper Motors and Drivers, 2018-2019",
+   "url": "https://www.orientalmotor.com/products/pdfs/2018-2019/A/PKP-Series-2-Phase-5-Phase-Stepper-Motors-Drivers.pdf",
+   "pages": "printed 22"
+  },
+  {
+   "id": "S4",
+   "title": "Oriental Motor PKP Series 2-Phase/5-Phase Stepper Motors and Drivers, 2018-2019",
+   "url": "https://www.orientalmotor.com/products/pdfs/2018-2019/A/PKP-Series-2-Phase-5-Phase-Stepper-Motors-Drivers.pdf",
+   "pages": "printed 23"
+  },
+  {
+   "id": "S5",
+   "title": "Oriental Motor PKP Series 2-Phase/5-Phase Stepper Motors and Drivers, 2018-2019",
+   "url": "https://www.orientalmotor.com/products/pdfs/2018-2019/A/PKP-Series-2-Phase-5-Phase-Stepper-Motors-Drivers.pdf",
+   "pages": "printed 27"
+  },
+  {
+   "id": "S6",
+   "title": "Oriental Motor PKP Series 2-Phase/5-Phase Stepper Motors and Drivers, 2018-2019",
+   "url": "https://www.orientalmotor.com/products/pdfs/2018-2019/A/PKP-Series-2-Phase-5-Phase-Stepper-Motors-Drivers.pdf",
+   "pages": "printed 34"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Stepper motor",
+   "NEMA 17",
+   "NEMA 23"
+  ],
+  "keywords": [
+   "motor",
+   "mounting interface",
+   "stepper",
+   "envelope"
+  ],
+  "vendor": "NEMA stepper frame (mounting dimensions per Oriental Motor PKP catalogue)",
+  "matches": [
+   {
+    "id": "stepper-frame",
+    "generator": "frame",
+    "pattern": "^NEMA\\s*(?:17|23)(?:\\s*[-X]\\s*|\\s+)\\d+(?:\\.\\d+)?\\s*(?:MM)?\\s*(?:-?\\s*(?:DS|D|R))?$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {},
+    "examples": [
+     "NEMA17-40",
+     "NEMA23-56"
+    ],
+    "negative": [
+     "NEMA14-40",
+     "NEMA17-40-Q"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "NEMA",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": "-",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": "-",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "mm",
+     "nocase": true
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "mm",
+     "nocase": true
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " x ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " x ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "mm",
+     "nocase": true
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA ",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": "-",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA ",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": "-",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "mm",
+     "nocase": true
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA ",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA ",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "mm",
+     "nocase": true
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA ",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " x ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ],
+   [
+    {
+     "lit": "NEMA ",
+     "nocase": true
+    },
+    {
+     "field": "frame",
+     "int": {
+      "min": 17,
+      "max": 23
+     }
+    },
+    {
+     "lit": " x ",
+     "nocase": true
+    },
+    {
+     "field": "length",
+     "decimal": {
+      "min": 0,
+      "max": 1000,
+      "digits": 6
+     }
+    },
+    {
+     "lit": "mm",
+     "nocase": true
+    },
+    {
+     "optional": [
+      {
+       "lit": "-"
+      },
+      {
+       "field": "option",
+       "enum": [
+        "DS",
+        "D",
+        "R"
+       ]
+      }
+     ],
+     "default": {
+      "option": "R"
+     }
+    }
+   ]
+  ],
+  "refuse": "Use NEMA17-40 or NEMA23-56 with optional D/R/DS"
+ },
+ "tables": {
+  "frames": {
+   "columns": {
+    "frame": "number",
+    "square": "number",
+    "spacing": "number",
+    "pilot": "number",
+    "pilot_h": "number",
+    "shaft": "number",
+    "shaft_l": "number",
+    "flat_l": "number",
+    "flat_height": "number",
+    "rear_l": "number",
+    "hole": "number",
+    "hole_depth": "number",
+    "min_l": "number",
+    "max_l": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "frame"
+   ],
+   "csv": "frame,square,spacing,pilot,pilot_h,shaft,shaft_l,flat_l,flat_height,rear_l,hole,hole_depth,min_l,max_l,source,page,status\n17,42,31,22,1.5,5,20,15,4.5,15,3,4.5,17,93,S1,21,published\n23,56.4,47.14,38.1,1.6,6.35,20,15,5.8,16,4.5,5,39,112.5,S2,26,published\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "frames",
+   "key": {
+    "frame": "frame"
+   },
+   "as": "s",
+   "missing": "Supported frames are 17 and 23"
+  }
+ ],
+ "vars": [
+  {
+   "name": "square",
+   "expr": "s.square"
+  },
+  {
+   "name": "spacing",
+   "expr": "s.spacing"
+  },
+  {
+   "name": "pilot",
+   "expr": "s.pilot"
+  },
+  {
+   "name": "pilot_h",
+   "expr": "s.pilot_h"
+  },
+  {
+   "name": "shaft",
+   "expr": "s.shaft"
+  },
+  {
+   "name": "shaft_l",
+   "expr": "s.shaft_l"
+  },
+  {
+   "name": "flat_l",
+   "expr": "s.flat_l"
+  },
+  {
+   "name": "flat_height",
+   "expr": "s.flat_height"
+  },
+  {
+   "name": "rear_l",
+   "expr": "s.rear_l"
+  },
+  {
+   "name": "hole",
+   "expr": "s.hole"
+  },
+  {
+   "name": "hole_depth",
+   "expr": "s.hole_depth"
+  },
+  {
+   "name": "code",
+   "expr": "concat(\"NEMA\", frame, \"-\", length, \"-\", option)"
+  },
+  {
+   "name": "description",
+   "expr": "concat(\"NEMA \", frame, \" mounting interface; \", length, \" mm plain envelope; lead exit (appearance, approximate)\")"
+  }
+ ],
+ "rules": [
+  {
+   "when": "length < s.min_l || length > s.max_l",
+   "refuse": "Length outside printed envelope bounds"
+  }
+ ],
+ "steps": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Corners (appearance, approximate)"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2+2.0",
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2"
+     ],
+     [
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2-2.0",
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2"
+     ],
+     [
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2",
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2+2.0"
+     ],
+     [
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2",
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2-2.0"
+     ],
+     [
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2-2.0",
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2"
+     ],
+     [
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2+2.0",
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2"
+     ],
+     [
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2",
+      "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2-2.0"
+     ],
+     [
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2",
+      "-(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2+2.0"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "-(${concat(length, length % 1 == 0 ? \".0\" : \"\")})",
+    "name": "Body",
+    "body_name": "Motor"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${pilot}",
+    "height": "${concat(pilot_h, pilot_h % 1 == 0 ? \".0\" : \"\")}",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Pilot"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${shaft}",
+    "height": "${concat(shaft_l, shaft_l % 1 == 0 ? \".0\" : \"\")}",
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${shaft}",
+    "height": "${rear_l}",
+    "base": [
+     0,
+     0,
+     "-(${concat(length, length % 1 == 0 ? \".0\" : \"\")})-(${concat(rear_l, rear_l % 1 == 0 ? \".0\" : \"\")})"
+    ],
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Rear shaft"
+   },
+   "when": "option == \"DS\""
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "${shaft}",
+    "width": "${shaft}",
+    "height": "${flat_l}",
+    "corner": [
+     "-(${concat(shaft, shaft % 1 == 0 ? \".0\" : \"\")})/2",
+     "(${concat(flat_height, flat_height % 1 == 0 ? \".0\" : \"\")})-(${concat(shaft, shaft % 1 == 0 ? \".0\" : \"\")})/2",
+     "(${concat(shaft_l, shaft_l % 1 == 0 ? \".0\" : \"\")})-(${concat(flat_l, flat_l % 1 == 0 ? \".0\" : \"\")})"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Shaft flat"
+   },
+   "when": "option == \"D\""
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${hole}",
+    "height": "${hole_depth}",
+    "base": [
+     "-1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "-1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "-(${concat(hole_depth, hole_depth % 1 == 0 ? \".0\" : \"\")})"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Mounting hole -1 -1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${hole}",
+    "height": "${hole_depth}",
+    "base": [
+     "-1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "-(${concat(hole_depth, hole_depth % 1 == 0 ? \".0\" : \"\")})"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Mounting hole -1 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${hole}",
+    "height": "${hole_depth}",
+    "base": [
+     "1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "-1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "-(${concat(hole_depth, hole_depth % 1 == 0 ? \".0\" : \"\")})"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Mounting hole 1 -1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "${hole}",
+    "height": "${hole_depth}",
+    "base": [
+     "1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "1*(${concat(spacing, spacing % 1 == 0 ? \".0\" : \"\")})/2",
+     "-(${concat(hole_depth, hole_depth % 1 == 0 ? \".0\" : \"\")})"
+    ],
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Mounting hole 1 1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 8.0,
+    "width": 4.0,
+    "height": 4.0,
+    "corner": [
+     -4.0,
+     "(${concat(square, square % 1 == 0 ? \".0\" : \"\")})/2-(4.0)/2",
+     "-(${concat(length, length % 1 == 0 ? \".0\" : \"\")})"
+    ],
+    "operation": "join",
+    "targets": [
+     "Motor"
+    ],
+    "name": "Lead exit (appearance, approximate)"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code}",
+    "part_number": "${code}",
+    "description": "${description}",
+    "material": "Unspecified"
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "NEMA17-17-R",
+   "dimensions": {
+    "length": 17.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-17-D",
+   "dimensions": {
+    "length": 17.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-17-DS",
+   "dimensions": {
+    "length": 17.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-33-R",
+   "dimensions": {
+    "length": 33.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-33-D",
+   "dimensions": {
+    "length": 33.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-33-DS",
+   "dimensions": {
+    "length": 33.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-39-R",
+   "dimensions": {
+    "length": 39.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-39-D",
+   "dimensions": {
+    "length": 39.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-39-DS",
+   "dimensions": {
+    "length": 39.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-40-R",
+   "dimensions": {
+    "length": 40.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-40-D",
+   "dimensions": {
+    "length": 40.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-40-DS",
+   "dimensions": {
+    "length": 40.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-46.5-R",
+   "dimensions": {
+    "length": 46.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-46.5-D",
+   "dimensions": {
+    "length": 46.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-46.5-DS",
+   "dimensions": {
+    "length": 46.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-47-R",
+   "dimensions": {
+    "length": 47.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-47-D",
+   "dimensions": {
+    "length": 47.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-47-DS",
+   "dimensions": {
+    "length": 47.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-50-R",
+   "dimensions": {
+    "length": 50.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-50-D",
+   "dimensions": {
+    "length": 50.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-50-DS",
+   "dimensions": {
+    "length": 50.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-52.5-R",
+   "dimensions": {
+    "length": 52.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-52.5-D",
+   "dimensions": {
+    "length": 52.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-52.5-DS",
+   "dimensions": {
+    "length": 52.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-59-R",
+   "dimensions": {
+    "length": 59.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-59-D",
+   "dimensions": {
+    "length": 59.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-59-DS",
+   "dimensions": {
+    "length": 59.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-60.5-R",
+   "dimensions": {
+    "length": 60.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-60.5-D",
+   "dimensions": {
+    "length": 60.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-60.5-DS",
+   "dimensions": {
+    "length": 60.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-67-R",
+   "dimensions": {
+    "length": 67.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-67-D",
+   "dimensions": {
+    "length": 67.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-67-DS",
+   "dimensions": {
+    "length": 67.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-72.5-R",
+   "dimensions": {
+    "length": 72.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-72.5-D",
+   "dimensions": {
+    "length": 72.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-72.5-DS",
+   "dimensions": {
+    "length": 72.5,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-73-R",
+   "dimensions": {
+    "length": 73.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-73-D",
+   "dimensions": {
+    "length": 73.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-73-DS",
+   "dimensions": {
+    "length": 73.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-81-R",
+   "dimensions": {
+    "length": 81.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-81-D",
+   "dimensions": {
+    "length": 81.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-81-DS",
+   "dimensions": {
+    "length": 81.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-93-R",
+   "dimensions": {
+    "length": 93.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-93-D",
+   "dimensions": {
+    "length": 93.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA17-93-DS",
+   "dimensions": {
+    "length": 93.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA23-39-R",
+   "dimensions": {
+    "length": 39.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-39-D",
+   "dimensions": {
+    "length": 39.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-39-DS",
+   "dimensions": {
+    "length": 39.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-54-R",
+   "dimensions": {
+    "length": 54.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-54-D",
+   "dimensions": {
+    "length": 54.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-54-DS",
+   "dimensions": {
+    "length": 54.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-55.5-R",
+   "dimensions": {
+    "length": 55.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-55.5-D",
+   "dimensions": {
+    "length": 55.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-55.5-DS",
+   "dimensions": {
+    "length": 55.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-56-R",
+   "dimensions": {
+    "length": 56.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-56-D",
+   "dimensions": {
+    "length": 56.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-56-DS",
+   "dimensions": {
+    "length": 56.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-70.5-R",
+   "dimensions": {
+    "length": 70.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-70.5-D",
+   "dimensions": {
+    "length": 70.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-70.5-DS",
+   "dimensions": {
+    "length": 70.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-75.5-R",
+   "dimensions": {
+    "length": 75.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-75.5-D",
+   "dimensions": {
+    "length": 75.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-75.5-DS",
+   "dimensions": {
+    "length": 75.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-80-R",
+   "dimensions": {
+    "length": 80.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-80-D",
+   "dimensions": {
+    "length": 80.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-80-DS",
+   "dimensions": {
+    "length": 80.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-90.5-R",
+   "dimensions": {
+    "length": 90.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-90.5-D",
+   "dimensions": {
+    "length": 90.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-90.5-DS",
+   "dimensions": {
+    "length": 90.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-92.5-R",
+   "dimensions": {
+    "length": 92.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-92.5-D",
+   "dimensions": {
+    "length": 92.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-92.5-DS",
+   "dimensions": {
+    "length": 92.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-112.5-R",
+   "dimensions": {
+    "length": 112.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-112.5-D",
+   "dimensions": {
+    "length": 112.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA23-112.5-DS",
+   "dimensions": {
+    "length": 112.5,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA 17 x 40",
+   "dimensions": {
+    "length": 40.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "nema17 40mm",
+   "dimensions": {
+    "length": 40.0,
+    "square": 42.0,
+    "spacing": 31.0,
+    "pilot": 22.0,
+    "pilot_h": 1.5,
+    "shaft": 5.0,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 4.5,
+    "rear_l": 15.0,
+    "hole": 3.0,
+    "hole_depth": 4.5
+   }
+  },
+  {
+   "code": "NEMA23-56",
+   "dimensions": {
+    "length": 56.0,
+    "square": 56.4,
+    "spacing": 47.14,
+    "pilot": 38.1,
+    "pilot_h": 1.6,
+    "shaft": 6.35,
+    "shaft_l": 20.0,
+    "flat_l": 15.0,
+    "flat_height": 5.8,
+    "rear_l": 16.0,
+    "hole": 4.5,
+    "hole_depth": 5.0
+   }
+  },
+  {
+   "code": "NEMA14-40",
+   "invalid": true,
+   "message_contains": "Use NEMA17-40 or NEMA23-56 with optional D/R/DS"
+  },
+  {
+   "code": "NEMA17-5",
+   "invalid": true,
+   "message_contains": "Length outside printed envelope bounds"
+  },
+  {
+   "code": "NEMA17-500",
+   "invalid": true,
+   "message_contains": "Length outside printed envelope bounds"
+  },
+  {
+   "code": "NEMA17-40-Q",
+   "invalid": true,
+   "message_contains": "Use NEMA17-40 or NEMA23-56 with optional D/R/DS"
+  }
+ ],
+ "x-generator": {
+  "id": "nema.stepper.frame",
+  "version": "0.1.2",
+  "sources_hash": "sha256:025c89f4658325ba007dab7e381087d8342aca9f9889bd4ff8fc8f612ea92147",
+  "level": "Reviewed",
+  "checked_on": "0.53.0",
+  "review": {
+   "reviewer_kind": "ai",
+   "reviewer": "AI review lane, independent of the authoring lanes",
+   "author": "AI authoring lanes",
+   "date": "2026-12-06",
+   "sources_hash": "sha256:025c89f4658325ba007dab7e381087d8342aca9f9889bd4ff8fc8f612ea92147"
+  }
+ }
+}

@@ -37,7 +37,8 @@ fn resolve(fields) {
         } else { return refuse("invalid", "Unsupported accessory option"); }
         i += 2;
     }
-    #{configuration: key, parameters: #{length: n*r.P, separators: seps, combs: combs}, properties: #{part_number: code, description: "MISUMI cable carrier, straight catalogue envelope", material: if r.type.starts_with("C-MS") { "PA" } else { "PA+Glass Fiber" }, surface: ""}}
+    let material=if r.type.starts_with("C-MS") { "PA" } else { "PA+Glass Fiber" };
+    #{configuration: key, parameters: #{length: n*r.P, separators: seps, combs: combs}, properties: #{part_number: code, description: "MISUMI cable carrier, straight catalogue envelope", material: material, surface: ""}}
 }
 fn fields(configuration, parameters) {
     let r = table("links", configuration);

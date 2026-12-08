@@ -1,0 +1,36 @@
+[meta]
+clean_room = "Only THK published catalogue pages supplied offline; no vendor CAD, photos or logos used."
+[[source]]
+id = "S1"
+catalogue = "THK General Catalog, LM Guide (A1), English"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_182.pdf"
+pages = "A1-182 to A1-213"
+[[dimension]]
+id = 1
+item = "Block envelopes, mounting holes and rail dimensions; model coding and rail length limits"
+value = "data/blocks.csv; data/rails.csv"
+source = ["S1"]
+page = "A1-192 to A1-203; A1-208 to A1-209"
+status = "published"
+note = "Base block dimensions; option envelopes are tabulated separately."
+
+[[source]]
+id = "S2"
+catalogue = "THK General Catalog, LM Guide options, English"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_521.pdf"
+pages = "A1-523"
+
+[[source]]
+id = "S3"
+catalogue = "THK General Catalog, LM Guide options, English"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_540.pdf"
+pages = "A1-544"
+
+[[dimension]]
+id = 2
+item = "Block length L with seal and QZ options"
+value = "data/options.csv"
+source = ["S2", "S3"]
+page = "A1-523; A1-544"
+status = "published"
+note = "Grouped model rows expanded; superscript 1 on HSR15 ZZ/KK is the grease-nipple footnote, not part of L."

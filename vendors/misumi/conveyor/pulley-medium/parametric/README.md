@@ -1,0 +1,1 @@
+Parameter-driven crowned pulley, keyway relief and tapped holes. Catalogue configuration rows share the cited CSV. Run ci.sh and the unchanged parametric verdict in CI; no faithfulness result is claimed.

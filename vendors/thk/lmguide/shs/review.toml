@@ -1,0 +1,22 @@
+reviewer_kind = "ai"
+reviewer = "AI review lane, independent of the authoring lanes"
+author = "AI authoring lanes"
+date = "2026-12-06"
+commit = "85aef5b45ca4ce2d98285f8d46820091ba227d75"
+sources_hash = "sha256:5698a9d9466388e21125d61d0e4336d14198f568bdccc0021ddcee133cf20fe8"
+method = "Compared blocks.csv cell by cell with the SHS C/LC, V/LV and R/LR tables on page images A1-98 through A1-103; rails.csv with A1-99/101/103, A1-104 Table 1 and A1-105 Table 2; all 774 options.csv lengths with independently transcribed SHS rows of A1-521 and A1-543. Read thk-sections.txt and thk-options.txt alongside images; checked catalogue.py grammar and refusals against A1-98/100/102/105 designation panels and A1-548 symbols. No geometry builds performed."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "All 43 block rows agree for H (catalogue M), W, L, B, C, thread and depth, L1 and H1 (catalogue H3). Added facing pages A1-99/101/103 to this dimension citation because H3 is printed there. No numeric cells changed. C/LC depth uses flange T, with through thread as drawn."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All eight sizes agree for rail width W1, height M1, pitch F, d1/d2/h, maximum lengths, stainless limits, recommended G/g end distances and K thread/effective depth. Zero stainless limits represent unavailable sizes. W through taps are limited to 15/20 and tapped rails to P or lower, as printed on A1-105."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All 774 option lengths, size/type memberships, symbols and per-cell page citations match A1-521 and A1-543. Independent transcription expanded each grouped model row into all applicable types and compared exact decimal values. Missing seal symbols, unsupported options and jointed rail geometry are explicitly refused; these are implementation scope limits, not catalogue unavailability claims."

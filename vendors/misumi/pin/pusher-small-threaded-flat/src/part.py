@@ -50,7 +50,7 @@ def commands(b,parametric=False):
         add('sketch.line',points=[[x,y],[v('L'),y],[v('L'),outside],[x,outside]],closed=True)
         add('sketch.finish');add('solid.extrude',distance=ex('2*D',2*b.r['D']),operation='cut',targets=[b.code],name=f'Wrench flat {sign}')
     if CFG['threaded']:
-        add('solid.cylinder',diameter=v('M'),height=v('m'),base=[v('L'),0,0],axis='X',operation='join',targets=[b.code],name='Nominal threaded stud')
+        add('solid.cylinder',diameter=v('M'),height=v('stud_length'),base=[v('L'),0,0],axis='X',operation='join',targets=[b.code],name='Nominal threaded stud')
     else:
         add('solid.cylinder',diameter=v('M'),height=v('depth'),base=[ex('L-depth',L-b.r['depth']),0,0],axis='X',operation='cut',targets=[b.code],name='Nominal tapped bore')
     add('component.metadata.set',component=b.code,part_number=b.code,description=b.description,material=b.material)

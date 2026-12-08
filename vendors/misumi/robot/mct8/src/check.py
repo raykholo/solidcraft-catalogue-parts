@@ -34,3 +34,8 @@ def check(s,sc,out):
                 R.eq('Table mounting hole positions and count',sorted(table),sorted(cylinders(d['table_d'])),"S1 drawing")
                 R.eq('Slider dowels',sorted(dowels),sorted(cylinders(d['dowel'])),"S1 drawing")
     return R
+
+from runtime.parametric.body_names import measure_with_names
+_raw_measure = run_measure
+def run_measure(sc, commands, out, tag):
+    return measure_with_names(_raw_measure, sc, commands, out, tag)

@@ -1,0 +1,30 @@
+id = "misumi.actuator.linear-motor-ram19-m"
+name = "MISUMI Economy linear motor actuator RAM19-M"
+version = "0.1.2"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-RAM19-M-60-N-N"
+[entry]
+build = "actuator:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Linear motor actuator", "E-RAM19-M", "E-RBM19-M"]
+keywords = ["linear motor", "actuator", "stroke"]
+[[declares.matches]]
+id = "ram19-m"
+generator = "linear-motor-ram19-m"
+pattern = '^(?P<type>E-RAM19-M|E-RBM19-M)-(?P<stroke>\d+)-(?P<driver>N|MA60|ME60|DE60|PA45|PE45)-(?P<cable>N|C1|C3|C5|C8|C10)$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}" }
+examples = ["E-RAM19-M-60-N-N", "E-RBM19-M-3660-N-C3"]
+negative_examples = ["E-RAM19-M", "E-RAM19-M-60-N-N-B2", "E-RMA30", "E-RME30"]
+[inputs]
+type = { choices = ["E-RAM19-M", "E-RBM19-M"] }
+stroke_mm = { choices = [60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 2580, 2640, 2700, 2760, 2820, 2880, 2940, 3000, 3060, 3120, 3180, 3240, 3300, 3360, 3420, 3480, 3540, 3600, 3660] }
+driver = { choices = ["N", "MA60", "ME60", "DE60", "PA45", "PE45"] }
+cable = { choices = ["N", "C1", "C3", "C5", "C8", "C10"] }
+[guarantee]
+not_guaranteed = ["Base and slider cross-sections, cover thickness, clearances and cable exit marker (appearance, approximate)", "Threads represented by nominal cylindrical holes; thread form and tolerances omitted", "Motor, guide, encoder, sensors, connectors, external drivers and extension cables omitted", "Additional sliders B2/B3/B4 are rejected; dynamics, load ratings and material performance not modelled"]

@@ -1,0 +1,5 @@
+# MISUMI Economy pulley-short
+
+All printed ordering combinations from catalogue page 961, printed 11-078. Dimensions and citations are in data/sizes.csv. Invalid combinations and alterations are rejected.
+
+Crown interpolation, knurl texture and lining boundary are appearance, approximate. No accuracy, fits or tolerance guarantee. Validation is pending; this family is not yet Checked.

@@ -17,27 +17,36 @@ def spec():
     defaults['cup_floor']=defaults['cup']/2*s.APP['cup_III_floor_ratio']
     params=[(k,str(v),'', 'six-lobe radius ratio') if k=='valley' else (k,str(v),'mm','catalogue/appearance column '+k) for k,v in defaults.items()]
     V={k:k for k in defaults};units=[];groups={};thread_groups=[]
-    for style,drive in pkgfiles.variants():
-        tag=style+'-'+drive;body='Screw '+tag
-        commands=s.geometry(style,drive,V,body);names=[]
+    for style,drive,full in pkgfiles.variants():
+        if not any(pkgfiles.variant(b)==(style,drive,full) for b in parts):continue
+        tag=style+'-'+drive+('-full' if full else '-partial');body='Screw '+tag
+        commands=s.geometry(style,drive,V,body,fully_threaded=full);names=[]
         for cmd in commands:
             p=cmd['params']
             if 'name' in p:p['name']+=' '+tag;names.append(p['name'])
+        # Partial-thread outlines need a nonzero shank while first drawn.
+        # The global default is fully threaded, so it collapses that segment.
+        seed=next(b for b in parts if pkgfiles.variant(b)==(style,drive,full))
+        commands.insert(0,{'command':'parameters.change','params':{'changes':{k:str(v) for k,v in s.parameters(seed).items()}}})
         base=set(names);thread_names=[]
         for d in s.THREADS:
-            if not any(pkgfiles.variant(b)==(style,drive) and b.d==d for b in parts):continue
+            if not any(pkgfiles.variant(b)==(style,drive,full) and b.d==d for b in parts):continue
             name='Thread '+tag+'-M'+format(d,'g')
-            commands.append({'command':'solid.thread','params':{'face':[12,float(seed.thread['D_max'])/2,0],
-                'designation':f'M{d:g}','extent':'length','length':'tl','from':[0,'Dt/2',0],'name':name}})
+            representative=next(b for b in parts if pkgfiles.variant(b)==(style,drive,full) and b.d==d)
+            values=s.parameters(representative)
+            thread=next(c['params'] for c in s.commands(representative) if c['command']=='solid.thread')
+            commands.append({'command':'parameters.change','params':{'changes':{k:str(v) for k,v in values.items()}}})
+            commands.append({'command':'solid.thread','params':{'face':thread['face'],
+                'designation':f'M{d:g}','extent':'length','length':'tl','from':thread['from'],'name':name}})
             commands.append({'command':'timeline.suppress','params':{'feature':name,'suppressed':True}})
             names.append(name);thread_names.append(name)
-            groups[(style,drive,d)]=base|{name}
+            groups[(style,drive,full,d)]=base|{name}
         units.append(Unit(commands,names,temp=True))
         thread_groups.append(('thread_'+tag.replace('-','_'),thread_names))
     allnames=set().union(*(set(u.names) for u in units));rows={}
     for b in parts:
-        style,drive=pkgfiles.variant(b)
-        rows[b.canonical.upper()]=Row(s.parameters(b),allnames-groups[style,drive,b.d])
+        style,drive,full=pkgfiles.variant(b)
+        rows[b.canonical.upper()]=Row(s.parameters(b),allnames-groups[style,drive,full,b.d])
     # Adopt shared table-selected cosmetic thread designations only after the
     # runtime's behavioral probe proves that geometry and thread both rebuild.
     from runtime.parametric.capabilities import supports_thread_parameter

@@ -7,6 +7,6 @@ fn resolve(fields) {
     let length = 1000.0;
     if fields.length != () { length = parse_float(fields.length.to_string()); }
     if length < 1.0 || length > 12000.0 { return refuse("invalid", "Length must be between 1 and 12000 mm"); }
-    #{configuration:key, parameters:#{width:parse_float(table("sections", key, "od_in"))*25.4,
-        height:parse_float(table("sections", key, "od_in"))*25.4, wall:parse_float(wall)*25.4, length:length}}
+    #{configuration:key, parameters:#{width:parse_float(table("sections", key, "od_in").to_string())*25.4,
+        height:parse_float(table("sections", key, "od_in").to_string())*25.4, wall:parse_float(wall.to_string())*25.4, length:length}}
 }

@@ -28,5 +28,4 @@ class OptionRunner(pk.Runner):
         self.gen=WithOptions()
 
 if __name__=='__main__':
-    pk.Runner=OptionRunner
-    pk.main(GEN)
+    pk.main(GEN, runner=OptionRunner)

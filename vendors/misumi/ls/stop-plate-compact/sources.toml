@@ -1,0 +1,16 @@
+[meta]
+clean_room = "Only manufacturer catalogue pages; no vendor CAD."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, printed 03-083"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page380.html (page image files/mobile/380.jpg)"
+pages = "p.380 (printed 03-083)"
+[[dimension]]
+id = 1
+item = "Size table and drawing dimensions"
+value = "data/sizes.csv and data/drawing.csv"
+source = ["S1"]
+source_text = "S1 p.380"
+page = "p.380"
+status = "labelled"
+note = "Nominal catalogue dimensions"

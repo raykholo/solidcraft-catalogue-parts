@@ -71,7 +71,7 @@ def geometry(d, name, body, parametric=False):
                 point=[expr('tap_pitch',sign*.5),expr('tap_z',-1)]
             else:
                 if parametric:
-                    point=[f'{sign} * C / 2 * sin(tap_angle)',f'{sign} * C / 2 * cos(tap_angle)']
+                    point=[f'{sign} * C / 2 * (sin(tap_angle))',f'{sign} * C / 2 * (cos(tap_angle))']
                 else:
                     a=math.radians(d['tap_angle'])
                     point=[sign*d['C']/2*math.sin(a),sign*d['C']/2*math.cos(a)]
@@ -133,9 +133,9 @@ def extras(d, parametric=False):
             if 'J' in d:
                 x=e('pitch',sign*.5); hz=9; front=e('R',-1,-50)
             else:
-                angle=v('angle')
-                x=f'{sign} * ({v("pitch")}) / 2 * sin({angle} deg)' if parametric else sign*v('pitch')/2*math.sin(math.radians(angle))
-                hz=f'{sign} * ({v("pitch")}) / 2 * cos({angle} deg)' if parametric else sign*v('pitch')/2*math.cos(math.radians(angle))
+                angle=v('angle'); a=angle if isinstance(angle,str) else f'{angle} deg'   # a parameter name is already in degrees
+                x=f'{sign} * ({v("pitch")}) / 2 * (sin({a}))' if parametric else sign*v('pitch')/2*math.sin(math.radians(angle))
+                hz=f'{sign} * ({v("pitch")}) / 2 * (cos({a}))' if parametric else sign*v('pitch')/2*math.cos(math.radians(angle))
                 front=-70
             add('solid.cylinder',diameter=v('mount_d'),height=v('R'),base=[x,front,hz],axis='Y',operation='cut',targets=[body],name=f'CP mount {sign}')
             add('solid.cylinder',diameter=v('cb_d'),height=v('cb_depth'),base=[x,front,hz],axis='Y',operation='cut',targets=[body],name=f'CP counterbore {sign}')

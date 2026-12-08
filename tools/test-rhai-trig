@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Compare runtime/rhai/trig.rhai with Python's math, through the real Rhai host (SolidCraft's generator function set).
+
+RHAI_RUN is required (build runtime/rhai-run). Arguments go in as text (Rust parses text exactly; serde_json's
+default float parsing can be one unit in the last place off). Checks m_sin, m_cos, m_tan, m_asin, m_acos and m_atan over the argument
+ranges generators use: whole and fractional degrees from -720 to 720, tangents away from the poles, and -1..1.
+Also checks that every committed script carrying the library (one that defines m_sin) has it verbatim.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIBRARY = (ROOT / 'runtime/rhai/trig.rhai').read_text()
+CALL = '''
+fn resolve(fields) {
+    let out=[];
+    for x in fields.xs { out.push(call_named(fields.f, parse_float(x))); }
+    out
+}
+fn call_named(f, x) {
+    if f=="sin" {m_sin(x)} else if f=="cos" {m_cos(x)} else if f=="tan" {m_tan(x)}
+    else if f=="asin" {m_asin(x)} else if f=="acos" {m_acos(x)} else {m_atan(x)}
+}
+'''
+
+
+def run(runner, folder, f, xs):
+    out = []
+    for i in range(0, len(xs), 40):   # stay under the 100_000 operation limit
+        reply = subprocess.run([runner, str(folder), 'resolve'], input=json.dumps({'f': f, 'xs': [repr(x) for x in xs[i:i + 40]]}),
+                               capture_output=True, text=True, check=True)
+        response = json.loads(reply.stdout)
+        if not response.get('ok'):
+            raise SystemExit(f'{f}: {response}')
+        out += response['value']
+    return out
+
+
+def close(got, want, ulps):   # within `ulps` units in the last place of Python's result
+    return abs(got - want) <= ulps * math.ulp(want)
+
+
+def main():
+    runner = os.environ.get('RHAI_RUN')
+    if not runner:
+        print('test-rhai-trig: set RHAI_RUN to the rhai-run binary', file=sys.stderr)
+        return 2
+    degrees = [d / 4 for d in range(-2880, 2881)] + [d + 0.123456789 for d in range(-360, 360)]
+    radians = [math.radians(d) for d in degrees]
+    tangents = [x for x in radians if abs(math.cos(x)) > 0.02]
+    unit = [i / 1000 for i in range(-1000, 1001)] + [0.9999, -0.9999, 1e-9, 0.70710678118654757]
+    slopes = [i / 50 for i in range(-1000, 1001)] + [1e6, -1e6, 1e-12]
+    cases = [('sin', radians, math.sin), ('cos', radians, math.cos), ('tan', tangents, math.tan),
+             ('asin', unit, math.asin), ('acos', unit, math.acos), ('atan', slopes, math.atan)]
+    bad = 0
+    listed = subprocess.run(['git', 'ls-files', '*.rhai'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    for path in listed:
+        text = (ROOT / path).read_text()
+        if path != 'runtime/rhai/trig.rhai' and 'fn m_sin(' in text and LIBRARY not in text:
+            print(f'{path}: its copy of runtime/rhai/trig.rhai differs; paste the file again')
+            bad += 1
+    with tempfile.TemporaryDirectory() as temporary:
+        (Path(temporary) / 'generator.rhai').write_text(LIBRARY + CALL)
+        for name, xs, reference in cases:
+            got = run(runner, temporary, name, xs)
+            worst = max(abs(g - reference(x)) / max(1.0, abs(reference(x))) for g, x in zip(got, xs))
+            wrong = [(x, g, reference(x)) for g, x in zip(got, xs) if not close(g, reference(x), 8 if name == 'tan' else 4)]
+            print(f'{name}: {len(xs)} arguments, worst relative error {worst:.2e}, {len(wrong)} outside {8 if name == 'tan' else 4} ulp')
+            for x, g, w in wrong[:5]:
+                print(f'  {name}({x!r}) = {g!r}, math gives {w!r}')
+            bad += len(wrong)
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

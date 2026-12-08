@@ -1,0 +1,56 @@
+[meta]
+clean_room = "Only manufacturer catalogue text and drawings; no vendor CAD or third-party dimensions."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, Thailand"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page292.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/292.jpg), https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page293.html (image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/293.jpg)"
+pages = "p.292, printed 02-011, p.293, printed 02-012"
+[[dimension]]
+id = 1
+item = "Envelope L/W/H and tool datum"
+source = ["S1"]
+page = "p.292, p.293"
+status = "labelled"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 2
+item = "Rear, side and edge mounting thread locations and depths"
+source = ["S1"]
+page = "p.292, p.293"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 3
+item = "Locating holes and nominal slot widths, depths and locations"
+source = ["S1"]
+page = "p.292, p.293"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 4
+item = "Finger mounting faces, threads and dowels"
+source = ["S1"]
+page = "p.292, p.293"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 5
+item = "Printed total jaw travel and its symmetric endpoint displacement"
+source = ["S1"]
+page = "p.292, p.293"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 6
+item = "Rotary output carrier diameter 44, height 17 / 22.2 and offset from labelled ordinates"
+source = ["S1"]
+page = "p.292, p.293"
+status = "derived"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."
+[[dimension]]
+id = 7
+item = "Rotary 32 fixing holes 4.2 through, counterbore 7.4 x 9"
+source = ["S1"]
+page = "p.292, p.293"
+status = "labelled"
+note = "Dimensions are in data/models.csv and data/holes.csv. Coordinates convert the printed drawing ordinates to centred X/Y and tool datum Z=0; no dimensions measured from raster pixels."

@@ -40,7 +40,7 @@ if a.parametric:
         spec.loader.exec_module(module)
         if not hasattr(module, "write"):
             raise SystemExit(f"{gen.id}: no native source-export entry point")
-        target = folder / "parametric" / folder.name
+        target = folder / "parametric" / getattr(module, "PKG", folder.name)
         with tempfile.TemporaryDirectory(dir=scratch) as temporary:
             generated = Path(temporary) / folder.name
             module.write(generated, folder)

@@ -62,7 +62,7 @@ def shaft_from(res):
     return sh.Shaft(code=pr["part_number"], type=pr["type"], D=int(res["configuration"]), L=float(p["L"].split()[0]), tolerance_class=pr["tolerance_class"],
                     tol=tuple(pr["tol"]), material=pr["base_material"], hardness=pr["hardness"], surface=pr["surface"], family=pr["family"], tapped=pr["tapped"],
                     M=pr["M"], lkc=pr["lkc"], length_tol=pr["length_tol"] or None, F=pr["F"], P=pr["P"], T=pr["T"], ymax=pr["ymax"] or None, md=pr["md"],
-                    taps=pr["taps"], flats=pr["flats"], notes=pr["notes"])
+                    external=pr.get("external", {}), taps=pr["taps"], flats=pr["flats"], notes=pr["notes"])
 
 def row_cmds(code, res):
     vals = {f"param:{k}": v for k, v in res["parameters"].items()}

@@ -1,0 +1,30 @@
+id = "misumi.actuator.linear-motor-raf8-m"
+name = "MISUMI Economy linear motor actuator RAF8-M"
+version = "0.1.2"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-RAF8-M-80-N-N"
+[entry]
+build = "actuator:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "MISUMI"
+labels = ["Linear motor actuator", "E-RAF8-M", "E-RBF8-M"]
+keywords = ["linear motor", "actuator", "stroke"]
+[[declares.matches]]
+id = "raf8-m"
+generator = "linear-motor-raf8-m"
+pattern = '^(?P<type>E-RAF8-M|E-RBF8-M)-(?P<stroke>\d+)-(?P<driver>N|MA30|ME30|DE30|PA25|PE25)-(?P<cable>N|C1|C3|C5|C8|C10)$'
+flags = "i"
+confidence = "exact"
+params = { stroke_mm = "{stroke}" }
+examples = ["E-RAF8-M-80-N-N", "E-RBF8-M-920-N-C3"]
+negative_examples = ["E-RAF8-M", "E-RAF8-M-80-N-N-B2", "E-RMA30", "E-RME30"]
+[inputs]
+type = { choices = ["E-RAF8-M", "E-RBF8-M"] }
+stroke_mm = { choices = [80, 140, 200, 260, 320, 380, 440, 500, 560, 620, 680, 740, 800, 860, 920] }
+driver = { choices = ["N", "MA30", "ME30", "DE30", "PA25", "PE25"] }
+cable = { choices = ["N", "C1", "C3", "C5", "C8", "C10"] }
+[guarantee]
+not_guaranteed = ["Base and slider cross-sections, cover thickness, clearances and cable exit marker (appearance, approximate)", "Threads represented by nominal cylindrical holes; thread form and tolerances omitted", "Motor, guide, encoder, sensors, connectors, external drivers and extension cables omitted", "Additional sliders B2/B3/B4 are rejected; dynamics, load ratings and material performance not modelled"]
