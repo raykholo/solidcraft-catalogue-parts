@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
+    inputs:
+      sc_vers:
+        description: "SolidCraft releases to check, a JSON list such as [\"0.55.0\", \"0.57.0\"] (empty: the supported matrix)"
+        required: false
+        type: string
 concurrency:
   group: generator-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -17,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
+        sc_ver: ${{ fromJSON(inputs.sc_vers || '["0.50.0", "0.51.1", "0.52.0", "0.53.0"]') }}
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:

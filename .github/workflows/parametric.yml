@@ -13,6 +13,10 @@ on:
         description: "Run id in raykholo/solidcraft with a solidcraft-cli Linux artifact"
         required: false
         type: string
+      sc_vers:
+        description: "SolidCraft releases to compare on, a JSON list such as [\"0.55.0\", \"0.57.0\"] (empty: the supported matrix)"
+        required: false
+        type: string
 concurrency:
   group: parametric-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -28,10 +32,11 @@ jobs:
       - id: l
         env:
           SOLIDCRAFT_RUN: ${{ inputs.solidcraft_run }}
+          SC_VERS: ${{ inputs.sc_vers }}
         run: |
           python3 - <<'PYVERS' >> "$GITHUB_OUTPUT"
           import json, os
-          versions = ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
+          versions = json.loads(os.environ.get("SC_VERS") or "null") or ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
           if os.environ.get("SOLIDCRAFT_RUN"):
               versions.append("pr23175")
           print("sc_vers=" + json.dumps(versions))
