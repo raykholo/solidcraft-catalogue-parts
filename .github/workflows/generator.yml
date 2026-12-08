@@ -29,6 +29,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
+        # self-hosted runners use their own python3 (3.11 or later)
+        if: runner.environment == 'github-hosted'
         with: { python-version: "3.12" }
       - name: SolidCraft CLI
         # the official release tarball for $SC_VER (bin/solidcraft-cli inside)

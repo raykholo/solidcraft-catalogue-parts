@@ -54,7 +54,9 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ] && grep -qE '^vendors/misumi/robot/[^/]+\.py$' <<<"$changed"; then
             for g in $all; do case "$g" in vendors/misumi/robot/*) sel="$sel $g" ;; esac; done
           fi
-          gens=$(python3 -c 'import json,sys; print(json.dumps(sorted(set(sys.argv[1:]))))' $sel)
+          # GitHub refuses a matrix of more than 256 jobs: the generators go in at most 24 shards per release, each shard a
+          # space-separated list its job runs one after another.
+          gens=$(python3 -c 'import json,sys; g=sorted(set(sys.argv[1:])); n=min(24,len(g)); print(json.dumps([" ".join(g[i::n]) for i in range(n)]))' $sel)
           echo "gens=$gens" >> "$GITHUB_OUTPUT"
   faithfulness:
     needs: list
@@ -72,6 +74,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        # self-hosted runners use their own python3 (3.11 or later)
+        if: runner.environment == 'github-hosted'
         with: { python-version: "3.12" }
       - uses: actions/cache@v4
         with:
@@ -101,13 +105,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SC_VER: ${{ matrix.sc_ver }}
           SOLIDCRAFT_RUN: ${{ inputs.solidcraft_run }}
-      - name: Every code both ways
-        run: bash ${{ matrix.gen }}/parametric/ci.sh "$RUNNER_TEMP/out"
-      - name: Verdict
+      - name: Every code both ways, then the verdict, for each generator of the shard
         shell: bash   # -eo pipefail: without it the tee below hides the verdict's exit status
-        run: tools/parametric-verdict "$RUNNER_TEMP/out/faithfulness.json" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          GENS: ${{ matrix.gen }}
+        run: |
+          failed=""
+          for g in $GENS; do
+            out="$RUNNER_TEMP/out/$(echo "$g" | tr / _)"
+            echo "::group::$g"
+            if bash "$g/parametric/ci.sh" "$out" && tools/parametric-verdict "$out/faithfulness.json" | tee -a "$GITHUB_STEP_SUMMARY"; then :; else failed="$failed $g"; fi
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "not faithful or not run:$failed" >&2; exit 1; fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: faithfulness-${{ strategy.job-index }}
-          path: ${{ runner.temp }}/out/*.json
+          path: ${{ runner.temp }}/out/*/*.json
