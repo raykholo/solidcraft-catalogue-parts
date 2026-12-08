@@ -32,16 +32,20 @@ def parse(code):
     if c not in ROWS: raise CodeError('Choose a listed E-ANB, E-ANBN, E-ANBS or E-ANBNS M-L combination; L120 is S45C only.')
     return Screw(c,dict(ROWS[c]))
 
+# Tip arc: circle centred on the axis, apex exactly at z=0 (so the length is exactly L), passing 0.5M out at 0.15M.
+_R=(.5**2+.15**2)/(2*.15)
+TIP_MID=round(_R-math.sqrt(_R**2-.35**2),9)
+
 def geometry(d,body='Screw'):
     c=[]
     def add(cmd,**p): c.append({'command':cmd,'params':p})
     def ex(k,f=1): return d[k]*f if isinstance(d[k],(int,float)) else f'({d[k]}) * {f}'
     add('component.create',name='Adjusting screw')
-    add('sketch.create',plane='XZ',name='Screw section')
-    add('sketch.arc.three_point',start=[0,0],through=[ex('M',.35),ex('M',.05)],end=[ex('M',.5),ex('M',.15)])
+    add('sketch.create',plane={'origin':[0,0,0],'x_dir':[1,0,0],'y_dir':[0,0,1]},name='Screw section')
+    add('sketch.arc.three_point',start=[0,0],through=[ex('M',.35),ex('M',TIP_MID)],end=[ex('M',.5),ex('M',.15)])
     add('sketch.line',points=[[ex('M',.5),ex('M',.15)],[ex('M',.5),d['L']],[0,d['L']],[0,0]])
     add('sketch.finish')
-    add('solid.revolve',axis='z',name='Rounded tip (appearance, approximate)',body_name=body)
+    add('solid.revolve',axis='y',name='Rounded tip (appearance, approximate)',body_name=body)
     # Unprinted curvature and socket depth are appearance only.
     add('sketch.create',plane={'origin':[0,0,d['L']],'x_dir':[1,0,0],'y_dir':[0,1,0]},name='Socket profile')
     add('sketch.line',points=[[ex('socket',math.cos(i*math.pi/3)/math.sqrt(3)),ex('socket',math.sin(i*math.pi/3)/math.sqrt(3))] for i in range(6)],closed=True)
@@ -58,7 +62,7 @@ def geometry(d,body='Screw'):
 def commands(s):
     c=geometry(s.d,s.code)
     for body,r,z,length in [(s.code,s.d['M']/2,s.d['L']/2,s.d['L']),('Lock nut',s.d['M']*.85/2,s.d['T']/2,s.d['T'])]:
-        c.append({'command':'solid.thread','params':{'face':[r,0,z],'designation':f"M{s.d['M']}x{s.d['pitch']:g}",'extent':'length','length':length,'name':body+' thread'}})
+        c.append({'command':'solid.thread','params':{'face':[0,r,z],'designation':f"M{s.d['M']}x{s.d['pitch']:g}",'extent':'length','length':length,'name':body+' thread'}})
     c.append({'command':'component.metadata.set','params':{'component':'Adjusting screw','part_number':s.code,'description':s.description,'material':s.d['material']}})
     return c
 
