@@ -96,13 +96,16 @@ fn resolve(fields) {
     let alt = if fields.alt == () { "" } else { fields.alt.to_string().to_upper() };
     let na = fields.na == true;
     let cc = if alt == "KKC" { row.kkc.to_int() } else if alt == "KCC" { parse_int(param("kcc")) } else { 0 };
-    let code = name + "-" + (if kind == "double" { `${t}-` } else { "" }) + `${h}`;
+    let code = name + "-";
+    if kind == "double" { code += `${t}-`; }
+    code += `${h}`;
     if alt != "" { code += "-" + alt; }
     if na { code += "-NA"; }
     let desc = describe_size(kind, code, brg, h, t, row) + describe_mount(kind, t, row) + describe_options(kind, alt, cc, na);
     let types = table("types", typ);
     let surface = if types.surface == () { "" } else { types.surface.to_string() };
-    let material = types.housing_material.to_string() + (if surface != "" { "; " + surface } else { "" });
+    let material = types.housing_material.to_string();
+    if surface != "" { material += "; " + surface; }
     let index = suffix_index(mat);
     let nl = if na { 1 } else { 0 };
     let parameters = #{ hc: `${h} mm`, cc: `${cc}`, nl: `${nl}`, mtype: `${index}` };
