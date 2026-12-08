@@ -54,7 +54,9 @@ jobs:
   faithfulness:
     needs: list
     if: needs.list.outputs.gens != '[]'
-    runs-on: ubuntu-latest
+    # Repo variable FLYER=on sends this job to the self-hosted flyer-cp runner (never for a pull request from a
+    # fork); with FLYER unset it runs on GitHub's hosted runner.
+    runs-on: ${{ (vars.FLYER == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","flyer-cp"]') || 'ubuntu-24.04' }}
     env:
       SC_VER: ${{ matrix.sc_ver }}
     strategy:
