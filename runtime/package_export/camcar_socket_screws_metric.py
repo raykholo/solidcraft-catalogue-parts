@@ -17,10 +17,10 @@ def describe(gen):
     pf=importlib.import_module('.'.join(gen.dir.relative_to(__import__('runtime.registry',fromlist=['ROOT']).ROOT).parts)+'.parametric.pkgfiles')
     parts=list(s.all_parts());names=list(s.parameters(parts[0]));rows=[];aliases=[]
     for b in parts:
-        rows.append([b.canonical.upper(),pf.variant(b)[0],b.drive,b.designation,s.TITLE[b.family],b.point or 'none']+list(s.parameters(b).values()))
+        rows.append([b.canonical.upper(),pf.variant(b)[0],b.drive,b.designation,s.TITLE[b.family],b.point or 'none',str(pf.variant(b)[2])]+list(s.parameters(b).values()))
         # The package matches input exactly (no case folding): each code as written and in capitals, and the catalogue title.
         for code in dict.fromkeys((b.canonical,b.canonical.upper(),pf.alias(b))):aliases.append([code,b.canonical.upper()])
-    cols=['key','style','drive','designation','title','point']+names
+    cols=['key','style','drive','designation','title','point','full']+names
     types={k:('number' if k in names else 'text') for k in cols}
     tables={'configurations':table(types,['key'],cols,rows),
             'aliases':table({'input':'text','key':'text'},['input'],['input','key'],aliases)}
@@ -37,24 +37,24 @@ def describe(gen):
         rs=list(csv.reader(io.StringIO(t['csv'])))
         tables[name]=table({'row':'text',**t['columns']},['row'],['row']+rs[0],[[str(i)]+r for i,r in enumerate(rs[1:])])
     steps=[]
-    for style,drive in pf.variants():
+    for style,drive,full in pf.variants():
         V={k:'s.'+k for k in names}
-        commands=s.geometry(style,drive,V,'${code}')
+        commands=s.geometry(style,drive,V,'${code}',fully_threaded=full)
         def wrap(v):
             if isinstance(v,list):return [wrap(x) for x in v]
             if isinstance(v,dict):return {k:wrap(x) for k,x in v.items()}
             return '${'+v+'}' if isinstance(v,str) and 's.' in v and '${' not in v else v
         for command in commands:
-            steps.append(dict(command,params=wrap(command['params']),when=f's.style == "{style}" && s.drive == "{drive}"'))
+            steps.append(dict(command,params=wrap(command['params']),when=f's.style == "{style}" && s.drive == "{drive}" && s.full == "{full}"'))
     # Cosmetic thread face coordinates match Python's choice inside the flank.
     steps += [{'command':'solid.thread','params':{'face':['${xface}','${s.Dt / 2}',0],
-        'designation':'${s.designation}','extent':'length','length':'${s.tl}','from':[0,'${s.Dt / 2}',0],'name':'M-profile cosmetic thread'}},
+        'designation':'${s.designation}','extent':'length','length':'${s.tl}','from':['${xstart}','${s.Dt / 2}',0],'name':'M-profile cosmetic thread'}},
         {'command':'component.metadata.set','params':{'component':'${code}','part_number':'${code}','description':'${desc}','material':'Alloy steel'}},
         {'command':'document.metadata.set','params':{'values':{'part_number':'${code}','description':'${desc}'}}}]
     return {'package':{'grammar':{'alternatives':[[{'field':'input','enum':[a[0] for a in aliases]}]],'refuse':s.ERROR},
         'tables':tables,'lookups':[{'table':'aliases','as':'a','key':{'input':'input'},'missing':s.ERROR},
                                 {'table':'configurations','as':'s','key':{'key':'a.key'},'missing':s.ERROR}],
-        'vars':[{'name':'code','expr':'input'},
+        'vars':[{'name':'xstart','expr':'s.style == "set-I" || s.style == "set-III" ? max(s.cup_bevel, s.cup / 2) : 0'}, {'name':'code','expr':'input'},
                 {'name':'drive_text','expr':'s.drive == "HEX" ? "Hex" : "TORX PLUS"'},
                 {'name':'point_text','expr':'s.point == "none" ? "" : concat(", cup point Type ", s.point)'},
                 {'name':'desc','expr':'concat("STANLEY Engineered Fastening (Camcar) ", s.title, ", M", s.D, " x ", s.L, " mm, ", drive_text, " drive", point_text, ". Catalogue nominal envelope; cosmetic M-profile thread. Recess lobes, button crown, fillets, bevels and cup interior are appearance, approximate.")'},

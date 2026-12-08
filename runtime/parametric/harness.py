@@ -78,7 +78,7 @@ class Harness:
         if res.get("parameters"):
             cmds[0]["params"]["parameters"] = res["parameters"]
         cmds += [{"command": "component.metadata.set", "params": {"component": c, "part_number": pr["part_number"], "description": pr["description"],
-                                                                 "material": f'{pr["material"]}; {pr["surface"]}'}},
+                                                                 "material": f'{pr["material"]}; {pr.get("surface", "")}'}},
                  {"command": "document.metadata.set", "params": {"values": {"part_number": pr["part_number"], "description": pr["description"]}}}]
         r, err = cli(cmds, save=host)
         return (None, f"insert_design: {err}") if err else (host, None)

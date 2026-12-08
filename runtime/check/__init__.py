@@ -11,7 +11,7 @@ class Rows:
     def __init__(self): self.rows = []
     def num(self, name, spec, got, tol, src, note=""):
         ok = got is not None and abs(got - spec) <= tol
-        self.rows.append((ok, name, f"{spec:.4g}", "-" if got is None else f"{got:.4f}", f"+-{tol:g}", src, note))
+        self.rows.append((ok, name, f"{spec:.4f}".rstrip("0").rstrip("."), "-" if got is None else f"{got:.4f}", f"+-{tol:g}", src, note))
     def true(self, name, cond, src, note=""):
         self.rows.append((bool(cond), name, "yes", "yes" if cond else "no", "", src, note))
     def at_least(self, name, spec, got, src, note=""):

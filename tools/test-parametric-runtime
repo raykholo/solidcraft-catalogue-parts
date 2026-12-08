@@ -23,6 +23,20 @@ RHAI_AVAILABLE = bool(__import__("os").environ.get("RHAI_RUN") or __import__("sh
 NEEDS_RHAI = "requires the real Rhai host (set RHAI_RUN or put rhai-run on PATH)"
 
 
+def catalogue_rows(folder, name):
+    """Read a logical native table, including Workshop size-limited shards."""
+    import csv
+    direct = folder / (name + '.csv')
+    paths = [direct] if direct.exists() else sorted(folder.glob(name + '_[0-9]*.csv'))
+    if not paths:
+        raise FileNotFoundError(direct)
+    rows = []
+    for path in paths:
+        with path.open() as source:
+            rows.extend(csv.DictReader(source))
+    return rows
+
+
 def build_ci_packages(generator, built):
     """None when the generator commits its package manifest; otherwise the folder `built`, holding the manifests that
     ci.sh builds at CI time (no SolidCraft)."""
@@ -70,6 +84,182 @@ def misumi_pin_folders(adapter, also=()):
     return out
 
 class HarnessContracts(unittest.TestCase):
+    def test_idler_groove_bottom_excludes_same_radius_bearing_seats(self):
+        import math
+        from runtime.registry import Generator
+        for family, length in (("standard", 50), ("wide", 110)):
+            generator = Generator(ROOT / "vendors/misumi/conveyor" / ("idler-" + family))
+            checker = generator.module("check")
+            roller = generator.module("roller")
+            for row in roller.ROWS.values():
+                if row['mode'] != 'groove':
+                    continue
+                radius = row['D']/2 - row['Zmin']
+                def face(x, width, r=radius):
+                    return dict(cylinder=dict(radius=r), centroid=[x, 0, 0], area=2*math.pi*r*width)
+                bottom = face(length/2, 5)
+                seats = [face(row['B']/2, row['B']), face(length-row['B']/2, row['B'])]
+                faces = seats + [bottom, face(length/2, 9, radius+1)]
+                selected = checker.groove_bottom_faces(faces, radius, length)
+                self.assertEqual(selected, [bottom])
+                self.assertAlmostEqual(sum(f['area'] for f in selected)/(2*math.pi*radius), 5)
+                # Selection must still expose a genuinely incorrect bottom width.
+                wrong = face(length/2, 19)
+                self.assertEqual(checker.groove_bottom_faces(seats+[wrong], radius, length), [wrong])
+
+    def test_cylinder_parameter_dependencies(self):
+        import importlib.util
+        import re
+        from runtime.parametric import kit
+        for path in sorted((ROOT / 'vendors/misumi/cylinder').glob('*/parametric/build.py')):
+            with self.subTest(generator=path.parents[1].name), patch.dict(sys.modules), \
+                 patch.object(sys, 'path', list(sys.path)), tempfile.TemporaryDirectory() as temporary:
+                sys.modules.pop('cylinder', None)
+                spec = importlib.util.spec_from_file_location('dependency_builder', path)
+                builder = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(builder)
+                captured = []
+                with patch.object(builder, 'PKG', Path(temporary)), \
+                     patch.object(kit, 'build_model', side_effect=lambda *args: captured.append(args)), \
+                     patch('subprocess.run', side_effect=AssertionError('host execution forbidden')):
+                    builder.build()
+                self.assertEqual(len(captured), 1)
+                if list((Path(temporary) / 'tables').glob('order_ids*.csv')):
+                    import csv
+                    inverse = {row['key']: row['code'] for row in catalogue_rows(Path(temporary) / 'tables', 'order_ids')}
+                    orders = catalogue_rows(Path(temporary) / 'tables', 'orders')
+                    self.assertEqual(len(inverse), len(orders))
+                    for order in orders:
+                        self.assertEqual(inverse[order['order_id']], order['key'])
+                    for code, values in captured[0][5]:
+                        self.assertEqual(inverse[values['param:order_code']], code)
+                known = set()
+                for command in captured[0][2]:
+                    if command['command'] not in ('parameters.add', 'parameters.change'):
+                        continue
+                    params = command['params']
+                    expression = params['expression']
+                    # Numeric expressions accept units and functions, but no text literals.
+                    self.assertNotIn('"', expression, expression)
+                    tokens = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*',
+                        re.sub(r'\b\d+(?:\.\d*)?(?:[eE][+-]?\d+)?', '', expression)))
+                    self.assertFalse(tokens - known - {'mm', 'deg', 'rad', 'sin', 'cos', 'tan', 'sqrt', 'pi'},
+                                     (params['name'], expression, known))
+                    if command['command'] == 'parameters.change':
+                        self.assertIn(params['name'], known)
+                    known.add(params['name'])
+
+    def test_economy_cylinder_hole_direction_units(self):
+        import importlib.util
+        import re
+        from runtime.parametric import kit
+        for name in ('ecrl5', 'ecrl8', 'ecrl10', 'ectlt90', 'ectlt110'):
+            folder = ROOT / 'vendors/misumi/cylinder' / name
+            # Each builder imports its family-specific helper by the same name.
+            with patch.dict(sys.modules):
+                sys.modules.pop('cylinder', None)
+                with patch.object(sys, 'path', [str(folder / 'src')] + sys.path):
+                    spec = importlib.util.spec_from_file_location('direction_' + name, folder / 'parametric/build.py')
+                    builder = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(builder)
+                captured = []
+                with tempfile.TemporaryDirectory() as temporary, \
+                     patch.object(builder, 'PKG', Path(temporary)), \
+                     patch.object(kit, 'build_model', side_effect=lambda *args: captured.append(args)):
+                    builder.build()
+                    import csv
+                    package = Path(temporary)
+                    factored = {r['key']: r['value'] for r in catalogue_rows(package / 'tables', 'values')}
+                    orders = catalogue_rows(package / 'tables', 'orders')
+                    with (package / 'tables/selectors.csv').open() as source:
+                        selectors = list(csv.DictReader(source))
+                self.assertEqual(len(captured[0][5]), len(builder.L))
+                self.assertEqual(captured[0][4], [c["params"]["name"] for c in captured[0][2]
+                                                if c["command"] not in ("parameters.add", "component.create")])
+                self.assertEqual({s['parameter'] for s in selectors},
+                                 {c['params']['name'] for c in captured[0][2]
+                                  if c['command'] == 'parameters.add'} - {'order_code'})
+                expanded = []
+                for order in orders:
+                    values = {}
+                    for selector in selectors:
+                        key = selector['parameter']
+                        axes = selector['axes'].split('|') if selector['axes'] else []
+                        lookup = '|'.join([key] + [order[axis] for axis in axes])
+                        values['param:' + key] = factored[lookup]
+                    expanded.append((order['key'], values))
+                model = captured[0][2]
+                holes = [c['params'] for c in model if c['command'] == 'solid.hole']
+                self.assertTrue(holes)
+                feature_commands = [c for c in model if c['command'] not in ('parameters.add', 'component.create')]
+                ids = {c['params']['name']: str(i) for i, c in enumerate(feature_commands)}
+                rules = captured[0][6](ids)
+                self.assertEqual(len(rules), 2 * len(ids))
+                for code, values in expanded:
+                    def render(value):
+                        if isinstance(value, str) and value.startswith('dim_'):
+                            return float(values['param:' + value.split(' / ')[0]].removesuffix(' mm'))
+                        if isinstance(value, list):
+                            return [render(v) for v in value]
+                        if isinstance(value, dict):
+                            return {k: render(v) for k, v in value.items()}
+                        return value
+                    active = [dict(command=c['command'], params=render(c['params']))
+                              for i, c in enumerate(feature_commands)
+                              if values['param:off_' + str(i)] == '0']
+                    reference = [c for c in builder.commands(builder.parse(code))
+                                 if c['command'] not in ('component.create', 'component.metadata.set', 'document.metadata.set')]
+                    # Alternative motor-thread features can occupy different timeline
+                    # positions; their commands and active feature names must be exact.
+                    by_name = lambda commands: {c['params']['name']: c for c in commands}
+                    import json
+                    # Body references retain the seed's internal name in the model.
+                    seed_name = next(c['params']['name'] for c in model if c['command'] == 'component.create')
+                    reference = json.loads(json.dumps(reference).replace(code, seed_name))
+                    self.assertEqual(by_name(active), by_name(reference), (name, code))
+                    expected = {c['params']['name']: c['params']['direction']
+                                for c in builder.commands(builder.parse(code)) if c['command'] == 'solid.hole'}
+                    for hole in holes:
+                        feature_names = [c['params']['name'] for c in model if c['command'] not in ('parameters.add', 'component.create')]
+                        if values['param:off_' + str(feature_names.index(hole['name']))] == '1':
+                            continue
+                        actual = []
+                        for component in hole['direction']:
+                            match = re.fullmatch(r'(dim_\d+) / \(1 mm\)', component)
+                            self.assertIsNotNone(match, (name, code, component))
+                            actual.append(float(values['param:' + match[1]].removesuffix(' mm')))
+                        self.assertEqual(actual, expected[hole['name']], (name, code, hole['name']))
+
+    def test_economy_cylinder_package_reconstruction(self):
+        import csv
+        import importlib.util
+        for name in ('ecrl5', 'ecrl8', 'ecrl10', 'ectlt90', 'ectlt110'):
+            folder = ROOT / 'vendors/misumi/cylinder' / name
+            generator = registry.Generator(folder)
+            path = folder / 'parametric/run_codes.py'
+            spec = importlib.util.spec_from_file_location('cylinder_proof_' + name, path)
+            proof = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(proof)
+            rows = {row['key']: row for row in catalogue_rows(folder / 'parametric/package/tables', 'orders')}
+            runner = SimpleNamespace(gen=generator)
+            for fixture in generator.codes():
+                with self.subTest(code=fixture.code):
+                    if not fixture.valid:
+                        self.assertNotIn(fixture.code, rows)
+                        continue
+                    expected, _ = generator.build(fixture.code)
+                    row = rows[fixture.code]
+                    properties = dict(row, part_number=row['key'])
+                    with patch.object(generator.module('cylinder'), 'parse', side_effect=AssertionError('Python parser used')):
+                        actual = proof.part_from_result(runner, {'properties': properties}, fixture.code)
+                    self.assertEqual(actual, expected)
+            self.assertEqual(len(proof.GEN.rebuilds), 11 if name.startswith('ecrl') else 7)
+            sensor_case = proof.GEN.sample[:-1] + '3'
+            self.assertEqual(proof.GEN.rebuilds[3:5], [
+                (proof.GEN.sample, 'configuration', sensor_case, sensor_case),
+                (sensor_case, 'configuration', proof.GEN.sample, proof.GEN.sample),
+            ])
+
     def test_lead_screw_catalogue_families_and_package(self):
         import importlib
         from runtime.package import Package, Refusal
@@ -370,6 +560,92 @@ class HarnessContracts(unittest.TestCase):
                     self.assertLess(distance, 0)
                     self.assertAlmostEqual(part.radius + part.w - distance, expected)
 
+    def test_bss_package_matches_every_catalogue_code_and_refusal(self):
+        from runtime.package import Package, Refusal
+        from runtime.package_export.misumi_bss_support_unit import describe, sweep
+        gen = registry.Generator(ROOT / "vendors/misumi/bss/support-unit")
+        body = describe(gen)
+        package = Package({"format": "solidcraft-generator/1",
+                           "id": "misumi-bss-support-unit", "name": gen.manifest["name"],
+                           **body["package"]})
+        schema = json.loads((ROOT / "schema/generator-package.schema.json").read_text())
+        self.assertEqual(package.validate(schema), [])
+        for line in gen.codes():
+            with self.subTest(code=line.code):
+                if line.valid:
+                    part, expected = gen.build(line.code)
+                    env, actual = package.run(line.code)
+                    self.assertEqual(actual, expected)
+                    self.assertEqual({k: env[k] for k in body["dimension_vars"]},
+                                     {k: part.dims[k] for k in body["dimension_vars"]})
+                else:
+                    with self.assertRaises(ValueError) as python:
+                        gen.build(line.code)
+                    with self.assertRaises(Refusal) as exported:
+                        package.run(line.code)
+                    self.assertEqual(str(exported.exception), str(python.exception))
+        for code in sweep(None, 0):
+            with self.subTest(code=code), self.assertRaises(Refusal):
+                package.run(code)
+
+    def test_bss_native_configuration_and_catalogue_provenance(self):
+        import runpy
+        import tomllib
+        gen = registry.Generator(ROOT / "vendors/misumi/bss/support-unit")
+        build = runpy.run_path(str(gen.dir / "parametric/build.py"))
+        spec = build["spec"]()
+        sources = {s["id"] for s in tomllib.loads((gen.dir / "sources.toml").read_text())["source"]}
+        native = gen.dir / "parametric/support-unit"
+        templates = fieldtemplate.load(native)
+        manifest = tomllib.loads((native / "generator.toml").read_text())
+        self.assertEqual(set(spec.rows), {c.code for c in gen.codes() if c.valid})
+        for line in gen.codes():
+            fields = templates.match(line.code)[1]
+            if not line.valid:
+                self.assertIn("raw", fields)
+                continue
+            self.assertEqual(fields, {"code": line.code})
+            part, commands = gen.build(line.code)
+            self.assertIn(part.dims["source"], sources)
+            self.assertEqual(manifest["rows"][line.code]["source"], part.dims["source"])
+            row = spec.rows[line.code]
+            enabled = [unit for unit in spec.units if not set(unit.names) & row.suppress]
+            self.assertEqual(len(enabled), 1)
+            actual = __import__("copy").deepcopy(enabled[0].cmds)
+            for command in actual:
+                command["params"]["name"] = command["params"]["name"].removeprefix(line.code + " ")
+            expected = [c for c in commands if c["command"].startswith(("solid.", "sketch."))]
+            self.assertEqual(actual, expected)
+
+    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    def test_bss_real_rhai_resolves_catalogue_and_rejects_options(self):
+        import runpy
+        from runtime.parametric.harness import Harness
+        from runtime.parametric import rhai
+        gen = registry.Generator(ROOT / "vendors/misumi/bss/support-unit")
+        pkg = gen.dir / "parametric/support-unit"
+        templates = fieldtemplate.load(pkg)
+        runner = runpy.run_path(str(gen.dir / "parametric/run_codes.py"))
+        stub = SimpleNamespace(gen=gen, pkg=pkg)
+        for line in gen.codes():
+            fields = templates.match(line.code)[1]
+            reply = rhai(pkg, "resolve", fields)
+            with self.subTest(code=line.code):
+                if not line.valid:
+                    with self.assertRaises(ValueError) as python:
+                        gen.build(line.code)
+                    self.assertFalse(reply["ok"], reply)
+                    self.assertEqual(reply["message"], str(python.exception))
+                else:
+                    self.assertTrue(reply["ok"], reply)
+                    result = reply["value"]
+                    self.assertEqual(result["configuration"], line.code)
+                    self.assertEqual(result["parameters"], {})
+                    part, _ = gen.build(line.code)
+                    self.assertEqual(result["properties"]["description"], part.description)
+                    reconstructed = runner["support_from"](stub, result, line.code)
+                    self.assertEqual(reconstructed, part)
+
     def test_thread_capability_requires_rebuilt_designation(self):
         from runtime.parametric.capabilities import supports_thread_parameter
         before = {"threads": [{"designation": "M5"}]}
@@ -501,6 +777,9 @@ class HarnessContracts(unittest.TestCase):
         worktree = lambda: subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all", "--", "vendors"], cwd=root, text=True)
         before = worktree()
         CATALOGUE_EXTENSIONS = {"vendors/misumi/sth/flanged-shaft-support/parametric/build.py": "65dee76f"}  # aluminium short-sleeve types
+        # Builders that gained new families with new parameters after adopting thread parameters: no pre-adoption builder can
+        # read their tables, so the baseline is the current source (the supported/unsupported difference is still checked).
+        EXTENDED_SINCE_ADOPTION = {"vendors/misumi/sfj/shaft/parametric/build.py"}  # threaded-end and short shafts, S31/S32
         paths += sorted(p for p in root.glob("vendors/*/*/*/parametric/build.py") if p not in adoption_paths and p.parents[1].name not in ("miniature-guide", "miniature-wide-guide"))
         paths.append(root / "vendors/hiwin/mg/rail-set/parametric/build_template.py")
         # Every committed builder is exercised: the explicit adoption list exists and, with the shared guideway model and
@@ -527,6 +806,8 @@ class HarnessContracts(unittest.TestCase):
             relative = str(path.relative_to(root))
             if baseline and path.name == "gw_model.py":
                 source = guideway_model_at("5f4a533")
+            elif baseline and relative in EXTENDED_SINCE_ADOPTION:
+                source = path.read_text()
             elif baseline:
                 # The pre-adoption builder, carried forward over later commits that only grew the catalogue (and that are
                 # the only commits to touch the file since 5f4a533), so it can still read the current data tables.
@@ -681,7 +962,7 @@ class HarnessContracts(unittest.TestCase):
                         if c["command"] in {"solid.hole", "solid.thread"}}
             literals = {value for value in literals if isinstance(value, str)
                         and __import__("re").fullmatch(r"M[0-9]+(?:\.[0-9]+)?(?:x[0-9]+(?:\.[0-9]+)?)?"  # ISO metric
-                                               r"|(?:#[0-9]+|[0-9]+(?:/[0-9]+)?)-[0-9]+ UN[CF]", value)}  # unified inch
+                                               r"|(?:#[0-9]+|[0-9]+(?:\.[0-9]+|/[0-9]+)?)-[0-9]+ UN[CF]", value)}  # unified inch, e.g. 1/4-20, #5-40, 1.25-7
             for snapshot_index, snapshot in enumerate(snapshots):
                 commands = list(walk(json.loads(snapshot)))
                 text = {c["params"]["name"] for c in commands if c["command"] == "parameters.add"
@@ -694,13 +975,25 @@ class HarnessContracts(unittest.TestCase):
                     if command["command"] in {"solid.hole", "solid.thread"}:
                         designation = p.get("thread", p.get("designation"))
                         if designation is not None:
-                            expression = "/sfj/" in str(path) and snapshot_index == 2 and command["command"] == "solid.hole"
-                            if expression:
+                            # Per-size alternatives in the shaft, one suppressible feature per printed size: the short shafts'
+                            # fine MSC taps (S31 p.460; the coarse-pitch expression cannot name a fine pitch) and the threaded
+                            # ends' external threads (each picks its face by a point on that size's own diameter, so one
+                            # adopted command could not serve every size).
+                            name = p.get("name", "")
+                            fine = "/sfj/" in str(path) and (command["command"] == "solid.hole" and name.startswith("Short MSC")
+                                                             or command["command"] == "solid.thread" and name.startswith("External M"))
+                            expression = "/sfj/" in str(path) and snapshot_index == 2 and command["command"] == "solid.hole" and not fine
+                            if fine and command["command"] == "solid.hole":
+                                self.assertRegex(designation, r"^M(?:8x1|10x1\.25|12x1\.5|14x1\.5)$")
+                            elif fine:
+                                self.assertEqual(name, "External " + designation)
+                                self.assertRegex(designation, r"^M[0-9]+(?:\.[0-9]+)?$")
+                            elif expression:
                                 self.assertRegex(designation, r"^'M' \+ number\(max\(m_(left|right), 2 mm\) / \(1 mm\), 0\)$")
                             else:
                                 self.assertIn(designation, literals | text, (str(path), p))
                             if adopted:
-                                if snapshot == snapshots[2] and not expression:
+                                if snapshot == snapshots[2] and not expression and not fine:
                                     self.assertIn(designation, text, (str(path), p))
 
         self.assertEqual(worktree(), before, "command capture must not write into the repository")
@@ -1036,6 +1329,53 @@ class HarnessContracts(unittest.TestCase):
             for template in templates.templates:
                 self.assertNotIn("bag(", template.pattern)
 
+    def test_gear_package_export_and_catalogue_rows(self):
+        import importlib
+        import csv
+        builder = importlib.import_module("vendors.misumi.gear.spur-gear.parametric.build")
+        gen = registry.Generator(ROOT / "vendors/misumi/gear/spur-gear")
+        gear = gen.module("gear")
+        batches = []
+        def capture(commands, **kwargs):
+            batches.append(commands)
+            return [{"feature": i} for i, _ in enumerate(commands)]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(builder, "run", side_effect=capture):
+            builder.build(Path(tmp), out=Path(tmp)/"work")
+            manifest = Path(tmp)/"generator.toml"
+            self.assertTrue(manifest.exists())
+            self.assertIsNotNone(fieldtemplate.load(tmp).match(gen.manifest["preview_code"]))
+            for name in ("sizes", "types", "appearance"):
+                self.assertEqual((Path(tmp)/"tables"/(name+".csv")).read_bytes(),
+                                 (gen.dir/"data"/(name+".csv")).read_bytes())
+            for row in csv.DictReader((Path(tmp)/"tables/appearance.csv").read_text().splitlines()):
+                self.assertEqual(row["status"], "approximate")
+                self.assertEqual(row["source"], "S752")
+        rows = [c["params"] for c in batches[1] if c["command"] == "config.row" and "values" in c["params"]]
+        self.assertEqual({r["name"] for r in rows}, set(gear.SIZES))
+        rules = [c for c in batches[1] if c["command"] == "config.rule"][0]["params"]["rules"]
+        self.assertEqual(len(rules), 250)
+        for line in gen.codes():
+            if line.valid:
+                self.assertIn(gear.parse(line.code).dims["key"], gear.SIZES)
+            else:
+                with self.assertRaisesRegex(ValueError, gear.ERROR): gear.parse(line.code)
+
+    @unittest.skipUnless(__import__("os").environ.get("RHAI_RUN"), "requires the real Rhai host")
+    def test_gear_python_and_parametric_resolver_parity(self):
+        from runtime.parametric.package import Package
+        gen = registry.Generator(ROOT / "vendors/misumi/gear/spur-gear")
+        gear = gen.module("gear")
+        package = Package(gen.dir/"parametric/spur-gear")
+        for line in gen.codes():
+            result = package.parse(line.code)
+            self.assertEqual(result["ok"], line.valid, (line.code, result))
+            if line.valid:
+                part = gear.parse(line.code)
+                self.assertEqual(result["configuration"], part.dims["key"])
+                self.assertEqual(float(result["parameters"]["bore"].split()[0]), part.bore)
+            else:
+                self.assertEqual(result["message"], gear.ERROR)
+
     def test_text_escape_is_declared_and_not_template_level(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "generator.toml"
@@ -1089,6 +1429,16 @@ class HarnessContracts(unittest.TestCase):
             result = json.loads(path.read_text())
             self.assertEqual(result["parse"], [row])
             self.assertEqual(result["blocked"], [native.BLOCKED])
+
+    def test_native_parse_discovers_ci_topology_packages(self):
+        from runtime.parametric import native_parse as native
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "packages" / "hsr25c").mkdir(parents=True)
+            (out / "faithfulness.json").write_text(json.dumps({"blocked": [], "rejects": []}))
+            with patch.object(native, "supports_parse", return_value=False), patch.object(native, "packages_of", return_value=[]) as packages:
+                native.check_parse(ROOT / "vendors/thk/lmguide/hsr", out)
+            self.assertEqual(packages.call_args.args[1], out / "packages")
 
     def test_native_parse_sweeps_every_codes_line_and_ci_calls_it(self):
         from runtime.parametric import native_parse as native
@@ -1746,11 +2096,24 @@ class HarnessContracts(unittest.TestCase):
         self.assertEqual(len(columns), len(set(columns)))
         self.assertLess(len(columns), 256)
         self.assertEqual(sum(c["command"] == "solid.cylinder" for c in commands), 5)
-        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 16)
+        self.assertEqual(sum(c["command"] == "solid.extrude" for c in commands), 16)  # one cut per slot
+        holes = [c["params"].get("direction") for c in commands if c["command"] == "solid.hole"]
+        self.assertEqual(holes.count([1, 0, 0]), holes.count([-1, 0, 0]))  # each tap drills into the shaft from either end
+        self.assertEqual(len(holes), 48)
+        for c in commands:
+            if c["command"] == "sketch.create" and isinstance(c["params"]["plane"], dict):
+                self.assertTrue(all(isinstance(x, (int, float)) for axis in ("x_dir", "y_dir") for x in c["params"]["plane"][axis]))
         self.assertIn("segments0_n", columns)
         self.assertIn("raw", columns)
         self.assertTrue(all(c["params"].get("thread") != "M2.6"
                             for c in commands if c["command"] == "solid.hole"))
+        # SolidCraft's script engine has no trigonometry: the script carries Python's cos/sin of each 15 degree step
+        import math, re
+        script = (ROOT / "vendors/misumi/shaft/rotary-shaft/parametric/rotary-shaft/generator.rhai").read_text()
+        table = re.search(r"fn turn15\(\) \{ \[(.*)\] \}", script).group(1)
+        pairs = re.findall(r'\["([^"]+)","([^"]+)"\]', table)
+        self.assertEqual(pairs, [(str(math.cos(math.radians(15 * k))), str(math.sin(math.radians(15 * k)))) for k in range(24)])
+        self.assertNotRegex(script, r"[^a-z_](sin|cos|tan)\(")
 
     def test_camcar_catalogue_configurations_and_package(self):
         import importlib
@@ -2089,12 +2452,11 @@ class CamcarPackageContracts(unittest.TestCase):
                 self.assertEqual(package_for(found, code), found[0])
         model, config = batches
         rows = [c['params'] for c in config if c['command'] == 'config.row']
-        self.assertEqual([r['name'] for r in rows], codes)
-        selections = [{k for k, v in r['values'].items() if k.startswith('suppress:') and not v}
-                      for r in rows]
-        self.assertTrue(all(selections))
-        self.assertFalse(selections[0] & selections[1])
-        self.assertFalse(selections[1] & selections[2])
+        self.assertEqual([r['name'] for r in rows], ['1/4:UNC'])
+        self.assertLess(len(json.dumps(config).encode()), 1_000_000)
+        self.assertFalse(any(k.startswith('suppress:') for r in rows for k in r['values']))
+        rules = next(c['params']['rules'] for c in config if c['command']=='config.rule')
+        self.assertTrue(any(r['effect']['type']=='drive_suppression' for r in rules))
         for c in model:
             if c['command'] == 'sketch.line':
                 self.assertIsInstance(c['params']['closed'], bool)
@@ -2152,15 +2514,40 @@ class CatalogueGearContracts(unittest.TestCase):
                     with self.assertRaises(ValueError) as caught:mod.parse(cl.code)
                     self.assertEqual(result['message'],str(caught.exception))
 
-    def test_package_scripts_do_not_chain_trim(self):
-        # Rhai's trim() changes the string in place and returns (), so `x.trim().f()` calls f on ().
+    def test_package_scripts_do_not_use_mutators_as_values(self):
         import re
-        offenders = []
-        for f in sorted(ROOT.glob("vendors/**/*.rhai")):
-            text = re.sub(r"//[^\n]*", "", f.read_text())
-            if re.search(r"\.trim\(\)\s*\.", text):
-                offenders.append(str(f.relative_to(ROOT)))
-        self.assertEqual(offenders, [])
+        def offenders(source):
+            # Mask literals and comments without changing offsets or statement boundaries.
+            text = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/',
+                          lambda m: ' ' * len(m[0]), source, flags=re.S)
+            bad = []
+            for call in re.finditer(r'\.(?:trim|replace|pad|truncate|crop|remove|clear)\s*\(', text):
+                # Array.remove(index) returns the removed element; only string remove is unit.
+                receiver = re.search(r'(\w+)\s*$', text[:call.start()])
+                if call[0].startswith('.remove') and receiver and re.search(
+                        r'let\s+' + re.escape(receiver[1]) + r'\s*=\s*[^;]*\.split\(', text):
+                    continue
+                begin = max(text.rfind(c, 0, call.start()) for c in ';{}') + 1
+                prefix = text[begin:call.start()].strip()
+                depth, end = 1, call.end()
+                while end < len(text) and depth:
+                    depth += (text[end] == '(') - (text[end] == ')')
+                    end += 1
+                # Only a standalone receiver.method(...); discards the unit result.
+                if not re.fullmatch(r'[A-Za-z_]\w*(?:\s*\.\s*\w+|\s*\[[^]();]+\])*', prefix) or not text[end:].lstrip().startswith(';'):
+                    bad.append(source[begin:end].strip())
+            return bad
+        for method in ('trim', 'replace', 'pad', 'truncate', 'crop', 'remove', 'clear'):
+            call = f's.{method}()'
+            for source in (f'let x = {call};', f'f({call});', f'return {call};', f'{call}.len();', call):
+                self.assertTrue(offenders(source), source)
+            self.assertFalse(offenders(call + ';'))
+        self.maxDiff = None
+        bad = []
+        for path in sorted(ROOT.glob("vendors/**/*.rhai")):
+            for expression in offenders(path.read_text()):
+                bad.append(f"{path.relative_to(ROOT)}: {expression}")
+        self.assertEqual(bad, [], "Rhai string mutators return (); use a standalone mutation statement, not a value")
 
     def test_package_scripts_fit_the_source_limit(self):
         # SolidCraft's generator engine refuses a script over 32 KiB.
@@ -2170,6 +2557,43 @@ class CatalogueGearContracts(unittest.TestCase):
             if n > 32 * 1024:
                 offenders.append(f"{f.relative_to(ROOT)}: {n} bytes")
         self.assertEqual(offenders, [])
+
+class Faithfulness055Tests(unittest.TestCase):
+    def test_robot_primary_body_alias_preserves_local_check_labels(self):
+        from runtime.parametric.body_names import measure_with_names
+        def measure(sc, commands, out, tag):
+            replies=[]
+            for c in commands:
+                if c['command']=='inspect.measure':
+                    replies.append({'bodies':[{'name':'part.model'}, {'name':'Slider'}]})
+                else:
+                    self.assertEqual(c['params']['body'], 'part.model')
+                    replies.append({'faces':[]})
+            return replies
+        commands=[{'command':'inspect.measure','params':{}},
+                  {'command':'model.faces','params':{'body':'Body'}}]
+        reply=measure_with_names(measure,None,commands,None,'test',aliases={'Body':'part.model'})
+        self.assertEqual(reply[0]['bodies'][0]['name'],'Body')
+        self.assertEqual(commands[1]['params']['body'],'Body')
+
+    def test_parse_sweep_precedes_verdict(self):
+        for generator in ('misumi/bearing/shaft-screw','hiwin/bspline/ball-spline'):
+            script=(ROOT/'vendors'/generator/'parametric/ci.sh').read_text()
+            self.assertLess(script.index('runtime.parametric.native_parse'), script.index('tools/parametric-verdict'))
+
+    def test_ballscrew_option_runner_retains_all_catalogue_modes(self):
+        import runpy
+        module=runpy.run_path(str(ROOT/'vendors/hiwin/bs/ballscrew/parametric/run_codes.py'))
+        with patch('runtime.parametric.kit.Runner.__init__',
+                   lambda runner,g: setattr(runner,'gen',registry.Generator(ROOT/'vendors/hiwin/bs/ballscrew'))):
+            runner=module['OptionRunner'](module['GEN'])
+        from vendors.hiwin.bs.ballscrew.src import housing
+        for line in runner.gen.codes():
+            if line.valid:
+                part=housing.parse(line.code)
+                self.assertEqual(part.d['manufacturing']=='rolled',line.code.endswith(' rolled'))
+            else:
+                with self.assertRaises(ValueError): housing.parse(line.code)
 
 if __name__ == "__main__":
     unittest.main()

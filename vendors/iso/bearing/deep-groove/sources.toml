@@ -1,0 +1,34 @@
+[meta]
+clean_room = "Only supplied NSK catalogue tables and drawings; no vendor CAD."
+
+[[source]]
+id = "S1"
+catalogue = "NSK Miniature Ball Bearings CAT. NO. E126i (2015)"
+url = "https://www.nsk.com/content/dam/nsk/am/en_us/documents/bearings-americas/Miniature%20Ball%20Bearings.pdf"
+pages = "32-35, 38-41"
+kind = "labelled"
+[[dimension]]
+id = 1
+item = "Boundary dimensions and closure availability"
+value = "data/sizes.csv"
+source = ["S1"]
+source_text = "Printed boundary table and drawing"
+page = "32-35, 38-41"
+status = "published"
+note = "Minimum corner radii retained as metadata where printed; envelope construction."
+
+[[source]]
+id = "S2"
+catalogue = "NSK Deep Groove Ball Bearings (Americas)"
+url = "https://www.nsk.com/content/dam/nsk/am/en_us/documents/bearings-americas/Deep-Groove-Ball-Bearings.pdf"
+pages = "10-15"
+kind = "labelled"
+[[dimension]]
+id = 2
+item = "Boundary dimensions and closure availability"
+value = "data/sizes.csv"
+source = ["S2"]
+source_text = "Printed boundary table and drawing"
+page = "10-15"
+status = "published"
+note = "Standard closures: open, Z, ZZ, V and VV follow each row's Open, Z/ZZ, V/VV limiting speed; DU/DDU require a nonblank row speed. Suffixes defined on p. 8. Dimensions unchanged; envelope construction."

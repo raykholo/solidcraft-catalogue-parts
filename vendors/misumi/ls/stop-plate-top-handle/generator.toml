@@ -1,0 +1,27 @@
+id = "misumi.ls.stop-plate-top-handle"
+name = "MISUMI Economy lead screw stop plate top-handle (C-MTTBB)"
+version = "0.1.4"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "C-MTTBB8"
+[entry]
+build = "plate:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Lead screw stop plate", "C-MTTBB"]
+keywords = ["lead screw", "clamp", "stop plate"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "stop-plate-top-handle"
+generator = "misumi-ls-stop-plate-top-handle"
+pattern = '^C-MTTBB(?P<size>\d{1,2})$'
+flags = "i"
+confidence = "exact"
+params = { bore_mm = "{size}" }
+examples = ["C-MTTBB8", "C-MTTBB10", "C-MTTBB12", "C-MTTBB15"]
+negative_examples = ["C-MTTBB", "C-MTTBB12X", "C-MTTBB12-SET"]
+[inputs]
+bore_mm = { choices = [8, 10, 12, 15] }
+[guarantee]
+not_guaranteed = ["Lever contour and hub, socket recess sizes, retaining-ring groove width and depth (appearance, approximate); screws, retaining rings and bearings omitted", "Undimensioned outline radii, upper relief diameter, transverse relief length and width, slit end shape and bearing seat depth (appearance, approximate)", "Nominal tapped holes omit thread helices", "Fits, surface finish and mass are not simulated"]

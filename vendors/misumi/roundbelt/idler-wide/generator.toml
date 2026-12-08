@@ -1,0 +1,28 @@
+id = "misumi.roundbelt.idler-wide"
+name = "MISUMI Economy round belt idler, wide"
+version = "0.1.1"
+kind = "generator"
+min_host_version = "0.53.0"
+preview_code = "E-MBG40-2"
+[entry]
+build = "idler:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Round belt idler"]
+keywords = ["idler", "round belt", "wide"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "idler-wide"
+generator = "idler-wide"
+pattern = '^E-MBG(?:N[MAS]?|[MAS]?)\d+-\d+(?:\.\d+)?$'
+flags = "i"
+confidence = "exact"
+examples = ["E-MBG40-2", "E-MBGNA28-2"]
+negative_examples = ["E-MBG40", "E-MBG40-2-BOLT"]
+[inputs]
+type = { choices = ["E-MBG", "E-MBGM", "E-MBGA", "E-MBGS", "E-MBGN", "E-MBGNM", "E-MBGNA", "E-MBGNS"] }
+pitch_diameter = { note = "Listed PD and R combinations only" }
+groove_radius = { note = "Select R from data/sizes.csv" }
+[guarantee]
+not_guaranteed = ["Bearing internals, retaining rings, swage, shoulder diameter, thread helices, wrench socket, chamfers and finishes (appearance, approximate)", "Nominal dimensions only; no load rating or manufacturing tolerance simulation"]

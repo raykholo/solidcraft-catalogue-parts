@@ -7,8 +7,15 @@ import math
 from decimal import Decimal, ROUND_HALF_UP
 from runtime.table import read_csv
 DATA=Path(__file__).resolve().parent.parent/'data'
-SOCKET={r['size']:r for r in read_csv(DATA/'socket.csv')}
-POINT={r['size']:r for r in read_csv(DATA/'points.csv')}
+def numbered_first(filename):
+    # Table I-24 uses '1' for both #1 and one inch. Compact SS:1 codes
+    # select numbered #1, matching the first Table I-1 thread row.
+    rows={}
+    for row in read_csv(DATA/filename):
+        rows.setdefault(row['size'],row)
+    return rows
+SOCKET=numbered_first('socket.csv')
+POINT=numbered_first('points.csv')
 THREADS=read_csv(DATA/'threads.csv')
 RULES={r['name']:float(r['value']) for r in read_csv(DATA/'rules.csv')}
 def inch(s):
@@ -136,11 +143,15 @@ def geometry(v,body,point,drive,designation):
     # screws with reduced engagement. Pick the remaining cylindrical band,
     # between the socket chamfer and the start of the point, not L/2.
     cylinder_end=pts[3][0]
-    add('solid.thread',face=[(c+cylinder_end)/2,r,0],designation=designation,extent='length',length=l,**{'from':[0,r,0]},name='External thread')
+    add('solid.thread',face=[(c+cylinder_end)/2,r,0],designation=designation,extent='length',length=l,**{'from':[c,r,0]},name='External thread')
     add('browser.visibility',items=['Screw profile','Socket profile'],visible=False)
     return cmds
+def thread_designation(p):
+    series="UNF" if p.size=="0" else p.series
+    return f"{('#' if '/' not in p.size and float(p.row['diameter'])<1 else '')}{p.size}-{p.thread['tpi']} {series}"
+
 def commands(p):
-    designation=f"{('#' if '/' not in p.size and p.size!='1' else '')}{p.size}-{p.thread['tpi']} {p.series}"
+    designation=thread_designation(p)
     return [{'command':'component.create','params':{'name':p.code}}]+geometry(dimensions(p),p.code,p.point,p.drive,designation)+[
         {'command':'component.metadata.set','params':{'component':p.code,'part_number':p.code,'description':p.description,'material':'Alloy steel'}},
         {'command':'document.metadata.set','params':{'values':{'part_number':p.code,'description':p.description}}}]

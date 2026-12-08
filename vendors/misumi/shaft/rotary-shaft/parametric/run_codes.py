@@ -32,6 +32,8 @@ def parameters(s):
     for i,a in enumerate(s.slots):
         out[f'slots{i}_co']=str(math.cos(math.radians(a[6])))
         out[f'slots{i}_si']=str(math.sin(math.radians(a[6])))
+    lo=min(seg[0] for seg in s.segments)
+    for i,t in enumerate(s.taps):out[f'taps{i}_dir']='1' if t[0]<=lo else '-1'
     return out
 
 def bindings_equal(a,b):

@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "AI review lane, independent of the authoring lanes"
+author = "AI authoring lanes"
+date = "2026-12-06"
+commit = "5ef425b74be706349a099a238b2b01c1f8241301"
+method = "Compared every frames.csv and lengths.csv numeric cell against supplied page images 21, 22, 23, 26, 27 and 34. Appearance cells excluded. Compared README, manifest, Python parser and parametric resolver grammar/refusals against Product Number text pages 8-9; designation images are absent, so grammar evidence is text-only. No builds or vendor CAD."
+sources_hash = "sha256:025c89f4658325ba007dab7e381087d8342aca9f9889bd4ff8fc8f612ea92147"
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 21: 42 square, 31 spacing, 22 pilot diameter, 1.5 pilot height, 5 shaft diameter, 20 shaft length, 15 flat length, 4.5 flat height, 15 rear shaft, M3 nominal hole and 4.5 thread depth agree. L1 33/39/47/59 agree. Bounds 17/93 derive from pages 34/23. This review first disagreed with a front_plate = 4.5 cell (no plate thickness is printed); the column was unused by the model and the check and has been removed from frames.csv."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 26 standard drawing: 56.4 square, 47.14 spacing, 38.1 pilot diameter, 1.6 pilot height, 6.35 shaft diameter, 20 projection, 15 flat, 5.8 flat height, 16 rear shaft, 4.5 clearance holes through 5 front plate agree. All S2 lengths 39/54/55.5/70.5/92.5 agree. Bounds 39/112.5 combine pages 26/27. Encoder 8 mm shaft and 24 projection intentionally excluded from the standard interface."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 22: all S3 encoder lengths 46.5/52.5/60.5/72.5 agree. Drawing confirms 42 square, 31 spacing, 22 x 1.5 pilot, 5 shaft, 20 projection, 15 flat, 4.5 flat height and M3 x 4.5 depth. Encoder supplies envelope length only."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 23: all S4 brake lengths 67/73/81/93 agree. Drawing confirms 42 square, 31 spacing, 22 x 1.5 pilot, 5 shaft, 20 projection, 15 flat, 4.5 flat height and M3 x 4.5 depth. Brake supplies envelope length only."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Page 27: all S5 brake lengths 75.5/90.5/112.5 agree. Drawing uses an 8 mm shaft and 24 projection, intentionally excluded from the standard-type interface. Brake omitted."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Page 34: S6 body length 17 agrees. Length-only reference: its 15 shaft projection, 10 flat and two M3 holes do not describe the generic four-hole interface."

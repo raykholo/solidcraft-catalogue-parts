@@ -9,9 +9,11 @@ PKG='camcar-metric'
 def module():return registry.Generator(GEN).module('screw')
 
 def variants():
-    return [(s,d) for s in ('socket-head','button-head','flat-head','set-I','set-III') for d in ('HEX','TORXPLUS')]
+    return [(s,d,full) for s in ('socket-head','button-head','flat-head','set-I','set-III') for d in ('HEX','TORXPLUS') for full in (False,True)]
 
-def variant(b):return (b.family+'-'+b.point if b.family=='set' else b.family,b.drive)
+def variant(b):
+    v=module().parameters(b)
+    return (b.family+'-'+b.point if b.family=='set' else b.family,b.drive,v['tl']==(v['L']-v['H'] if b.family=='flat-head' else v['L']))
 
 def alias(b):
     s=module()

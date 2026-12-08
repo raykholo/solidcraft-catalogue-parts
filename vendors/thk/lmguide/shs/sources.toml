@@ -1,0 +1,44 @@
+[meta]
+clean_room = "Only THK published catalogue pages were consulted for dimensions. No vendor CAD, logos or photographs."
+[[source]]
+id = "S1"
+catalogue = "THK General Catalog, LM Guide (A1), English, 515-2E"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_094.pdf"
+pages = "A1-94 to A1-105"
+[[dimension]]
+id = 1
+item = "SHS-C/LC, V/LV and R/LR block envelopes and mounting holes"
+value = "data/blocks.csv"
+source = ["S1"]
+page = "A1-98; A1-99; A1-100; A1-101; A1-102; A1-103"
+status = "published"
+kind = "labelled"
+[[dimension]]
+id = 2
+item = "Rail cross section, counterbores, pitches, end distances, maximum lengths and bottom taps"
+value = "data/rails.csv"
+source = ["S1"]
+page = "A1-99; A1-101; A1-103; A1-104; A1-105"
+status = "published"
+kind = "labelled"
+
+[[source]]
+id = "S2"
+catalogue = "THK General Catalog, LM Guide options, English, 515-2E"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_521.pdf"
+pages = "A1-521 to A1-539"
+
+[[source]]
+id = "S3"
+catalogue = "THK General Catalog, LM Guide options, English, 515-2E"
+url = "https://tech.thk.com/en/products/pdfs/en_a01_540.pdf"
+pages = "A1-540 to A1-550"
+
+[[dimension]]
+id = 3
+item = "Block length L with seals, LaCS and QZ options"
+value = "data/options.csv"
+source = ["S2", "S3"]
+page = "A1-521; A1-543"
+status = "published"
+kind = "labelled"

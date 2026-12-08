@@ -87,7 +87,7 @@ def sweep(generator, packages):
                 row['ok'] = bool(python is None and response.get('ok') and isinstance(value, dict)
                                  and isinstance(value.get('configuration'), str)
                                  and isinstance(value.get('parameters'), dict)
-                                 and all(isinstance(v, str) for v in value['parameters'].values()))
+                                 and all(type(v) in (str, int, float) for v in value['parameters'].values()))
             else:
                 row['ok'] = python is not None and response.get('ok') is False and response.get('message') == python
             if not row['ok']:
