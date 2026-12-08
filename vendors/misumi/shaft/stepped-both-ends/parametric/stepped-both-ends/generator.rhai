@@ -81,7 +81,11 @@ fn resolve(fields) {
  }
  let problem = whole("L", L);
  if problem != "" { return fail(problem); }
- if L < size.Lmin || L > size.Lmax { return fail("L=" + g(L) + " is outside " + g(size.Lmin) + " to " + g(size.Lmax) + " for D=" + g(D)); }
+ if L < size.Lmin || L > size.Lmax {
+  let msg = "L=" + g(L) + " is outside " + g(size.Lmin);
+  msg += " to " + g(size.Lmax) + " for D=" + g(D);
+  return fail(msg);
+ }
  let tol = table("tolerances", tol_key);
  let row = kind;
  row.upper = tol.upper;
@@ -100,14 +104,22 @@ fn resolve(fields) {
  let P = values.P;
  problem = whole("P", P);
  if problem != "" { return fail(problem); }
- if P < size.Pmin || P > size.Pmax { return fail("P=" + g(P) + " is outside the D=" + g(D) + " selection " + g(size.Pmin) + " to " + g(size.Pmax)); }
+ if P < size.Pmin || P > size.Pmax {
+  let msg = "P=" + g(P) + " is outside the D=" + g(D);
+  msg += " selection " + g(size.Pmin) + " to " + g(size.Pmax);
+  return fail(msg);
+ }
  for k in ["F", "T"] {
   if !(k in values) { continue; }
   let v = values[k];
   problem = whole(k, v);
   if problem != "" { return fail(problem); }
   let high = rule("step_ratio") * P;
-  if v < rule("step_min") || v > high { return fail(k + "=" + g(v) + " is outside " + g(rule("step_min")) + " to 4xP=" + g(high)); }
+  if v < rule("step_min") || v > high {
+   let msg = k + "=" + g(v) + " is outside " + g(rule("step_min"));
+   msg += " to 4xP=" + g(high);
+   return fail(msg);
+  }
  }
  let F = values.F;
  let T = if "T" in values { values.T } else { 0.0 };
