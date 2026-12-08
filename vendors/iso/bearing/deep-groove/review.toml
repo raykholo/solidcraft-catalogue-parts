@@ -1,0 +1,17 @@
+reviewer_kind = "ai"
+reviewer = "AI review lane, independent of the authoring lanes"
+author = "AI authoring lanes"
+date = "2026-12-06"
+commit = "a054e87c1a01cd961216c734f42ce8639a37a135"
+sources_hash = "sha256:715e56a1fd978f3e11dafab73678d9c2737ae42003e39a846aa0a9bf2bf3ebdc"
+method = "Compared data/sizes.csv boundary and closure cells with page images nsk-mini-p18, p19, p21, p22 (printed 32-35, 38-41) and nsk-dgbb-p10 through p15; checked README and src/bearing.py grammar/refusals against nsk-mini-p8 (printed 12-13) and nsk-dgbb-p8 and p5. No geometry builds."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "Dimensions unchanged. Miniature grammar accepts only printed open, size-specific ZZ/ZZ1, VV and DD designations on E126i pp. 32-35, 38-41, plus corresponding Z/Z1 per the single-shield remark. Internal-design letters are required except printed F684. Standard-size closure correction does not change this miniature acceptance rule. Bare aliases, F684A, unmatched ZZ/ZZ1, unsupported closures and trailing metadata are refused."
+
+[[row]]
+id = 2
+verdict = "corrected"
+note = "Dimensions unchanged. Standard rows accept open, Z, ZZ, V and VV because every row prints an Open, Z/ZZ, V/VV limiting speed on NSK Deep Groove pp. 10-15; p. 8 defines the suffixes. DU/DDU require a printed row speed: all 105 standard sizes currently listed have a DU/DDU speed. The unlisted 160xx sizes are not added: 16004/16005 (p. 11) have blank cells, while 16013 (p. 14) prints a speed. 2Z, RZ, DD, 2RS, RS, ZZ1 and DW/DDW are refused for standard sizes. Unlisted suffixes and trailing metadata are refused."

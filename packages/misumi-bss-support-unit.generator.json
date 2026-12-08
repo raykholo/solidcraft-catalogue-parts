@@ -1,0 +1,3082 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.49.1",
+ "id": "misumi-bss-support-unit",
+ "name": "MISUMI Economy ball screw support units",
+ "description": "MISUMI Economy ball screw support units. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.bss.support-unit 0.1.0 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Internal bearings, seals, caps, screws, collars, bearing nuts and retaining rings are omitted. Shaft diameter d on supported-side units describes the ; Fixed-side opening through the housing uses shaft diameter d; internal seat and cap geometry are not dimensioned (appearance, approximate).; Round-type square flange corner radii and chamfers are omitted; flange outline is square (appearance, approximate).; Round flange hole angular orientation follows the drawing (appearance, approximate).; SET assemblies and all alterations are rejected with a message.; Fits, tolerances, preload, load capacity and surface finish are not simulated.",
+ "sources": [
+  {
+   "id": "S348",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Square type, printed 03-051",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page348.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/348.jpg)",
+   "pages": "p.348, printed 03-051"
+  },
+  {
+   "id": "S349",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Narrow pitch square type, printed 03-052",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page349.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/349.jpg)",
+   "pages": "p.349, printed 03-052"
+  },
+  {
+   "id": "S350",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Round type, printed 03-053",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page350.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/350.jpg)",
+   "pages": "p.350, printed 03-053"
+  },
+  {
+   "id": "S351",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Fixed side low profile, printed 03-054",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page351.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/351.jpg)",
+   "pages": "p.351, printed 03-054"
+  },
+  {
+   "id": "S352",
+   "title": "MISUMI FA Economy series Products Catalog 2025, Support side low profile, printed 03-055",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page352.html (page image https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/352.jpg)",
+   "pages": "p.352, printed 03-055"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Ball screw support unit",
+   "Fixed side support",
+   "Support side support"
+  ],
+  "keywords": [
+   "ball screw bearing housing",
+   "square support unit",
+   "round support unit",
+   "low profile support"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "bss-support",
+    "generator": "support-unit",
+    "pattern": "^(?P<type>C-T(?:EK|EF|BK|BF|FK|FF)|E-TL[KF])(?P<size>\\d{1,2}S?)$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "type": "{type}",
+     "size": "{size}"
+    },
+    "examples": [
+     "C-TEK12",
+     "C-TEF12",
+     "C-TBK12",
+     "C-TBF12",
+     "C-TFK12",
+     "C-TFF12",
+     "E-TLK12",
+     "E-TLF12",
+     "C-TEK8S"
+    ],
+    "negative": [
+     "C-TEK12-SET",
+     "C-TEK12-P",
+     "E-TBMD42",
+     "C-TEK",
+     "C-TFK12-"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "field": "code",
+     "enum": [
+      "C-TEK6",
+      "C-TEK8S",
+      "C-TEK8",
+      "C-TEK10S",
+      "C-TEK10",
+      "C-TEK12",
+      "C-TEK15",
+      "C-TEK20",
+      "C-TEF6",
+      "C-TEF8",
+      "C-TEF10",
+      "C-TEF12",
+      "C-TEF15",
+      "C-TEF20",
+      "C-TBK10",
+      "C-TBK12",
+      "C-TBK15",
+      "C-TBK20",
+      "C-TBK25",
+      "C-TBF10",
+      "C-TBF12",
+      "C-TBF15",
+      "C-TBF20",
+      "C-TBF25",
+      "C-TFK6",
+      "C-TFK8S",
+      "C-TFK8",
+      "C-TFK10S",
+      "C-TFK10",
+      "C-TFK12",
+      "C-TFK15",
+      "C-TFK20",
+      "C-TFK25",
+      "C-TFF6",
+      "C-TFF10",
+      "C-TFF12",
+      "C-TFF15",
+      "C-TFF20",
+      "C-TFF25",
+      "E-TLK6",
+      "E-TLK8S",
+      "E-TLK10S",
+      "E-TLK10",
+      "E-TLK12",
+      "E-TLK15",
+      "E-TLK20",
+      "E-TLF6",
+      "E-TLF8",
+      "E-TLF10",
+      "E-TLF12",
+      "E-TLF15",
+      "E-TLF20"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+ },
+ "tables": {
+  "dims0": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "shape": "text",
+    "d": "number",
+    "L": "number",
+    "B": "number",
+    "H": "number",
+    "h": "number",
+    "B1": "number",
+    "H1": "number",
+    "P": "number",
+    "C1": "number",
+    "C2": "number",
+    "d1": "number",
+    "d2": "number",
+    "depth": "number",
+    "V": "number",
+    "D": "number",
+    "F": "number",
+    "flange": "number",
+    "L2": "number",
+    "L3": "number",
+    "L1": "number",
+    "layout": "text",
+    "g0_0_length": "number",
+    "g0_0_width": "number",
+    "g0_0_height": "number",
+    "g0_0_corner_0": "number",
+    "g0_0_corner_1": "number",
+    "g0_0_corner_2": "number",
+    "g0_0_body_name": "text",
+    "g0_0_name": "text",
+    "g0_1_length": "number",
+    "g0_1_width": "number",
+    "g0_1_height": "number",
+    "g0_1_corner_0": "number",
+    "g0_1_corner_1": "number",
+    "g0_1_corner_2": "number",
+    "g0_1_operation": "text",
+    "g0_1_targets_0": "text",
+    "g0_1_name": "text",
+    "g0_2_length": "number",
+    "g0_2_width": "number",
+    "g0_2_height": "number",
+    "g0_2_corner_0": "number",
+    "g0_2_corner_1": "number",
+    "g0_2_corner_2": "number",
+    "g0_2_operation": "text",
+    "g0_2_targets_0": "text",
+    "g0_2_name": "text",
+    "g0_3_diameter": "number",
+    "g0_3_height": "number",
+    "g0_3_base_0": "number",
+    "g0_3_base_1": "number",
+    "g0_3_base_2": "number",
+    "g0_3_axis": "text",
+    "g0_3_operation": "text",
+    "g0_3_targets_0": "text",
+    "g0_3_name": "text",
+    "g0_4_diameter": "number",
+    "g0_4_height": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,shape,d,L,B,H,h,B1,H1,P,C1,C2,d1,d2,depth,V,D,F,flange,L2,L3,L1,layout,g0_0_length,g0_0_width,g0_0_height,g0_0_corner_0,g0_0_corner_1,g0_0_corner_2,g0_0_body_name,g0_0_name,g0_1_length,g0_1_width,g0_1_height,g0_1_corner_0,g0_1_corner_1,g0_1_corner_2,g0_1_operation,g0_1_targets_0,g0_1_name,g0_2_length,g0_2_width,g0_2_height,g0_2_corner_0,g0_2_corner_1,g0_2_corner_2,g0_2_operation,g0_2_targets_0,g0_2_name,g0_3_diameter,g0_3_height,g0_3_base_0,g0_3_base_1,g0_3_base_2,g0_3_axis,g0_3_operation,g0_3_targets_0,g0_3_name,g0_4_diameter,g0_4_height\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,6,20,42,25,13,18,20,30,0,0,5.5,9.5,11,0,0,0,0,22,3.5,0,0,42,25,20,-21,0,0,C-TEK6,Housing,12,5,20,-21,20,0,cut,C-TEK6,Shoulder -1,12,5,20,9,20,0,cut,C-TEK6,Shoulder 1,6,20,0,13,0,Z,cut,C-TEK6,\"Shaft opening (appearance, approximate)\",5.5,20\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,8,23,52,32,17,25,26,38,0,0,6.6,11,12,0,0,0,0,26,4,0,0,52,32,23,-26,0,0,C-TEK8S,Housing,13.5,6,23,-26,26,0,cut,C-TEK8S,Shoulder -1,13.5,6,23,12.5,26,0,cut,C-TEK8S,Shoulder 1,8,23,0,17,0,Z,cut,C-TEK8S,\"Shaft opening (appearance, approximate)\",6.6,26\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,8,23,52,32,17,25,26,38,0,0,6.6,11,12,0,0,0,0,26,4,0,0,52,32,23,-26,0,0,C-TEK8,Housing,13.5,6,23,-26,26,0,cut,C-TEK8,Shoulder -1,13.5,6,23,12.5,26,0,cut,C-TEK8,Shoulder 1,8,23,0,17,0,Z,cut,C-TEK8,\"Shaft opening (appearance, approximate)\",6.6,26\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,10,24,70,43,25,36,24,52,0,0,9,0,0,0,0,0,0,29.5,6,6,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,10,24,70,43,25,36,24,52,0,0,9,0,0,0,0,0,0,29.5,6,6,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,12,24,70,43,25,36,24,52,0,0,9,0,0,0,0,0,0,29.5,6,6,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,15,25,80,49,30,41,25,60,0,0,11,0,0,0,0,0,0,36,5,6,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,20,42,95,58,30,56,25,75,0,0,11,0,0,0,0,0,0,50,10,10,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,6,12,42,25,13,18,20,30,0,0,5.5,9.5,11,17,0,0,0,0,0,0,0,42,25,12,-21,0,0,C-TEF6,Housing,12,5,12,-21,20,0,cut,C-TEF6,Shoulder -1,12,5,12,9,20,0,cut,C-TEF6,Shoulder 1,17,12,0,13,0,Z,cut,C-TEF6,Bearing seat,5.5,20\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,6,14,52,32,17,25,26,38,0,0,6.6,11,12,17,0,0,0,0,0,0,0,52,32,14,-26,0,0,C-TEF8,Housing,13.5,6,14,-26,26,0,cut,C-TEF8,Shoulder -1,13.5,6,14,12.5,26,0,cut,C-TEF8,Shoulder 1,17,14,0,17,0,Z,cut,C-TEF8,Bearing seat,6.6,26\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,8,20,70,43,25,36,24,52,0,0,9,0,0,22,0,0,0,0,0,0,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,10,20,70,43,25,36,24,52,0,0,9,0,0,26,0,0,0,0,0,0,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,15,20,80,49,30,41,25,60,0,0,11,0,0,32,0,0,0,0,0,0,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,20,26,95,58,30,56,25,75,0,0,11,0,0,47,0,0,0,0,0,0,1,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,10,25,60,39,22,34,32.5,46,13,6,6.6,11,5,0,0,0,0,29,5,5,2,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,12,25,60,43,25,35,32.5,46,13,6,6.6,11,1.5,0,0,0,0,29,5,5,2,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,15,27,70,48,28,40,38,54,15,6,6.6,11,6.5,0,0,0,0,32,6,6,2,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,20,35,88,60,34,52,50,70,19,8,9,14,8.5,0,0,0,0,43,8,8,2,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,25,42,106,80,48,64,70,85,22,10,11,17.5,11,0,0,0,0,54,9,12,2,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,8,20,60,39,22,34,32.5,46,0,0,6.6,11,5,22,0,0,0,0,0,0,0,60,39,20,-30,0,0,C-TBF10,Housing,13,6.5,20,-30,32.5,0,cut,C-TBF10,Shoulder -1,13,6.5,20,17,32.5,0,cut,C-TBF10,Shoulder 1,22,20,0,22,0,Z,cut,C-TBF10,Bearing seat,6.6,32.5\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,10,20,60,43,25,35,32.5,46,0,0,6.6,11,1.5,26,0,0,0,0,0,0,0,60,43,20,-30,0,0,C-TBF12,Housing,12.5,10.5,20,-30,32.5,0,cut,C-TBF12,Shoulder -1,12.5,10.5,20,17.5,32.5,0,cut,C-TBF12,Shoulder 1,26,20,0,25,0,Z,cut,C-TBF12,Bearing seat,6.6,32.5\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,15,20,70,48,28,40,38,54,0,0,6.6,11,6.5,32,0,0,0,0,0,0,0,70,48,20,-35,0,0,C-TBF15,Housing,15,10,20,-35,38,0,cut,C-TBF15,Shoulder -1,15,10,20,20,38,0,cut,C-TBF15,Shoulder 1,32,20,0,28,0,Z,cut,C-TBF15,Bearing seat,6.6,38\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,20,26,88,60,34,52,50,70,0,0,9,14,8.5,47,0,0,0,0,0,0,0,88,60,26,-44,0,0,C-TBF20,Housing,18,10,26,-44,50,0,cut,C-TBF20,Shoulder -1,18,10,26,26,50,0,cut,C-TBF20,Shoulder 1,47,26,0,34,0,Z,cut,C-TBF20,Bearing seat,9,50\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,square,25,30,106,80,48,64,70,85,0,0,11,17.5,11,52,0,0,0,0,0,0,0,106,80,30,-53,0,0,C-TBF25,Housing,21,10,30,-53,70,0,cut,C-TBF25,Shoulder -1,21,10,30,32,70,0,cut,C-TBF25,Shoulder 1,52,30,0,48,0,Z,cut,C-TBF25,Bearing seat,11,70\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,6,20,28,28,14,28,28,28,0,0,2.9,5.5,3.5,0,22,13,7,22,3.5,5.5,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,8,23,35,35,17.5,35,35,35,0,0,3.4,6.5,4,0,28,14,9,26,4,7,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,8,23,35,35,17.5,35,35,35,0,0,3.4,6.5,4,0,28,14,9,26,4,7,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,10,27,42,42,21,42,42,42,0,0,4.5,8,4,0,34,17,10,29.5,5,7.5,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,10,27,42,42,21,42,42,42,0,0,4.5,8,4,0,34,17,10,29.5,5,7.5,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,12,27,44,44,22,44,44,44,0,0,4.5,8,4,0,36,17,10,29.5,5,7.5,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,15,32,52,52,26,52,52,50,0,0,5.5,9.5,6,0,40,15,17,36,6,10,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,20,52,68,68,34,68,68,70,0,0,6.6,11,10,0,57,22,30,50,6,8,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,25,57,79,79,39.5,79,79,80,0,0,9,15,13,0,63,27,30,60,10,13,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,6,10,28,28,14,28,28,28,0,0,3.4,6.5,4,17,22,4,6,0,0,0,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,8,12,35,35,17.5,35,35,35,0,0,3.4,6.5,4,22,28,5,7,0,0,0,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,10,15,42,42,21,42,42,42,0,0,4.5,8,4,26,34,8,7,0,0,0,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,15,17,52,52,26,52,52,50,0,0,5.5,9.5,5.5,32,40,8,9,0,0,0,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,20,20,68,68,34,68,68,70,0,0,6.6,11,6.5,47,57,9,11,0,0,0,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,round,25,24,79,79,39.5,79,79,80,0,0,9,14,8.5,52,63,10,14,0,0,0,3,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,6,20,42,22,11,42,22,30,0,0,5.5,9.5,12,0,0,0,0,22,3.5,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,8,23,52,28,14,52,28,38,0,0,6.6,11,15,0,0,0,0,26,4,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,10,24,70,36,18,70,36,52,0,0,9,14,19,0,0,0,0,29.5,6,6,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,10,24,70,36,18,70,36,52,0,0,9,14,19,0,0,0,0,29.5,6,6,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,12,24,70,36,18,70,36,52,0,0,9,14,19,0,0,0,0,29.5,6,6,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,15,25,80,41,21,80,41,60,0,0,11,17,21,0,0,0,0,36,5,6,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,20,42,95,56,28,95,56,75,0,0,11,17,29,0,0,0,0,50,10,10,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,6,12,42,22,11,42,22,30,0,0,5.5,9.5,12,17,0,0,0,0,0,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,6,14,52,28,14,52,28,38,0,0,6.6,11,15,17,0,0,0,0,0,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,8,20,70,36,18,70,36,52,0,0,9,14,19,22,0,0,0,0,0,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,10,20,70,36,18,70,36,52,0,0,9,14,19,26,0,0,0,0,0,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,15,20,80,41,21,80,41,60,0,0,11,17,21,32,0,0,0,0,0,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,low,20,26,95,56,28,95,56,75,0,0,11,17,29,47,0,0,0,0,0,0,4,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,,,,,0,0\n"
+  },
+  "dims1": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "g0_4_base_0": "number",
+    "g0_4_base_1": "number",
+    "g0_4_base_2": "number",
+    "g0_4_axis": "text",
+    "g0_4_operation": "text",
+    "g0_4_targets_0": "text",
+    "g0_4_name": "text",
+    "g0_5_diameter": "number",
+    "g0_5_height": "number",
+    "g0_5_base_0": "number",
+    "g0_5_base_1": "number",
+    "g0_5_base_2": "number",
+    "g0_5_axis": "text",
+    "g0_5_operation": "text",
+    "g0_5_targets_0": "text",
+    "g0_5_name": "text",
+    "g0_6_diameter": "number",
+    "g0_6_height": "number",
+    "g0_6_base_0": "number",
+    "g0_6_base_1": "number",
+    "g0_6_base_2": "number",
+    "g0_6_axis": "text",
+    "g0_6_operation": "text",
+    "g0_6_targets_0": "text",
+    "g0_6_name": "text",
+    "g0_7_diameter": "number",
+    "g0_7_height": "number",
+    "g0_7_base_0": "number",
+    "g0_7_base_1": "number",
+    "g0_7_base_2": "number",
+    "g0_7_axis": "text",
+    "g0_7_operation": "text",
+    "g0_7_targets_0": "text",
+    "g0_7_name": "text",
+    "g0_8_component": "text",
+    "g0_8_part_number": "text",
+    "g0_8_description": "text",
+    "g0_8_material": "text",
+    "g0_9_values_part_number": "text",
+    "g0_9_values_description": "text",
+    "g1_0_length": "number",
+    "g1_0_width": "number",
+    "g1_0_height": "number",
+    "g1_0_corner_0": "number",
+    "g1_0_corner_1": "number",
+    "g1_0_corner_2": "number",
+    "g1_0_body_name": "text",
+    "g1_0_name": "text",
+    "g1_1_length": "number",
+    "g1_1_width": "number",
+    "g1_1_height": "number",
+    "g1_1_corner_0": "number",
+    "g1_1_corner_1": "number",
+    "g1_1_corner_2": "number",
+    "g1_1_operation": "text",
+    "g1_1_targets_0": "text",
+    "g1_1_name": "text",
+    "g1_2_length": "number",
+    "g1_2_width": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,g0_4_base_0,g0_4_base_1,g0_4_base_2,g0_4_axis,g0_4_operation,g0_4_targets_0,g0_4_name,g0_5_diameter,g0_5_height,g0_5_base_0,g0_5_base_1,g0_5_base_2,g0_5_axis,g0_5_operation,g0_5_targets_0,g0_5_name,g0_6_diameter,g0_6_height,g0_6_base_0,g0_6_base_1,g0_6_base_2,g0_6_axis,g0_6_operation,g0_6_targets_0,g0_6_name,g0_7_diameter,g0_7_height,g0_7_base_0,g0_7_base_1,g0_7_base_2,g0_7_axis,g0_7_operation,g0_7_targets_0,g0_7_name,g0_8_component,g0_8_part_number,g0_8_description,g0_8_material,g0_9_values_part_number,g0_9_values_description,g1_0_length,g1_0_width,g1_0_height,g1_0_corner_0,g1_0_corner_1,g1_0_corner_2,g1_0_body_name,g1_0_name,g1_1_length,g1_1_width,g1_1_height,g1_1_corner_0,g1_1_corner_1,g1_1_corner_2,g1_1_operation,g1_1_targets_0,g1_1_name,g1_2_length,g1_2_width\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-15,0,10,Y,cut,C-TEK6,Mounting hole 0,9.5,11,-15,9,10,Y,cut,C-TEK6,Counterbore 0,5.5,20,15,0,10,Y,cut,C-TEK6,Mounting hole 1,9.5,11,15,9,10,Y,cut,C-TEK6,Counterbore 1,C-TEK6,C-TEK6,MISUMI Economy ball screw support housing C-TEK6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK6,MISUMI Economy ball screw support housing C-TEK6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-19,0,11.5,Y,cut,C-TEK8S,Mounting hole 0,11,12,-19,14,11.5,Y,cut,C-TEK8S,Counterbore 0,6.6,26,19,0,11.5,Y,cut,C-TEK8S,Mounting hole 1,11,12,19,14,11.5,Y,cut,C-TEK8S,Counterbore 1,C-TEK8S,C-TEK8S,MISUMI Economy ball screw support housing C-TEK8S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK8S,MISUMI Economy ball screw support housing C-TEK8S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-19,0,11.5,Y,cut,C-TEK8,Mounting hole 0,11,12,-19,14,11.5,Y,cut,C-TEK8,Counterbore 0,6.6,26,19,0,11.5,Y,cut,C-TEK8,Mounting hole 1,11,12,19,14,11.5,Y,cut,C-TEK8,Counterbore 1,C-TEK8,C-TEK8,MISUMI Economy ball screw support housing C-TEK8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK8,MISUMI Economy ball screw support housing C-TEK8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,43,24,-35,0,0,C-TEK10S,Housing,17,19,24,-35,24,0,cut,C-TEK10S,Shoulder -1,17,19\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,43,24,-35,0,0,C-TEK10,Housing,17,19,24,-35,24,0,cut,C-TEK10,Shoulder -1,17,19\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,43,24,-35,0,0,C-TEK12,Housing,17,19,24,-35,24,0,cut,C-TEK12,Shoulder -1,17,19\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,80,49,25,-40,0,0,C-TEK15,Housing,19.5,24,25,-40,25,0,cut,C-TEK15,Shoulder -1,19.5,24\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,95,58,42,-47.5,0,0,C-TEK20,Housing,19.5,33,42,-47.5,25,0,cut,C-TEK20,Shoulder -1,19.5,33\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-15,0,6,Y,cut,C-TEF6,Mounting hole 0,9.5,11,-15,9,6,Y,cut,C-TEF6,Counterbore 0,5.5,20,15,0,6,Y,cut,C-TEF6,Mounting hole 1,9.5,11,15,9,6,Y,cut,C-TEF6,Counterbore 1,C-TEF6,C-TEF6,MISUMI Economy ball screw support housing C-TEF6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEF6,MISUMI Economy ball screw support housing C-TEF6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-19,0,7,Y,cut,C-TEF8,Mounting hole 0,11,12,-19,14,7,Y,cut,C-TEF8,Counterbore 0,6.6,26,19,0,7,Y,cut,C-TEF8,Mounting hole 1,11,12,19,14,7,Y,cut,C-TEF8,Counterbore 1,C-TEF8,C-TEF8,MISUMI Economy ball screw support housing C-TEF8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEF8,MISUMI Economy ball screw support housing C-TEF8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,43,20,-35,0,0,C-TEF10,Housing,17,19,20,-35,24,0,cut,C-TEF10,Shoulder -1,17,19\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,43,20,-35,0,0,C-TEF12,Housing,17,19,20,-35,24,0,cut,C-TEF12,Shoulder -1,17,19\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,80,49,20,-40,0,0,C-TEF15,Housing,19.5,24,20,-40,25,0,cut,C-TEF15,Shoulder -1,19.5,24\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,95,58,26,-47.5,0,0,C-TEF20,Housing,19.5,33,26,-47.5,25,0,cut,C-TEF20,Shoulder -1,19.5,33\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-23,0,10,Y,cut,C-TBF10,Mounting hole 0,11,5,-23,27.5,10,Y,cut,C-TBF10,Counterbore 0,6.6,32.5,23,0,10,Y,cut,C-TBF10,Mounting hole 1,11,5,23,27.5,10,Y,cut,C-TBF10,Counterbore 1,C-TBF10,C-TBF10,MISUMI Economy ball screw support housing C-TBF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBF10,MISUMI Economy ball screw support housing C-TBF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-23,0,10,Y,cut,C-TBF12,Mounting hole 0,11,1.5,-23,31,10,Y,cut,C-TBF12,Counterbore 0,6.6,32.5,23,0,10,Y,cut,C-TBF12,Mounting hole 1,11,1.5,23,31,10,Y,cut,C-TBF12,Counterbore 1,C-TBF12,C-TBF12,MISUMI Economy ball screw support housing C-TBF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBF12,MISUMI Economy ball screw support housing C-TBF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-27,0,10,Y,cut,C-TBF15,Mounting hole 0,11,6.5,-27,31.5,10,Y,cut,C-TBF15,Counterbore 0,6.6,38,27,0,10,Y,cut,C-TBF15,Mounting hole 1,11,6.5,27,31.5,10,Y,cut,C-TBF15,Counterbore 1,C-TBF15,C-TBF15,MISUMI Economy ball screw support housing C-TBF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBF15,MISUMI Economy ball screw support housing C-TBF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-35,0,13,Y,cut,C-TBF20,Mounting hole 0,14,8.5,-35,41.5,13,Y,cut,C-TBF20,Counterbore 0,9,50,35,0,13,Y,cut,C-TBF20,Mounting hole 1,14,8.5,35,41.5,13,Y,cut,C-TBF20,Counterbore 1,C-TBF20,C-TBF20,MISUMI Economy ball screw support housing C-TBF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBF20,MISUMI Economy ball screw support housing C-TBF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-42.5,0,15,Y,cut,C-TBF25,Mounting hole 0,17.5,11,-42.5,59,15,Y,cut,C-TBF25,Counterbore 0,11,70,42.5,0,15,Y,cut,C-TBF25,Mounting hole 1,17.5,11,42.5,59,15,Y,cut,C-TBF25,Counterbore 1,C-TBF25,C-TBF25,MISUMI Economy ball screw support housing C-TBF25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBF25,MISUMI Economy ball screw support housing C-TBF25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\n"
+  },
+  "dims2": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "g1_2_height": "number",
+    "g1_2_corner_0": "number",
+    "g1_2_corner_1": "number",
+    "g1_2_corner_2": "number",
+    "g1_2_operation": "text",
+    "g1_2_targets_0": "text",
+    "g1_2_name": "text",
+    "g1_3_diameter": "number",
+    "g1_3_height": "number",
+    "g1_3_base_0": "number",
+    "g1_3_base_1": "number",
+    "g1_3_base_2": "number",
+    "g1_3_axis": "text",
+    "g1_3_operation": "text",
+    "g1_3_targets_0": "text",
+    "g1_3_name": "text",
+    "g1_4_diameter": "number",
+    "g1_4_height": "number",
+    "g1_4_base_0": "number",
+    "g1_4_base_1": "number",
+    "g1_4_base_2": "number",
+    "g1_4_axis": "text",
+    "g1_4_operation": "text",
+    "g1_4_targets_0": "text",
+    "g1_4_name": "text",
+    "g1_5_diameter": "number",
+    "g1_5_height": "number",
+    "g1_5_base_0": "number",
+    "g1_5_base_1": "number",
+    "g1_5_base_2": "number",
+    "g1_5_axis": "text",
+    "g1_5_operation": "text",
+    "g1_5_targets_0": "text",
+    "g1_5_name": "text",
+    "g1_6_component": "text",
+    "g1_6_part_number": "text",
+    "g1_6_description": "text",
+    "g1_6_material": "text",
+    "g1_7_values_part_number": "text",
+    "g1_7_values_description": "text",
+    "g2_0_length": "number",
+    "g2_0_width": "number",
+    "g2_0_height": "number",
+    "g2_0_corner_0": "number",
+    "g2_0_corner_1": "number",
+    "g2_0_corner_2": "number",
+    "g2_0_body_name": "text",
+    "g2_0_name": "text",
+    "g2_1_length": "number",
+    "g2_1_width": "number",
+    "g2_1_height": "number",
+    "g2_1_corner_0": "number",
+    "g2_1_corner_1": "number",
+    "g2_1_corner_2": "number",
+    "g2_1_operation": "text",
+    "g2_1_targets_0": "text",
+    "g2_1_name": "text",
+    "g2_2_length": "number",
+    "g2_2_width": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,g1_2_height,g1_2_corner_0,g1_2_corner_1,g1_2_corner_2,g1_2_operation,g1_2_targets_0,g1_2_name,g1_3_diameter,g1_3_height,g1_3_base_0,g1_3_base_1,g1_3_base_2,g1_3_axis,g1_3_operation,g1_3_targets_0,g1_3_name,g1_4_diameter,g1_4_height,g1_4_base_0,g1_4_base_1,g1_4_base_2,g1_4_axis,g1_4_operation,g1_4_targets_0,g1_4_name,g1_5_diameter,g1_5_height,g1_5_base_0,g1_5_base_1,g1_5_base_2,g1_5_axis,g1_5_operation,g1_5_targets_0,g1_5_name,g1_6_component,g1_6_part_number,g1_6_description,g1_6_material,g1_7_values_part_number,g1_7_values_description,g2_0_length,g2_0_width,g2_0_height,g2_0_corner_0,g2_0_corner_1,g2_0_corner_2,g2_0_body_name,g2_0_name,g2_1_length,g2_1_width,g2_1_height,g2_1_corner_0,g2_1_corner_1,g2_1_corner_2,g2_1_operation,g2_1_targets_0,g2_1_name,g2_2_length,g2_2_width\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,24,18,24,0,cut,C-TEK10S,Shoulder 1,10,24,0,25,0,Z,cut,C-TEK10S,\"Shaft opening (appearance, approximate)\",9,24,-26,0,12,Y,cut,C-TEK10S,Mounting hole 0,9,24,26,0,12,Y,cut,C-TEK10S,Mounting hole 1,C-TEK10S,C-TEK10S,MISUMI Economy ball screw support housing C-TEK10S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK10S,MISUMI Economy ball screw support housing C-TEK10S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,24,18,24,0,cut,C-TEK10,Shoulder 1,10,24,0,25,0,Z,cut,C-TEK10,\"Shaft opening (appearance, approximate)\",9,24,-26,0,12,Y,cut,C-TEK10,Mounting hole 0,9,24,26,0,12,Y,cut,C-TEK10,Mounting hole 1,C-TEK10,C-TEK10,MISUMI Economy ball screw support housing C-TEK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK10,MISUMI Economy ball screw support housing C-TEK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,24,18,24,0,cut,C-TEK12,Shoulder 1,12,24,0,25,0,Z,cut,C-TEK12,\"Shaft opening (appearance, approximate)\",9,24,-26,0,12,Y,cut,C-TEK12,Mounting hole 0,9,24,26,0,12,Y,cut,C-TEK12,Mounting hole 1,C-TEK12,C-TEK12,MISUMI Economy ball screw support housing C-TEK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK12,MISUMI Economy ball screw support housing C-TEK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,25,20.5,25,0,cut,C-TEK15,Shoulder 1,15,25,0,30,0,Z,cut,C-TEK15,\"Shaft opening (appearance, approximate)\",11,25,-30,0,12.5,Y,cut,C-TEK15,Mounting hole 0,11,25,30,0,12.5,Y,cut,C-TEK15,Mounting hole 1,C-TEK15,C-TEK15,MISUMI Economy ball screw support housing C-TEK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK15,MISUMI Economy ball screw support housing C-TEK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,42,28,25,0,cut,C-TEK20,Shoulder 1,20,42,0,30,0,Z,cut,C-TEK20,\"Shaft opening (appearance, approximate)\",11,25,-37.5,0,21,Y,cut,C-TEK20,Mounting hole 0,11,25,37.5,0,21,Y,cut,C-TEK20,Mounting hole 1,C-TEK20,C-TEK20,MISUMI Economy ball screw support housing C-TEK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEK20,MISUMI Economy ball screw support housing C-TEK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,20,18,24,0,cut,C-TEF10,Shoulder 1,22,20,0,25,0,Z,cut,C-TEF10,Bearing seat,9,24,-26,0,10,Y,cut,C-TEF10,Mounting hole 0,9,24,26,0,10,Y,cut,C-TEF10,Mounting hole 1,C-TEF10,C-TEF10,MISUMI Economy ball screw support housing C-TEF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEF10,MISUMI Economy ball screw support housing C-TEF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,20,18,24,0,cut,C-TEF12,Shoulder 1,26,20,0,25,0,Z,cut,C-TEF12,Bearing seat,9,24,-26,0,10,Y,cut,C-TEF12,Mounting hole 0,9,24,26,0,10,Y,cut,C-TEF12,Mounting hole 1,C-TEF12,C-TEF12,MISUMI Economy ball screw support housing C-TEF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEF12,MISUMI Economy ball screw support housing C-TEF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,20,20.5,25,0,cut,C-TEF15,Shoulder 1,32,20,0,30,0,Z,cut,C-TEF15,Bearing seat,11,25,-30,0,10,Y,cut,C-TEF15,Mounting hole 0,11,25,30,0,10,Y,cut,C-TEF15,Mounting hole 1,C-TEF15,C-TEF15,MISUMI Economy ball screw support housing C-TEF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEF15,MISUMI Economy ball screw support housing C-TEF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,26,28,25,0,cut,C-TEF20,Shoulder 1,47,26,0,30,0,Z,cut,C-TEF20,Bearing seat,11,25,-37.5,0,13,Y,cut,C-TEF20,Mounting hole 0,11,25,37.5,0,13,Y,cut,C-TEF20,Mounting hole 1,C-TEF20,C-TEF20,MISUMI Economy ball screw support housing C-TEF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TEF20,MISUMI Economy ball screw support housing C-TEF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,60,39,25,-30,0,0,C-TBK10,Housing,13,6.5,25,-30,32.5,0,cut,C-TBK10,Shoulder -1,13,6.5\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,60,43,25,-30,0,0,C-TBK12,Housing,12.5,10.5,25,-30,32.5,0,cut,C-TBK12,Shoulder -1,12.5,10.5\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,48,27,-35,0,0,C-TBK15,Housing,15,10,27,-35,38,0,cut,C-TBK15,Shoulder -1,15,10\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,88,60,35,-44,0,0,C-TBK20,Housing,18,10,35,-44,50,0,cut,C-TBK20,Shoulder -1,18,10\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,106,80,42,-53,0,0,C-TBK25,Housing,21,10,42,-53,70,0,cut,C-TBK25,Shoulder -1,21,10\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,0,,,,0,0\n"
+  },
+  "dims3": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "g2_2_height": "number",
+    "g2_2_corner_0": "number",
+    "g2_2_corner_1": "number",
+    "g2_2_corner_2": "number",
+    "g2_2_operation": "text",
+    "g2_2_targets_0": "text",
+    "g2_2_name": "text",
+    "g2_3_diameter": "number",
+    "g2_3_height": "number",
+    "g2_3_base_0": "number",
+    "g2_3_base_1": "number",
+    "g2_3_base_2": "number",
+    "g2_3_axis": "text",
+    "g2_3_operation": "text",
+    "g2_3_targets_0": "text",
+    "g2_3_name": "text",
+    "g2_4_diameter": "number",
+    "g2_4_height": "number",
+    "g2_4_base_0": "number",
+    "g2_4_base_1": "number",
+    "g2_4_base_2": "number",
+    "g2_4_axis": "text",
+    "g2_4_operation": "text",
+    "g2_4_targets_0": "text",
+    "g2_4_name": "text",
+    "g2_5_diameter": "number",
+    "g2_5_height": "number",
+    "g2_5_base_0": "number",
+    "g2_5_base_1": "number",
+    "g2_5_base_2": "number",
+    "g2_5_axis": "text",
+    "g2_5_operation": "text",
+    "g2_5_targets_0": "text",
+    "g2_5_name": "text",
+    "g2_6_diameter": "number",
+    "g2_6_height": "number",
+    "g2_6_base_0": "number",
+    "g2_6_base_1": "number",
+    "g2_6_base_2": "number",
+    "g2_6_axis": "text",
+    "g2_6_operation": "text",
+    "g2_6_targets_0": "text",
+    "g2_6_name": "text",
+    "g2_7_diameter": "number",
+    "g2_7_height": "number",
+    "g2_7_base_0": "number",
+    "g2_7_base_1": "number",
+    "g2_7_base_2": "number",
+    "g2_7_axis": "text",
+    "g2_7_operation": "text",
+    "g2_7_targets_0": "text",
+    "g2_7_name": "text",
+    "g2_8_diameter": "number",
+    "g2_8_height": "number",
+    "g2_8_base_0": "number",
+    "g2_8_base_1": "number",
+    "g2_8_base_2": "number",
+    "g2_8_axis": "text",
+    "g2_8_operation": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,g2_2_height,g2_2_corner_0,g2_2_corner_1,g2_2_corner_2,g2_2_operation,g2_2_targets_0,g2_2_name,g2_3_diameter,g2_3_height,g2_3_base_0,g2_3_base_1,g2_3_base_2,g2_3_axis,g2_3_operation,g2_3_targets_0,g2_3_name,g2_4_diameter,g2_4_height,g2_4_base_0,g2_4_base_1,g2_4_base_2,g2_4_axis,g2_4_operation,g2_4_targets_0,g2_4_name,g2_5_diameter,g2_5_height,g2_5_base_0,g2_5_base_1,g2_5_base_2,g2_5_axis,g2_5_operation,g2_5_targets_0,g2_5_name,g2_6_diameter,g2_6_height,g2_6_base_0,g2_6_base_1,g2_6_base_2,g2_6_axis,g2_6_operation,g2_6_targets_0,g2_6_name,g2_7_diameter,g2_7_height,g2_7_base_0,g2_7_base_1,g2_7_base_2,g2_7_axis,g2_7_operation,g2_7_targets_0,g2_7_name,g2_8_diameter,g2_8_height,g2_8_base_0,g2_8_base_1,g2_8_base_2,g2_8_axis,g2_8_operation\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,25,17,32.5,0,cut,C-TBK10,Shoulder 1,10,25,0,22,0,Z,cut,C-TBK10,\"Shaft opening (appearance, approximate)\",6.6,32.5,-23,0,6,Y,cut,C-TBK10,Mounting hole 0,11,5,-23,27.5,6,Y,cut,C-TBK10,Counterbore 0,6.6,32.5,-23,0,19,Y,cut,C-TBK10,Mounting hole 1,11,5,-23,27.5,19,Y,cut,C-TBK10,Counterbore 1,6.6,32.5,23,0,6,Y,cut\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,25,17.5,32.5,0,cut,C-TBK12,Shoulder 1,12,25,0,25,0,Z,cut,C-TBK12,\"Shaft opening (appearance, approximate)\",6.6,32.5,-23,0,6,Y,cut,C-TBK12,Mounting hole 0,11,1.5,-23,31,6,Y,cut,C-TBK12,Counterbore 0,6.6,32.5,-23,0,19,Y,cut,C-TBK12,Mounting hole 1,11,1.5,-23,31,19,Y,cut,C-TBK12,Counterbore 1,6.6,32.5,23,0,6,Y,cut\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,27,20,38,0,cut,C-TBK15,Shoulder 1,15,27,0,28,0,Z,cut,C-TBK15,\"Shaft opening (appearance, approximate)\",6.6,38,-27,0,6,Y,cut,C-TBK15,Mounting hole 0,11,6.5,-27,31.5,6,Y,cut,C-TBK15,Counterbore 0,6.6,38,-27,0,21,Y,cut,C-TBK15,Mounting hole 1,11,6.5,-27,31.5,21,Y,cut,C-TBK15,Counterbore 1,6.6,38,27,0,6,Y,cut\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,35,26,50,0,cut,C-TBK20,Shoulder 1,20,35,0,34,0,Z,cut,C-TBK20,\"Shaft opening (appearance, approximate)\",9,50,-35,0,8,Y,cut,C-TBK20,Mounting hole 0,14,8.5,-35,41.5,8,Y,cut,C-TBK20,Counterbore 0,9,50,-35,0,27,Y,cut,C-TBK20,Mounting hole 1,14,8.5,-35,41.5,27,Y,cut,C-TBK20,Counterbore 1,9,50,35,0,8,Y,cut\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,42,32,70,0,cut,C-TBK25,Shoulder 1,25,42,0,48,0,Z,cut,C-TBK25,\"Shaft opening (appearance, approximate)\",11,70,-42.5,0,10,Y,cut,C-TBK25,Mounting hole 0,17.5,11,-42.5,59,10,Y,cut,C-TBK25,Counterbore 0,11,70,-42.5,0,32,Y,cut,C-TBK25,Mounting hole 1,17.5,11,-42.5,59,32,Y,cut,C-TBK25,Counterbore 1,11,70,42.5,0,10,Y,cut\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,0,0,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,\n"
+  },
+  "dims4": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "g2_8_targets_0": "text",
+    "g2_8_name": "text",
+    "g2_9_diameter": "number",
+    "g2_9_height": "number",
+    "g2_9_base_0": "number",
+    "g2_9_base_1": "number",
+    "g2_9_base_2": "number",
+    "g2_9_axis": "text",
+    "g2_9_operation": "text",
+    "g2_9_targets_0": "text",
+    "g2_9_name": "text",
+    "g2_10_diameter": "number",
+    "g2_10_height": "number",
+    "g2_10_base_0": "number",
+    "g2_10_base_1": "number",
+    "g2_10_base_2": "number",
+    "g2_10_axis": "text",
+    "g2_10_operation": "text",
+    "g2_10_targets_0": "text",
+    "g2_10_name": "text",
+    "g2_11_diameter": "number",
+    "g2_11_height": "number",
+    "g2_11_base_0": "number",
+    "g2_11_base_1": "number",
+    "g2_11_base_2": "number",
+    "g2_11_axis": "text",
+    "g2_11_operation": "text",
+    "g2_11_targets_0": "text",
+    "g2_11_name": "text",
+    "g2_12_component": "text",
+    "g2_12_part_number": "text",
+    "g2_12_description": "text",
+    "g2_12_material": "text",
+    "g2_13_values_part_number": "text",
+    "g2_13_values_description": "text",
+    "g3_0_diameter": "number",
+    "g3_0_height": "number",
+    "g3_0_axis": "text",
+    "g3_0_base_0": "number",
+    "g3_0_base_1": "number",
+    "g3_0_base_2": "number",
+    "g3_0_body_name": "text",
+    "g3_0_name": "text",
+    "g3_1_length": "number",
+    "g3_1_width": "number",
+    "g3_1_height": "number",
+    "g3_1_corner_0": "number",
+    "g3_1_corner_1": "number",
+    "g3_1_corner_2": "number",
+    "g3_1_operation": "text",
+    "g3_1_targets_0": "text",
+    "g3_1_name": "text",
+    "g3_2_diameter": "number",
+    "g3_2_height": "number",
+    "g3_2_base_0": "number",
+    "g3_2_base_1": "number",
+    "g3_2_base_2": "number",
+    "g3_2_axis": "text",
+    "g3_2_operation": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,g2_8_targets_0,g2_8_name,g2_9_diameter,g2_9_height,g2_9_base_0,g2_9_base_1,g2_9_base_2,g2_9_axis,g2_9_operation,g2_9_targets_0,g2_9_name,g2_10_diameter,g2_10_height,g2_10_base_0,g2_10_base_1,g2_10_base_2,g2_10_axis,g2_10_operation,g2_10_targets_0,g2_10_name,g2_11_diameter,g2_11_height,g2_11_base_0,g2_11_base_1,g2_11_base_2,g2_11_axis,g2_11_operation,g2_11_targets_0,g2_11_name,g2_12_component,g2_12_part_number,g2_12_description,g2_12_material,g2_13_values_part_number,g2_13_values_description,g3_0_diameter,g3_0_height,g3_0_axis,g3_0_base_0,g3_0_base_1,g3_0_base_2,g3_0_body_name,g3_0_name,g3_1_length,g3_1_width,g3_1_height,g3_1_corner_0,g3_1_corner_1,g3_1_corner_2,g3_1_operation,g3_1_targets_0,g3_1_name,g3_2_diameter,g3_2_height,g3_2_base_0,g3_2_base_1,g3_2_base_2,g3_2_axis,g3_2_operation\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TBK10,Mounting hole 2,11,5,23,27.5,6,Y,cut,C-TBK10,Counterbore 2,6.6,32.5,23,0,19,Y,cut,C-TBK10,Mounting hole 3,11,5,23,27.5,19,Y,cut,C-TBK10,Counterbore 3,C-TBK10,C-TBK10,MISUMI Economy ball screw support housing C-TBK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBK10,MISUMI Economy ball screw support housing C-TBK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TBK12,Mounting hole 2,11,1.5,23,31,6,Y,cut,C-TBK12,Counterbore 2,6.6,32.5,23,0,19,Y,cut,C-TBK12,Mounting hole 3,11,1.5,23,31,19,Y,cut,C-TBK12,Counterbore 3,C-TBK12,C-TBK12,MISUMI Economy ball screw support housing C-TBK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBK12,MISUMI Economy ball screw support housing C-TBK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TBK15,Mounting hole 2,11,6.5,27,31.5,6,Y,cut,C-TBK15,Counterbore 2,6.6,38,27,0,21,Y,cut,C-TBK15,Mounting hole 3,11,6.5,27,31.5,21,Y,cut,C-TBK15,Counterbore 3,C-TBK15,C-TBK15,MISUMI Economy ball screw support housing C-TBK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBK15,MISUMI Economy ball screw support housing C-TBK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TBK20,Mounting hole 2,14,8.5,35,41.5,8,Y,cut,C-TBK20,Counterbore 2,9,50,35,0,27,Y,cut,C-TBK20,Mounting hole 3,14,8.5,35,41.5,27,Y,cut,C-TBK20,Counterbore 3,C-TBK20,C-TBK20,MISUMI Economy ball screw support housing C-TBK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBK20,MISUMI Economy ball screw support housing C-TBK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TBK25,Mounting hole 2,17.5,11,42.5,59,10,Y,cut,C-TBK25,Counterbore 2,11,70,42.5,0,32,Y,cut,C-TBK25,Mounting hole 3,17.5,11,42.5,59,32,Y,cut,C-TBK25,Counterbore 3,C-TBK25,C-TBK25,MISUMI Economy ball screw support housing C-TBK25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TBK25,MISUMI Economy ball screw support housing C-TBK25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,22,20,Z,0,0,0,C-TFK6,Pilot,28,28,7,-14,-14,13,join,C-TFK6,\"Flange (appearance, approximate)\",6,20,0,0,0,Z,cut\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,28,23,Z,0,0,0,C-TFK8S,Pilot,35,35,9,-17.5,-17.5,14,join,C-TFK8S,\"Flange (appearance, approximate)\",8,23,0,0,0,Z,cut\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,28,23,Z,0,0,0,C-TFK8,Pilot,35,35,9,-17.5,-17.5,14,join,C-TFK8,\"Flange (appearance, approximate)\",8,23,0,0,0,Z,cut\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,34,27,Z,0,0,0,C-TFK10S,Pilot,42,42,10,-21,-21,17,join,C-TFK10S,\"Flange (appearance, approximate)\",10,27,0,0,0,Z,cut\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,34,27,Z,0,0,0,C-TFK10,Pilot,42,42,10,-21,-21,17,join,C-TFK10,\"Flange (appearance, approximate)\",10,27,0,0,0,Z,cut\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,36,27,Z,0,0,0,C-TFK12,Pilot,44,44,10,-22,-22,17,join,C-TFK12,\"Flange (appearance, approximate)\",12,27,0,0,0,Z,cut\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,40,32,Z,0,0,0,C-TFK15,Pilot,52,52,17,-26,-26,15,join,C-TFK15,\"Flange (appearance, approximate)\",15,32,0,0,0,Z,cut\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,57,52,Z,0,0,0,C-TFK20,Pilot,68,68,30,-34,-34,22,join,C-TFK20,\"Flange (appearance, approximate)\",20,52,0,0,0,Z,cut\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,63,57,Z,0,0,0,C-TFK25,Pilot,79,79,30,-39.5,-39.5,27,join,C-TFK25,\"Flange (appearance, approximate)\",25,57,0,0,0,Z,cut\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,22,10,Z,0,0,0,C-TFF6,Pilot,28,28,6,-14,-14,4,join,C-TFF6,\"Flange (appearance, approximate)\",17,10,0,0,0,Z,cut\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,28,12,Z,0,0,0,C-TFF10,Pilot,35,35,7,-17.5,-17.5,5,join,C-TFF10,\"Flange (appearance, approximate)\",22,12,0,0,0,Z,cut\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,34,15,Z,0,0,0,C-TFF12,Pilot,42,42,7,-21,-21,8,join,C-TFF12,\"Flange (appearance, approximate)\",26,15,0,0,0,Z,cut\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,40,17,Z,0,0,0,C-TFF15,Pilot,52,52,9,-26,-26,8,join,C-TFF15,\"Flange (appearance, approximate)\",32,17,0,0,0,Z,cut\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,57,20,Z,0,0,0,C-TFF20,Pilot,68,68,11,-34,-34,9,join,C-TFF20,\"Flange (appearance, approximate)\",47,20,0,0,0,Z,cut\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,63,24,Z,0,0,0,C-TFF25,Pilot,79,79,14,-39.5,-39.5,10,join,C-TFF25,\"Flange (appearance, approximate)\",52,24,0,0,0,Z,cut\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,,0,0,0,,,0,0,0,0,0,0,,,,0,0,0,0,0,,\n"
+  },
+  "dims5": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "g3_2_targets_0": "text",
+    "g3_2_name": "text",
+    "g3_3_diameter": "number",
+    "g3_3_height": "number",
+    "g3_3_base_0": "number",
+    "g3_3_base_1": "number",
+    "g3_3_base_2": "number",
+    "g3_3_axis": "text",
+    "g3_3_operation": "text",
+    "g3_3_targets_0": "text",
+    "g3_3_name": "text",
+    "g3_4_diameter": "number",
+    "g3_4_height": "number",
+    "g3_4_base_0": "number",
+    "g3_4_base_1": "number",
+    "g3_4_base_2": "number",
+    "g3_4_axis": "text",
+    "g3_4_operation": "text",
+    "g3_4_targets_0": "text",
+    "g3_4_name": "text",
+    "g3_5_diameter": "number",
+    "g3_5_height": "number",
+    "g3_5_base_0": "number",
+    "g3_5_base_1": "number",
+    "g3_5_base_2": "number",
+    "g3_5_axis": "text",
+    "g3_5_operation": "text",
+    "g3_5_targets_0": "text",
+    "g3_5_name": "text",
+    "g3_6_diameter": "number",
+    "g3_6_height": "number",
+    "g3_6_base_0": "number",
+    "g3_6_base_1": "number",
+    "g3_6_base_2": "number",
+    "g3_6_axis": "text",
+    "g3_6_operation": "text",
+    "g3_6_targets_0": "text",
+    "g3_6_name": "text",
+    "g3_7_diameter": "number",
+    "g3_7_height": "number",
+    "g3_7_base_0": "number",
+    "g3_7_base_1": "number",
+    "g3_7_base_2": "number",
+    "g3_7_axis": "text",
+    "g3_7_operation": "text",
+    "g3_7_targets_0": "text",
+    "g3_7_name": "text",
+    "g3_8_diameter": "number",
+    "g3_8_height": "number",
+    "g3_8_base_0": "number",
+    "g3_8_base_1": "number",
+    "g3_8_base_2": "number",
+    "g3_8_axis": "text",
+    "g3_8_operation": "text",
+    "g3_8_targets_0": "text",
+    "g3_8_name": "text",
+    "g3_9_diameter": "number",
+    "g3_9_height": "number",
+    "g3_9_base_0": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,g3_2_targets_0,g3_2_name,g3_3_diameter,g3_3_height,g3_3_base_0,g3_3_base_1,g3_3_base_2,g3_3_axis,g3_3_operation,g3_3_targets_0,g3_3_name,g3_4_diameter,g3_4_height,g3_4_base_0,g3_4_base_1,g3_4_base_2,g3_4_axis,g3_4_operation,g3_4_targets_0,g3_4_name,g3_5_diameter,g3_5_height,g3_5_base_0,g3_5_base_1,g3_5_base_2,g3_5_axis,g3_5_operation,g3_5_targets_0,g3_5_name,g3_6_diameter,g3_6_height,g3_6_base_0,g3_6_base_1,g3_6_base_2,g3_6_axis,g3_6_operation,g3_6_targets_0,g3_6_name,g3_7_diameter,g3_7_height,g3_7_base_0,g3_7_base_1,g3_7_base_2,g3_7_axis,g3_7_operation,g3_7_targets_0,g3_7_name,g3_8_diameter,g3_8_height,g3_8_base_0,g3_8_base_1,g3_8_base_2,g3_8_axis,g3_8_operation,g3_8_targets_0,g3_8_name,g3_9_diameter,g3_9_height,g3_9_base_0\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK6,\"Shaft opening (appearance, approximate)\",2.9,7,9.899494936611665,9.899494936611665,13,Z,cut,C-TFK6,Mounting hole 0,5.5,3.5,9.899494936611665,9.899494936611665,16.5,Z,cut,C-TFK6,Counterbore 0,2.9,7,-9.899494936611665,9.899494936611665,13,Z,cut,C-TFK6,Mounting hole 1,5.5,3.5,-9.899494936611665,9.899494936611665,16.5,Z,cut,C-TFK6,Counterbore 1,2.9,7,-9.899494936611665,-9.899494936611665,13,Z,cut,C-TFK6,Mounting hole 2,5.5,3.5,-9.899494936611665,-9.899494936611665,16.5,Z,cut,C-TFK6,Counterbore 2,2.9,7,9.899494936611665\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK8S,\"Shaft opening (appearance, approximate)\",3.4,9,12.37436867076458,12.37436867076458,14,Z,cut,C-TFK8S,Mounting hole 0,6.5,4,12.37436867076458,12.37436867076458,19,Z,cut,C-TFK8S,Counterbore 0,3.4,9,-12.37436867076458,12.37436867076458,14,Z,cut,C-TFK8S,Mounting hole 1,6.5,4,-12.37436867076458,12.37436867076458,19,Z,cut,C-TFK8S,Counterbore 1,3.4,9,-12.37436867076458,-12.37436867076458,14,Z,cut,C-TFK8S,Mounting hole 2,6.5,4,-12.37436867076458,-12.37436867076458,19,Z,cut,C-TFK8S,Counterbore 2,3.4,9,12.37436867076458\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK8,\"Shaft opening (appearance, approximate)\",3.4,9,12.37436867076458,12.37436867076458,14,Z,cut,C-TFK8,Mounting hole 0,6.5,4,12.37436867076458,12.37436867076458,19,Z,cut,C-TFK8,Counterbore 0,3.4,9,-12.37436867076458,12.37436867076458,14,Z,cut,C-TFK8,Mounting hole 1,6.5,4,-12.37436867076458,12.37436867076458,19,Z,cut,C-TFK8,Counterbore 1,3.4,9,-12.37436867076458,-12.37436867076458,14,Z,cut,C-TFK8,Mounting hole 2,6.5,4,-12.37436867076458,-12.37436867076458,19,Z,cut,C-TFK8,Counterbore 2,3.4,9,12.37436867076458\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK10S,\"Shaft opening (appearance, approximate)\",4.5,10,14.849242404917497,14.849242404917497,17,Z,cut,C-TFK10S,Mounting hole 0,8,4,14.849242404917497,14.849242404917497,23,Z,cut,C-TFK10S,Counterbore 0,4.5,10,-14.849242404917497,14.849242404917497,17,Z,cut,C-TFK10S,Mounting hole 1,8,4,-14.849242404917497,14.849242404917497,23,Z,cut,C-TFK10S,Counterbore 1,4.5,10,-14.849242404917497,-14.849242404917497,17,Z,cut,C-TFK10S,Mounting hole 2,8,4,-14.849242404917497,-14.849242404917497,23,Z,cut,C-TFK10S,Counterbore 2,4.5,10,14.849242404917497\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK10,\"Shaft opening (appearance, approximate)\",4.5,10,14.849242404917497,14.849242404917497,17,Z,cut,C-TFK10,Mounting hole 0,8,4,14.849242404917497,14.849242404917497,23,Z,cut,C-TFK10,Counterbore 0,4.5,10,-14.849242404917497,14.849242404917497,17,Z,cut,C-TFK10,Mounting hole 1,8,4,-14.849242404917497,14.849242404917497,23,Z,cut,C-TFK10,Counterbore 1,4.5,10,-14.849242404917497,-14.849242404917497,17,Z,cut,C-TFK10,Mounting hole 2,8,4,-14.849242404917497,-14.849242404917497,23,Z,cut,C-TFK10,Counterbore 2,4.5,10,14.849242404917497\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK12,\"Shaft opening (appearance, approximate)\",4.5,10,15.556349186104045,15.556349186104045,17,Z,cut,C-TFK12,Mounting hole 0,8,4,15.556349186104045,15.556349186104045,23,Z,cut,C-TFK12,Counterbore 0,4.5,10,-15.556349186104045,15.556349186104045,17,Z,cut,C-TFK12,Mounting hole 1,8,4,-15.556349186104045,15.556349186104045,23,Z,cut,C-TFK12,Counterbore 1,4.5,10,-15.556349186104045,-15.556349186104045,17,Z,cut,C-TFK12,Mounting hole 2,8,4,-15.556349186104045,-15.556349186104045,23,Z,cut,C-TFK12,Counterbore 2,4.5,10,15.556349186104045\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK15,\"Shaft opening (appearance, approximate)\",5.5,17,17.677669529663685,17.677669529663685,15,Z,cut,C-TFK15,Mounting hole 0,9.5,6,17.677669529663685,17.677669529663685,26,Z,cut,C-TFK15,Counterbore 0,5.5,17,-17.677669529663685,17.677669529663685,15,Z,cut,C-TFK15,Mounting hole 1,9.5,6,-17.677669529663685,17.677669529663685,26,Z,cut,C-TFK15,Counterbore 1,5.5,17,-17.677669529663685,-17.677669529663685,15,Z,cut,C-TFK15,Mounting hole 2,9.5,6,-17.677669529663685,-17.677669529663685,26,Z,cut,C-TFK15,Counterbore 2,5.5,17,17.677669529663685\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK20,\"Shaft opening (appearance, approximate)\",6.6,30,24.74873734152916,24.74873734152916,22,Z,cut,C-TFK20,Mounting hole 0,11,10,24.74873734152916,24.74873734152916,42,Z,cut,C-TFK20,Counterbore 0,6.6,30,-24.74873734152916,24.74873734152916,22,Z,cut,C-TFK20,Mounting hole 1,11,10,-24.74873734152916,24.74873734152916,42,Z,cut,C-TFK20,Counterbore 1,6.6,30,-24.74873734152916,-24.74873734152916,22,Z,cut,C-TFK20,Mounting hole 2,11,10,-24.74873734152916,-24.74873734152916,42,Z,cut,C-TFK20,Counterbore 2,6.6,30,24.74873734152916\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFK25,\"Shaft opening (appearance, approximate)\",9,30,28.2842712474619,28.2842712474619,27,Z,cut,C-TFK25,Mounting hole 0,15,13,28.2842712474619,28.2842712474619,44,Z,cut,C-TFK25,Counterbore 0,9,30,-28.2842712474619,28.2842712474619,27,Z,cut,C-TFK25,Mounting hole 1,15,13,-28.2842712474619,28.2842712474619,44,Z,cut,C-TFK25,Counterbore 1,9,30,-28.2842712474619,-28.2842712474619,27,Z,cut,C-TFK25,Mounting hole 2,15,13,-28.2842712474619,-28.2842712474619,44,Z,cut,C-TFK25,Counterbore 2,9,30,28.2842712474619\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFF6,Bearing seat,3.4,6,9.899494936611665,9.899494936611665,4,Z,cut,C-TFF6,Mounting hole 0,6.5,4,9.899494936611665,9.899494936611665,6,Z,cut,C-TFF6,Counterbore 0,3.4,6,-9.899494936611665,9.899494936611665,4,Z,cut,C-TFF6,Mounting hole 1,6.5,4,-9.899494936611665,9.899494936611665,6,Z,cut,C-TFF6,Counterbore 1,3.4,6,-9.899494936611665,-9.899494936611665,4,Z,cut,C-TFF6,Mounting hole 2,6.5,4,-9.899494936611665,-9.899494936611665,6,Z,cut,C-TFF6,Counterbore 2,3.4,6,9.899494936611665\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFF10,Bearing seat,3.4,7,12.37436867076458,12.37436867076458,5,Z,cut,C-TFF10,Mounting hole 0,6.5,4,12.37436867076458,12.37436867076458,8,Z,cut,C-TFF10,Counterbore 0,3.4,7,-12.37436867076458,12.37436867076458,5,Z,cut,C-TFF10,Mounting hole 1,6.5,4,-12.37436867076458,12.37436867076458,8,Z,cut,C-TFF10,Counterbore 1,3.4,7,-12.37436867076458,-12.37436867076458,5,Z,cut,C-TFF10,Mounting hole 2,6.5,4,-12.37436867076458,-12.37436867076458,8,Z,cut,C-TFF10,Counterbore 2,3.4,7,12.37436867076458\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFF12,Bearing seat,4.5,7,14.849242404917497,14.849242404917497,8,Z,cut,C-TFF12,Mounting hole 0,8,4,14.849242404917497,14.849242404917497,11,Z,cut,C-TFF12,Counterbore 0,4.5,7,-14.849242404917497,14.849242404917497,8,Z,cut,C-TFF12,Mounting hole 1,8,4,-14.849242404917497,14.849242404917497,11,Z,cut,C-TFF12,Counterbore 1,4.5,7,-14.849242404917497,-14.849242404917497,8,Z,cut,C-TFF12,Mounting hole 2,8,4,-14.849242404917497,-14.849242404917497,11,Z,cut,C-TFF12,Counterbore 2,4.5,7,14.849242404917497\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFF15,Bearing seat,5.5,9,17.677669529663685,17.677669529663685,8,Z,cut,C-TFF15,Mounting hole 0,9.5,5.5,17.677669529663685,17.677669529663685,11.5,Z,cut,C-TFF15,Counterbore 0,5.5,9,-17.677669529663685,17.677669529663685,8,Z,cut,C-TFF15,Mounting hole 1,9.5,5.5,-17.677669529663685,17.677669529663685,11.5,Z,cut,C-TFF15,Counterbore 1,5.5,9,-17.677669529663685,-17.677669529663685,8,Z,cut,C-TFF15,Mounting hole 2,9.5,5.5,-17.677669529663685,-17.677669529663685,11.5,Z,cut,C-TFF15,Counterbore 2,5.5,9,17.677669529663685\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFF20,Bearing seat,6.6,11,24.74873734152916,24.74873734152916,9,Z,cut,C-TFF20,Mounting hole 0,11,6.5,24.74873734152916,24.74873734152916,13.5,Z,cut,C-TFF20,Counterbore 0,6.6,11,-24.74873734152916,24.74873734152916,9,Z,cut,C-TFF20,Mounting hole 1,11,6.5,-24.74873734152916,24.74873734152916,13.5,Z,cut,C-TFF20,Counterbore 1,6.6,11,-24.74873734152916,-24.74873734152916,9,Z,cut,C-TFF20,Mounting hole 2,11,6.5,-24.74873734152916,-24.74873734152916,13.5,Z,cut,C-TFF20,Counterbore 2,6.6,11,24.74873734152916\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,C-TFF25,Bearing seat,9,14,28.2842712474619,28.2842712474619,10,Z,cut,C-TFF25,Mounting hole 0,14,8.5,28.2842712474619,28.2842712474619,15.5,Z,cut,C-TFF25,Counterbore 0,9,14,-28.2842712474619,28.2842712474619,10,Z,cut,C-TFF25,Mounting hole 1,14,8.5,-28.2842712474619,28.2842712474619,15.5,Z,cut,C-TFF25,Counterbore 1,9,14,-28.2842712474619,-28.2842712474619,10,Z,cut,C-TFF25,Mounting hole 2,14,8.5,-28.2842712474619,-28.2842712474619,15.5,Z,cut,C-TFF25,Counterbore 2,9,14,28.2842712474619\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\n"
+  },
+  "dims6": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "g3_9_base_1": "number",
+    "g3_9_base_2": "number",
+    "g3_9_axis": "text",
+    "g3_9_operation": "text",
+    "g3_9_targets_0": "text",
+    "g3_9_name": "text",
+    "g3_10_diameter": "number",
+    "g3_10_height": "number",
+    "g3_10_base_0": "number",
+    "g3_10_base_1": "number",
+    "g3_10_base_2": "number",
+    "g3_10_axis": "text",
+    "g3_10_operation": "text",
+    "g3_10_targets_0": "text",
+    "g3_10_name": "text",
+    "g3_11_component": "text",
+    "g3_11_part_number": "text",
+    "g3_11_description": "text",
+    "g3_11_material": "text",
+    "g3_12_values_part_number": "text",
+    "g3_12_values_description": "text",
+    "g4_0_length": "number",
+    "g4_0_width": "number",
+    "g4_0_height": "number",
+    "g4_0_corner_0": "number",
+    "g4_0_corner_1": "number",
+    "g4_0_corner_2": "number",
+    "g4_0_body_name": "text",
+    "g4_0_name": "text",
+    "g4_1_diameter": "number",
+    "g4_1_height": "number",
+    "g4_1_base_0": "number",
+    "g4_1_base_1": "number",
+    "g4_1_base_2": "number",
+    "g4_1_axis": "text",
+    "g4_1_operation": "text",
+    "g4_1_targets_0": "text",
+    "g4_1_name": "text",
+    "g4_2_diameter": "number",
+    "g4_2_height": "number",
+    "g4_2_base_0": "number",
+    "g4_2_base_1": "number",
+    "g4_2_base_2": "number",
+    "g4_2_axis": "text",
+    "g4_2_operation": "text",
+    "g4_2_targets_0": "text",
+    "g4_2_name": "text",
+    "g4_3_diameter": "number",
+    "g4_3_height": "number",
+    "g4_3_base_0": "number",
+    "g4_3_base_1": "number",
+    "g4_3_base_2": "number",
+    "g4_3_axis": "text",
+    "g4_3_operation": "text",
+    "g4_3_targets_0": "text",
+    "g4_3_name": "text",
+    "g4_4_diameter": "number",
+    "g4_4_height": "number",
+    "g4_4_base_0": "number"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,g3_9_base_1,g3_9_base_2,g3_9_axis,g3_9_operation,g3_9_targets_0,g3_9_name,g3_10_diameter,g3_10_height,g3_10_base_0,g3_10_base_1,g3_10_base_2,g3_10_axis,g3_10_operation,g3_10_targets_0,g3_10_name,g3_11_component,g3_11_part_number,g3_11_description,g3_11_material,g3_12_values_part_number,g3_12_values_description,g4_0_length,g4_0_width,g4_0_height,g4_0_corner_0,g4_0_corner_1,g4_0_corner_2,g4_0_body_name,g4_0_name,g4_1_diameter,g4_1_height,g4_1_base_0,g4_1_base_1,g4_1_base_2,g4_1_axis,g4_1_operation,g4_1_targets_0,g4_1_name,g4_2_diameter,g4_2_height,g4_2_base_0,g4_2_base_1,g4_2_base_2,g4_2_axis,g4_2_operation,g4_2_targets_0,g4_2_name,g4_3_diameter,g4_3_height,g4_3_base_0,g4_3_base_1,g4_3_base_2,g4_3_axis,g4_3_operation,g4_3_targets_0,g4_3_name,g4_4_diameter,g4_4_height,g4_4_base_0\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-9.899494936611665,13,Z,cut,C-TFK6,Mounting hole 3,5.5,3.5,9.899494936611665,-9.899494936611665,16.5,Z,cut,C-TFK6,Counterbore 3,C-TFK6,C-TFK6,MISUMI Economy ball screw support housing C-TFK6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK6,MISUMI Economy ball screw support housing C-TFK6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-12.37436867076458,14,Z,cut,C-TFK8S,Mounting hole 3,6.5,4,12.37436867076458,-12.37436867076458,19,Z,cut,C-TFK8S,Counterbore 3,C-TFK8S,C-TFK8S,MISUMI Economy ball screw support housing C-TFK8S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK8S,MISUMI Economy ball screw support housing C-TFK8S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-12.37436867076458,14,Z,cut,C-TFK8,Mounting hole 3,6.5,4,12.37436867076458,-12.37436867076458,19,Z,cut,C-TFK8,Counterbore 3,C-TFK8,C-TFK8,MISUMI Economy ball screw support housing C-TFK8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK8,MISUMI Economy ball screw support housing C-TFK8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-14.849242404917497,17,Z,cut,C-TFK10S,Mounting hole 3,8,4,14.849242404917497,-14.849242404917497,23,Z,cut,C-TFK10S,Counterbore 3,C-TFK10S,C-TFK10S,MISUMI Economy ball screw support housing C-TFK10S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK10S,MISUMI Economy ball screw support housing C-TFK10S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-14.849242404917497,17,Z,cut,C-TFK10,Mounting hole 3,8,4,14.849242404917497,-14.849242404917497,23,Z,cut,C-TFK10,Counterbore 3,C-TFK10,C-TFK10,MISUMI Economy ball screw support housing C-TFK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK10,MISUMI Economy ball screw support housing C-TFK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-15.556349186104045,17,Z,cut,C-TFK12,Mounting hole 3,8,4,15.556349186104045,-15.556349186104045,23,Z,cut,C-TFK12,Counterbore 3,C-TFK12,C-TFK12,MISUMI Economy ball screw support housing C-TFK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK12,MISUMI Economy ball screw support housing C-TFK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-17.677669529663685,15,Z,cut,C-TFK15,Mounting hole 3,9.5,6,17.677669529663685,-17.677669529663685,26,Z,cut,C-TFK15,Counterbore 3,C-TFK15,C-TFK15,MISUMI Economy ball screw support housing C-TFK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK15,MISUMI Economy ball screw support housing C-TFK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-24.74873734152916,22,Z,cut,C-TFK20,Mounting hole 3,11,10,24.74873734152916,-24.74873734152916,42,Z,cut,C-TFK20,Counterbore 3,C-TFK20,C-TFK20,MISUMI Economy ball screw support housing C-TFK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK20,MISUMI Economy ball screw support housing C-TFK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-28.2842712474619,27,Z,cut,C-TFK25,Mounting hole 3,15,13,28.2842712474619,-28.2842712474619,44,Z,cut,C-TFK25,Counterbore 3,C-TFK25,C-TFK25,MISUMI Economy ball screw support housing C-TFK25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFK25,MISUMI Economy ball screw support housing C-TFK25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-9.899494936611665,4,Z,cut,C-TFF6,Mounting hole 3,6.5,4,9.899494936611665,-9.899494936611665,6,Z,cut,C-TFF6,Counterbore 3,C-TFF6,C-TFF6,MISUMI Economy ball screw support housing C-TFF6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFF6,MISUMI Economy ball screw support housing C-TFF6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-12.37436867076458,5,Z,cut,C-TFF10,Mounting hole 3,6.5,4,12.37436867076458,-12.37436867076458,8,Z,cut,C-TFF10,Counterbore 3,C-TFF10,C-TFF10,MISUMI Economy ball screw support housing C-TFF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFF10,MISUMI Economy ball screw support housing C-TFF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-14.849242404917497,8,Z,cut,C-TFF12,Mounting hole 3,8,4,14.849242404917497,-14.849242404917497,11,Z,cut,C-TFF12,Counterbore 3,C-TFF12,C-TFF12,MISUMI Economy ball screw support housing C-TFF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFF12,MISUMI Economy ball screw support housing C-TFF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-17.677669529663685,8,Z,cut,C-TFF15,Mounting hole 3,9.5,5.5,17.677669529663685,-17.677669529663685,11.5,Z,cut,C-TFF15,Counterbore 3,C-TFF15,C-TFF15,MISUMI Economy ball screw support housing C-TFF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFF15,MISUMI Economy ball screw support housing C-TFF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-24.74873734152916,9,Z,cut,C-TFF20,Mounting hole 3,11,6.5,24.74873734152916,-24.74873734152916,13.5,Z,cut,C-TFF20,Counterbore 3,C-TFF20,C-TFF20,MISUMI Economy ball screw support housing C-TFF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFF20,MISUMI Economy ball screw support housing C-TFF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,-28.2842712474619,10,Z,cut,C-TFF25,Mounting hole 3,14,8.5,28.2842712474619,-28.2842712474619,15.5,Z,cut,C-TFF25,Counterbore 3,C-TFF25,C-TFF25,MISUMI Economy ball screw support housing C-TFF25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,C-TFF25,MISUMI Economy ball screw support housing C-TFF25; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,0,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0,0,0,,,,,0,0,0\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,42,22,20,-21,0,0,E-TLK6,Housing,6,20,0,11,0,Z,cut,E-TLK6,\"Shaft opening (appearance, approximate)\",5.5,22,-15,0,10,Y,cut,E-TLK6,Mounting hole 0,9.5,12,-15,10,10,Y,cut,E-TLK6,Counterbore 0,5.5,22,15\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,52,28,23,-26,0,0,E-TLK8S,Housing,8,23,0,14,0,Z,cut,E-TLK8S,\"Shaft opening (appearance, approximate)\",6.6,28,-19,0,11.5,Y,cut,E-TLK8S,Mounting hole 0,11,15,-19,13,11.5,Y,cut,E-TLK8S,Counterbore 0,6.6,28,19\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,36,24,-35,0,0,E-TLK10S,Housing,10,24,0,18,0,Z,cut,E-TLK10S,\"Shaft opening (appearance, approximate)\",9,36,-26,0,12,Y,cut,E-TLK10S,Mounting hole 0,14,19,-26,17,12,Y,cut,E-TLK10S,Counterbore 0,9,36,26\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,36,24,-35,0,0,E-TLK10,Housing,10,24,0,18,0,Z,cut,E-TLK10,\"Shaft opening (appearance, approximate)\",9,36,-26,0,12,Y,cut,E-TLK10,Mounting hole 0,14,19,-26,17,12,Y,cut,E-TLK10,Counterbore 0,9,36,26\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,36,24,-35,0,0,E-TLK12,Housing,12,24,0,18,0,Z,cut,E-TLK12,\"Shaft opening (appearance, approximate)\",9,36,-26,0,12,Y,cut,E-TLK12,Mounting hole 0,14,19,-26,17,12,Y,cut,E-TLK12,Counterbore 0,9,36,26\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,80,41,25,-40,0,0,E-TLK15,Housing,15,25,0,21,0,Z,cut,E-TLK15,\"Shaft opening (appearance, approximate)\",11,41,-30,0,12.5,Y,cut,E-TLK15,Mounting hole 0,17,21,-30,20,12.5,Y,cut,E-TLK15,Counterbore 0,11,41,30\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,95,56,42,-47.5,0,0,E-TLK20,Housing,20,42,0,28,0,Z,cut,E-TLK20,\"Shaft opening (appearance, approximate)\",11,56,-37.5,0,21,Y,cut,E-TLK20,Mounting hole 0,17,29,-37.5,27,21,Y,cut,E-TLK20,Counterbore 0,11,56,37.5\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,42,22,12,-21,0,0,E-TLF6,Housing,17,12,0,11,0,Z,cut,E-TLF6,Bearing seat,5.5,22,-15,0,6,Y,cut,E-TLF6,Mounting hole 0,9.5,12,-15,10,6,Y,cut,E-TLF6,Counterbore 0,5.5,22,15\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,52,28,14,-26,0,0,E-TLF8,Housing,17,14,0,14,0,Z,cut,E-TLF8,Bearing seat,6.6,28,-19,0,7,Y,cut,E-TLF8,Mounting hole 0,11,15,-19,13,7,Y,cut,E-TLF8,Counterbore 0,6.6,28,19\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,36,20,-35,0,0,E-TLF10,Housing,22,20,0,18,0,Z,cut,E-TLF10,Bearing seat,9,36,-26,0,10,Y,cut,E-TLF10,Mounting hole 0,14,19,-26,17,10,Y,cut,E-TLF10,Counterbore 0,9,36,26\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,70,36,20,-35,0,0,E-TLF12,Housing,26,20,0,18,0,Z,cut,E-TLF12,Bearing seat,9,36,-26,0,10,Y,cut,E-TLF12,Mounting hole 0,14,19,-26,17,10,Y,cut,E-TLF12,Counterbore 0,9,36,26\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,80,41,20,-40,0,0,E-TLF15,Housing,32,20,0,21,0,Z,cut,E-TLF15,Bearing seat,11,41,-30,0,10,Y,cut,E-TLF15,Mounting hole 0,17,21,-30,20,10,Y,cut,E-TLF15,Counterbore 0,11,41,30\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,,95,56,26,-47.5,0,0,E-TLF20,Housing,47,26,0,28,0,Z,cut,E-TLF20,Bearing seat,11,56,-37.5,0,13,Y,cut,E-TLF20,Mounting hole 0,17,29,-37.5,27,13,Y,cut,E-TLF20,Counterbore 0,11,56,37.5\n"
+  },
+  "dims7": {
+   "columns": {
+    "code": "text",
+    "source": "text",
+    "page": "text",
+    "status": "text",
+    "note": "text",
+    "g4_4_base_1": "number",
+    "g4_4_base_2": "number",
+    "g4_4_axis": "text",
+    "g4_4_operation": "text",
+    "g4_4_targets_0": "text",
+    "g4_4_name": "text",
+    "g4_5_diameter": "number",
+    "g4_5_height": "number",
+    "g4_5_base_0": "number",
+    "g4_5_base_1": "number",
+    "g4_5_base_2": "number",
+    "g4_5_axis": "text",
+    "g4_5_operation": "text",
+    "g4_5_targets_0": "text",
+    "g4_5_name": "text",
+    "g4_6_component": "text",
+    "g4_6_part_number": "text",
+    "g4_6_description": "text",
+    "g4_6_material": "text",
+    "g4_7_values_part_number": "text",
+    "g4_7_values_description": "text"
+   },
+   "key": [
+    "code"
+   ],
+   "csv": "code,source,page,status,note,g4_4_base_1,g4_4_base_2,g4_4_axis,g4_4_operation,g4_4_targets_0,g4_4_name,g4_5_diameter,g4_5_height,g4_5_base_0,g4_5_base_1,g4_5_base_2,g4_5_axis,g4_5_operation,g4_5_targets_0,g4_5_name,g4_6_component,g4_6_part_number,g4_6_description,g4_6_material,g4_7_values_part_number,g4_7_values_description\nC-TEK6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEK8S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEK8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEK10S,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEK10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEK12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEK15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEK20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEF6,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEF8,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEF10,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEF12,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEF15,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TEF20,S348,p.348,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBK10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBK12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBK15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBK20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBK25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBF10,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBF12,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBF15,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBF20,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TBF25,S349,p.349,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK8S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK8,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK10S,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFK25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFF6,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFF10,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFF12,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFF15,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFF20,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nC-TFF25,S350,p.350,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,0,,,,,0,0,0,0,0,,,,,,,,,,\nE-TLK6,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,10,Y,cut,E-TLK6,Mounting hole 1,9.5,12,15,10,10,Y,cut,E-TLK6,Counterbore 1,E-TLK6,E-TLK6,MISUMI Economy ball screw support housing E-TLK6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLK6,MISUMI Economy ball screw support housing E-TLK6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLK8S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,11.5,Y,cut,E-TLK8S,Mounting hole 1,11,15,19,13,11.5,Y,cut,E-TLK8S,Counterbore 1,E-TLK8S,E-TLK8S,MISUMI Economy ball screw support housing E-TLK8S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLK8S,MISUMI Economy ball screw support housing E-TLK8S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLK10S,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,12,Y,cut,E-TLK10S,Mounting hole 1,14,19,26,17,12,Y,cut,E-TLK10S,Counterbore 1,E-TLK10S,E-TLK10S,MISUMI Economy ball screw support housing E-TLK10S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLK10S,MISUMI Economy ball screw support housing E-TLK10S; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLK10,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,12,Y,cut,E-TLK10,Mounting hole 1,14,19,26,17,12,Y,cut,E-TLK10,Counterbore 1,E-TLK10,E-TLK10,MISUMI Economy ball screw support housing E-TLK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLK10,MISUMI Economy ball screw support housing E-TLK10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLK12,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,12,Y,cut,E-TLK12,Mounting hole 1,14,19,26,17,12,Y,cut,E-TLK12,Counterbore 1,E-TLK12,E-TLK12,MISUMI Economy ball screw support housing E-TLK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLK12,MISUMI Economy ball screw support housing E-TLK12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLK15,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,12.5,Y,cut,E-TLK15,Mounting hole 1,17,21,30,20,12.5,Y,cut,E-TLK15,Counterbore 1,E-TLK15,E-TLK15,MISUMI Economy ball screw support housing E-TLK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLK15,MISUMI Economy ball screw support housing E-TLK15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLK20,S351,p.351,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,21,Y,cut,E-TLK20,Mounting hole 1,17,29,37.5,27,21,Y,cut,E-TLK20,Counterbore 1,E-TLK20,E-TLK20,MISUMI Economy ball screw support housing E-TLK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLK20,MISUMI Economy ball screw support housing E-TLK20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLF6,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,6,Y,cut,E-TLF6,Mounting hole 1,9.5,12,15,10,6,Y,cut,E-TLF6,Counterbore 1,E-TLF6,E-TLF6,MISUMI Economy ball screw support housing E-TLF6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLF6,MISUMI Economy ball screw support housing E-TLF6; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLF8,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,7,Y,cut,E-TLF8,Mounting hole 1,11,15,19,13,7,Y,cut,E-TLF8,Counterbore 1,E-TLF8,E-TLF8,MISUMI Economy ball screw support housing E-TLF8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLF8,MISUMI Economy ball screw support housing E-TLF8; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLF10,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,10,Y,cut,E-TLF10,Mounting hole 1,14,19,26,17,10,Y,cut,E-TLF10,Counterbore 1,E-TLF10,E-TLF10,MISUMI Economy ball screw support housing E-TLF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLF10,MISUMI Economy ball screw support housing E-TLF10; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLF12,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,10,Y,cut,E-TLF12,Mounting hole 1,14,19,26,17,10,Y,cut,E-TLF12,Counterbore 1,E-TLF12,E-TLF12,MISUMI Economy ball screw support housing E-TLF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLF12,MISUMI Economy ball screw support housing E-TLF12; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLF15,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,10,Y,cut,E-TLF15,Mounting hole 1,17,21,30,20,10,Y,cut,E-TLF15,Counterbore 1,E-TLF15,E-TLF15,MISUMI Economy ball screw support housing E-TLF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLF15,MISUMI Economy ball screw support housing E-TLF15; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\nE-TLF20,S352,p.352,published,Command argument columns are derived from this catalogue row by the Python housing builder.,0,13,Y,cut,E-TLF20,Mounting hole 1,17,29,37.5,27,13,Y,cut,E-TLF20,Counterbore 1,E-TLF20,E-TLF20,MISUMI Economy ball screw support housing E-TLF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.,S45C equivalent; Black Oxide,E-TLF20,MISUMI Economy ball screw support housing E-TLF20; S45C equivalent; Black Oxide. Internal bearings and loose accessories omitted.\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "dims0",
+   "as": "s",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "table": "dims1",
+   "as": "s1",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "table": "dims2",
+   "as": "s2",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "table": "dims3",
+   "as": "s3",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "table": "dims4",
+   "as": "s4",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "table": "dims5",
+   "as": "s5",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "table": "dims6",
+   "as": "s6",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "table": "dims7",
+   "as": "s7",
+   "key": {
+    "code": "code"
+   },
+   "missing": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  }
+ ],
+ "vars": [
+  {
+   "name": "d",
+   "expr": "s.d"
+  },
+  {
+   "name": "L",
+   "expr": "s.L"
+  },
+  {
+   "name": "B",
+   "expr": "s.B"
+  },
+  {
+   "name": "H",
+   "expr": "s.H"
+  },
+  {
+   "name": "h",
+   "expr": "s.h"
+  },
+  {
+   "name": "B1",
+   "expr": "s.B1"
+  },
+  {
+   "name": "H1",
+   "expr": "s.H1"
+  },
+  {
+   "name": "P",
+   "expr": "s.P"
+  },
+  {
+   "name": "C1",
+   "expr": "s.C1"
+  },
+  {
+   "name": "C2",
+   "expr": "s.C2"
+  },
+  {
+   "name": "d1",
+   "expr": "s.d1"
+  },
+  {
+   "name": "d2",
+   "expr": "s.d2"
+  },
+  {
+   "name": "depth",
+   "expr": "s.depth"
+  },
+  {
+   "name": "V",
+   "expr": "s.V"
+  },
+  {
+   "name": "D",
+   "expr": "s.D"
+  },
+  {
+   "name": "F",
+   "expr": "s.F"
+  },
+  {
+   "name": "flange",
+   "expr": "s.flange"
+  },
+  {
+   "name": "L2",
+   "expr": "s.L2"
+  },
+  {
+   "name": "L3",
+   "expr": "s.L3"
+  },
+  {
+   "name": "L1",
+   "expr": "s.L1"
+  }
+ ],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "length": "${s.g0_0_length}",
+    "width": "${s.g0_0_width}",
+    "height": "${s.g0_0_height}",
+    "corner": [
+     "${s.g0_0_corner_0}",
+     "${s.g0_0_corner_1}",
+     "${s.g0_0_corner_2}"
+    ],
+    "body_name": "${s.g0_0_body_name}",
+    "name": "${s.g0_0_name}"
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "length": "${s.g0_1_length}",
+    "width": "${s.g0_1_width}",
+    "height": "${s.g0_1_height}",
+    "corner": [
+     "${s.g0_1_corner_0}",
+     "${s.g0_1_corner_1}",
+     "${s.g0_1_corner_2}"
+    ],
+    "operation": "${s.g0_1_operation}",
+    "targets": [
+     "${s.g0_1_targets_0}"
+    ],
+    "name": "${s.g0_1_name}"
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "length": "${s.g0_2_length}",
+    "width": "${s.g0_2_width}",
+    "height": "${s.g0_2_height}",
+    "corner": [
+     "${s.g0_2_corner_0}",
+     "${s.g0_2_corner_1}",
+     "${s.g0_2_corner_2}"
+    ],
+    "operation": "${s.g0_2_operation}",
+    "targets": [
+     "${s.g0_2_targets_0}"
+    ],
+    "name": "${s.g0_2_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "diameter": "${s.g0_3_diameter}",
+    "height": "${s.g0_3_height}",
+    "base": [
+     "${s.g0_3_base_0}",
+     "${s.g0_3_base_1}",
+     "${s.g0_3_base_2}"
+    ],
+    "axis": "${s.g0_3_axis}",
+    "operation": "${s.g0_3_operation}",
+    "targets": [
+     "${s.g0_3_targets_0}"
+    ],
+    "name": "${s.g0_3_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "diameter": "${s.g0_4_diameter}",
+    "height": "${s.g0_4_height}",
+    "base": [
+     "${s1.g0_4_base_0}",
+     "${s1.g0_4_base_1}",
+     "${s1.g0_4_base_2}"
+    ],
+    "axis": "${s1.g0_4_axis}",
+    "operation": "${s1.g0_4_operation}",
+    "targets": [
+     "${s1.g0_4_targets_0}"
+    ],
+    "name": "${s1.g0_4_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "diameter": "${s1.g0_5_diameter}",
+    "height": "${s1.g0_5_height}",
+    "base": [
+     "${s1.g0_5_base_0}",
+     "${s1.g0_5_base_1}",
+     "${s1.g0_5_base_2}"
+    ],
+    "axis": "${s1.g0_5_axis}",
+    "operation": "${s1.g0_5_operation}",
+    "targets": [
+     "${s1.g0_5_targets_0}"
+    ],
+    "name": "${s1.g0_5_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "diameter": "${s1.g0_6_diameter}",
+    "height": "${s1.g0_6_height}",
+    "base": [
+     "${s1.g0_6_base_0}",
+     "${s1.g0_6_base_1}",
+     "${s1.g0_6_base_2}"
+    ],
+    "axis": "${s1.g0_6_axis}",
+    "operation": "${s1.g0_6_operation}",
+    "targets": [
+     "${s1.g0_6_targets_0}"
+    ],
+    "name": "${s1.g0_6_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "diameter": "${s1.g0_7_diameter}",
+    "height": "${s1.g0_7_height}",
+    "base": [
+     "${s1.g0_7_base_0}",
+     "${s1.g0_7_base_1}",
+     "${s1.g0_7_base_2}"
+    ],
+    "axis": "${s1.g0_7_axis}",
+    "operation": "${s1.g0_7_operation}",
+    "targets": [
+     "${s1.g0_7_targets_0}"
+    ],
+    "name": "${s1.g0_7_name}"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "component": "${s1.g0_8_component}",
+    "part_number": "${s1.g0_8_part_number}",
+    "description": "${s1.g0_8_description}",
+    "material": "${s1.g0_8_material}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "when": "s.layout == \"0\"",
+   "params": {
+    "values": {
+     "part_number": "${s1.g0_9_values_part_number}",
+     "description": "${s1.g0_9_values_description}"
+    }
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "length": "${s1.g1_0_length}",
+    "width": "${s1.g1_0_width}",
+    "height": "${s1.g1_0_height}",
+    "corner": [
+     "${s1.g1_0_corner_0}",
+     "${s1.g1_0_corner_1}",
+     "${s1.g1_0_corner_2}"
+    ],
+    "body_name": "${s1.g1_0_body_name}",
+    "name": "${s1.g1_0_name}"
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "length": "${s1.g1_1_length}",
+    "width": "${s1.g1_1_width}",
+    "height": "${s1.g1_1_height}",
+    "corner": [
+     "${s1.g1_1_corner_0}",
+     "${s1.g1_1_corner_1}",
+     "${s1.g1_1_corner_2}"
+    ],
+    "operation": "${s1.g1_1_operation}",
+    "targets": [
+     "${s1.g1_1_targets_0}"
+    ],
+    "name": "${s1.g1_1_name}"
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "length": "${s1.g1_2_length}",
+    "width": "${s1.g1_2_width}",
+    "height": "${s2.g1_2_height}",
+    "corner": [
+     "${s2.g1_2_corner_0}",
+     "${s2.g1_2_corner_1}",
+     "${s2.g1_2_corner_2}"
+    ],
+    "operation": "${s2.g1_2_operation}",
+    "targets": [
+     "${s2.g1_2_targets_0}"
+    ],
+    "name": "${s2.g1_2_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "diameter": "${s2.g1_3_diameter}",
+    "height": "${s2.g1_3_height}",
+    "base": [
+     "${s2.g1_3_base_0}",
+     "${s2.g1_3_base_1}",
+     "${s2.g1_3_base_2}"
+    ],
+    "axis": "${s2.g1_3_axis}",
+    "operation": "${s2.g1_3_operation}",
+    "targets": [
+     "${s2.g1_3_targets_0}"
+    ],
+    "name": "${s2.g1_3_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "diameter": "${s2.g1_4_diameter}",
+    "height": "${s2.g1_4_height}",
+    "base": [
+     "${s2.g1_4_base_0}",
+     "${s2.g1_4_base_1}",
+     "${s2.g1_4_base_2}"
+    ],
+    "axis": "${s2.g1_4_axis}",
+    "operation": "${s2.g1_4_operation}",
+    "targets": [
+     "${s2.g1_4_targets_0}"
+    ],
+    "name": "${s2.g1_4_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "diameter": "${s2.g1_5_diameter}",
+    "height": "${s2.g1_5_height}",
+    "base": [
+     "${s2.g1_5_base_0}",
+     "${s2.g1_5_base_1}",
+     "${s2.g1_5_base_2}"
+    ],
+    "axis": "${s2.g1_5_axis}",
+    "operation": "${s2.g1_5_operation}",
+    "targets": [
+     "${s2.g1_5_targets_0}"
+    ],
+    "name": "${s2.g1_5_name}"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "component": "${s2.g1_6_component}",
+    "part_number": "${s2.g1_6_part_number}",
+    "description": "${s2.g1_6_description}",
+    "material": "${s2.g1_6_material}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "when": "s.layout == \"1\"",
+   "params": {
+    "values": {
+     "part_number": "${s2.g1_7_values_part_number}",
+     "description": "${s2.g1_7_values_description}"
+    }
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "length": "${s2.g2_0_length}",
+    "width": "${s2.g2_0_width}",
+    "height": "${s2.g2_0_height}",
+    "corner": [
+     "${s2.g2_0_corner_0}",
+     "${s2.g2_0_corner_1}",
+     "${s2.g2_0_corner_2}"
+    ],
+    "body_name": "${s2.g2_0_body_name}",
+    "name": "${s2.g2_0_name}"
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "length": "${s2.g2_1_length}",
+    "width": "${s2.g2_1_width}",
+    "height": "${s2.g2_1_height}",
+    "corner": [
+     "${s2.g2_1_corner_0}",
+     "${s2.g2_1_corner_1}",
+     "${s2.g2_1_corner_2}"
+    ],
+    "operation": "${s2.g2_1_operation}",
+    "targets": [
+     "${s2.g2_1_targets_0}"
+    ],
+    "name": "${s2.g2_1_name}"
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "length": "${s2.g2_2_length}",
+    "width": "${s2.g2_2_width}",
+    "height": "${s3.g2_2_height}",
+    "corner": [
+     "${s3.g2_2_corner_0}",
+     "${s3.g2_2_corner_1}",
+     "${s3.g2_2_corner_2}"
+    ],
+    "operation": "${s3.g2_2_operation}",
+    "targets": [
+     "${s3.g2_2_targets_0}"
+    ],
+    "name": "${s3.g2_2_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s3.g2_3_diameter}",
+    "height": "${s3.g2_3_height}",
+    "base": [
+     "${s3.g2_3_base_0}",
+     "${s3.g2_3_base_1}",
+     "${s3.g2_3_base_2}"
+    ],
+    "axis": "${s3.g2_3_axis}",
+    "operation": "${s3.g2_3_operation}",
+    "targets": [
+     "${s3.g2_3_targets_0}"
+    ],
+    "name": "${s3.g2_3_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s3.g2_4_diameter}",
+    "height": "${s3.g2_4_height}",
+    "base": [
+     "${s3.g2_4_base_0}",
+     "${s3.g2_4_base_1}",
+     "${s3.g2_4_base_2}"
+    ],
+    "axis": "${s3.g2_4_axis}",
+    "operation": "${s3.g2_4_operation}",
+    "targets": [
+     "${s3.g2_4_targets_0}"
+    ],
+    "name": "${s3.g2_4_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s3.g2_5_diameter}",
+    "height": "${s3.g2_5_height}",
+    "base": [
+     "${s3.g2_5_base_0}",
+     "${s3.g2_5_base_1}",
+     "${s3.g2_5_base_2}"
+    ],
+    "axis": "${s3.g2_5_axis}",
+    "operation": "${s3.g2_5_operation}",
+    "targets": [
+     "${s3.g2_5_targets_0}"
+    ],
+    "name": "${s3.g2_5_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s3.g2_6_diameter}",
+    "height": "${s3.g2_6_height}",
+    "base": [
+     "${s3.g2_6_base_0}",
+     "${s3.g2_6_base_1}",
+     "${s3.g2_6_base_2}"
+    ],
+    "axis": "${s3.g2_6_axis}",
+    "operation": "${s3.g2_6_operation}",
+    "targets": [
+     "${s3.g2_6_targets_0}"
+    ],
+    "name": "${s3.g2_6_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s3.g2_7_diameter}",
+    "height": "${s3.g2_7_height}",
+    "base": [
+     "${s3.g2_7_base_0}",
+     "${s3.g2_7_base_1}",
+     "${s3.g2_7_base_2}"
+    ],
+    "axis": "${s3.g2_7_axis}",
+    "operation": "${s3.g2_7_operation}",
+    "targets": [
+     "${s3.g2_7_targets_0}"
+    ],
+    "name": "${s3.g2_7_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s3.g2_8_diameter}",
+    "height": "${s3.g2_8_height}",
+    "base": [
+     "${s3.g2_8_base_0}",
+     "${s3.g2_8_base_1}",
+     "${s3.g2_8_base_2}"
+    ],
+    "axis": "${s3.g2_8_axis}",
+    "operation": "${s3.g2_8_operation}",
+    "targets": [
+     "${s4.g2_8_targets_0}"
+    ],
+    "name": "${s4.g2_8_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s4.g2_9_diameter}",
+    "height": "${s4.g2_9_height}",
+    "base": [
+     "${s4.g2_9_base_0}",
+     "${s4.g2_9_base_1}",
+     "${s4.g2_9_base_2}"
+    ],
+    "axis": "${s4.g2_9_axis}",
+    "operation": "${s4.g2_9_operation}",
+    "targets": [
+     "${s4.g2_9_targets_0}"
+    ],
+    "name": "${s4.g2_9_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s4.g2_10_diameter}",
+    "height": "${s4.g2_10_height}",
+    "base": [
+     "${s4.g2_10_base_0}",
+     "${s4.g2_10_base_1}",
+     "${s4.g2_10_base_2}"
+    ],
+    "axis": "${s4.g2_10_axis}",
+    "operation": "${s4.g2_10_operation}",
+    "targets": [
+     "${s4.g2_10_targets_0}"
+    ],
+    "name": "${s4.g2_10_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "diameter": "${s4.g2_11_diameter}",
+    "height": "${s4.g2_11_height}",
+    "base": [
+     "${s4.g2_11_base_0}",
+     "${s4.g2_11_base_1}",
+     "${s4.g2_11_base_2}"
+    ],
+    "axis": "${s4.g2_11_axis}",
+    "operation": "${s4.g2_11_operation}",
+    "targets": [
+     "${s4.g2_11_targets_0}"
+    ],
+    "name": "${s4.g2_11_name}"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "component": "${s4.g2_12_component}",
+    "part_number": "${s4.g2_12_part_number}",
+    "description": "${s4.g2_12_description}",
+    "material": "${s4.g2_12_material}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "when": "s.layout == \"2\"",
+   "params": {
+    "values": {
+     "part_number": "${s4.g2_13_values_part_number}",
+     "description": "${s4.g2_13_values_description}"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s4.g3_0_diameter}",
+    "height": "${s4.g3_0_height}",
+    "axis": "${s4.g3_0_axis}",
+    "base": [
+     "${s4.g3_0_base_0}",
+     "${s4.g3_0_base_1}",
+     "${s4.g3_0_base_2}"
+    ],
+    "body_name": "${s4.g3_0_body_name}",
+    "name": "${s4.g3_0_name}"
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "length": "${s4.g3_1_length}",
+    "width": "${s4.g3_1_width}",
+    "height": "${s4.g3_1_height}",
+    "corner": [
+     "${s4.g3_1_corner_0}",
+     "${s4.g3_1_corner_1}",
+     "${s4.g3_1_corner_2}"
+    ],
+    "operation": "${s4.g3_1_operation}",
+    "targets": [
+     "${s4.g3_1_targets_0}"
+    ],
+    "name": "${s4.g3_1_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s4.g3_2_diameter}",
+    "height": "${s4.g3_2_height}",
+    "base": [
+     "${s4.g3_2_base_0}",
+     "${s4.g3_2_base_1}",
+     "${s4.g3_2_base_2}"
+    ],
+    "axis": "${s4.g3_2_axis}",
+    "operation": "${s4.g3_2_operation}",
+    "targets": [
+     "${s5.g3_2_targets_0}"
+    ],
+    "name": "${s5.g3_2_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s5.g3_3_diameter}",
+    "height": "${s5.g3_3_height}",
+    "base": [
+     "${s5.g3_3_base_0}",
+     "${s5.g3_3_base_1}",
+     "${s5.g3_3_base_2}"
+    ],
+    "axis": "${s5.g3_3_axis}",
+    "operation": "${s5.g3_3_operation}",
+    "targets": [
+     "${s5.g3_3_targets_0}"
+    ],
+    "name": "${s5.g3_3_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s5.g3_4_diameter}",
+    "height": "${s5.g3_4_height}",
+    "base": [
+     "${s5.g3_4_base_0}",
+     "${s5.g3_4_base_1}",
+     "${s5.g3_4_base_2}"
+    ],
+    "axis": "${s5.g3_4_axis}",
+    "operation": "${s5.g3_4_operation}",
+    "targets": [
+     "${s5.g3_4_targets_0}"
+    ],
+    "name": "${s5.g3_4_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s5.g3_5_diameter}",
+    "height": "${s5.g3_5_height}",
+    "base": [
+     "${s5.g3_5_base_0}",
+     "${s5.g3_5_base_1}",
+     "${s5.g3_5_base_2}"
+    ],
+    "axis": "${s5.g3_5_axis}",
+    "operation": "${s5.g3_5_operation}",
+    "targets": [
+     "${s5.g3_5_targets_0}"
+    ],
+    "name": "${s5.g3_5_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s5.g3_6_diameter}",
+    "height": "${s5.g3_6_height}",
+    "base": [
+     "${s5.g3_6_base_0}",
+     "${s5.g3_6_base_1}",
+     "${s5.g3_6_base_2}"
+    ],
+    "axis": "${s5.g3_6_axis}",
+    "operation": "${s5.g3_6_operation}",
+    "targets": [
+     "${s5.g3_6_targets_0}"
+    ],
+    "name": "${s5.g3_6_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s5.g3_7_diameter}",
+    "height": "${s5.g3_7_height}",
+    "base": [
+     "${s5.g3_7_base_0}",
+     "${s5.g3_7_base_1}",
+     "${s5.g3_7_base_2}"
+    ],
+    "axis": "${s5.g3_7_axis}",
+    "operation": "${s5.g3_7_operation}",
+    "targets": [
+     "${s5.g3_7_targets_0}"
+    ],
+    "name": "${s5.g3_7_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s5.g3_8_diameter}",
+    "height": "${s5.g3_8_height}",
+    "base": [
+     "${s5.g3_8_base_0}",
+     "${s5.g3_8_base_1}",
+     "${s5.g3_8_base_2}"
+    ],
+    "axis": "${s5.g3_8_axis}",
+    "operation": "${s5.g3_8_operation}",
+    "targets": [
+     "${s5.g3_8_targets_0}"
+    ],
+    "name": "${s5.g3_8_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s5.g3_9_diameter}",
+    "height": "${s5.g3_9_height}",
+    "base": [
+     "${s5.g3_9_base_0}",
+     "${s6.g3_9_base_1}",
+     "${s6.g3_9_base_2}"
+    ],
+    "axis": "${s6.g3_9_axis}",
+    "operation": "${s6.g3_9_operation}",
+    "targets": [
+     "${s6.g3_9_targets_0}"
+    ],
+    "name": "${s6.g3_9_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "diameter": "${s6.g3_10_diameter}",
+    "height": "${s6.g3_10_height}",
+    "base": [
+     "${s6.g3_10_base_0}",
+     "${s6.g3_10_base_1}",
+     "${s6.g3_10_base_2}"
+    ],
+    "axis": "${s6.g3_10_axis}",
+    "operation": "${s6.g3_10_operation}",
+    "targets": [
+     "${s6.g3_10_targets_0}"
+    ],
+    "name": "${s6.g3_10_name}"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "component": "${s6.g3_11_component}",
+    "part_number": "${s6.g3_11_part_number}",
+    "description": "${s6.g3_11_description}",
+    "material": "${s6.g3_11_material}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "when": "s.layout == \"3\"",
+   "params": {
+    "values": {
+     "part_number": "${s6.g3_12_values_part_number}",
+     "description": "${s6.g3_12_values_description}"
+    }
+   }
+  },
+  {
+   "command": "solid.box",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "length": "${s6.g4_0_length}",
+    "width": "${s6.g4_0_width}",
+    "height": "${s6.g4_0_height}",
+    "corner": [
+     "${s6.g4_0_corner_0}",
+     "${s6.g4_0_corner_1}",
+     "${s6.g4_0_corner_2}"
+    ],
+    "body_name": "${s6.g4_0_body_name}",
+    "name": "${s6.g4_0_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "diameter": "${s6.g4_1_diameter}",
+    "height": "${s6.g4_1_height}",
+    "base": [
+     "${s6.g4_1_base_0}",
+     "${s6.g4_1_base_1}",
+     "${s6.g4_1_base_2}"
+    ],
+    "axis": "${s6.g4_1_axis}",
+    "operation": "${s6.g4_1_operation}",
+    "targets": [
+     "${s6.g4_1_targets_0}"
+    ],
+    "name": "${s6.g4_1_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "diameter": "${s6.g4_2_diameter}",
+    "height": "${s6.g4_2_height}",
+    "base": [
+     "${s6.g4_2_base_0}",
+     "${s6.g4_2_base_1}",
+     "${s6.g4_2_base_2}"
+    ],
+    "axis": "${s6.g4_2_axis}",
+    "operation": "${s6.g4_2_operation}",
+    "targets": [
+     "${s6.g4_2_targets_0}"
+    ],
+    "name": "${s6.g4_2_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "diameter": "${s6.g4_3_diameter}",
+    "height": "${s6.g4_3_height}",
+    "base": [
+     "${s6.g4_3_base_0}",
+     "${s6.g4_3_base_1}",
+     "${s6.g4_3_base_2}"
+    ],
+    "axis": "${s6.g4_3_axis}",
+    "operation": "${s6.g4_3_operation}",
+    "targets": [
+     "${s6.g4_3_targets_0}"
+    ],
+    "name": "${s6.g4_3_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "diameter": "${s6.g4_4_diameter}",
+    "height": "${s6.g4_4_height}",
+    "base": [
+     "${s6.g4_4_base_0}",
+     "${s7.g4_4_base_1}",
+     "${s7.g4_4_base_2}"
+    ],
+    "axis": "${s7.g4_4_axis}",
+    "operation": "${s7.g4_4_operation}",
+    "targets": [
+     "${s7.g4_4_targets_0}"
+    ],
+    "name": "${s7.g4_4_name}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "diameter": "${s7.g4_5_diameter}",
+    "height": "${s7.g4_5_height}",
+    "base": [
+     "${s7.g4_5_base_0}",
+     "${s7.g4_5_base_1}",
+     "${s7.g4_5_base_2}"
+    ],
+    "axis": "${s7.g4_5_axis}",
+    "operation": "${s7.g4_5_operation}",
+    "targets": [
+     "${s7.g4_5_targets_0}"
+    ],
+    "name": "${s7.g4_5_name}"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "component": "${s7.g4_6_component}",
+    "part_number": "${s7.g4_6_part_number}",
+    "description": "${s7.g4_6_description}",
+    "material": "${s7.g4_6_material}"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "when": "s.layout == \"4\"",
+   "params": {
+    "values": {
+     "part_number": "${s7.g4_7_values_part_number}",
+     "description": "${s7.g4_7_values_description}"
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code}"
+ },
+ "checks": [
+  {
+   "code": "C-TEK6",
+   "dimensions": {
+    "d": 6.0,
+    "L": 20.0,
+    "B": 42.0,
+    "H": 25.0,
+    "h": 13.0,
+    "B1": 18.0,
+    "H1": 20.0,
+    "P": 30.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 5.5,
+    "d2": 9.5,
+    "depth": 11.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 22.0,
+    "L3": 3.5,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEK8S",
+   "dimensions": {
+    "d": 8.0,
+    "L": 23.0,
+    "B": 52.0,
+    "H": 32.0,
+    "h": 17.0,
+    "B1": 25.0,
+    "H1": 26.0,
+    "P": 38.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 12.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 26.0,
+    "L3": 4.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEK8",
+   "dimensions": {
+    "d": 8.0,
+    "L": 23.0,
+    "B": 52.0,
+    "H": 32.0,
+    "h": 17.0,
+    "B1": 25.0,
+    "H1": 26.0,
+    "P": 38.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 12.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 26.0,
+    "L3": 4.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEK10S",
+   "dimensions": {
+    "d": 10.0,
+    "L": 24.0,
+    "B": 70.0,
+    "H": 43.0,
+    "h": 25.0,
+    "B1": 36.0,
+    "H1": 24.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.5,
+    "L3": 6.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "C-TEK10",
+   "dimensions": {
+    "d": 10.0,
+    "L": 24.0,
+    "B": 70.0,
+    "H": 43.0,
+    "h": 25.0,
+    "B1": 36.0,
+    "H1": 24.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.5,
+    "L3": 6.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "C-TEK12",
+   "dimensions": {
+    "d": 12.0,
+    "L": 24.0,
+    "B": 70.0,
+    "H": 43.0,
+    "h": 25.0,
+    "B1": 36.0,
+    "H1": 24.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.5,
+    "L3": 6.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "C-TEK15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 25.0,
+    "B": 80.0,
+    "H": 49.0,
+    "h": 30.0,
+    "B1": 41.0,
+    "H1": 25.0,
+    "P": 60.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 36.0,
+    "L3": 5.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "C-TEK20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 42.0,
+    "B": 95.0,
+    "H": 58.0,
+    "h": 30.0,
+    "B1": 56.0,
+    "H1": 25.0,
+    "P": 75.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 50.0,
+    "L3": 10.0,
+    "L1": 10.0
+   }
+  },
+  {
+   "code": "C-TEF6",
+   "dimensions": {
+    "d": 6.0,
+    "L": 12.0,
+    "B": 42.0,
+    "H": 25.0,
+    "h": 13.0,
+    "B1": 18.0,
+    "H1": 20.0,
+    "P": 30.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 5.5,
+    "d2": 9.5,
+    "depth": 11.0,
+    "V": 17.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEF8",
+   "dimensions": {
+    "d": 6.0,
+    "L": 14.0,
+    "B": 52.0,
+    "H": 32.0,
+    "h": 17.0,
+    "B1": 25.0,
+    "H1": 26.0,
+    "P": 38.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 12.0,
+    "V": 17.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEF10",
+   "dimensions": {
+    "d": 8.0,
+    "L": 20.0,
+    "B": 70.0,
+    "H": 43.0,
+    "h": 25.0,
+    "B1": 36.0,
+    "H1": 24.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 22.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEF12",
+   "dimensions": {
+    "d": 10.0,
+    "L": 20.0,
+    "B": 70.0,
+    "H": 43.0,
+    "h": 25.0,
+    "B1": 36.0,
+    "H1": 24.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 26.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEF15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 20.0,
+    "B": 80.0,
+    "H": 49.0,
+    "h": 30.0,
+    "B1": 41.0,
+    "H1": 25.0,
+    "P": 60.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 32.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEF20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 26.0,
+    "B": 95.0,
+    "H": 58.0,
+    "h": 30.0,
+    "B1": 56.0,
+    "H1": 25.0,
+    "P": 75.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 0.0,
+    "depth": 0.0,
+    "V": 47.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TBK10",
+   "dimensions": {
+    "d": 10.0,
+    "L": 25.0,
+    "B": 60.0,
+    "H": 39.0,
+    "h": 22.0,
+    "B1": 34.0,
+    "H1": 32.5,
+    "P": 46.0,
+    "C1": 13.0,
+    "C2": 6.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 5.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.0,
+    "L3": 5.0,
+    "L1": 5.0
+   }
+  },
+  {
+   "code": "C-TBK12",
+   "dimensions": {
+    "d": 12.0,
+    "L": 25.0,
+    "B": 60.0,
+    "H": 43.0,
+    "h": 25.0,
+    "B1": 35.0,
+    "H1": 32.5,
+    "P": 46.0,
+    "C1": 13.0,
+    "C2": 6.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 1.5,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.0,
+    "L3": 5.0,
+    "L1": 5.0
+   }
+  },
+  {
+   "code": "C-TBK15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 27.0,
+    "B": 70.0,
+    "H": 48.0,
+    "h": 28.0,
+    "B1": 40.0,
+    "H1": 38.0,
+    "P": 54.0,
+    "C1": 15.0,
+    "C2": 6.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 6.5,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 32.0,
+    "L3": 6.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "C-TBK20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 35.0,
+    "B": 88.0,
+    "H": 60.0,
+    "h": 34.0,
+    "B1": 52.0,
+    "H1": 50.0,
+    "P": 70.0,
+    "C1": 19.0,
+    "C2": 8.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 8.5,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 43.0,
+    "L3": 8.0,
+    "L1": 8.0
+   }
+  },
+  {
+   "code": "C-TBK25",
+   "dimensions": {
+    "d": 25.0,
+    "L": 42.0,
+    "B": 106.0,
+    "H": 80.0,
+    "h": 48.0,
+    "B1": 64.0,
+    "H1": 70.0,
+    "P": 85.0,
+    "C1": 22.0,
+    "C2": 10.0,
+    "d1": 11.0,
+    "d2": 17.5,
+    "depth": 11.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 54.0,
+    "L3": 9.0,
+    "L1": 12.0
+   }
+  },
+  {
+   "code": "C-TBF10",
+   "dimensions": {
+    "d": 8.0,
+    "L": 20.0,
+    "B": 60.0,
+    "H": 39.0,
+    "h": 22.0,
+    "B1": 34.0,
+    "H1": 32.5,
+    "P": 46.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 5.0,
+    "V": 22.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TBF12",
+   "dimensions": {
+    "d": 10.0,
+    "L": 20.0,
+    "B": 60.0,
+    "H": 43.0,
+    "h": 25.0,
+    "B1": 35.0,
+    "H1": 32.5,
+    "P": 46.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 1.5,
+    "V": 26.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TBF15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 20.0,
+    "B": 70.0,
+    "H": 48.0,
+    "h": 28.0,
+    "B1": 40.0,
+    "H1": 38.0,
+    "P": 54.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 6.5,
+    "V": 32.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TBF20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 26.0,
+    "B": 88.0,
+    "H": 60.0,
+    "h": 34.0,
+    "B1": 52.0,
+    "H1": 50.0,
+    "P": 70.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 8.5,
+    "V": 47.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TBF25",
+   "dimensions": {
+    "d": 25.0,
+    "L": 30.0,
+    "B": 106.0,
+    "H": 80.0,
+    "h": 48.0,
+    "B1": 64.0,
+    "H1": 70.0,
+    "P": 85.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 17.5,
+    "depth": 11.0,
+    "V": 52.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TFK6",
+   "dimensions": {
+    "d": 6.0,
+    "L": 20.0,
+    "B": 28.0,
+    "H": 28.0,
+    "h": 14.0,
+    "B1": 28.0,
+    "H1": 28.0,
+    "P": 28.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 2.9,
+    "d2": 5.5,
+    "depth": 3.5,
+    "V": 0.0,
+    "D": 22.0,
+    "F": 13.0,
+    "flange": 7.0,
+    "L2": 22.0,
+    "L3": 3.5,
+    "L1": 5.5
+   }
+  },
+  {
+   "code": "C-TFK8S",
+   "dimensions": {
+    "d": 8.0,
+    "L": 23.0,
+    "B": 35.0,
+    "H": 35.0,
+    "h": 17.5,
+    "B1": 35.0,
+    "H1": 35.0,
+    "P": 35.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 3.4,
+    "d2": 6.5,
+    "depth": 4.0,
+    "V": 0.0,
+    "D": 28.0,
+    "F": 14.0,
+    "flange": 9.0,
+    "L2": 26.0,
+    "L3": 4.0,
+    "L1": 7.0
+   }
+  },
+  {
+   "code": "C-TFK8",
+   "dimensions": {
+    "d": 8.0,
+    "L": 23.0,
+    "B": 35.0,
+    "H": 35.0,
+    "h": 17.5,
+    "B1": 35.0,
+    "H1": 35.0,
+    "P": 35.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 3.4,
+    "d2": 6.5,
+    "depth": 4.0,
+    "V": 0.0,
+    "D": 28.0,
+    "F": 14.0,
+    "flange": 9.0,
+    "L2": 26.0,
+    "L3": 4.0,
+    "L1": 7.0
+   }
+  },
+  {
+   "code": "C-TFK10S",
+   "dimensions": {
+    "d": 10.0,
+    "L": 27.0,
+    "B": 42.0,
+    "H": 42.0,
+    "h": 21.0,
+    "B1": 42.0,
+    "H1": 42.0,
+    "P": 42.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 4.5,
+    "d2": 8.0,
+    "depth": 4.0,
+    "V": 0.0,
+    "D": 34.0,
+    "F": 17.0,
+    "flange": 10.0,
+    "L2": 29.5,
+    "L3": 5.0,
+    "L1": 7.5
+   }
+  },
+  {
+   "code": "C-TFK10",
+   "dimensions": {
+    "d": 10.0,
+    "L": 27.0,
+    "B": 42.0,
+    "H": 42.0,
+    "h": 21.0,
+    "B1": 42.0,
+    "H1": 42.0,
+    "P": 42.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 4.5,
+    "d2": 8.0,
+    "depth": 4.0,
+    "V": 0.0,
+    "D": 34.0,
+    "F": 17.0,
+    "flange": 10.0,
+    "L2": 29.5,
+    "L3": 5.0,
+    "L1": 7.5
+   }
+  },
+  {
+   "code": "C-TFK12",
+   "dimensions": {
+    "d": 12.0,
+    "L": 27.0,
+    "B": 44.0,
+    "H": 44.0,
+    "h": 22.0,
+    "B1": 44.0,
+    "H1": 44.0,
+    "P": 44.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 4.5,
+    "d2": 8.0,
+    "depth": 4.0,
+    "V": 0.0,
+    "D": 36.0,
+    "F": 17.0,
+    "flange": 10.0,
+    "L2": 29.5,
+    "L3": 5.0,
+    "L1": 7.5
+   }
+  },
+  {
+   "code": "C-TFK15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 32.0,
+    "B": 52.0,
+    "H": 52.0,
+    "h": 26.0,
+    "B1": 52.0,
+    "H1": 52.0,
+    "P": 50.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 5.5,
+    "d2": 9.5,
+    "depth": 6.0,
+    "V": 0.0,
+    "D": 40.0,
+    "F": 15.0,
+    "flange": 17.0,
+    "L2": 36.0,
+    "L3": 6.0,
+    "L1": 10.0
+   }
+  },
+  {
+   "code": "C-TFK20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 52.0,
+    "B": 68.0,
+    "H": 68.0,
+    "h": 34.0,
+    "B1": 68.0,
+    "H1": 68.0,
+    "P": 70.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 10.0,
+    "V": 0.0,
+    "D": 57.0,
+    "F": 22.0,
+    "flange": 30.0,
+    "L2": 50.0,
+    "L3": 6.0,
+    "L1": 8.0
+   }
+  },
+  {
+   "code": "C-TFK25",
+   "dimensions": {
+    "d": 25.0,
+    "L": 57.0,
+    "B": 79.0,
+    "H": 79.0,
+    "h": 39.5,
+    "B1": 79.0,
+    "H1": 79.0,
+    "P": 80.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 15.0,
+    "depth": 13.0,
+    "V": 0.0,
+    "D": 63.0,
+    "F": 27.0,
+    "flange": 30.0,
+    "L2": 60.0,
+    "L3": 10.0,
+    "L1": 13.0
+   }
+  },
+  {
+   "code": "C-TFF6",
+   "dimensions": {
+    "d": 6.0,
+    "L": 10.0,
+    "B": 28.0,
+    "H": 28.0,
+    "h": 14.0,
+    "B1": 28.0,
+    "H1": 28.0,
+    "P": 28.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 3.4,
+    "d2": 6.5,
+    "depth": 4.0,
+    "V": 17.0,
+    "D": 22.0,
+    "F": 4.0,
+    "flange": 6.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TFF10",
+   "dimensions": {
+    "d": 8.0,
+    "L": 12.0,
+    "B": 35.0,
+    "H": 35.0,
+    "h": 17.5,
+    "B1": 35.0,
+    "H1": 35.0,
+    "P": 35.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 3.4,
+    "d2": 6.5,
+    "depth": 4.0,
+    "V": 22.0,
+    "D": 28.0,
+    "F": 5.0,
+    "flange": 7.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TFF12",
+   "dimensions": {
+    "d": 10.0,
+    "L": 15.0,
+    "B": 42.0,
+    "H": 42.0,
+    "h": 21.0,
+    "B1": 42.0,
+    "H1": 42.0,
+    "P": 42.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 4.5,
+    "d2": 8.0,
+    "depth": 4.0,
+    "V": 26.0,
+    "D": 34.0,
+    "F": 8.0,
+    "flange": 7.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TFF15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 17.0,
+    "B": 52.0,
+    "H": 52.0,
+    "h": 26.0,
+    "B1": 52.0,
+    "H1": 52.0,
+    "P": 50.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 5.5,
+    "d2": 9.5,
+    "depth": 5.5,
+    "V": 32.0,
+    "D": 40.0,
+    "F": 8.0,
+    "flange": 9.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TFF20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 20.0,
+    "B": 68.0,
+    "H": 68.0,
+    "h": 34.0,
+    "B1": 68.0,
+    "H1": 68.0,
+    "P": 70.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 6.5,
+    "V": 47.0,
+    "D": 57.0,
+    "F": 9.0,
+    "flange": 11.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TFF25",
+   "dimensions": {
+    "d": 25.0,
+    "L": 24.0,
+    "B": 79.0,
+    "H": 79.0,
+    "h": 39.5,
+    "B1": 79.0,
+    "H1": 79.0,
+    "P": 80.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 8.5,
+    "V": 52.0,
+    "D": 63.0,
+    "F": 10.0,
+    "flange": 14.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLK6",
+   "dimensions": {
+    "d": 6.0,
+    "L": 20.0,
+    "B": 42.0,
+    "H": 22.0,
+    "h": 11.0,
+    "B1": 42.0,
+    "H1": 22.0,
+    "P": 30.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 5.5,
+    "d2": 9.5,
+    "depth": 12.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 22.0,
+    "L3": 3.5,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLK8S",
+   "dimensions": {
+    "d": 8.0,
+    "L": 23.0,
+    "B": 52.0,
+    "H": 28.0,
+    "h": 14.0,
+    "B1": 52.0,
+    "H1": 28.0,
+    "P": 38.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 15.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 26.0,
+    "L3": 4.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLK10S",
+   "dimensions": {
+    "d": 10.0,
+    "L": 24.0,
+    "B": 70.0,
+    "H": 36.0,
+    "h": 18.0,
+    "B1": 70.0,
+    "H1": 36.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 19.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.5,
+    "L3": 6.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "E-TLK10",
+   "dimensions": {
+    "d": 10.0,
+    "L": 24.0,
+    "B": 70.0,
+    "H": 36.0,
+    "h": 18.0,
+    "B1": 70.0,
+    "H1": 36.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 19.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.5,
+    "L3": 6.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "E-TLK12",
+   "dimensions": {
+    "d": 12.0,
+    "L": 24.0,
+    "B": 70.0,
+    "H": 36.0,
+    "h": 18.0,
+    "B1": 70.0,
+    "H1": 36.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 19.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 29.5,
+    "L3": 6.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "E-TLK15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 25.0,
+    "B": 80.0,
+    "H": 41.0,
+    "h": 21.0,
+    "B1": 80.0,
+    "H1": 41.0,
+    "P": 60.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 17.0,
+    "depth": 21.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 36.0,
+    "L3": 5.0,
+    "L1": 6.0
+   }
+  },
+  {
+   "code": "E-TLK20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 42.0,
+    "B": 95.0,
+    "H": 56.0,
+    "h": 28.0,
+    "B1": 95.0,
+    "H1": 56.0,
+    "P": 75.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 17.0,
+    "depth": 29.0,
+    "V": 0.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 50.0,
+    "L3": 10.0,
+    "L1": 10.0
+   }
+  },
+  {
+   "code": "E-TLF6",
+   "dimensions": {
+    "d": 6.0,
+    "L": 12.0,
+    "B": 42.0,
+    "H": 22.0,
+    "h": 11.0,
+    "B1": 42.0,
+    "H1": 22.0,
+    "P": 30.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 5.5,
+    "d2": 9.5,
+    "depth": 12.0,
+    "V": 17.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLF8",
+   "dimensions": {
+    "d": 6.0,
+    "L": 14.0,
+    "B": 52.0,
+    "H": 28.0,
+    "h": 14.0,
+    "B1": 52.0,
+    "H1": 28.0,
+    "P": 38.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 6.6,
+    "d2": 11.0,
+    "depth": 15.0,
+    "V": 17.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLF10",
+   "dimensions": {
+    "d": 8.0,
+    "L": 20.0,
+    "B": 70.0,
+    "H": 36.0,
+    "h": 18.0,
+    "B1": 70.0,
+    "H1": 36.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 19.0,
+    "V": 22.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLF12",
+   "dimensions": {
+    "d": 10.0,
+    "L": 20.0,
+    "B": 70.0,
+    "H": 36.0,
+    "h": 18.0,
+    "B1": 70.0,
+    "H1": 36.0,
+    "P": 52.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 9.0,
+    "d2": 14.0,
+    "depth": 19.0,
+    "V": 26.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLF15",
+   "dimensions": {
+    "d": 15.0,
+    "L": 20.0,
+    "B": 80.0,
+    "H": 41.0,
+    "h": 21.0,
+    "B1": 80.0,
+    "H1": 41.0,
+    "P": 60.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 17.0,
+    "depth": 21.0,
+    "V": 32.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "E-TLF20",
+   "dimensions": {
+    "d": 20.0,
+    "L": 26.0,
+    "B": 95.0,
+    "H": 56.0,
+    "h": 28.0,
+    "B1": 95.0,
+    "H1": 56.0,
+    "P": 75.0,
+    "C1": 0.0,
+    "C2": 0.0,
+    "d1": 11.0,
+    "d2": 17.0,
+    "depth": 29.0,
+    "V": 47.0,
+    "D": 0.0,
+    "F": 0.0,
+    "flange": 0.0,
+    "L2": 0.0,
+    "L3": 0.0,
+    "L1": 0.0
+   }
+  },
+  {
+   "code": "C-TEK12-SET",
+   "invalid": true,
+   "message_contains": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "code": "C-TFF8",
+   "invalid": true,
+   "message_contains": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "code": "E-TLK8",
+   "invalid": true,
+   "message_contains": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "code": "C-TBK6",
+   "invalid": true,
+   "message_contains": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  },
+  {
+   "code": "C-TEK12-P",
+   "invalid": true,
+   "message_contains": "Unsupported support-unit code or option; use a listed catalogue code without SET or alterations."
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.bss.support-unit",
+  "version": "0.1.0",
+  "sources_hash": "sha256:390b8b010c1ee97742ee92914617202be27eef3ac6f961356d161cbbdcff7c03",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

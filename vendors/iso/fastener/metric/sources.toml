@@ -1,0 +1,40 @@
+[meta]
+clean_room = "Only the supplied REYHER reference text and rendered catalogue pages; no vendor CAD or artwork."
+[[source]]
+id = "S1"
+catalogue = "REYHER Technical Information, 2019 EN edition"
+url = "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-EN_Technische_Informationen_ks.pdf"
+pages = "TI-6 to TI-8, TI-12, TI-14, TI-15, TI-62, TI-84, TI-157; supplied PDF page N is TI-N"
+kind = "labelled"
+
+[[dimension]]
+id = 1
+item = "fasteners.csv"
+value = "See data/fasteners.csv"
+source = ["S1"]
+page = "TI-12; TI-14; TI-15; TI-62"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "washers.csv"
+value = "See data/washers.csv"
+source = ["S1"]
+page = "TI-84"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "lengths.csv"
+value = "See data/lengths.csv"
+source = ["S1"]
+page = "TI-12; TI-14; TI-15"
+status = "approximate"
+
+[[dimension]]
+id = 4
+item = "appearance.csv"
+value = "See data/appearance.csv"
+source = ["S1"]
+page = "TI-12; TI-14; TI-15; TI-62"
+status = "approximate"

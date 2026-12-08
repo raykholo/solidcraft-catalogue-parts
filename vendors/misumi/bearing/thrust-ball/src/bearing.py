@@ -11,7 +11,10 @@ def rows():
             except ValueError: pass
         out.append(r)
     return out
-def support(r): return SimpleNamespace(**r)
+def support(r):
+    part = SimpleNamespace(**r)
+    part.description = description(part)
+    return part
 def parse(code):
     code=code.strip().upper()
     for r in rows():

@@ -37,4 +37,32 @@ def check(s,sc,out):
     rodend=next(b for b in bodies if b['name']=='Rod end')
     r.num('front face to rod end',d['nose'],rodend['bbox']['max'][2],0.005,'S1 '+d['page'])
     r.num('pilot starts at front datum',0,next(b for b in bodies if b['name']=='Pilot')['bbox']['min'][2],0.005,'S1 '+d['page'])
+    from .cylinder import SENSOR
+    switches=[b for b in bodies if b['name'].startswith('Sensor ')]
+    r.eq('sensor count',s.sensors,len(switches),'S2 '+SENSOR['page'])
+    for switch in switches:
+        for axis,key in enumerate(('width','height','length')):
+            r.num(switch['name']+' '+key,float(SENSOR[key]),extent(switch,axis),0.005,'S2 '+SENSOR['page'])
+    from .cylinder import motor_geometry,FOLD
+    x,y,z,m=motor_geometry(s)
+    mount=next(b for b in bodies if b['name']=='Motor mount')
+    measured=run_measure(sc,[{'command':'model.faces','params':{'body':'Motor mount'}}],out,slug(s.code)+'-motor')[0]
+    bores=[f['cylinder'] for f in measured['faces'] if f.get('cylinder')]
+    r.true('motor locating bore diameter',any(abs(c['radius']*2-float(m['bore']))<0.005 for c in bores),'S2 '+m['page'])
+    pitch=float(m['pcd'])/sqrt(2)
+    for dx in (-1,1):
+        for dy in (-1,1):
+            r.true(f'motor bolt circle {dx} {dy}',any(abs(c['origin'][0]-x-dx*pitch/2)<0.005 and abs(c['origin'][1]-y-dy*pitch/2)<0.005 and abs(c['radius']*2-float(m['thread']))<0.005 for c in bores),'S2 '+m['page'])
+    if s.direction!='BC':
+        cover=next(b for b in bodies if b['name']=='Belt cover')
+        key='side_span' if s.direction in ('BL','BR') else 'down_span'
+        axis=0 if s.direction in ('BL','BR') else 1
+        r.num('folded cover '+key,FOLD[key],extent(cover,axis),0.005,'S1 '+d['page'])
+        if FOLD['bracket_pitch']:
+            measured=run_measure(sc,[{'command':'model.faces','params':{'body':'Belt cover'}}],out,slug(s.code)+'-belt')[0]
+            holes=[f['cylinder'] for f in measured['faces'] if f.get('cylinder')]
+            for dx in (-1,1):
+                for dy in (-1,1):
+                    r.true(f'belt bracket thread {dx} {dy}',any(abs(c['origin'][0]-dx*FOLD['bracket_pitch']/2)<0.005 and abs(c['origin'][1]-dy*FOLD['bracket_pitch']/2)<0.005 and abs(c['radius']*2-FOLD['bracket_thread'])<0.005 for c in holes),'S1 '+d['page'])
+        if axis==0: r.num('folded cover height',FOLD['side_height'],extent(cover,1),0.005,'S1 '+d['page'])
     return r

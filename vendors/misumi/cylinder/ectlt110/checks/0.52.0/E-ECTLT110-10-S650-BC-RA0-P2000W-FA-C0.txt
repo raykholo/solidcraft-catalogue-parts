@@ -18,4 +18,10 @@ PASS  flange_thickness                         spec         5  got     5.0000  +
 PASS  axis height above reference surface      spec        55  got    55.0000  +-0.005  [S1 p.108 (printed 01-071)]
 PASS  front face to rod end                    spec       127  got   127.0000  +-0.005  [S1 p.108 (printed 01-071)]
 PASS  pilot starts at front datum              spec         0  got     0.0000  +-0.005  [S1 p.108 (printed 01-071)]
-19/19 passed
+PASS  sensor count                             spec         0  got          0           [S2 p.109]
+PASS  motor locating bore diameter             spec       yes  got        yes           [S2 p.109]
+PASS  motor bolt circle -1 -1                  spec       yes  got        yes           [S2 p.109]
+PASS  motor bolt circle -1 1                   spec       yes  got        yes           [S2 p.109]
+PASS  motor bolt circle 1 -1                   spec       yes  got        yes           [S2 p.109]
+PASS  motor bolt circle 1 1                    spec       yes  got        yes           [S2 p.109]
+25/25 passed

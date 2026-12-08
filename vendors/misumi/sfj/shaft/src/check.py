@@ -16,9 +16,14 @@ def _planes(faces, axis):
     return out
 
 def _src(s):
+    if s.family == "AT":
+        return "S31"
     return "S8" if s.family in ("straight", "T") else "S30"
 
 def check(s, sc, out):
+    if s.external:
+        from .thread_check import check as threaded_check
+        return threaded_check(s, sc, out, measure=run_measure)
     D, L = s.D, s.L
     page = sh.FAM_PAGE[s.family]
     S = _src(s)
@@ -67,7 +72,7 @@ def check(s, sc, out):
         if s.T:
             R.true(f"right step end face at x = {L + s.T:g}", any(abs(x - L - s.T) < 0.005 for x in xs), f"S30 p.{page} T")
     for t in s.taps:
-        sel = [x for x in th if x["designation"] == f"M{t['M']:g}"]
+        sel = [x for x in th if x["designation"] == t.get("designation", f"M{t['M']:g}")]
         spans = []
         for x in sel:
             a = x["axis"][0]

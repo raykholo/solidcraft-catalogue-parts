@@ -16,3 +16,21 @@ E-PSFPG8-900-F4-P6-M3-SC0	CodeError: overall length (Y) = 904 mm exceeds the max
 E-PSFPG8-200-F4-P6-M3	CodeError: E-PSFPG8 needs its wrench flat position SC after the thread, e.g. ...-SC0 (p.437 ordering example)
 E-PSFPG16-300-F8-P14-M6-SC5-LKC	CodeError: LKC is not applicable when D - P <= 2 (D16, P14; p.437)
 E-PSFPH8-200-F5-P6-M3-SC0	CodeError: both ends stepped: the right step length T follows M, e.g. E-PSFPH8-200-F4-P6-M3-T4-SC0
+E-SFAT6-19-M3	CodeError: length 19 mm outside 20-150 mm for E-SFAT6 (p.460 table)
+E-SFAT6-20-M4	CodeError: M4 is not offered for D6 (coarse selection p.460: M3)
+E-SFAT20-150-M12-LKC	CodeError: LKC requires L < 150 mm (p.460)
+E-SFAT6-40-M3-SC0	CodeError: alteration SC is not offered for E-SFAT (p.460); offered: LKC
+E-PSFAN4-200-F7-B1-P3	CodeError: B requires pitch x 3 <= B <= F minus the catalogue thread relief allowance, or B0
+E-PSFAS6-200-F8-B5-P5	CodeError: this threaded family requires SC<position>
+E-PSAFS8-200-F4-M6-SC0	CodeError: undercut requires 5 <= F <= M x 3 and F - g >= pitch x 3
+E-PSFAD4-200-F6-B4-P3-N3	CodeError: N3 not offered for D4
+E-PSFAQ3-100-B20	CodeError: B outside equal-diameter thread length range
+E-PSFAN12-100-F12-B6-P8-KC10-G10	NotModelled: KC keyway section dimensions are not printed on these pages; no inferred keyway geometry
+E-PSFAN12-100-F12-B6-PMC8	NotModelled: fine-thread alteration requires the pitch selection table referenced at printed page 04-046, absent from the supplied pages
+E-PSFAD5-100-F8-B5-P3-N2.6	NotModelled: N2.6: pitch not printed in the supplied catalogue pages
+E-PSSFTN6-100-F8-B5-P4-J10	CodeError: J outside catalogue range or L - J < 20
+E-SFAT10-60-MSC8	CodeError: MSC thread not offered for this short shaft diameter (p.460)
+E-PSFAN12-100-F12-B6-P8-RC20-WRC50-Y20	CodeError: RC and WRC cannot be combined or repeated
+E-PSFAN12-100-F12-B6-P8-FC40-E20	CodeError: FC/WFC must not exceed 3 x D for this family
+E-PSFAQ12-100-B20-LKC	CodeError: LKC is not offered for equal-diameter threaded shafts
+E-PSFAQ12-100-B20-SC1	CodeError: SC/WSC/X positions are zero or at least 2 on equal-diameter threaded shafts

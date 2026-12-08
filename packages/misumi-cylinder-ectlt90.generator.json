@@ -1,0 +1,1134 @@
+{
+ "format": "solidcraft-generator/1",
+ "min_solidcraft": "0.53.0",
+ "id": "misumi-cylinder-ectlt90",
+ "name": "MISUMI Economy electric cylinder E-ECTLT90",
+ "description": "MISUMI Economy electric cylinder E-ECTLT90. Part of the catalogue-parts library; not made, endorsed or checked by the manufacturer, no manufacturer CAD, logo or photo used.",
+ "license": "Apache-2.0",
+ "author": "raykholo",
+ "guarantee": "checked",
+ "provenance": "Generated from the catalogue generator misumi.cylinder.ectlt90 0.2.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Belt cover contour, axial thickness, motor plate outline and motor position (appearance, approximate); Sensor contours and adjustable placement (appearance, approximate); Body envelope (appearance, approximate): extrusion grooves, end-cap transitions and edge rounds omitted; Internals, seals and fasteners omitted (appearance, approximate); Thread helices omitted; mounting threads use nominal cylinders; Motor sold separately: no motor envelope dimensions published on these pages; Accessory mountings and reducers are not implemented",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "MISUMI FA Economy series Products Catalog 2025, E-ECTLT90",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page106.html (page image files/mobile/106.jpg)",
+   "pages": "p.106 (printed 01-069)"
+  },
+  {
+   "id": "S2",
+   "title": "MISUMI FA Economy series Products Catalog 2025, E-ECTLT90",
+   "url": "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page107.html (page image files/mobile/107.jpg)",
+   "pages": "p.107 (printed 01-070)"
+  }
+ ],
+ "declares": {
+  "labels": [
+   "Electric cylinder",
+   "E-ECTLT90"
+  ],
+  "keywords": [
+   "electric cylinder",
+   "linear actuator",
+   "ball screw"
+  ],
+  "vendor": "MISUMI",
+  "matches": [
+   {
+    "id": "ectlt90",
+    "generator": "ectlt90",
+    "pattern": "^E-ECTLT90-(?P<lead>\\d{2})-S(?P<stroke>\\d+)-(?P<direction>BC|RC|BL|BR|BM)-(?P<reducer>RA0|RA3|RA5)-(?P<motor>[PM]\\d+W|Z)-(?P<mount>NA|FA|HA|GD)-C(?P<sensors>[0-3])$",
+    "flags": "i",
+    "confidence": "exact",
+    "params": {
+     "stroke_mm": "{stroke}"
+    },
+    "examples": [
+     "E-ECTLT90-10-S100-BC-RA0-P1000W-FA-C0"
+    ],
+    "negative": [
+     "E-ECTLT90",
+     "E-ECTLT90-10",
+     "E-DFAS01P"
+    ]
+   }
+  ]
+ },
+ "grammar": {
+  "alternatives": [
+   [
+    {
+     "lit": "E-ECTLT90-"
+    },
+    {
+     "field": "lead",
+     "enum": [
+      "05",
+      "10",
+      "20"
+     ]
+    },
+    {
+     "lit": "-S"
+    },
+    {
+     "field": "stroke",
+     "enum": [
+      "50",
+      "100",
+      "150",
+      "200",
+      "250",
+      "300",
+      "350",
+      "400",
+      "450",
+      "500",
+      "550",
+      "600",
+      "650",
+      "700",
+      "750",
+      "800",
+      "850",
+      "900",
+      "950",
+      "1000"
+     ]
+    },
+    {
+     "lit": "-"
+    },
+    {
+     "field": "direction",
+     "enum": [
+      "BC",
+      "RC"
+     ]
+    },
+    {
+     "lit": "-RA0-"
+    },
+    {
+     "field": "motor",
+     "enum": [
+      "P1000W",
+      "P1500W",
+      "M1000W",
+      "M1500W"
+     ]
+    },
+    {
+     "lit": "-FA-C"
+    },
+    {
+     "field": "sensors",
+     "enum": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
+    }
+   ]
+  ],
+  "refuse": "Unsupported catalogue configuration; reducers and accessories are not modelled"
+ },
+ "tables": {
+  "v0": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,404,S2,p.106 (printed 01-069),needs_review\n50,RC,356,S2,p.106 (printed 01-069),needs_review\n100,BC,454,S2,p.106 (printed 01-069),needs_review\n100,RC,406,S2,p.106 (printed 01-069),needs_review\n150,BC,504,S2,p.106 (printed 01-069),needs_review\n150,RC,456,S2,p.106 (printed 01-069),needs_review\n200,BC,554,S2,p.106 (printed 01-069),needs_review\n200,RC,506,S2,p.106 (printed 01-069),needs_review\n250,BC,604,S2,p.106 (printed 01-069),needs_review\n250,RC,556,S2,p.106 (printed 01-069),needs_review\n300,BC,654,S2,p.106 (printed 01-069),needs_review\n300,RC,606,S2,p.106 (printed 01-069),needs_review\n350,BC,704,S2,p.106 (printed 01-069),needs_review\n350,RC,656,S2,p.106 (printed 01-069),needs_review\n400,BC,754,S2,p.106 (printed 01-069),needs_review\n400,RC,706,S2,p.106 (printed 01-069),needs_review\n450,BC,804,S2,p.106 (printed 01-069),needs_review\n450,RC,756,S2,p.106 (printed 01-069),needs_review\n500,BC,854,S2,p.106 (printed 01-069),needs_review\n500,RC,806,S2,p.106 (printed 01-069),needs_review\n550,BC,904,S2,p.106 (printed 01-069),needs_review\n550,RC,856,S2,p.106 (printed 01-069),needs_review\n600,BC,954,S2,p.106 (printed 01-069),needs_review\n600,RC,906,S2,p.106 (printed 01-069),needs_review\n650,BC,1004,S2,p.106 (printed 01-069),needs_review\n650,RC,956,S2,p.106 (printed 01-069),needs_review\n700,BC,1054,S2,p.106 (printed 01-069),needs_review\n700,RC,1006,S2,p.106 (printed 01-069),needs_review\n750,BC,1104,S2,p.106 (printed 01-069),needs_review\n750,RC,1056,S2,p.106 (printed 01-069),needs_review\n800,BC,1154,S2,p.106 (printed 01-069),needs_review\n800,RC,1106,S2,p.106 (printed 01-069),needs_review\n850,BC,1204,S2,p.106 (printed 01-069),needs_review\n850,RC,1156,S2,p.106 (printed 01-069),needs_review\n900,BC,1254,S2,p.106 (printed 01-069),needs_review\n900,RC,1206,S2,p.106 (printed 01-069),needs_review\n950,BC,1304,S2,p.106 (printed 01-069),needs_review\n950,RC,1256,S2,p.106 (printed 01-069),needs_review\n1000,BC,1354,S2,p.106 (printed 01-069),needs_review\n1000,RC,1306,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v1": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-404,S2,p.106 (printed 01-069),needs_review\n50,RC,-356,S2,p.106 (printed 01-069),needs_review\n100,BC,-454,S2,p.106 (printed 01-069),needs_review\n100,RC,-406,S2,p.106 (printed 01-069),needs_review\n150,BC,-504,S2,p.106 (printed 01-069),needs_review\n150,RC,-456,S2,p.106 (printed 01-069),needs_review\n200,BC,-554,S2,p.106 (printed 01-069),needs_review\n200,RC,-506,S2,p.106 (printed 01-069),needs_review\n250,BC,-604,S2,p.106 (printed 01-069),needs_review\n250,RC,-556,S2,p.106 (printed 01-069),needs_review\n300,BC,-654,S2,p.106 (printed 01-069),needs_review\n300,RC,-606,S2,p.106 (printed 01-069),needs_review\n350,BC,-704,S2,p.106 (printed 01-069),needs_review\n350,RC,-656,S2,p.106 (printed 01-069),needs_review\n400,BC,-754,S2,p.106 (printed 01-069),needs_review\n400,RC,-706,S2,p.106 (printed 01-069),needs_review\n450,BC,-804,S2,p.106 (printed 01-069),needs_review\n450,RC,-756,S2,p.106 (printed 01-069),needs_review\n500,BC,-854,S2,p.106 (printed 01-069),needs_review\n500,RC,-806,S2,p.106 (printed 01-069),needs_review\n550,BC,-904,S2,p.106 (printed 01-069),needs_review\n550,RC,-856,S2,p.106 (printed 01-069),needs_review\n600,BC,-954,S2,p.106 (printed 01-069),needs_review\n600,RC,-906,S2,p.106 (printed 01-069),needs_review\n650,BC,-1004,S2,p.106 (printed 01-069),needs_review\n650,RC,-956,S2,p.106 (printed 01-069),needs_review\n700,BC,-1054,S2,p.106 (printed 01-069),needs_review\n700,RC,-1006,S2,p.106 (printed 01-069),needs_review\n750,BC,-1104,S2,p.106 (printed 01-069),needs_review\n750,RC,-1056,S2,p.106 (printed 01-069),needs_review\n800,BC,-1154,S2,p.106 (printed 01-069),needs_review\n800,RC,-1106,S2,p.106 (printed 01-069),needs_review\n850,BC,-1204,S2,p.106 (printed 01-069),needs_review\n850,RC,-1156,S2,p.106 (printed 01-069),needs_review\n900,BC,-1254,S2,p.106 (printed 01-069),needs_review\n900,RC,-1206,S2,p.106 (printed 01-069),needs_review\n950,BC,-1304,S2,p.106 (printed 01-069),needs_review\n950,RC,-1256,S2,p.106 (printed 01-069),needs_review\n1000,BC,-1354,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1306,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v2": {
+   "columns": {
+    "stroke": "text",
+    "sensors": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "sensors",
+    "direction"
+   ],
+   "csv": "stroke,sensors,direction,value,source,page,status\n50,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n50,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n50,1,BC,-303,S2,p.106 (printed 01-069),needs_review\n50,1,RC,-267,S2,p.106 (printed 01-069),needs_review\n50,2,BC,-303,S2,p.106 (printed 01-069),needs_review\n50,2,RC,-267,S2,p.106 (printed 01-069),needs_review\n50,3,BC,-303,S2,p.106 (printed 01-069),needs_review\n50,3,RC,-267,S2,p.106 (printed 01-069),needs_review\n100,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n100,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n100,1,BC,-340.5,S2,p.106 (printed 01-069),needs_review\n100,1,RC,-304.5,S2,p.106 (printed 01-069),needs_review\n100,2,BC,-340.5,S2,p.106 (printed 01-069),needs_review\n100,2,RC,-304.5,S2,p.106 (printed 01-069),needs_review\n100,3,BC,-340.5,S2,p.106 (printed 01-069),needs_review\n100,3,RC,-304.5,S2,p.106 (printed 01-069),needs_review\n150,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n150,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n150,1,BC,-378,S2,p.106 (printed 01-069),needs_review\n150,1,RC,-342,S2,p.106 (printed 01-069),needs_review\n150,2,BC,-378,S2,p.106 (printed 01-069),needs_review\n150,2,RC,-342,S2,p.106 (printed 01-069),needs_review\n150,3,BC,-378,S2,p.106 (printed 01-069),needs_review\n150,3,RC,-342,S2,p.106 (printed 01-069),needs_review\n200,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n200,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n200,1,BC,-415.5,S2,p.106 (printed 01-069),needs_review\n200,1,RC,-379.5,S2,p.106 (printed 01-069),needs_review\n200,2,BC,-415.5,S2,p.106 (printed 01-069),needs_review\n200,2,RC,-379.5,S2,p.106 (printed 01-069),needs_review\n200,3,BC,-415.5,S2,p.106 (printed 01-069),needs_review\n200,3,RC,-379.5,S2,p.106 (printed 01-069),needs_review\n250,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n250,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n250,1,BC,-453,S2,p.106 (printed 01-069),needs_review\n250,1,RC,-417,S2,p.106 (printed 01-069),needs_review\n250,2,BC,-453,S2,p.106 (printed 01-069),needs_review\n250,2,RC,-417,S2,p.106 (printed 01-069),needs_review\n250,3,BC,-453,S2,p.106 (printed 01-069),needs_review\n250,3,RC,-417,S2,p.106 (printed 01-069),needs_review\n300,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n300,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n300,1,BC,-490.5,S2,p.106 (printed 01-069),needs_review\n300,1,RC,-454.5,S2,p.106 (printed 01-069),needs_review\n300,2,BC,-490.5,S2,p.106 (printed 01-069),needs_review\n300,2,RC,-454.5,S2,p.106 (printed 01-069),needs_review\n300,3,BC,-490.5,S2,p.106 (printed 01-069),needs_review\n300,3,RC,-454.5,S2,p.106 (printed 01-069),needs_review\n350,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n350,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n350,1,BC,-528,S2,p.106 (printed 01-069),needs_review\n350,1,RC,-492,S2,p.106 (printed 01-069),needs_review\n350,2,BC,-528,S2,p.106 (printed 01-069),needs_review\n350,2,RC,-492,S2,p.106 (printed 01-069),needs_review\n350,3,BC,-528,S2,p.106 (printed 01-069),needs_review\n350,3,RC,-492,S2,p.106 (printed 01-069),needs_review\n400,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n400,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n400,1,BC,-565.5,S2,p.106 (printed 01-069),needs_review\n400,1,RC,-529.5,S2,p.106 (printed 01-069),needs_review\n400,2,BC,-565.5,S2,p.106 (printed 01-069),needs_review\n400,2,RC,-529.5,S2,p.106 (printed 01-069),needs_review\n400,3,BC,-565.5,S2,p.106 (printed 01-069),needs_review\n400,3,RC,-529.5,S2,p.106 (printed 01-069),needs_review\n450,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n450,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n450,1,BC,-603,S2,p.106 (printed 01-069),needs_review\n450,1,RC,-567,S2,p.106 (printed 01-069),needs_review\n450,2,BC,-603,S2,p.106 (printed 01-069),needs_review\n450,2,RC,-567,S2,p.106 (printed 01-069),needs_review\n450,3,BC,-603,S2,p.106 (printed 01-069),needs_review\n450,3,RC,-567,S2,p.106 (printed 01-069),needs_review\n500,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n500,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n500,1,BC,-640.5,S2,p.106 (printed 01-069),needs_review\n500,1,RC,-604.5,S2,p.106 (printed 01-069),needs_review\n500,2,BC,-640.5,S2,p.106 (printed 01-069),needs_review\n500,2,RC,-604.5,S2,p.106 (printed 01-069),needs_review\n500,3,BC,-640.5,S2,p.106 (printed 01-069),needs_review\n500,3,RC,-604.5,S2,p.106 (printed 01-069),needs_review\n550,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n550,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n550,1,BC,-678,S2,p.106 (printed 01-069),needs_review\n550,1,RC,-642,S2,p.106 (printed 01-069),needs_review\n550,2,BC,-678,S2,p.106 (printed 01-069),needs_review\n550,2,RC,-642,S2,p.106 (printed 01-069),needs_review\n550,3,BC,-678,S2,p.106 (printed 01-069),needs_review\n550,3,RC,-642,S2,p.106 (printed 01-069),needs_review\n600,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n600,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n600,1,BC,-715.5,S2,p.106 (printed 01-069),needs_review\n600,1,RC,-679.5,S2,p.106 (printed 01-069),needs_review\n600,2,BC,-715.5,S2,p.106 (printed 01-069),needs_review\n600,2,RC,-679.5,S2,p.106 (printed 01-069),needs_review\n600,3,BC,-715.5,S2,p.106 (printed 01-069),needs_review\n600,3,RC,-679.5,S2,p.106 (printed 01-069),needs_review\n650,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n650,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n650,1,BC,-753,S2,p.106 (printed 01-069),needs_review\n650,1,RC,-717,S2,p.106 (printed 01-069),needs_review\n650,2,BC,-753,S2,p.106 (printed 01-069),needs_review\n650,2,RC,-717,S2,p.106 (printed 01-069),needs_review\n650,3,BC,-753,S2,p.106 (printed 01-069),needs_review\n650,3,RC,-717,S2,p.106 (printed 01-069),needs_review\n700,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n700,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n700,1,BC,-790.5,S2,p.106 (printed 01-069),needs_review\n700,1,RC,-754.5,S2,p.106 (printed 01-069),needs_review\n700,2,BC,-790.5,S2,p.106 (printed 01-069),needs_review\n700,2,RC,-754.5,S2,p.106 (printed 01-069),needs_review\n700,3,BC,-790.5,S2,p.106 (printed 01-069),needs_review\n700,3,RC,-754.5,S2,p.106 (printed 01-069),needs_review\n750,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n750,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n750,1,BC,-828,S2,p.106 (printed 01-069),needs_review\n750,1,RC,-792,S2,p.106 (printed 01-069),needs_review\n750,2,BC,-828,S2,p.106 (printed 01-069),needs_review\n750,2,RC,-792,S2,p.106 (printed 01-069),needs_review\n750,3,BC,-828,S2,p.106 (printed 01-069),needs_review\n750,3,RC,-792,S2,p.106 (printed 01-069),needs_review\n800,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n800,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n800,1,BC,-865.5,S2,p.106 (printed 01-069),needs_review\n800,1,RC,-829.5,S2,p.106 (printed 01-069),needs_review\n800,2,BC,-865.5,S2,p.106 (printed 01-069),needs_review\n800,2,RC,-829.5,S2,p.106 (printed 01-069),needs_review\n800,3,BC,-865.5,S2,p.106 (printed 01-069),needs_review\n800,3,RC,-829.5,S2,p.106 (printed 01-069),needs_review\n850,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n850,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n850,1,BC,-903,S2,p.106 (printed 01-069),needs_review\n850,1,RC,-867,S2,p.106 (printed 01-069),needs_review\n850,2,BC,-903,S2,p.106 (printed 01-069),needs_review\n850,2,RC,-867,S2,p.106 (printed 01-069),needs_review\n850,3,BC,-903,S2,p.106 (printed 01-069),needs_review\n850,3,RC,-867,S2,p.106 (printed 01-069),needs_review\n900,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n900,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n900,1,BC,-940.5,S2,p.106 (printed 01-069),needs_review\n900,1,RC,-904.5,S2,p.106 (printed 01-069),needs_review\n900,2,BC,-940.5,S2,p.106 (printed 01-069),needs_review\n900,2,RC,-904.5,S2,p.106 (printed 01-069),needs_review\n900,3,BC,-940.5,S2,p.106 (printed 01-069),needs_review\n900,3,RC,-904.5,S2,p.106 (printed 01-069),needs_review\n950,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n950,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n950,1,BC,-978,S2,p.106 (printed 01-069),needs_review\n950,1,RC,-942,S2,p.106 (printed 01-069),needs_review\n950,2,BC,-978,S2,p.106 (printed 01-069),needs_review\n950,2,RC,-942,S2,p.106 (printed 01-069),needs_review\n950,3,BC,-978,S2,p.106 (printed 01-069),needs_review\n950,3,RC,-942,S2,p.106 (printed 01-069),needs_review\n1000,0,BC,-303,S2,p.106 (printed 01-069),needs_review\n1000,0,RC,-303,S2,p.106 (printed 01-069),needs_review\n1000,1,BC,-1015.5,S2,p.106 (printed 01-069),needs_review\n1000,1,RC,-979.5,S2,p.106 (printed 01-069),needs_review\n1000,2,BC,-1015.5,S2,p.106 (printed 01-069),needs_review\n1000,2,RC,-979.5,S2,p.106 (printed 01-069),needs_review\n1000,3,BC,-1015.5,S2,p.106 (printed 01-069),needs_review\n1000,3,RC,-979.5,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v3": {
+   "columns": {
+    "sensors": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "sensors"
+   ],
+   "csv": "sensors,value,source,page,status\n0,0,S2,p.106 (printed 01-069),needs_review\n1,1,S2,p.106 (printed 01-069),needs_review\n2,1,S2,p.106 (printed 01-069),needs_review\n3,1,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v4": {
+   "columns": {
+    "stroke": "text",
+    "sensors": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "sensors",
+    "direction"
+   ],
+   "csv": "stroke,sensors,direction,value,source,page,status\n50,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n50,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n50,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n50,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n50,2,BC,-202,S2,p.106 (printed 01-069),needs_review\n50,2,RC,-178,S2,p.106 (printed 01-069),needs_review\n50,3,BC,-202,S2,p.106 (printed 01-069),needs_review\n50,3,RC,-178,S2,p.106 (printed 01-069),needs_review\n100,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n100,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n100,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n100,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n100,2,BC,-227,S2,p.106 (printed 01-069),needs_review\n100,2,RC,-203,S2,p.106 (printed 01-069),needs_review\n100,3,BC,-227,S2,p.106 (printed 01-069),needs_review\n100,3,RC,-203,S2,p.106 (printed 01-069),needs_review\n150,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n150,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n150,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n150,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n150,2,BC,-252,S2,p.106 (printed 01-069),needs_review\n150,2,RC,-228,S2,p.106 (printed 01-069),needs_review\n150,3,BC,-252,S2,p.106 (printed 01-069),needs_review\n150,3,RC,-228,S2,p.106 (printed 01-069),needs_review\n200,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n200,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n200,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n200,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n200,2,BC,-277,S2,p.106 (printed 01-069),needs_review\n200,2,RC,-253,S2,p.106 (printed 01-069),needs_review\n200,3,BC,-277,S2,p.106 (printed 01-069),needs_review\n200,3,RC,-253,S2,p.106 (printed 01-069),needs_review\n250,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n250,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n250,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n250,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n250,2,BC,-302,S2,p.106 (printed 01-069),needs_review\n250,2,RC,-278,S2,p.106 (printed 01-069),needs_review\n250,3,BC,-302,S2,p.106 (printed 01-069),needs_review\n250,3,RC,-278,S2,p.106 (printed 01-069),needs_review\n300,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n300,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n300,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n300,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n300,2,BC,-327,S2,p.106 (printed 01-069),needs_review\n300,2,RC,-303,S2,p.106 (printed 01-069),needs_review\n300,3,BC,-327,S2,p.106 (printed 01-069),needs_review\n300,3,RC,-303,S2,p.106 (printed 01-069),needs_review\n350,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n350,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n350,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n350,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n350,2,BC,-352,S2,p.106 (printed 01-069),needs_review\n350,2,RC,-328,S2,p.106 (printed 01-069),needs_review\n350,3,BC,-352,S2,p.106 (printed 01-069),needs_review\n350,3,RC,-328,S2,p.106 (printed 01-069),needs_review\n400,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n400,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n400,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n400,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n400,2,BC,-377,S2,p.106 (printed 01-069),needs_review\n400,2,RC,-353,S2,p.106 (printed 01-069),needs_review\n400,3,BC,-377,S2,p.106 (printed 01-069),needs_review\n400,3,RC,-353,S2,p.106 (printed 01-069),needs_review\n450,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n450,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n450,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n450,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n450,2,BC,-402,S2,p.106 (printed 01-069),needs_review\n450,2,RC,-378,S2,p.106 (printed 01-069),needs_review\n450,3,BC,-402,S2,p.106 (printed 01-069),needs_review\n450,3,RC,-378,S2,p.106 (printed 01-069),needs_review\n500,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n500,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n500,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n500,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n500,2,BC,-427,S2,p.106 (printed 01-069),needs_review\n500,2,RC,-403,S2,p.106 (printed 01-069),needs_review\n500,3,BC,-427,S2,p.106 (printed 01-069),needs_review\n500,3,RC,-403,S2,p.106 (printed 01-069),needs_review\n550,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n550,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n550,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n550,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n550,2,BC,-452,S2,p.106 (printed 01-069),needs_review\n550,2,RC,-428,S2,p.106 (printed 01-069),needs_review\n550,3,BC,-452,S2,p.106 (printed 01-069),needs_review\n550,3,RC,-428,S2,p.106 (printed 01-069),needs_review\n600,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n600,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n600,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n600,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n600,2,BC,-477,S2,p.106 (printed 01-069),needs_review\n600,2,RC,-453,S2,p.106 (printed 01-069),needs_review\n600,3,BC,-477,S2,p.106 (printed 01-069),needs_review\n600,3,RC,-453,S2,p.106 (printed 01-069),needs_review\n650,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n650,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n650,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n650,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n650,2,BC,-502,S2,p.106 (printed 01-069),needs_review\n650,2,RC,-478,S2,p.106 (printed 01-069),needs_review\n650,3,BC,-502,S2,p.106 (printed 01-069),needs_review\n650,3,RC,-478,S2,p.106 (printed 01-069),needs_review\n700,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n700,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n700,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n700,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n700,2,BC,-527,S2,p.106 (printed 01-069),needs_review\n700,2,RC,-503,S2,p.106 (printed 01-069),needs_review\n700,3,BC,-527,S2,p.106 (printed 01-069),needs_review\n700,3,RC,-503,S2,p.106 (printed 01-069),needs_review\n750,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n750,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n750,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n750,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n750,2,BC,-552,S2,p.106 (printed 01-069),needs_review\n750,2,RC,-528,S2,p.106 (printed 01-069),needs_review\n750,3,BC,-552,S2,p.106 (printed 01-069),needs_review\n750,3,RC,-528,S2,p.106 (printed 01-069),needs_review\n800,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n800,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n800,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n800,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n800,2,BC,-577,S2,p.106 (printed 01-069),needs_review\n800,2,RC,-553,S2,p.106 (printed 01-069),needs_review\n800,3,BC,-577,S2,p.106 (printed 01-069),needs_review\n800,3,RC,-553,S2,p.106 (printed 01-069),needs_review\n850,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n850,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n850,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n850,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n850,2,BC,-602,S2,p.106 (printed 01-069),needs_review\n850,2,RC,-578,S2,p.106 (printed 01-069),needs_review\n850,3,BC,-602,S2,p.106 (printed 01-069),needs_review\n850,3,RC,-578,S2,p.106 (printed 01-069),needs_review\n900,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n900,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n900,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n900,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n900,2,BC,-627,S2,p.106 (printed 01-069),needs_review\n900,2,RC,-603,S2,p.106 (printed 01-069),needs_review\n900,3,BC,-627,S2,p.106 (printed 01-069),needs_review\n900,3,RC,-603,S2,p.106 (printed 01-069),needs_review\n950,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n950,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n950,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n950,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n950,2,BC,-652,S2,p.106 (printed 01-069),needs_review\n950,2,RC,-628,S2,p.106 (printed 01-069),needs_review\n950,3,BC,-652,S2,p.106 (printed 01-069),needs_review\n950,3,RC,-628,S2,p.106 (printed 01-069),needs_review\n1000,0,BC,-202,S2,p.106 (printed 01-069),needs_review\n1000,0,RC,-202,S2,p.106 (printed 01-069),needs_review\n1000,1,BC,-202,S2,p.106 (printed 01-069),needs_review\n1000,1,RC,-202,S2,p.106 (printed 01-069),needs_review\n1000,2,BC,-677,S2,p.106 (printed 01-069),needs_review\n1000,2,RC,-653,S2,p.106 (printed 01-069),needs_review\n1000,3,BC,-677,S2,p.106 (printed 01-069),needs_review\n1000,3,RC,-653,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v5": {
+   "columns": {
+    "sensors": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "sensors"
+   ],
+   "csv": "sensors,value,source,page,status\n0,0,S2,p.106 (printed 01-069),needs_review\n1,0,S2,p.106 (printed 01-069),needs_review\n2,1,S2,p.106 (printed 01-069),needs_review\n3,1,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v6": {
+   "columns": {
+    "stroke": "text",
+    "sensors": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "sensors",
+    "direction"
+   ],
+   "csv": "stroke,sensors,direction,value,source,page,status\n50,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n50,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n50,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n50,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n50,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n50,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n50,3,BC,-101,S2,p.106 (printed 01-069),needs_review\n50,3,RC,-89,S2,p.106 (printed 01-069),needs_review\n100,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n100,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n100,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n100,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n100,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n100,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n100,3,BC,-113.5,S2,p.106 (printed 01-069),needs_review\n100,3,RC,-101.5,S2,p.106 (printed 01-069),needs_review\n150,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n150,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n150,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n150,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n150,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n150,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n150,3,BC,-126,S2,p.106 (printed 01-069),needs_review\n150,3,RC,-114,S2,p.106 (printed 01-069),needs_review\n200,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n200,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n200,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n200,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n200,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n200,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n200,3,BC,-138.5,S2,p.106 (printed 01-069),needs_review\n200,3,RC,-126.5,S2,p.106 (printed 01-069),needs_review\n250,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n250,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n250,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n250,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n250,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n250,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n250,3,BC,-151,S2,p.106 (printed 01-069),needs_review\n250,3,RC,-139,S2,p.106 (printed 01-069),needs_review\n300,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n300,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n300,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n300,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n300,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n300,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n300,3,BC,-163.5,S2,p.106 (printed 01-069),needs_review\n300,3,RC,-151.5,S2,p.106 (printed 01-069),needs_review\n350,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n350,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n350,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n350,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n350,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n350,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n350,3,BC,-176,S2,p.106 (printed 01-069),needs_review\n350,3,RC,-164,S2,p.106 (printed 01-069),needs_review\n400,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n400,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n400,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n400,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n400,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n400,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n400,3,BC,-188.5,S2,p.106 (printed 01-069),needs_review\n400,3,RC,-176.5,S2,p.106 (printed 01-069),needs_review\n450,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n450,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n450,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n450,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n450,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n450,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n450,3,BC,-201,S2,p.106 (printed 01-069),needs_review\n450,3,RC,-189,S2,p.106 (printed 01-069),needs_review\n500,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n500,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n500,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n500,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n500,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n500,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n500,3,BC,-213.5,S2,p.106 (printed 01-069),needs_review\n500,3,RC,-201.5,S2,p.106 (printed 01-069),needs_review\n550,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n550,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n550,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n550,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n550,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n550,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n550,3,BC,-226,S2,p.106 (printed 01-069),needs_review\n550,3,RC,-214,S2,p.106 (printed 01-069),needs_review\n600,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n600,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n600,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n600,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n600,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n600,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n600,3,BC,-238.5,S2,p.106 (printed 01-069),needs_review\n600,3,RC,-226.5,S2,p.106 (printed 01-069),needs_review\n650,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n650,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n650,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n650,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n650,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n650,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n650,3,BC,-251,S2,p.106 (printed 01-069),needs_review\n650,3,RC,-239,S2,p.106 (printed 01-069),needs_review\n700,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n700,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n700,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n700,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n700,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n700,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n700,3,BC,-263.5,S2,p.106 (printed 01-069),needs_review\n700,3,RC,-251.5,S2,p.106 (printed 01-069),needs_review\n750,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n750,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n750,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n750,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n750,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n750,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n750,3,BC,-276,S2,p.106 (printed 01-069),needs_review\n750,3,RC,-264,S2,p.106 (printed 01-069),needs_review\n800,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n800,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n800,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n800,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n800,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n800,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n800,3,BC,-288.5,S2,p.106 (printed 01-069),needs_review\n800,3,RC,-276.5,S2,p.106 (printed 01-069),needs_review\n850,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n850,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n850,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n850,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n850,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n850,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n850,3,BC,-301,S2,p.106 (printed 01-069),needs_review\n850,3,RC,-289,S2,p.106 (printed 01-069),needs_review\n900,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n900,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n900,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n900,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n900,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n900,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n900,3,BC,-313.5,S2,p.106 (printed 01-069),needs_review\n900,3,RC,-301.5,S2,p.106 (printed 01-069),needs_review\n950,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n950,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n950,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n950,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n950,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n950,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n950,3,BC,-326,S2,p.106 (printed 01-069),needs_review\n950,3,RC,-314,S2,p.106 (printed 01-069),needs_review\n1000,0,BC,-101,S2,p.106 (printed 01-069),needs_review\n1000,0,RC,-101,S2,p.106 (printed 01-069),needs_review\n1000,1,BC,-101,S2,p.106 (printed 01-069),needs_review\n1000,1,RC,-101,S2,p.106 (printed 01-069),needs_review\n1000,2,BC,-101,S2,p.106 (printed 01-069),needs_review\n1000,2,RC,-101,S2,p.106 (printed 01-069),needs_review\n1000,3,BC,-338.5,S2,p.106 (printed 01-069),needs_review\n1000,3,RC,-326.5,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v7": {
+   "columns": {
+    "sensors": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "sensors"
+   ],
+   "csv": "sensors,value,source,page,status\n0,0,S2,p.106 (printed 01-069),needs_review\n1,0,S2,p.106 (printed 01-069),needs_review\n2,0,S2,p.106 (printed 01-069),needs_review\n3,1,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v8": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-356,S2,p.106 (printed 01-069),needs_review\n50,RC,-356,S2,p.106 (printed 01-069),needs_review\n100,BC,-356,S2,p.106 (printed 01-069),needs_review\n100,RC,-406,S2,p.106 (printed 01-069),needs_review\n150,BC,-356,S2,p.106 (printed 01-069),needs_review\n150,RC,-456,S2,p.106 (printed 01-069),needs_review\n200,BC,-356,S2,p.106 (printed 01-069),needs_review\n200,RC,-506,S2,p.106 (printed 01-069),needs_review\n250,BC,-356,S2,p.106 (printed 01-069),needs_review\n250,RC,-556,S2,p.106 (printed 01-069),needs_review\n300,BC,-356,S2,p.106 (printed 01-069),needs_review\n300,RC,-606,S2,p.106 (printed 01-069),needs_review\n350,BC,-356,S2,p.106 (printed 01-069),needs_review\n350,RC,-656,S2,p.106 (printed 01-069),needs_review\n400,BC,-356,S2,p.106 (printed 01-069),needs_review\n400,RC,-706,S2,p.106 (printed 01-069),needs_review\n450,BC,-356,S2,p.106 (printed 01-069),needs_review\n450,RC,-756,S2,p.106 (printed 01-069),needs_review\n500,BC,-356,S2,p.106 (printed 01-069),needs_review\n500,RC,-806,S2,p.106 (printed 01-069),needs_review\n550,BC,-356,S2,p.106 (printed 01-069),needs_review\n550,RC,-856,S2,p.106 (printed 01-069),needs_review\n600,BC,-356,S2,p.106 (printed 01-069),needs_review\n600,RC,-906,S2,p.106 (printed 01-069),needs_review\n650,BC,-356,S2,p.106 (printed 01-069),needs_review\n650,RC,-956,S2,p.106 (printed 01-069),needs_review\n700,BC,-356,S2,p.106 (printed 01-069),needs_review\n700,RC,-1006,S2,p.106 (printed 01-069),needs_review\n750,BC,-356,S2,p.106 (printed 01-069),needs_review\n750,RC,-1056,S2,p.106 (printed 01-069),needs_review\n800,BC,-356,S2,p.106 (printed 01-069),needs_review\n800,RC,-1106,S2,p.106 (printed 01-069),needs_review\n850,BC,-356,S2,p.106 (printed 01-069),needs_review\n850,RC,-1156,S2,p.106 (printed 01-069),needs_review\n900,BC,-356,S2,p.106 (printed 01-069),needs_review\n900,RC,-1206,S2,p.106 (printed 01-069),needs_review\n950,BC,-356,S2,p.106 (printed 01-069),needs_review\n950,RC,-1256,S2,p.106 (printed 01-069),needs_review\n1000,BC,-356,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1306,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v9": {
+   "columns": {
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "direction"
+   ],
+   "csv": "direction,value,source,page,status\nBC,0,S2,p.106 (printed 01-069),needs_review\nRC,1,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v10": {
+   "columns": {
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "direction"
+   ],
+   "csv": "direction,value,source,page,status\nBC,-85,S2,p.106 (printed 01-069),needs_review\nRC,-213,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v11": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-404,S2,p.106 (printed 01-069),needs_review\n50,RC,-336,S2,p.106 (printed 01-069),needs_review\n100,BC,-454,S2,p.106 (printed 01-069),needs_review\n100,RC,-386,S2,p.106 (printed 01-069),needs_review\n150,BC,-504,S2,p.106 (printed 01-069),needs_review\n150,RC,-436,S2,p.106 (printed 01-069),needs_review\n200,BC,-554,S2,p.106 (printed 01-069),needs_review\n200,RC,-486,S2,p.106 (printed 01-069),needs_review\n250,BC,-604,S2,p.106 (printed 01-069),needs_review\n250,RC,-536,S2,p.106 (printed 01-069),needs_review\n300,BC,-654,S2,p.106 (printed 01-069),needs_review\n300,RC,-586,S2,p.106 (printed 01-069),needs_review\n350,BC,-704,S2,p.106 (printed 01-069),needs_review\n350,RC,-636,S2,p.106 (printed 01-069),needs_review\n400,BC,-754,S2,p.106 (printed 01-069),needs_review\n400,RC,-686,S2,p.106 (printed 01-069),needs_review\n450,BC,-804,S2,p.106 (printed 01-069),needs_review\n450,RC,-736,S2,p.106 (printed 01-069),needs_review\n500,BC,-854,S2,p.106 (printed 01-069),needs_review\n500,RC,-786,S2,p.106 (printed 01-069),needs_review\n550,BC,-904,S2,p.106 (printed 01-069),needs_review\n550,RC,-836,S2,p.106 (printed 01-069),needs_review\n600,BC,-954,S2,p.106 (printed 01-069),needs_review\n600,RC,-886,S2,p.106 (printed 01-069),needs_review\n650,BC,-1004,S2,p.106 (printed 01-069),needs_review\n650,RC,-936,S2,p.106 (printed 01-069),needs_review\n700,BC,-1054,S2,p.106 (printed 01-069),needs_review\n700,RC,-986,S2,p.106 (printed 01-069),needs_review\n750,BC,-1104,S2,p.106 (printed 01-069),needs_review\n750,RC,-1036,S2,p.106 (printed 01-069),needs_review\n800,BC,-1154,S2,p.106 (printed 01-069),needs_review\n800,RC,-1086,S2,p.106 (printed 01-069),needs_review\n850,BC,-1204,S2,p.106 (printed 01-069),needs_review\n850,RC,-1136,S2,p.106 (printed 01-069),needs_review\n900,BC,-1254,S2,p.106 (printed 01-069),needs_review\n900,RC,-1186,S2,p.106 (printed 01-069),needs_review\n950,BC,-1304,S2,p.106 (printed 01-069),needs_review\n950,RC,-1236,S2,p.106 (printed 01-069),needs_review\n1000,BC,-1354,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1286,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v12": {
+   "columns": {
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "direction"
+   ],
+   "csv": "direction,value,source,page,status\nBC,0,S2,p.106 (printed 01-069),needs_review\nRC,-128,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v13": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-384,S2,p.106 (printed 01-069),needs_review\n50,RC,-316,S2,p.106 (printed 01-069),needs_review\n100,BC,-434,S2,p.106 (printed 01-069),needs_review\n100,RC,-366,S2,p.106 (printed 01-069),needs_review\n150,BC,-484,S2,p.106 (printed 01-069),needs_review\n150,RC,-416,S2,p.106 (printed 01-069),needs_review\n200,BC,-534,S2,p.106 (printed 01-069),needs_review\n200,RC,-466,S2,p.106 (printed 01-069),needs_review\n250,BC,-584,S2,p.106 (printed 01-069),needs_review\n250,RC,-516,S2,p.106 (printed 01-069),needs_review\n300,BC,-634,S2,p.106 (printed 01-069),needs_review\n300,RC,-566,S2,p.106 (printed 01-069),needs_review\n350,BC,-684,S2,p.106 (printed 01-069),needs_review\n350,RC,-616,S2,p.106 (printed 01-069),needs_review\n400,BC,-734,S2,p.106 (printed 01-069),needs_review\n400,RC,-666,S2,p.106 (printed 01-069),needs_review\n450,BC,-784,S2,p.106 (printed 01-069),needs_review\n450,RC,-716,S2,p.106 (printed 01-069),needs_review\n500,BC,-834,S2,p.106 (printed 01-069),needs_review\n500,RC,-766,S2,p.106 (printed 01-069),needs_review\n550,BC,-884,S2,p.106 (printed 01-069),needs_review\n550,RC,-816,S2,p.106 (printed 01-069),needs_review\n600,BC,-934,S2,p.106 (printed 01-069),needs_review\n600,RC,-866,S2,p.106 (printed 01-069),needs_review\n650,BC,-984,S2,p.106 (printed 01-069),needs_review\n650,RC,-916,S2,p.106 (printed 01-069),needs_review\n700,BC,-1034,S2,p.106 (printed 01-069),needs_review\n700,RC,-966,S2,p.106 (printed 01-069),needs_review\n750,BC,-1084,S2,p.106 (printed 01-069),needs_review\n750,RC,-1016,S2,p.106 (printed 01-069),needs_review\n800,BC,-1134,S2,p.106 (printed 01-069),needs_review\n800,RC,-1066,S2,p.106 (printed 01-069),needs_review\n850,BC,-1184,S2,p.106 (printed 01-069),needs_review\n850,RC,-1116,S2,p.106 (printed 01-069),needs_review\n900,BC,-1234,S2,p.106 (printed 01-069),needs_review\n900,RC,-1166,S2,p.106 (printed 01-069),needs_review\n950,BC,-1284,S2,p.106 (printed 01-069),needs_review\n950,RC,-1216,S2,p.106 (printed 01-069),needs_review\n1000,BC,-1334,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1266,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v14": {
+   "columns": {
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "direction"
+   ],
+   "csv": "direction,value,source,page,status\nBC,-51.26524163602469,S2,p.106 (printed 01-069),needs_review\nRC,-179.26524163602468,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v15": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-404,S2,p.106 (printed 01-069),needs_review\n50,RC,-336,S2,p.106 (printed 01-069),needs_review\n100,BC,-454,S2,p.106 (printed 01-069),needs_review\n100,RC,-386,S2,p.106 (printed 01-069),needs_review\n150,BC,-504,S2,p.106 (printed 01-069),needs_review\n150,RC,-436,S2,p.106 (printed 01-069),needs_review\n200,BC,-554,S2,p.106 (printed 01-069),needs_review\n200,RC,-486,S2,p.106 (printed 01-069),needs_review\n250,BC,-604,S2,p.106 (printed 01-069),needs_review\n250,RC,-536,S2,p.106 (printed 01-069),needs_review\n300,BC,-654,S2,p.106 (printed 01-069),needs_review\n300,RC,-586,S2,p.106 (printed 01-069),needs_review\n350,BC,-704,S2,p.106 (printed 01-069),needs_review\n350,RC,-636,S2,p.106 (printed 01-069),needs_review\n400,BC,-754,S2,p.106 (printed 01-069),needs_review\n400,RC,-686,S2,p.106 (printed 01-069),needs_review\n450,BC,-804,S2,p.106 (printed 01-069),needs_review\n450,RC,-736,S2,p.106 (printed 01-069),needs_review\n500,BC,-854,S2,p.106 (printed 01-069),needs_review\n500,RC,-786,S2,p.106 (printed 01-069),needs_review\n550,BC,-904,S2,p.106 (printed 01-069),needs_review\n550,RC,-836,S2,p.106 (printed 01-069),needs_review\n600,BC,-954,S2,p.106 (printed 01-069),needs_review\n600,RC,-886,S2,p.106 (printed 01-069),needs_review\n650,BC,-1004,S2,p.106 (printed 01-069),needs_review\n650,RC,-936,S2,p.106 (printed 01-069),needs_review\n700,BC,-1054,S2,p.106 (printed 01-069),needs_review\n700,RC,-986,S2,p.106 (printed 01-069),needs_review\n750,BC,-1104,S2,p.106 (printed 01-069),needs_review\n750,RC,-1036,S2,p.106 (printed 01-069),needs_review\n800,BC,-1154,S2,p.106 (printed 01-069),needs_review\n800,RC,-1086,S2,p.106 (printed 01-069),needs_review\n850,BC,-1204,S2,p.106 (printed 01-069),needs_review\n850,RC,-1136,S2,p.106 (printed 01-069),needs_review\n900,BC,-1254,S2,p.106 (printed 01-069),needs_review\n900,RC,-1186,S2,p.106 (printed 01-069),needs_review\n950,BC,-1304,S2,p.106 (printed 01-069),needs_review\n950,RC,-1236,S2,p.106 (printed 01-069),needs_review\n1000,BC,-1354,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1286,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v16": {
+   "columns": {
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "direction"
+   ],
+   "csv": "direction,value,source,page,status\nBC,51.26524163602469,S2,p.106 (printed 01-069),needs_review\nRC,-76.73475836397532,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v17": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-404,S2,p.106 (printed 01-069),needs_review\n50,RC,-336,S2,p.106 (printed 01-069),needs_review\n100,BC,-454,S2,p.106 (printed 01-069),needs_review\n100,RC,-386,S2,p.106 (printed 01-069),needs_review\n150,BC,-504,S2,p.106 (printed 01-069),needs_review\n150,RC,-436,S2,p.106 (printed 01-069),needs_review\n200,BC,-554,S2,p.106 (printed 01-069),needs_review\n200,RC,-486,S2,p.106 (printed 01-069),needs_review\n250,BC,-604,S2,p.106 (printed 01-069),needs_review\n250,RC,-536,S2,p.106 (printed 01-069),needs_review\n300,BC,-654,S2,p.106 (printed 01-069),needs_review\n300,RC,-586,S2,p.106 (printed 01-069),needs_review\n350,BC,-704,S2,p.106 (printed 01-069),needs_review\n350,RC,-636,S2,p.106 (printed 01-069),needs_review\n400,BC,-754,S2,p.106 (printed 01-069),needs_review\n400,RC,-686,S2,p.106 (printed 01-069),needs_review\n450,BC,-804,S2,p.106 (printed 01-069),needs_review\n450,RC,-736,S2,p.106 (printed 01-069),needs_review\n500,BC,-854,S2,p.106 (printed 01-069),needs_review\n500,RC,-786,S2,p.106 (printed 01-069),needs_review\n550,BC,-904,S2,p.106 (printed 01-069),needs_review\n550,RC,-836,S2,p.106 (printed 01-069),needs_review\n600,BC,-954,S2,p.106 (printed 01-069),needs_review\n600,RC,-886,S2,p.106 (printed 01-069),needs_review\n650,BC,-1004,S2,p.106 (printed 01-069),needs_review\n650,RC,-936,S2,p.106 (printed 01-069),needs_review\n700,BC,-1054,S2,p.106 (printed 01-069),needs_review\n700,RC,-986,S2,p.106 (printed 01-069),needs_review\n750,BC,-1104,S2,p.106 (printed 01-069),needs_review\n750,RC,-1036,S2,p.106 (printed 01-069),needs_review\n800,BC,-1154,S2,p.106 (printed 01-069),needs_review\n800,RC,-1086,S2,p.106 (printed 01-069),needs_review\n850,BC,-1204,S2,p.106 (printed 01-069),needs_review\n850,RC,-1136,S2,p.106 (printed 01-069),needs_review\n900,BC,-1254,S2,p.106 (printed 01-069),needs_review\n900,RC,-1186,S2,p.106 (printed 01-069),needs_review\n950,BC,-1304,S2,p.106 (printed 01-069),needs_review\n950,RC,-1236,S2,p.106 (printed 01-069),needs_review\n1000,BC,-1354,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1286,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v18": {
+   "columns": {
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "direction"
+   ],
+   "csv": "direction,value,source,page,status\nBC,-51.26524163602469,S2,p.106 (printed 01-069),needs_review\nRC,-179.26524163602468,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v19": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-404,S2,p.106 (printed 01-069),needs_review\n50,RC,-336,S2,p.106 (printed 01-069),needs_review\n100,BC,-454,S2,p.106 (printed 01-069),needs_review\n100,RC,-386,S2,p.106 (printed 01-069),needs_review\n150,BC,-504,S2,p.106 (printed 01-069),needs_review\n150,RC,-436,S2,p.106 (printed 01-069),needs_review\n200,BC,-554,S2,p.106 (printed 01-069),needs_review\n200,RC,-486,S2,p.106 (printed 01-069),needs_review\n250,BC,-604,S2,p.106 (printed 01-069),needs_review\n250,RC,-536,S2,p.106 (printed 01-069),needs_review\n300,BC,-654,S2,p.106 (printed 01-069),needs_review\n300,RC,-586,S2,p.106 (printed 01-069),needs_review\n350,BC,-704,S2,p.106 (printed 01-069),needs_review\n350,RC,-636,S2,p.106 (printed 01-069),needs_review\n400,BC,-754,S2,p.106 (printed 01-069),needs_review\n400,RC,-686,S2,p.106 (printed 01-069),needs_review\n450,BC,-804,S2,p.106 (printed 01-069),needs_review\n450,RC,-736,S2,p.106 (printed 01-069),needs_review\n500,BC,-854,S2,p.106 (printed 01-069),needs_review\n500,RC,-786,S2,p.106 (printed 01-069),needs_review\n550,BC,-904,S2,p.106 (printed 01-069),needs_review\n550,RC,-836,S2,p.106 (printed 01-069),needs_review\n600,BC,-954,S2,p.106 (printed 01-069),needs_review\n600,RC,-886,S2,p.106 (printed 01-069),needs_review\n650,BC,-1004,S2,p.106 (printed 01-069),needs_review\n650,RC,-936,S2,p.106 (printed 01-069),needs_review\n700,BC,-1054,S2,p.106 (printed 01-069),needs_review\n700,RC,-986,S2,p.106 (printed 01-069),needs_review\n750,BC,-1104,S2,p.106 (printed 01-069),needs_review\n750,RC,-1036,S2,p.106 (printed 01-069),needs_review\n800,BC,-1154,S2,p.106 (printed 01-069),needs_review\n800,RC,-1086,S2,p.106 (printed 01-069),needs_review\n850,BC,-1204,S2,p.106 (printed 01-069),needs_review\n850,RC,-1136,S2,p.106 (printed 01-069),needs_review\n900,BC,-1254,S2,p.106 (printed 01-069),needs_review\n900,RC,-1186,S2,p.106 (printed 01-069),needs_review\n950,BC,-1304,S2,p.106 (printed 01-069),needs_review\n950,RC,-1236,S2,p.106 (printed 01-069),needs_review\n1000,BC,-1354,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1286,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v20": {
+   "columns": {
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "direction"
+   ],
+   "csv": "direction,value,source,page,status\nBC,51.26524163602469,S2,p.106 (printed 01-069),needs_review\nRC,-76.73475836397532,S2,p.106 (printed 01-069),needs_review\n"
+  },
+  "v21": {
+   "columns": {
+    "stroke": "text",
+    "direction": "text",
+    "value": "number",
+    "source": "text",
+    "page": "text",
+    "status": "text"
+   },
+   "key": [
+    "stroke",
+    "direction"
+   ],
+   "csv": "stroke,direction,value,source,page,status\n50,BC,-404,S2,p.106 (printed 01-069),needs_review\n50,RC,-336,S2,p.106 (printed 01-069),needs_review\n100,BC,-454,S2,p.106 (printed 01-069),needs_review\n100,RC,-386,S2,p.106 (printed 01-069),needs_review\n150,BC,-504,S2,p.106 (printed 01-069),needs_review\n150,RC,-436,S2,p.106 (printed 01-069),needs_review\n200,BC,-554,S2,p.106 (printed 01-069),needs_review\n200,RC,-486,S2,p.106 (printed 01-069),needs_review\n250,BC,-604,S2,p.106 (printed 01-069),needs_review\n250,RC,-536,S2,p.106 (printed 01-069),needs_review\n300,BC,-654,S2,p.106 (printed 01-069),needs_review\n300,RC,-586,S2,p.106 (printed 01-069),needs_review\n350,BC,-704,S2,p.106 (printed 01-069),needs_review\n350,RC,-636,S2,p.106 (printed 01-069),needs_review\n400,BC,-754,S2,p.106 (printed 01-069),needs_review\n400,RC,-686,S2,p.106 (printed 01-069),needs_review\n450,BC,-804,S2,p.106 (printed 01-069),needs_review\n450,RC,-736,S2,p.106 (printed 01-069),needs_review\n500,BC,-854,S2,p.106 (printed 01-069),needs_review\n500,RC,-786,S2,p.106 (printed 01-069),needs_review\n550,BC,-904,S2,p.106 (printed 01-069),needs_review\n550,RC,-836,S2,p.106 (printed 01-069),needs_review\n600,BC,-954,S2,p.106 (printed 01-069),needs_review\n600,RC,-886,S2,p.106 (printed 01-069),needs_review\n650,BC,-1004,S2,p.106 (printed 01-069),needs_review\n650,RC,-936,S2,p.106 (printed 01-069),needs_review\n700,BC,-1054,S2,p.106 (printed 01-069),needs_review\n700,RC,-986,S2,p.106 (printed 01-069),needs_review\n750,BC,-1104,S2,p.106 (printed 01-069),needs_review\n750,RC,-1036,S2,p.106 (printed 01-069),needs_review\n800,BC,-1154,S2,p.106 (printed 01-069),needs_review\n800,RC,-1086,S2,p.106 (printed 01-069),needs_review\n850,BC,-1204,S2,p.106 (printed 01-069),needs_review\n850,RC,-1136,S2,p.106 (printed 01-069),needs_review\n900,BC,-1254,S2,p.106 (printed 01-069),needs_review\n900,RC,-1186,S2,p.106 (printed 01-069),needs_review\n950,BC,-1304,S2,p.106 (printed 01-069),needs_review\n950,RC,-1236,S2,p.106 (printed 01-069),needs_review\n1000,BC,-1354,S2,p.106 (printed 01-069),needs_review\n1000,RC,-1286,S2,p.106 (printed 01-069),needs_review\n"
+  }
+ },
+ "lookups": [
+  {
+   "table": "v0",
+   "as": "v0",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v1",
+   "as": "v1",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v2",
+   "as": "v2",
+   "key": {
+    "stroke": "stroke",
+    "sensors": "sensors",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v3",
+   "as": "v3",
+   "key": {
+    "sensors": "sensors"
+   }
+  },
+  {
+   "table": "v4",
+   "as": "v4",
+   "key": {
+    "stroke": "stroke",
+    "sensors": "sensors",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v5",
+   "as": "v5",
+   "key": {
+    "sensors": "sensors"
+   }
+  },
+  {
+   "table": "v6",
+   "as": "v6",
+   "key": {
+    "stroke": "stroke",
+    "sensors": "sensors",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v7",
+   "as": "v7",
+   "key": {
+    "sensors": "sensors"
+   }
+  },
+  {
+   "table": "v8",
+   "as": "v8",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v9",
+   "as": "v9",
+   "key": {
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v10",
+   "as": "v10",
+   "key": {
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v11",
+   "as": "v11",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v12",
+   "as": "v12",
+   "key": {
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v13",
+   "as": "v13",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v14",
+   "as": "v14",
+   "key": {
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v15",
+   "as": "v15",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v16",
+   "as": "v16",
+   "key": {
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v17",
+   "as": "v17",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v18",
+   "as": "v18",
+   "key": {
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v19",
+   "as": "v19",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v20",
+   "as": "v20",
+   "key": {
+    "direction": "direction"
+   }
+  },
+  {
+   "table": "v21",
+   "as": "v21",
+   "key": {
+    "stroke": "stroke",
+    "direction": "direction"
+   }
+  }
+ ],
+ "vars": [],
+ "rules": [],
+ "steps": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 93.0,
+    "width": 93.0,
+    "height": "${v0.value}",
+    "corner": [
+     -46.5,
+     -46.5,
+     "${v1.value}"
+    ],
+    "name": "Body envelope (appearance, approximate)",
+    "body_name": "${code_in}"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 70.0,
+    "height": 25.0,
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": "Z",
+    "name": "Pilot",
+    "body_name": "Pilot"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 50.0,
+    "height": 33.0,
+    "base": [
+     0,
+     0,
+     25.0
+    ],
+    "axis": "Z",
+    "name": "Push rod",
+    "body_name": "Push rod"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 22.0,
+    "height": 48.0,
+    "base": [
+     0,
+     0,
+     58.0
+    ],
+    "axis": "Z",
+    "name": "Rod end (thread helix omitted)",
+    "body_name": "Rod end"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 135.0,
+    "width": 95.0,
+    "height": 4.0,
+    "corner": [
+     -67.5,
+     -47.5,
+     -4.0
+    ],
+    "name": "Front flange",
+    "body_name": "Front flange"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -57.0,
+     -36.5,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 11.0,
+    "depth": 4.0,
+    "targets": [
+     "Front flange"
+    ],
+    "name": "Flange hole -57 -36.5"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -57.0,
+     36.5,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 11.0,
+    "depth": 4.0,
+    "targets": [
+     "Front flange"
+    ],
+    "name": "Flange hole -57 36.5"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     57.0,
+     -36.5,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 11.0,
+    "depth": 4.0,
+    "targets": [
+     "Front flange"
+    ],
+    "name": "Flange hole 57 -36.5"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     57.0,
+     36.5,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 11.0,
+    "depth": 4.0,
+    "targets": [
+     "Front flange"
+    ],
+    "name": "Flange hole 57 36.5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 5.0,
+    "width": 5.0,
+    "height": 19.0,
+    "corner": [
+     -2.5,
+     46.5,
+     "${v2.value}"
+    ],
+    "name": "Sensor 1 (appearance, approximate)",
+    "body_name": "Sensor 1"
+   },
+   "when": "v3.value == 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 5.0,
+    "width": 5.0,
+    "height": 19.0,
+    "corner": [
+     -2.5,
+     46.5,
+     "${v4.value}"
+    ],
+    "name": "Sensor 2 (appearance, approximate)",
+    "body_name": "Sensor 2"
+   },
+   "when": "v5.value == 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 5.0,
+    "width": 5.0,
+    "height": 19.0,
+    "corner": [
+     -2.5,
+     46.5,
+     "${v6.value}"
+    ],
+    "name": "Sensor 3 (appearance, approximate)",
+    "body_name": "Sensor 3"
+   },
+   "when": "v7.value == 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 135.0,
+    "width": 260.0,
+    "height": 20.0,
+    "corner": [
+     -67.5,
+     -213.5,
+     "${v8.value}"
+    ],
+    "name": "Belt cover (appearance, approximate)",
+    "body_name": "Belt cover"
+   },
+   "when": "v9.value == 1"
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 170.0,
+    "width": 170.0,
+    "height": 20.0,
+    "corner": [
+     -85.0,
+     "${v10.value}",
+     "${v11.value}"
+    ],
+    "name": "Motor mount (appearance, approximate)",
+    "body_name": "Motor mount"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0.0,
+     "${v12.value}",
+     "${v13.value}"
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 110.0,
+    "depth": 20.0,
+    "targets": [
+     "Motor mount"
+    ],
+    "name": "Motor locating bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -51.26524163602469,
+     "${v14.value}",
+     "${v15.value}"
+    ],
+    "axis": "Z",
+    "diameter": 8.0,
+    "height": 20.0,
+    "operation": "cut",
+    "targets": [
+     "Motor mount"
+    ],
+    "name": "Motor interface M8 thread 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -51.26524163602469,
+     "${v16.value}",
+     "${v17.value}"
+    ],
+    "axis": "Z",
+    "diameter": 8.0,
+    "height": 20.0,
+    "operation": "cut",
+    "targets": [
+     "Motor mount"
+    ],
+    "name": "Motor interface M8 thread 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     51.26524163602469,
+     "${v18.value}",
+     "${v19.value}"
+    ],
+    "axis": "Z",
+    "diameter": 8.0,
+    "height": 20.0,
+    "operation": "cut",
+    "targets": [
+     "Motor mount"
+    ],
+    "name": "Motor interface M8 thread 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     51.26524163602469,
+     "${v20.value}",
+     "${v21.value}"
+    ],
+    "axis": "Z",
+    "diameter": 8.0,
+    "height": 20.0,
+    "operation": "cut",
+    "targets": [
+     "Motor mount"
+    ],
+    "name": "Motor interface M8 thread 4"
+   }
+  },
+  {
+   "command": "component.metadata.set",
+   "params": {
+    "component": "${code_in}",
+    "part_number": "${code_in}",
+    "description": "${code_in}; retracted electric cylinder; motor sold separately. Body envelope (appearance, approximate); internals and thread helices omitted.",
+    "material": "Aluminum alloy; chrome plated S45C rod"
+   }
+  },
+  {
+   "command": "document.metadata.set",
+   "params": {
+    "values": {
+     "part_number": "${code_in}",
+     "description": "${code_in}; retracted electric cylinder; motor sold separately. Body envelope (appearance, approximate); internals and thread helices omitted."
+    }
+   }
+  }
+ ],
+ "insert": {
+  "component": "${code_in}"
+ },
+ "checks": [
+  {
+   "code": "E-ECTLT90-10-S50-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S100-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S150-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S200-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S250-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S300-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S350-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S400-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S450-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S500-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S550-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S600-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S650-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S700-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S750-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S800-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S850-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S900-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S950-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S1000-BC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S100-BC-RA0-M1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-BC-RA0-P1000W-FA-C1",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-BC-RA0-P1000W-FA-C2",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-BC-RA0-P1000W-FA-C3",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-P1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-P1000W-FA-C3",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-P1500W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-P1500W-FA-C3",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-M1000W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-M1000W-FA-C3",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-M1500W-FA-C0",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S50-RC-RA0-M1500W-FA-C3",
+   "dimensions": {}
+  },
+  {
+   "code": "E-ECTLT90-10-S125-BC-RA0-P1000W-FA-C0",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue configuration; reducers and accessories are not modelled"
+  },
+  {
+   "code": "E-ECTLT90-10-S100-BC-RA0-Z-FA-C0",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue configuration; reducers and accessories are not modelled"
+  },
+  {
+   "code": "E-ECTLT90-10-S50-BL-RA0-P1000W-FA-C0",
+   "invalid": true,
+   "message_contains": "Unsupported catalogue configuration; reducers and accessories are not modelled"
+  }
+ ],
+ "x-generator": {
+  "id": "misumi.cylinder.ectlt90",
+  "version": "0.2.1",
+  "sources_hash": "sha256:e4f7a7c7cd428562b1a531e3b03060b7a4a79a913e84664900123e9beb9ae612",
+  "level": "Checked",
+  "checked_on": "0.53.0"
+ }
+}

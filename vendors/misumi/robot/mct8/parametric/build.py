@@ -13,7 +13,7 @@ def main(package_only=False):
     for name in ('sizes.csv','options.csv','appearance.csv'):
         data=robot.rows(name); pk.write_csv(PKG/'tables'/name,list(data[0]),[list(r.values()) for r in data])
     text='format = "solidcraft-generator/2"\nid = "mct8-actuator"\nname = "MISUMI built-in guide actuator"\nlicense = "CC0-1.0"\nmodel = "actuator.sc"\n\n[[template]]\npattern = "{raw}"\n'
-    for r in rows: text+=f'\n[rows."{r["key"]}"]\nsource = "S1"\npage = "{r["page"]}"\nstatus = "verified"\n'
+    for r in rows: text+=f'\n[rows."{r["key"]}"]\nsource = "S1"\npage = "{r["page"]}"\nstatus = "needs_review"\n'
     write_manifest(PKG/'generator.toml',text,{'raw':{'type':'text','min':1,'max':128,'escape':'[ -~]'}})
     if package_only: return
     first=max(rows,key=lambda r:float(r["L"]))

@@ -13,7 +13,12 @@ fn resolve(fields) {
   if holes==0 {return refuse("invalid","Rail length has no unique catalogue mounting-hole interval");}
  }
  let end=if block {0.0} else {(length-(holes-1)*d.P)/2.0};
- #{configuration:key+if block {"-block"} else {"-set"}, parameters:#{length:(if block {d.min_length} else {length}).to_string()+" mm",holes:(if block {2} else {holes}).to_string(),end:end.to_string()+" mm"}, properties:#{part_number:code_template(fields),material:"carbon steel",size:key,block_only:block,length:length,holes:holes,end:end,description:"MISUMI Economy catalogue envelope. Channel and flange outline (appearance, approximate)."}}
+ let suffix=if block {"-block"} else {"-set"};
+ let param_length=if block {d.min_length} else {length};
+ let param_holes=if block {2} else {holes};
+ let params=#{length:param_length.to_string()+" mm",holes:param_holes.to_string(),end:end.to_string()+" mm"};
+ let properties=#{part_number:code_template(fields),material:"carbon steel",size:key,block_only:block,length:length,holes:holes,end:end,description:"MISUMI Economy catalogue envelope. Channel and flange outline (appearance, approximate)."};
+ #{configuration:key+suffix, parameters:params, properties:properties}
 }
 
 fn fields(configuration, parameters) {

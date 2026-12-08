@@ -1,0 +1,17 @@
+reviewer_kind = "ai"
+reviewer = "AI review lane, independent of the authoring lanes"
+author = "AI authoring lanes"
+date = "2026-12-06"
+commit = "beded57cb7714cf85d3bce5991861979b14e4758"
+sources_hash = "sha256:703058d7d5d18b70d340faa4d2970f3c731e9d7765ae2b1e5d5a58ba22f11f4c"
+method = "Cell-by-cell comparison of all 27 blocks.csv, 10 rails.csv and 129 options.csv records with supplied page images A1-220..225 and A1-523; checked designation diagrams on A1-220, A1-222 and A1-225, seal symbols on A1-548, and absence of SR from QZ length tables A1-543..546. Consulted thk-sections.txt and thk-options.txt as aids only; table values read from images. Offline review; release checks pending dispatcher."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "All envelope, mounting, rail section, pitch, end distance, maximum length and tapped-hole values compared with A1-220..225. Corrected 12 TB/SB records: cleared inherited W/V thread and depth values; A1-222..223 specifies H through holes, not threads. Added sentinel meanings to sources.toml. Designation order, Y restriction, stainless limits, tapped K/W limits and precision restriction agree with the diagrams and notes; unlisted sizes/types, jointed rails and unavailable alternate holes are refused. Codes require release recheck after correction."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Compared every UU/SS/DD/ZZ/KK length for all listed sizes/types against A1-523, including shared W/TB and V/SB rows. SR85T/SR100T have only UU/SS values; LaCS columns are dashes. No SR rows occur in QZ length tables A1-543..546; resolver refuses these unavailable lengths. Seal symbol meanings checked on A1-548."

@@ -2,7 +2,7 @@
 fn grammar() { "Expected E-DPNR3, E-DPNR3-CSE10 or E-DSTR3-10; unsupported indicator type or option" }
 fn no_match(raw) { grammar() }
 fn resolve(fields) {
-    let raw = fields.raw.trim();
+    let raw = fields.raw; raw.trim();
     let code = raw.to_upper();
     let parts = code.split("-");
     if parts.len() < 2 || parts.len() > 3 || parts[0] != "E" || parts[1].len() < 5 {

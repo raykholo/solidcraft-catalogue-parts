@@ -2,11 +2,11 @@
 fn cat(values) { let out=""; for value in values { out+=value.to_string(); } out }
 fn step(v,s) { ((v/s)-(v/s).round()).abs()<0.0000001 }
 fn g(v) { let n=v.to_float(); if n==n.floor() { n.to_int().to_string() } else { n.to_string() } }
-fn no_match(raw) { refuse("invalid", "Unsupported type, option or ordering syntax; use a catalogue code without alterations") }
+fn no_match(raw) { return refuse("invalid", "Unsupported type, option or ordering syntax; use a catalogue code without alterations") }
 fn resolve(f) {
  if !f.contains("typ") { no_match(f.raw); }
  let t=table("types",f.typ); if t==() { no_match(""); }
- let r=table("sizes",f.size); if r==() { refuse("invalid","Unsupported catalogue size"); }
+ let r=table("sizes",f.size); if r==() { return refuse("invalid","Unsupported catalogue size"); }
  let code=f.typ+f.size;
  let params=#{};
  let mat=t.material+"; SUS304 equivalent core";

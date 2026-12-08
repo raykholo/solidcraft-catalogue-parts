@@ -1,0 +1,28 @@
+id = "thk.lmguide.hsr"
+name = "THK HSR LM Guide blocks and rails by model number"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "HSR25C2SS C0 +1240L P"
+[entry]
+build = "build:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "THK"
+labels = ["LM Guide", "HSR", "Linear rail", "Linear guideway"]
+keywords = ["THK HSR", "ball guide", "carriage", "flanged block", "side mount"]
+[[declares.matches]]
+id = "hsr-set"
+generator = "hsr"
+pattern = '^HSR(?P<size>15|20|25|30|35|45|55|65)X?(?:CA|HA|CB|HB|LC|LR|YR|C|R)\d+'
+flags = "i"
+confidence = "exact"
+params = { size = "{size}" }
+examples = ["HSR25C2SS C0 +1240L P"]
+negative_examples = ["HSR85A2UU+1000L", "HSR25-1240L"]
+[inputs]
+size = { choices = ["15", "20", "25", "30", "35", "45", "55", "65"] }
+length_mm = { min = 40, max = 3090 }
+[guarantee]
+not_guaranteed = ["Exterior profile and rail channel (appearance, approximate); envelope only", "Ball rows, recirculation, grease nipple, end plates and seal shape are omitted", "Block placement along rail is illustrative", "Materials, load capacity, preload and accuracy performance", "Not made or endorsed by THK. Product family: https://www.thk.com/"]

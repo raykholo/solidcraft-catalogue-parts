@@ -1,0 +1,44 @@
+id = "spirol.pin.coiled-spring-pin"
+name = "SPIROL standard, heavy and light duty coiled spring pin envelopes"
+version = "0.2.1"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "CLDP8X32MBK"
+[entry]
+build = "pin:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "SPIROL"
+labels = ["Coiled spring pin", "CLDP", "316 stainless coiled pin"]
+keywords = ["spring pin", "coiled pin", "standard duty", "heavy duty", "light duty", "inch", "metric"]
+[[declares.matches]]
+id = "coiled-spring-pin"
+generator = "coiled-spring-pin"
+pattern = '^CLDP\s*(?P<d>(?:\d+(?:\.\d*)?|\.\d+))\s*[Xx]\s*(?P<l>(?:\d+(?:\.\d*)?|\.\d+))\s*[MHL]\s*[BCDW]\s*[KTRPF]$'
+flags = "i"
+confidence = "exact"
+params = { diameter = "{d}", length = "{l}" }
+examples = ["CLDP8X32MBK", "CLDP0.125X0.5HBK", "CLDP3X16LCP", "CLDP3X16MBR", "CLDP3X16MDF"]
+negative_examples = ["CLDP8", "CLDP8X32XBK", "CLDP8X32MBQ", "CLDP3X16MBK-extra"]
+[[declares.matches]]
+id = "316-catalogue-selection"
+generator = "coiled-spring-pin"
+pattern = '^SPIROL316:(?P<d>\d+(?:\.\d+)?)X(?P<l>\d+(?:\.\d+)?)$'
+flags = "i"
+confidence = "exact"
+params = { diameter = "{d}", length = "{l}" }
+examples = ["SPIROL316:2X8", "SPIROL316:6X50"]
+negative_examples = ["SPIROL316:2", "SPIROL316:2X8MBK"]
+[inputs]
+diameter = { min = 0.031, max = 20 }
+length = { min = 0.156, max = 160 }
+[guarantee]
+not_guaranteed = [
+ "Coil wraps and inner diameter (appearance, approximate): omitted; solid envelope because the guide supplies no dimensioned bore or strip section.",
+ "Swaged chamfer blend (appearance, approximate): straight conical envelope uses B maximum and C reference; blend radius is not supplied.",
+ "D is drawn at its maximum before plating. D minimum, nominal diameter and recommended hole limits are cited metadata outputs, not separate physical surfaces. Length is drawn at its printed nominal value.",
+ "Elastic installation deformation, tolerances, straightness, plating thickness, heat treatment, mechanical properties and shear strength are not simulated or dimension-checked.",
+ "SPIROL316:dXl is a library selection identifier for the dimensioned p.20 family, not a manufacturer ordering code; none is printed for 316 in this guide.",
+ "Series 500 and 600 are described on p.20 but have no dimension tables or ordering identifiers in this guide; no geometry is invented."
+]

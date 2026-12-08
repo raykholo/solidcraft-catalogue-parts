@@ -1,0 +1,23 @@
+[meta]
+clean_room = "Only the manufacturer's published catalogue drawings were used; no vendor CAD."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page76.html (https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/mobile/76.jpg)"
+pages = "01-039"
+[[dimension]]
+id = 1
+item = "Body, slider, mounting holes and stroke table"
+value = "data/dimensions.csv; data/strokes.csv; data/options.csv"
+source = ["S1"]
+page = "01-039"
+status = "published"
+note = "Nominal dimensions read from labelled drawing."
+[[dimension]]
+id = 2
+item = "Cross sections, cover thickness and cable exit marker (appearance, approximate)"
+value = "data/appearance.csv"
+source = ["S1"]
+page = "01-039"
+status = "approximate"
+note = "Not dimension checked."

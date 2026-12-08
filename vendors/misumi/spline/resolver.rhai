@@ -1,3 +1,25 @@
+fn end_text(n,value) {
+    let number=parse_float(value.split(" ")[0]);
+    "-"+n+g(number)
+}
+fn check_step(pair,minimum) {
+    let maximum=if pair[0]==rule("special_diameter") { rule("special_length_max") } else { pair[0]*rule("step_length_factor") };
+    if pair[1]<minimum || pair[1]>maximum { return refuse("invalid","Step length outside the catalogue range"); }
+}
+fn check_steps(p,k,names) {
+    if p.F>0 {
+        let minimum=if k.contains("threaded") { rule("threaded_step_min") } else { rule("step_min") };
+        let ends=[[p.P,p.F]];
+        let other=[p.Q,p.E];
+        if p.Q>0 { ends.push(other); }
+        for pair in ends { check_step(pair,minimum); }
+    } else if names.contains("P") { return refuse("invalid","Step length outside the catalogue range"); }
+}
+fn valid_end(token,n) {
+    if !token.starts_with(n) { return false; }
+    let suffix=token.sub_string(n.len());
+    digits(suffix)
+}
 // Independent ordering-code resolver. All catalogue values come from tables.
 fn bad_shape() { return refuse("invalid", "Expected catalogue type, integer diameter and length, followed by the printed end fields"); }
 fn digits(s) {
@@ -41,24 +63,18 @@ fn resolve(fields) {
     let names=end_fields(k);
     let cursor=3;
     for n in names {
-        if cursor>=parts.len() || !parts[cursor].starts_with(n) || !digits(parts[cursor].sub_string(n.len())) {
+        let token=if cursor<parts.len() { parts[cursor] } else { "" };
+        if !valid_end(token,n) {
             return refuse("invalid","Required end option "+n+" is missing or out of order");
         }
-        p[n]=parse_int(parts[cursor].sub_string(n.len()));cursor+=1;
+        let suffix=token.sub_string(n.len());
+        p[n]=parse_int(suffix);cursor+=1;
     }
     for n in names {
         let selection=if n=="P" || n=="Q" { r.steps } else if n=="M" && k.contains("threaded") { r.external } else if n=="M" || n=="N" { r.threads } else { () };
         if selection!=() && !offered(p[n],selection) { return refuse("invalid",n+" is not in the catalogue selection for this diameter"); }
     }
-    if p.F>0 {
-        let minimum=if k.contains("threaded") { rule("threaded_step_min") } else { rule("step_min") };
-        let ends=[[p.P,p.F]];
-        if p.Q>0 { ends.push([p.Q,p.E]); }
-        for pair in ends {
-            let maximum=if pair[0]==rule("special_diameter") { rule("special_length_max") } else { pair[0]*rule("step_length_factor") };
-            if pair[1]<minimum || pair[1]>maximum { return refuse("invalid","Step length outside the catalogue range"); }
-        }
-    } else if names.contains("P") { return refuse("invalid","Step length outside the catalogue range"); }
+    check_steps(p,k,names);
     if k.contains("threaded") {
         let maximum=if p.M==rule("special_diameter") { rule("special_length_max") } else { p.M*rule("step_length_factor") };
         if p.B<rule("thread_length_min") || p.B>maximum || p.F<p.B+rule("shoulder_margin") {
@@ -83,12 +99,13 @@ fn resolve(fields) {
     values.plated=if plated { "1" } else { "0" };
     let description="MISUMI Economy ball spline nominal envelope. Shaft: SUJ2 equivalent; nut: SCR420 equivalent; 58HRC~; grade N. Spline tracks, keys, seals and lubrication details omitted (appearance, approximate). Nut axial placement (appearance, approximate).";
     if plated { description+=" Nickel plating (appearance, approximate)."; }
-    #{configuration:key,parameters:values,properties:#{part_number:c,description:description,material:"Shaft: SUJ2 equivalent; nut: SCR420 equivalent; 58HRC~; grade N",surface:if plated {"nickel plating"} else {"-"},facts:p,plated:plated}}
+    let surface=if plated {"nickel plating"} else {"-"};
+    #{configuration:key,parameters:values,properties:#{part_number:c,description:description,material:"Shaft: SUJ2 equivalent; nut: SCR420 equivalent; 58HRC~; grade N",surface:surface,facts:p,plated:plated}}
 }
 fn fields(configuration, parameters) {
     let r=table("sizes",configuration);
     let c=r.type+g(r.D)+"-"+g(parse_float(parameters.L.split(" ")[0]));
-    for n in end_fields(r.kind) { c+="-"+n+g(parse_float(parameters[n].split(" ")[0])); }
+    for n in end_fields(r.kind) { c+=end_text(n,parameters[n]); }
     if parameters.nuts=="2" { c+="-NTW"; }
     // Plating does not change the native geometry; retain it in a text parameter.
     if parameters.plated=="1" { c+="-NKR"; }

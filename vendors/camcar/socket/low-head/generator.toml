@@ -1,0 +1,37 @@
+id = "camcar.socket.low-head"
+name = "Camcar inch socket low-head cap screws"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "CC-low-head-#6-32-UNC-0.75-HEX"
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+vendor = "STANLEY Engineered Fastening (Camcar)"
+labels = ["Socket screw", "low-head"]
+keywords = ["inch", "Camcar"]
+[[declares.matches]]
+id = "camcar-low-head"
+generator = "screw"
+pattern = '^CC-low-head-(?P<size>#[0-9]+|[0-9]+/[0-9]+)-(?P<tpi>[0-9]+)-(?P<series>UNC|UNF)-(?P<length>[0-9]+(?:\.[0-9]+)?)-(?P<drive>HEX|IP)$'
+confidence = "exact"
+examples = ["CC-low-head-#6-32-UNC-0.75-HEX"]
+negative_examples = ["CC-low-head", "M6x20"]
+[inputs]
+size = { choices = ["#4", "#5", "#6", "#8", "#10", "1/4", "5/16", "3/8", "1/2"] }
+tpi = { min = 13, max = 48, description = "Threads per inch, as listed per size" }
+series = { choices = ["UNC", "UNF"] }
+length_in = { min = 0.125, max = 2, description = "Catalogue length in inches, listed values only" }
+drive = { choices = ["HEX", "IP"] }
+[guarantee]
+not_guaranteed = ["Rounded head profile (appearance, approximate)", "TORX PLUS lobe profile (appearance, approximate); envelope recess only", "Fillets and point chamfers (appearance, approximate), omitted", "Cosmetic threads; no helical solid", "Manufacturing tolerances, material and finish"]
+
+[[declares.matches]]
+id = "camcar-low-head-designation"
+generator = "screw"
+pattern = '^(?:#[0-9]+|[0-9]+/[0-9]+)(?:-[0-9]+)? x [0-9]+(?:\.[0-9]+)? (?:Hex|TORX PLUS Drive) Socket Low Head Cap Screw$'
+confidence = "exact"
+examples = ["#6-32 x 0.75 Hex Socket Low Head Cap Screw"]
+negative_examples = ["M6 Socket Cap Screw"]

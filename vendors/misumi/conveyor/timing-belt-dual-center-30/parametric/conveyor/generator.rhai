@@ -61,6 +61,6 @@ fn resolve(fields) {
     #{configuration:cfg, parameters:parameters, properties:properties}
 }
 
-fn fields(configuration, parameters) { #{raw:parameters.ordering.to_string().replace("\"", "")} }
+fn fields(configuration, parameters) { let raw = parameters.ordering.to_string(); raw.replace("\"", ""); #{raw:raw} }
 
 fn alteration_key(token) { if token.starts_with("MP") { "MP" } else { token } }

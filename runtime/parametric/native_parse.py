@@ -123,6 +123,9 @@ def check_parse(generator_dir, outdir, packages=None):
         # Remove stale entries too: offline-only hosts now use the corrected matcher.
         result['blocked'] = [row for row in result['blocked'] if row.get('what') != dependency['what']]
     native = supports_parse()
+    # CI builders place multiple topology packages beside faithfulness.json.
+    if packages is None and (outdir / 'packages').is_dir():
+        packages = outdir / 'packages'
     found = packages_of(generator_dir, packages)
     if native and dependency is not None:
         valid = next(line.code for line in registry.Generator(generator_dir).codes() if line.valid)

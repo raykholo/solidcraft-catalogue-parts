@@ -1,0 +1,27 @@
+reviewer_kind = "ai"
+reviewer = "AI review lane, independent of the authoring lanes"
+author = "AI authoring lanes"
+date = "2026-12-06"
+commit = "d3cac572849a98dcdeb70b9ee074963e16ab9212"
+sources_hash = "sha256:59d2cc3b418c1249a07f41d0a92b459cdbf05f1b7807965e43ae08e20286cec9"
+method = "Cell-by-cell re-read of fasteners.csv and washers.csv against supplied REYHER page images TI-12 through TI-15, TI-62 and TI-84; read TI-6 to TI-8 and TI-157 for standard designation conversions, and consulted reyher-2019-en.txt for context. Compared every lengths.csv and appearance.csv entry with the absence of published values and their explicit approximate disclaimers. Inspected src/fastener.py grammar and refusals against those pages; no host geometry checks."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Compared every d, dk/A, k/H, s/S and b/B cell in fasteners.csv with TI-12 ISO 4762, TI-14 ISO 7380-1 and ISO 10642, TI-15 ISO 4017 and TI-62 ISO 4032/DIN 934. ISO/DIN split widths and nut heights agree; zero A/B cells are unused sentinels, not published dimensions. TI-12 M39 is explicitly a reference size. TI-6 to TI-8 support the aliases and DIN 7991 refusal; TI-14 excludes the DIN-only M22/M24 countersunk entries."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Compared every nominal size, d1, d2 and h in washers.csv with the TI-84 ISO 7089/7090 (DIN 125-1) column, including parenthesized alternative bores; all cells agree. The dispatcher reversed this lane's first correction: TI-84's asterisks mark the inch sizes and M1.7/M2.6, not M68 to M90, which the ISO 7089/7090 column prints (68: 74/120/10, 72: 78/125/10, 76: 82/135/10, 80: 86/140/12, 90: 96/160/12)."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Read all 37 lengths.csv entries against TI-12, TI-14 and TI-15: these pages do not publish a preferred length series or availability ranges. Agree only with their explicit approximate status and the manifest disclaimer; none is a published catalogue length claim."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Read all three appearance.csv entries: socket_depth_ratio 0.55, bore_ratio 0.85 and button_thread_full 1 are not dimensioned on TI-12, TI-14, TI-15 or TI-62. Agree only with their explicit approximate status and manifest appearance disclaimers; these values cannot be verified as catalogue dimensions."

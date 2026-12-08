@@ -1,0 +1,71 @@
+format = "solidcraft-generator/2"
+id = "shoulder-screw"
+name = "Camcar inch socket screw"
+license = "CC0-1.0"
+model = "socket-screw.sc"
+
+[parameters]
+raw = { type = "text", min = 1, max = 128, escape = "[ -~]" }
+
+[[template]]
+pattern = "{raw}"
+
+[rows."1/4|UNC|HEX"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."1/4|UNC|IP"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."5/16|UNC|HEX"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."5/16|UNC|IP"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."3/8|UNC|HEX"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."3/8|UNC|IP"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."1/2|UNC|HEX"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."1/2|UNC|IP"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."5/8|UNC|HEX"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."5/8|UNC|IP"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."3/4|UNC|HEX"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"
+
+[rows."3/4|UNC|IP"]
+source = "S1 Camcar Socket Screws Technical Manual Rev 2024"
+page = "21-22 Table I-13"
+status = "needs_review"

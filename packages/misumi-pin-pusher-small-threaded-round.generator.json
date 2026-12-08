@@ -7,7 +7,7 @@
  "license": "Apache-2.0",
  "author": "raykholo",
  "guarantee": "checked",
- "provenance": "Generated from the catalogue generator misumi.pin.pusher-small-threaded-round 0.1.1 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Internal metal-core outline and bonding interface (appearance, approximate): not represented; printed l1 and l2 are retained; Thread helices and stud end chamfers (appearance, approximate): omitted; nominal thread diameter and designation are retained",
+ "provenance": "Generated from the catalogue generator misumi.pin.pusher-small-threaded-round 0.1.3 of raykholo/solidcraft-catalogue-parts; every number is a row of a table below with its source, page and status. Verified by: automatic spec check of every code in codes.txt on SolidCraft 0.53.0. Not guaranteed (appearance, approximate): Internal metal-core outline and bonding interface (appearance, approximate): not represented; printed l1 and l2 are retained; Thread helices and stud end chamfers (appearance, approximate): omitted; nominal thread diameter and designation are retained",
  "sources": [
   {
    "id": "S1",
@@ -74,7 +74,7 @@
     "L": "number",
     "M": "number",
     "pitch": "number",
-    "m": "number",
+    "stud_length": "number",
     "l1": "number",
     "l2": "number",
     "f": "number",
@@ -90,7 +90,7 @@
    "key": [
     "key"
    ],
-   "csv": "size,D,L,M,pitch,m,l1,l2,f,W,depth,SR,R,source,page,status,key\n8,8.0,12,5,0.8,6,5,4,1.3,7,0,8.0,1,S1,p.1082,published,8\n10,10.0,15,6,1,7,5,4,1.5,8,0,10.0,1,S1,p.1082,published,10\n12,12.0,16,8,1.25,10,5,4,2,10,0,12.0,2,S1,p.1082,published,12\n16,16.0,20,10,1.5,12,6,5,2,14,0,16.0,2,S1,p.1082,published,16\n"
+   "csv": "size,D,L,M,pitch,stud_length,l1,l2,f,W,depth,SR,R,source,page,status,key\n8,8.0,12,5,0.8,6,5,4,1.3,7,0,8.0,1,S1,p.1082,published,8\n10,10.0,15,6,1,7,5,4,1.5,8,0,10.0,1,S1,p.1082,published,10\n12,12.0,16,8,1.25,10,5,4,2,10,0,12.0,2,S1,p.1082,published,12\n16,16.0,20,10,1.5,12,6,5,2,14,0,16.0,2,S1,p.1082,published,16\n"
   },
   "types": {
    "columns": {
@@ -142,8 +142,8 @@
    "expr": "s.pitch"
   },
   {
-   "name": "m",
-   "expr": "s.m"
+   "name": "stud_length",
+   "expr": "s.stud_length"
   },
   {
    "name": "l1",
@@ -375,7 +375,7 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": "${M}",
-    "height": "${m}",
+    "height": "${stud_length}",
     "base": [
      "${L}",
      0,
@@ -419,7 +419,7 @@
     "L": 12.0,
     "M": 5.0,
     "pitch": 0.8,
-    "m": 6.0,
+    "stud_length": 6.0,
     "l1": 5.0,
     "l2": 4.0,
     "f": 1.3,
@@ -436,7 +436,7 @@
     "L": 15.0,
     "M": 6.0,
     "pitch": 1.0,
-    "m": 7.0,
+    "stud_length": 7.0,
     "l1": 5.0,
     "l2": 4.0,
     "f": 1.5,
@@ -453,7 +453,7 @@
     "L": 16.0,
     "M": 8.0,
     "pitch": 1.25,
-    "m": 10.0,
+    "stud_length": 10.0,
     "l1": 5.0,
     "l2": 4.0,
     "f": 2.0,
@@ -470,7 +470,7 @@
     "L": 20.0,
     "M": 10.0,
     "pitch": 1.5,
-    "m": 12.0,
+    "stud_length": 12.0,
     "l1": 6.0,
     "l2": 5.0,
     "f": 2.0,
@@ -487,7 +487,7 @@
     "L": 12.0,
     "M": 5.0,
     "pitch": 0.8,
-    "m": 6.0,
+    "stud_length": 6.0,
     "l1": 5.0,
     "l2": 4.0,
     "f": 1.3,
@@ -504,7 +504,7 @@
     "L": 15.0,
     "M": 6.0,
     "pitch": 1.0,
-    "m": 7.0,
+    "stud_length": 7.0,
     "l1": 5.0,
     "l2": 4.0,
     "f": 1.5,
@@ -521,7 +521,7 @@
     "L": 16.0,
     "M": 8.0,
     "pitch": 1.25,
-    "m": 10.0,
+    "stud_length": 10.0,
     "l1": 5.0,
     "l2": 4.0,
     "f": 2.0,
@@ -538,7 +538,7 @@
     "L": 20.0,
     "M": 10.0,
     "pitch": 1.5,
-    "m": 12.0,
+    "stud_length": 12.0,
     "l1": 6.0,
     "l2": 5.0,
     "f": 2.0,
@@ -561,8 +561,8 @@
  ],
  "x-generator": {
   "id": "misumi.pin.pusher-small-threaded-round",
-  "version": "0.1.1",
-  "sources_hash": "sha256:7412f82b74b0158b0573825e2b1a5772f7f4a552114227f295d14921616952c0",
+  "version": "0.1.3",
+  "sources_hash": "sha256:c3ab5f6dd097bd134c006016fe12e80673301291f4868a37122cbe802ba1e9a6",
   "level": "Checked",
   "checked_on": "0.53.0"
  }
