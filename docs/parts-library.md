@@ -13,7 +13,6 @@ pictures and notes only, never programs or scripts. What goes in is their output
 
 The whole path from a SolidCraft release or a generator change to a listed library release: `docs/update-flow.md`.
 
-
 ```
 tools/release                 # -> dist/catalogue-parts-<version>.zip, .zip.sha256, dist/raykholo/catalogue-parts.json
 tools/release --keep          # also keep the unpacked folder to look at
