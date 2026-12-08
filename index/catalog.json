@@ -3621,6 +3621,40 @@
    "sources_hash": "sha256:0bb244759b8a61b8c8134a03950f56003a7477684c282184e1e8660d873c7c41"
   },
   {
+   "id": "misumi.bearing.inner-ring-spacer",
+   "name": "MISUMI Economy Bearing spacers for inner rings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Bearing spacers for inner rings"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "bearing-inner-ring-spacer",
+     "generator": "inner-ring-spacer",
+     "pattern": "^E-CLB[UP][BMS]?\\d+-\\d+-\\d+(?:\\.\\d+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-CLBU3-5-1"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "E-CLBU3-5-1-OPTION"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/inner-ring-spacer",
+   "level": "Checked",
+   "sources_hash": "sha256:cdedff102177003773f6b8406f106372136cdf9a68a0b5cb2e47267bf238bf60"
+  },
+  {
    "id": "misumi.bearing.lock-nut",
    "name": "MISUMI Economy AN, F and eccentric bearing lock nuts",
    "version": "0.1.1",
@@ -3658,6 +3692,40 @@
    "path": "vendors/misumi/bearing/lock-nut",
    "level": "Checked",
    "sources_hash": "sha256:2cd265b4d6c428a052544e9e0f5048b5d6aeb7f4f7d682f126f3b90ce1678628"
+  },
+  {
+   "id": "misumi.bearing.lock-nut-r",
+   "name": "MISUMI Economy R type and compact bearing lock nuts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.52.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "R type and compact bearing lock nuts"
+   ],
+   "keywords": [
+    "bearing",
+    "MISUMI Economy"
+   ],
+   "matches": [
+    {
+     "id": "bearing-lock-nut-r",
+     "generator": "lock-nut-r",
+     "pattern": "^(?:C-RM|E-PSLNS?)\\d+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "C-RM25"
+     ],
+     "negative_examples": [
+      "INVALID",
+      "C-RM25-OPTION"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bearing/lock-nut-r",
+   "level": "Checked",
+   "sources_hash": "sha256:9a03e44dc6713d2beb4882cb32201307369494f9b421fb10db5fcdeb35f7cd6d"
   },
   {
    "id": "misumi.bearing.outer-ring-spacer",

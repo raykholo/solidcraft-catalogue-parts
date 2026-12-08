@@ -24,5 +24,3 @@ negative_examples = ["INVALID", "E-CLBU3-5-1-OPTION"]
 code = { type = "text" }
 [guarantee]
 not_guaranteed = ["Nominal geometry does not simulate manufacturing tolerances. Unspecified edge breaks, locking-hole depth and friction-ring serrations are appearance, approximate.", "Friction ring is represented by its nominal envelope; serration count, clamping detail and locking pins are unspecified. Bearing reference Ds is not additional geometry."]
-[meta]
-clean_room = "Only supplied MISUMI catalogue pages; no vendor CAD or other sources."
