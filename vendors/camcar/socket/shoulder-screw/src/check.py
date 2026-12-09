@@ -49,7 +49,7 @@ def check(s, sc, out):
                 walls.append(f)
         R.eq('six hex walls at J/2',6,len(walls),src+' J')
     threads=r[2]['threads']
-    match=[t for t in threads if t['designation']==s.thread['designation']]
+    match=[t for t in threads if t['designation']==sh.solid_thread_designation(s.thread['designation'])]
     R.eq('one catalogue thread designation',1,len(match),'S1 p.'+s.thread['page'])
     if match:
         t=match[0]; axis=t['axis'][2]; p=t['axis_point'][2]
