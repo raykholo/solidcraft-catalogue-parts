@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from fractions import Fraction
 import csv, math, re
+from runtime.camcar_thread import solid_thread_designation
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SHOULDER = DATA.parent.name == 'shoulder-screw'
@@ -154,7 +155,7 @@ def commands(s):
     c=lambda cmd,**p:{'command':cmd,'params':p}
     v=s.dims
     cmds=[c('component.create',name=s.code)]+geometry(v,s.code,s.drive)
-    cmds.append(c('solid.thread',face=[v['td']/2,0,0.05],designation=s.thread['designation'],extent='length',length=v['lt'],**{'from':[v['td']/2,0,0]},name='External thread'))
+    cmds.append(c('solid.thread',face=[v['td']/2,0,0.05],designation=solid_thread_designation(s.thread['designation']),extent='length',length=v['lt'],**{'from':[v['td']/2,0,0]},name='External thread'))
     cmds.append(c('solid.chamfer',edges=[[v['td']/2,0,0]],distance=v['td']*.03,name='Point chamfer (appearance, approximate)'))
     cmds += [c('component.metadata.set',component=s.code,part_number=s.code,description=s.description,material=s.material+'; '+s.surface),c('document.metadata.set',values={'part_number':s.code,'description':s.description})]
     return cmds

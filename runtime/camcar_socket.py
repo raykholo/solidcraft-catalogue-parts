@@ -4,6 +4,7 @@ from pathlib import Path
 import math
 import re
 from runtime.table import read_csv
+from runtime.camcar_thread import solid_thread_designation
 
 class CodeError(ValueError):
     """A designation or length absent from the cited tables."""
@@ -101,7 +102,7 @@ def commands(s, parameter=False, prefix='', body=None, metadata=True):
     # S2024 p.28 Table I-20 and p.29 note 7: flat-head length includes H.
     # Pick inside the cylinder, before the cone starts, even at the shortest L.
     shank = s.L - H if s.family == 'flat-head' else s.L
-    add('solid.thread',face=[min(shank/2,1),D/2,0],designation=s.thread['key'],extent='length',length=tl,**{'from':[0,D/2,0]},name=prefix+'Thread')
+    add('solid.thread',face=[min(shank/2,1),D/2,0],designation=solid_thread_designation(s.thread['key']),extent='length',length=tl,**{'from':[0,D/2,0]},name=prefix+'Thread')
     origin=[top,0,0]
     add('sketch.create',plane={'origin':origin,'x_dir':[0,1,0],'y_dir':[0,0,1]},name=prefix+'Socket')
     if s.drive=='HEX':
@@ -124,7 +125,7 @@ def check(s,sc,out,measure=None):
     R.eq('one closed body',1,m['body_count'] if b['closed'] else 0,src)
     R.num('overall axial extent',s.L+(0 if s.family=='flat-head' else s.height),bb['max'][0]-bb['min'][0],.01,src)
     for axis in [1,2]: R.num('head diameter '+str(axis),s.A,bb['max'][axis]-bb['min'][axis],.01,src)
-    th=r[1]['threads'];R.true('published thread designation',any(t['designation']==s.thread['key'] for t in th),'S2024 p.12 Table I-1')
+    th=r[1]['threads'];R.true('published thread designation',any(t['designation']==solid_thread_designation(s.thread['key']) for t in th),'S2024 p.12 Table I-1')
     R.true('thread span',any(abs(abs(t['end']-t['start'])-s.thread_length)<.02 for t in th),'S2024 pp.24,26,30')
     faces=r[2]['faces'];R.true('body diameter',any(abs((f.get('cylinder') or {}).get('radius',-100)-s.D/2)<.01 for f in faces),src)
     # Engagement is measured from the top face to the recess floor.

@@ -51,6 +51,7 @@ jobs:
           PYTHONPYCACHEPREFIX="$PWD/.lane/pycache" python3 -m compileall -q runtime vendors
           python3 tools/test-parametric-row-limit
           python3 tools/test-parametric-runtime
+          python3 tools/test-camcar-thread
       - run: tools/check ${{ steps.changed.outputs.dirs }}
       - name: Spec check reports
         if: always()

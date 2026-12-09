@@ -27,6 +27,7 @@ jobs:
       - run: tools/package-equiv
       - run: python3 tools/test-parametric-row-limit
       - run: tools/test-parametric-runtime
+      - run: python3 tools/test-camcar-thread
       - uses: actions/cache@v4
         if: github.event_name == 'pull_request'
         with:

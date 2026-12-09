@@ -6,6 +6,7 @@ import re
 import math
 from decimal import Decimal, ROUND_HALF_UP
 from runtime.table import read_csv
+from runtime.camcar_thread import solid_thread_designation
 DATA=Path(__file__).resolve().parent.parent/'data'
 def numbered_first(filename):
     # Table I-24 uses '1' for both #1 and one inch. Compact SS:1 codes
@@ -147,8 +148,8 @@ def geometry(v,body,point,drive,designation):
     add('browser.visibility',items=['Screw profile','Socket profile'],visible=False)
     return cmds
 def thread_designation(p):
-    series="UNF" if p.size=="0" else p.series
-    return f"{('#' if '/' not in p.size and float(p.row['diameter'])<1 else '')}{p.size}-{p.thread['tpi']} {series}"
+    catalogue=f"{('#' if '/' not in p.size and float(p.row['diameter'])<1 else '')}{p.size}-{p.thread['tpi']} {p.series}"
+    return solid_thread_designation(catalogue)
 
 def commands(p):
     designation=thread_designation(p)
