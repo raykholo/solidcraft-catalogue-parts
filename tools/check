@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """tools/check [GENERATOR_DIR ...] [--code CODE] [--ver X] [--out DIR]: build every code in codes.txt with solidcraft-cli and run the
 spec check. Writes checks/<solidcraft version>/<code>.txt in each generator folder, prints PASS/FAIL per code, exit 1 on any failure.
-`!CODE` lines in codes.txt must be rejected with a message (recorded in checks/<ver>/_invalid.txt)."""
+`!CODE` lines in codes.txt must be rejected with a message (recorded in checks/<ver>/_invalid.txt).
+--shard I/N runs only shard I of N (for CI): valid codes are dealt round robin over all selected generators, and each
+generator's `!CODE` lines stay together in shard (generator index mod N), the only shard that writes its _invalid.txt."""
 import argparse, contextlib, io, os, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from runtime import registry, sc
+from runtime.shard import in_shard, parse_shard
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("dirs", nargs="*", help="generator folders (default: all)")
 ap.add_argument("--code", help="only this code")
 ap.add_argument("--ver", default=sc.VER, help="SolidCraft version the results are filed under (SC_VER)")
 ap.add_argument("--out", default=str(ROOT / "out"), help="scratch folder for built designs and measurements")
+ap.add_argument("--shard", default="0/1", help="I/N: run only shard I (0-based) of N")
 a = ap.parse_args()
+
+
+SHARD_I, SHARD_N = parse_shard(a.shard)
 
 gens = registry.generators()
 if a.dirs:
@@ -22,13 +29,19 @@ if a.dirs:
     if not gens:
         raise SystemExit("no generator folder matches " + ", ".join(a.dirs))
 bad = 0
-for g in gens:
+valid_seen = 0
+for gi, g in enumerate(gens):
     cdir = g.dir / "checks" / a.ver
     cdir.mkdir(parents=True, exist_ok=True)
     invalid_lines = []
+    owns_invalid = in_shard(SHARD_I, SHARD_N, gi, 0, False)
     print(f"## {g.id}")
     for c in g.codes():
         if a.code and c.code != a.code:
+            continue
+        if c.valid:
+            valid_seen += 1
+        if not in_shard(SHARD_I, SHARD_N, gi, valid_seen - 1, c.valid):
             continue
         if not c.valid:
             try:
@@ -52,7 +65,7 @@ for g in gens:
         (cdir / (c.name + ".txt")).write_text(buf.getvalue())
         print(f"{'PASS' if ok else 'FAIL'}  {c.code} {' '.join(c.opts)}  {buf.getvalue().splitlines()[-1]}")
         bad += 0 if ok else 1
-    if invalid_lines and not a.code:
+    if invalid_lines and not a.code and owns_invalid:
         (cdir / "_invalid.txt").write_text("\n".join(invalid_lines) + "\n")
 print("all codes pass" if not bad else f"{bad} failure(s)")
 sys.exit(1 if bad else 0)

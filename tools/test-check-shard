@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""tools/test-check-shard: the --shard split of tools/check runs every code exactly once and keeps each generator's
+invalid codes (its _invalid.txt) in one shard."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from runtime.shard import in_shard, parse_shard
+
+# three generators: (valid count, invalid count)
+gens = [(7, 3), (0, 2), (11, 0)]
+for n in (1, 2, 5, 32):
+    seen, owners = {}, {}
+    for i in range(n):
+        v = 0
+        for gi, (nv, ni) in enumerate(gens):
+            for k in range(nv):
+                if in_shard(i, n, gi, v, True):
+                    seen[(gi, k)] = seen.get((gi, k), 0) + 1
+                v += 1
+            for k in range(ni):
+                if in_shard(i, n, gi, 0, False):
+                    owners.setdefault(gi, set()).add(i)
+    want = {(gi, k) for gi, (nv, _) in enumerate(gens) for k in range(nv)}
+    assert set(seen) == want and all(c == 1 for c in seen.values()), f"n={n}: a valid code ran {seen}"
+    for gi, (_, ni) in enumerate(gens):
+        if ni:
+            assert len(owners[gi]) == 1, f"n={n}: generator {gi} invalid codes split over {owners[gi]}"
+assert parse_shard("3/8") == (3, 8)
+for bad in ("8/8", "-1/4", "x", "1/0"):
+    try:
+        parse_shard(bad)
+    except SystemExit:
+        continue
+    raise AssertionError(f"--shard {bad} was accepted")
+print("check shards: every code once, invalid codes kept per generator")

@@ -14,20 +14,65 @@ concurrency:
   group: generator-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  list:
+    # Which generators to check, and the shards: valid codes are dealt round robin (tools/check --shard I/N), about
+    # PER_SHARD codes per shard so each shard job stays well under 30 minutes; at most 48 shards per release so the
+    # matrix stays under GitHub's 256-job limit.
+    runs-on: ubuntu-24.04
+    outputs:
+      dirs: ${{ steps.l.outputs.dirs }}
+      shards: ${{ steps.l.outputs.shards }}
+      nshards: ${{ steps.l.outputs.nshards }}
+      sc_vers: ${{ steps.l.outputs.sc_vers }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: l
+        env:
+          SC_VERS: ${{ inputs.sc_vers }}
+          PER_SHARD: "1000"
+        run: |
+          python3 -c 'import json,os; print("sc_vers=" + json.dumps(json.loads(os.environ.get("SC_VERS") or "null") or ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]))' >> "$GITHUB_OUTPUT"
+          dirs=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base=$(git merge-base origin/${{ github.base_ref }} HEAD)
+            changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
+            if grep -qE '^(runtime|schema|tools)/|^\.github/workflows/generator\.yml$' <<<"$changed"; then dirs=$(ls -d vendors/*/*/*/); else
+              dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed"); fi
+            if grep -qE '^vendors/misumi/robot/[^/]+\.py$' <<<"$changed"; then
+              for manifest in vendors/misumi/robot/*/generator.toml; do dirs="$dirs ${manifest%/generator.toml}"; done
+            fi
+          fi
+          echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
+          sel="$dirs"; [ -n "$sel" ] || sel=$(ls -d vendors/*/*/*/)
+          python3 - $sel <<'PYSHARDS' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          from pathlib import Path
+          codes = 0
+          for d in sys.argv[1:]:
+              f = Path(d) / "codes.txt"
+              if f.exists():
+                  codes += sum(1 for l in f.read_text().splitlines() if l.strip() and not l.lstrip().startswith(("#", "!")))
+          n = max(1, min(48, -(-codes // int(os.environ["PER_SHARD"]))))
+          print("shards=" + json.dumps(list(range(n))))
+          print(f"nshards={n}")
+          PYSHARDS
   check:
-    name: spec check (SC ${{ matrix.sc_ver }})
+    name: spec check (SC ${{ matrix.sc_ver }}, shard ${{ matrix.shard }})
+    needs: list
     # Repo variable FLYER=on sends this job to the self-hosted flyer-cp runner (never for a pull request from a
     # fork); with FLYER unset it runs on GitHub's hosted runner.
     runs-on: ${{ (vars.FLYER == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","flyer-cp"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ${{ fromJSON(inputs.sc_vers || '["0.50.0", "0.51.1", "0.52.0", "0.53.0"]') }}
+        sc_ver: ${{ fromJSON(needs.list.outputs.sc_vers) }}
+        shard: ${{ fromJSON(needs.list.outputs.shards) }}
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         # self-hosted runners use their own python3 (3.11 or later)
         if: runner.environment == 'github-hosted'
@@ -39,18 +84,55 @@ jobs:
           tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
-      - name: Changed generators
-        id: changed
+      - run: tools/check --shard "${{ matrix.shard }}/${{ needs.list.outputs.nshards }}" ${{ needs.list.outputs.dirs }}
+      - name: Spec check reports (this shard)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-checks-sc-${{ matrix.sc_ver }}-shard-${{ matrix.shard }}
+          path: vendors/*/*/*/checks/${{ matrix.sc_ver }}/
+          if-no-files-found: ignore
+  collect:
+    # One spec-checks-sc-<ver> artifact per release again, merged from its shards (what copying checks/ back expects).
+    needs: [list, check]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        sc_ver: ${{ fromJSON(needs.list.outputs.sc_vers) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: spec-checks-sc-${{ matrix.sc_ver }}-shard-*
+          merge-multiple: true
+          path: vendors
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-checks-sc-${{ matrix.sc_ver }}
+          path: vendors/*/*/*/checks/${{ matrix.sc_ver }}/
+          if-no-files-found: error
+  gates:
+    # The repository-wide checks, once per release (they used to repeat inside the single spec-check job).
+    needs: list
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        sc_ver: ${{ fromJSON(needs.list.outputs.sc_vers) }}
+    env:
+      SC_VER: ${{ matrix.sc_ver }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: SolidCraft CLI
         run: |
-          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "dirs=" >> "$GITHUB_OUTPUT"; exit 0; fi
-          base=$(git merge-base origin/${{ github.base_ref }} HEAD)
-          changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
-          if grep -qE '^(runtime|schema|tools)/|^\.github/workflows/generator\.yml$' <<<"$changed"; then dirs=$(ls -d vendors/*/*/*/); else
-            dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed"); fi
-          if grep -qE '^vendors/misumi/robot/[^/]+\.py$' <<<"$changed"; then
-            for manifest in vendors/misumi/robot/*/generator.toml; do dirs="$dirs ${manifest%/generator.toml}"; done
-          fi
-          echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
+          gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
+          echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}" }
       - name: Version bump (a pull request that changes a generator's files raises its generator.toml version)
         if: github.event_name == 'pull_request'
         run: tools/versions check "origin/${{ github.base_ref }}"
@@ -60,14 +142,7 @@ jobs:
           PYTHONPYCACHEPREFIX="$PWD/.lane/pycache" python3 -m compileall -q runtime vendors
           python3 tools/test-parametric-row-limit
           python3 tools/test-parametric-runtime
-      - run: tools/check ${{ steps.changed.outputs.dirs }}
-      - name: Spec check reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: spec-checks-sc-${{ matrix.sc_ver }}
-          path: vendors/*/*/*/checks/${{ matrix.sc_ver }}/
-          if-no-files-found: error
+          python3 tools/test-check-shard
       - run: tools/provenance --check
       - run: tools/lint
       - run: tools/build-index --check
@@ -79,7 +154,7 @@ jobs:
       - run: tools/package-equiv
       - name: Package build equivalence (changed generators that have a package)
         run: |
-          dirs="${{ steps.changed.outputs.dirs }}"
+          dirs="${{ needs.list.outputs.dirs }}"
           [ -n "$dirs" ] || dirs=$(ls -d vendors/*/*/*/)
           with_pkg=""
           for d in $dirs; do
