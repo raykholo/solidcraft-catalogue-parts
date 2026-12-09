@@ -16,8 +16,9 @@ concurrency:
 jobs:
   list:
     # Which generators to check, and the shards: valid codes are dealt round robin (tools/check --shard I/N), about
-    # PER_SHARD codes per shard so each shard job stays well under 30 minutes; at most 48 shards per release so the
-    # matrix stays under GitHub's 256-job limit.
+    # PER_SHARD codes per shard so each shard job stays well under 30 minutes (1000 codes took about 45 minutes on
+    # flyer-cp with SC 0.59.0, so 500 is about 23); the shard count is capped so releases x shards stays under GitHub's
+    # 256-job matrix limit.
     runs-on: ubuntu-24.04
     outputs:
       dirs: ${{ steps.l.outputs.dirs }}
@@ -30,7 +31,7 @@ jobs:
       - id: l
         env:
           SC_VERS: ${{ inputs.sc_vers }}
-          PER_SHARD: "1000"
+          PER_SHARD: "500"
         run: |
           python3 -c 'import json,os; print("sc_vers=" + json.dumps(json.loads(os.environ.get("SC_VERS") or "null") or ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]))' >> "$GITHUB_OUTPUT"
           dirs=""
@@ -45,7 +46,7 @@ jobs:
           fi
           echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
           sel="$dirs"; [ -n "$sel" ] || sel=$(ls -d vendors/*/*/*/)
-          python3 - $sel <<'PYSHARDS' >> "$GITHUB_OUTPUT"
+          SC_VERS_JSON=$(sed -n 's/^sc_vers=//p' "$GITHUB_OUTPUT") python3 - $sel <<'PYSHARDS' >> "$GITHUB_OUTPUT"
           import json, os, sys
           from pathlib import Path
           codes = 0
@@ -53,7 +54,8 @@ jobs:
               f = Path(d) / "codes.txt"
               if f.exists():
                   codes += sum(1 for l in f.read_text().splitlines() if l.strip() and not l.lstrip().startswith(("#", "!")))
-          n = max(1, min(48, -(-codes // int(os.environ["PER_SHARD"]))))
+          cap = 250 // len(json.loads(os.environ["SC_VERS_JSON"]))
+          n = max(1, min(cap, -(-codes // int(os.environ["PER_SHARD"]))))
           print("shards=" + json.dumps(list(range(n))))
           print(f"nshards={n}")
           PYSHARDS
@@ -71,6 +73,7 @@ jobs:
         shard: ${{ fromJSON(needs.list.outputs.shards) }}
     env:
       SC_VER: ${{ matrix.sc_ver }}
+      PYTHONUNBUFFERED: "1"   # a job that dies mid-run still shows its last lines, in order
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -122,6 +125,7 @@ jobs:
         sc_ver: ${{ fromJSON(needs.list.outputs.sc_vers) }}
     env:
       SC_VER: ${{ matrix.sc_ver }}
+      PYTHONUNBUFFERED: "1"   # a job that dies mid-run still shows its last lines, in order
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
