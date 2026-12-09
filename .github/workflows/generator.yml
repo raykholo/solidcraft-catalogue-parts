@@ -148,6 +148,7 @@ jobs:
           python3 tools/test-parametric-runtime
           python3 tools/test-check-shard
           python3 tools/test-package-equiv-measure
+          python3 tools/test-camcar-thread
       - run: tools/provenance --check
       - run: tools/lint
       - run: tools/build-index --check

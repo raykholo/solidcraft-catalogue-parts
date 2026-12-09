@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Offline: Camcar #0 threads reach SolidCraft's solid.thread as ASME B1.1 `#0-80 UNF`, while part codes and printed labels stay as catalogued.
+
+The catalogue (S1/S2024 p.12 Table I-1) prints #0-80 under UNC; ASME B1.1 has no UNC #0, and SolidCraft 0.59.0 refuses `#0-80 UNC`."""
+from pathlib import Path
+import csv
+import importlib.util
+import sys
+from unittest.mock import patch
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime.camcar_thread import solid_thread_designation
+from runtime.parametric import capabilities
+from runtime.registry import generators
+
+assert solid_thread_designation('#0-80 UNC') == '#0-80 UNF'
+assert solid_thread_designation('#0-80 UNF') == '#0-80 UNF'
+assert solid_thread_designation('#1-64 UNC') == '#1-64 UNC' and solid_thread_designation('1/4-20 UNC') == '1/4-20 UNC'
+
+
+def is_zero(designation):
+    return designation.split('-', 1)[0] == '#0'
+
+
+def threads(commands):
+    return [x['params']['designation'] for x in commands if x['command'] == 'solid.thread']
+
+
+def printed_zero_row(folder):
+    """The catalogue's #0 thread row in a generator's data/threads.csv, or None."""
+    rows = list(csv.DictReader((folder / 'data/threads.csv').open()))
+    for r in rows:
+        label = r.get('designation') or r.get('key')
+        if label and label.startswith('#0-80'):
+            return label
+        if r.get('size') == '0' and r.get('series') == 'UNC':
+            return '#0-80 UNC'
+    return None
+
+
+total = 0
+for g in generators():
+    if not g.id.startswith('camcar.socket.') or not (g.dir / 'data/threads.csv').exists():
+        continue
+    label = printed_zero_row(g.dir)
+    sent = set()
+    zero_codes = 0
+    for c in g.codes():
+        if not c.valid:
+            continue
+        part, commands = g.build(c.code, **c.opts)
+        for d in threads(commands):
+            assert d != '#0-80 UNC', (g.id, c.code, d)
+            if is_zero(d):
+                assert d == '#0-80 UNF', (g.id, c.code, d)
+                sent.add(d)
+                zero_codes += 1
+    if label:
+        assert label == '#0-80 UNC', (g.id, label)   # the printed label is untouched
+        # codes keep the catalogue spelling: no code was renamed to the ASME series
+        assert not any('#0-80-UNF' in c.code or ':N0:UNF:' in c.code for c in g.codes() if c.valid), g.id
+    total += zero_codes
+    print(f'{g.id}: {zero_codes} #0 codes send {sorted(sent) or "-"}')
+assert total, 'no #0 code found'
+
+# The parametric builders put the designation into their solid.thread units; they must use the ASME one too.
+for build in sorted((ROOT / 'vendors/camcar/socket').glob('*/parametric/build.py')):
+    if 'solid_thread_designation' not in build.read_text():
+        continue
+    spec_ = importlib.util.spec_from_file_location('camcar_param_' + build.parent.parent.name, build)
+    mod = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mod)
+    # spec() asks SolidCraft whether thread parameters are supported; this test is offline, so both answers are
+    # given in turn instead (the probe would run solidcraft-cli).
+    for answer in (False, True):
+        with patch.object(capabilities, 'supports_thread_parameter', lambda: answer):
+            s = mod.spec()[0]
+            # On hosts with thread parameters the designations live in the parameter and in each row's cell instead of the command.
+            designations = [d for u in s.units for d in threads(u.cmds)]
+            designations += [p[1] for p in s.params if p[3] == 'catalogue thread designation']
+            designations += [r.cells['thread_designation'] for r in s.rows.values() if 'thread_designation' in r.cells]
+            assert designations and '#0-80 UNC' not in designations, (build, designations)
+            # shoulder screws have no #0 neck thread; the cap screw does
+            assert '#0-80 UNF' in designations or build.parent.parent.name != 'cap-screw', build
+            assert all(d == '#0-80 UNF' for d in designations if is_zero(d)), build
+            print(f'{build.parent.parent.name} parametric (thread parameters {answer}): #0-80 UNF sent, no #0-80 UNC')
+print('camcar #0 thread designation: passed')

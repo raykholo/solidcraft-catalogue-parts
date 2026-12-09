@@ -4,6 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[4];sys.path.insert(0,str(ROOT))
 from runtime import registry
+from runtime.camcar_thread import solid_thread_designation
 from runtime.parametric.build import Spec,Unit,Row,run
 from runtime.parametric import build as shared
 from runtime.parametric.kit import package_files_json
@@ -36,7 +37,7 @@ def spec():
     for (size,series),t in sh.THREADS.items():
         if sh.SHOULDER and not any(n['thread_size']==size and series=='UNC' for n in sh.NECK.values()):continue
         name='Thread '+size+' '+series; thread_names.append(name)
-        units.append(Unit([{'command':'solid.thread','params':{'face':[seed['td']/2,0,.05], 'designation':t['designation'],'extent':'length','length':'lt','from':[seed['td']/2,0,0],'name':name}}],[name],True))
+        units.append(Unit([{'command':'solid.thread','params':{'face':[seed['td']/2,0,.05], 'designation':solid_thread_designation(t['designation']),'extent':'length','length':'lt','from':[seed['td']/2,0,0],'name':name}}],[name],True))
     units.append(Unit([{'command':'solid.chamfer','params':{'edges':[['td/2',0,0]],'distance':'td*0.03','name':'Point chamfer (appearance, approximate)'}}],['Point chamfer (appearance, approximate)']))
     rows={}; catalog=[]
     for size in sizes:
