@@ -47,7 +47,9 @@ def measure(path, tag, out, code):
     the sum of the volumes, the box around all bodies and the face count of every body."""
     from runtime.check import run_measure
     bodies = run_measure(path, [{"command": "inspect.measure", "params": {}}], out, tag + ".bodies")[0]["bodies"]
-    names = [code] if len(bodies) == 1 else [b["name"] for b in bodies]
+    # the bodies by the names SolidCraft reports; a single body's name is not always the part code (SolidCraft 0.59.0 names the vacuum
+    # gripper's body after its feature), so the code is only the fallback for a body reported without one
+    names = [b.get("name") or code for b in bodies]
     r = run_measure(path, [{"command": "model.faces", "params": {"body": n}} for n in names], out, tag)
     faces = sum(len(x["faces"] if isinstance(x, dict) else x[0]["faces"]) for x in r)
     if len(bodies) == 1:
