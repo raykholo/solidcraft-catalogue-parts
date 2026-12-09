@@ -6,9 +6,11 @@ from pathlib import Path
 import csv
 import importlib.util
 import sys
+from unittest.mock import patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from runtime.camcar_thread import solid_thread_designation
+from runtime.parametric import capabilities
 from runtime.registry import generators
 
 assert solid_thread_designation('#0-80 UNC') == '#0-80 UNF'
@@ -68,14 +70,18 @@ for build in sorted((ROOT / 'vendors/camcar/socket').glob('*/parametric/build.py
     spec_ = importlib.util.spec_from_file_location('camcar_param_' + build.parent.parent.name, build)
     mod = importlib.util.module_from_spec(spec_)
     spec_.loader.exec_module(mod)
-    s = mod.spec()[0]
-    # On hosts with thread parameters the designations live in the parameter and in each row's cell instead of the command.
-    designations = [d for u in s.units for d in threads(u.cmds)]
-    designations += [p[1] for p in s.params if p[3] == 'catalogue thread designation']
-    designations += [r.cells['thread_designation'] for r in s.rows.values() if 'thread_designation' in r.cells]
-    assert designations and '#0-80 UNC' not in designations, (build, designations)
-    # shoulder screws have no #0 neck thread; the cap screw does
-    assert '#0-80 UNF' in designations or build.parent.parent.name != 'cap-screw', build
-    assert all(d == '#0-80 UNF' for d in designations if is_zero(d)), build
-    print(f'{build.parent.parent.name} parametric: #0-80 UNF sent, no #0-80 UNC')
+    # spec() asks SolidCraft whether thread parameters are supported; this test is offline, so both answers are
+    # given in turn instead (the probe would run solidcraft-cli).
+    for answer in (False, True):
+        with patch.object(capabilities, 'supports_thread_parameter', lambda: answer):
+            s = mod.spec()[0]
+            # On hosts with thread parameters the designations live in the parameter and in each row's cell instead of the command.
+            designations = [d for u in s.units for d in threads(u.cmds)]
+            designations += [p[1] for p in s.params if p[3] == 'catalogue thread designation']
+            designations += [r.cells['thread_designation'] for r in s.rows.values() if 'thread_designation' in r.cells]
+            assert designations and '#0-80 UNC' not in designations, (build, designations)
+            # shoulder screws have no #0 neck thread; the cap screw does
+            assert '#0-80 UNF' in designations or build.parent.parent.name != 'cap-screw', build
+            assert all(d == '#0-80 UNF' for d in designations if is_zero(d)), build
+            print(f'{build.parent.parent.name} parametric (thread parameters {answer}): #0-80 UNF sent, no #0-80 UNC')
 print('camcar #0 thread designation: passed')
