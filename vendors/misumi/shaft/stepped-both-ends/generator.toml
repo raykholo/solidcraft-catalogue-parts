@@ -1,0 +1,34 @@
+id = "misumi.shaft.stepped-both-ends"
+name = "MISUMI Economy linear shafts, both ends stepped or both ends tapped"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-PSFAH8-200-F4-P6-M3-T4"
+
+[entry]
+build = "shaft:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Linear shaft, both ends stepped", "MISUMI Economy linear shaft"]
+keywords = ["stepped shaft", "tapped shaft", "wrench flat alterations not modelled"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "economy-stepped-both-ends"
+generator = "stepped-both-ends"
+pattern = '^E-(?:P?SS?FA[HJ]|PSFG[HJ])(?P<d>\d+)-(?P<length>\d+(?:\.\d+)?)(?:-[A-Z]+\d*(?:\.\d+)?)*$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{d}", length_mm = "{length}" }
+examples = ["E-PSFAH8-200-F4-P6-M3-T4", "E-SSFAJ15-100-F10-P13-T10", "E-PSFGH20-500-F40-P17-M12-T40"]
+negative_examples = ["E-SFAG12-100-F10-P8-M4", "E-SFAH", "E-SFPH8-100-F5-P6-M3-T5"]
+
+[inputs]
+type = { choices = ["E-PSFAH", "E-PSFAJ", "E-PSFGH", "E-PSFGJ", "E-PSSFAH", "E-PSSFAJ", "E-SFAH", "E-SFAJ", "E-SSFAH", "E-SSFAJ"] }
+diameter_mm = { min = 8, max = 30 }
+length_mm = { min = 25, max = 1496 }
+
+[guarantee]
+not_guaranteed = ["Edge breaks and step shoulder chamfers (appearance, approximate) omitted; no chamfer is dimensioned", "Surface finish, plating thickness and hardness (appearance, approximate); nominal dimensions only, tolerances kept as metadata", "Tap drill points and pilot holes beyond the effective thread depth (appearance, approximate)", "Reduced hardness of the machined shaft ends is not modelled (appearance, approximate)", "Right and left tap depths are Mx2; combinations whose two depths would meet are refused", "D16 tapped type: overall length is limited to 1000 mm; the merged Y cell could also be read as 1200 mm"]

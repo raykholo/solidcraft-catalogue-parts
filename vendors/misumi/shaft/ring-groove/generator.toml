@@ -1,0 +1,34 @@
+id = "misumi.shaft.ring-groove"
+name = "MISUMI Economy linear shafts with retaining ring grooves"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-SFAR8-100"
+
+[entry]
+build = "shaft:parse_build"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Linear shaft with retaining ring grooves", "MISUMI Economy linear shaft"]
+keywords = ["retaining ring groove", "grooved shaft"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "economy-ring-groove"
+generator = "ring-groove"
+pattern = '^E-(?:P?SS?FAR|PSFGR)(?P<d>\d+)-(?P<length>\d+(?:\.\d+)?)(?:-[A-Z]+\d*(?:\.\d+)?)*$'
+flags = "i"
+confidence = "exact"
+params = { diameter_mm = "{d}", length_mm = "{length}" }
+examples = ["E-PSFAR3-200", "E-SFAR8-100", "E-PSFGR30-1000"]
+negative_examples = ["E-SFAJ8-100-F5-P6-T5", "E-SFAR", "E-SFRR8-100"]
+
+[inputs]
+type = { choices = ["E-PSFAR", "E-PSFGR", "E-PSSFAR", "E-SFAR", "E-SSFAR"] }
+diameter_mm = { min = 3, max = 30 }
+length_mm = { min = 10, max = 1200 }
+
+[guarantee]
+not_guaranteed = ["Edge breaks (appearance, approximate) omitted; no chamfer is dimensioned", "Surface finish, plating thickness and hardness (appearance, approximate); nominal dimensions only, tolerances kept as metadata", "Retaining rings (appearance, approximate) not included; groove tolerances are data only"]

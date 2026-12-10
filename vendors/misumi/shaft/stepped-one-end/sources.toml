@@ -1,0 +1,41 @@
+[meta]
+clean_room = "Only the manufacturer catalogue pages supplied for this generator were consulted. No vendor CAD was used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Economy series Products Catalog 2025, one end stepped and tapped (linear shafts)"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page442.html (page image files/mobile/442.jpg) and https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page443.html (page image files/mobile/443.jpg)"
+pages = "04-057 to 04-058"
+
+[[dimension]]
+id = 1
+item = "Types, materials, hardness, surface treatment, D tolerance class"
+value = "data/types.csv"
+source = ["S1"]
+page = "04-057"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "D, L range, step diameter selection, thread selection, maximum Y (D10 is not listed)"
+value = "data/sizes.csv"
+source = ["S1"]
+page = "04-057"
+status = "published"
+note = "The type E-PSCGC is spelled as printed."
+
+[[dimension]]
+id = 3
+item = "D tolerance g7 / f8"
+value = "data/tolerances.csv"
+source = ["S1"]
+page = "04-057"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "Ordering rules: F from 2 to 4xP, 1 mm steps, M+3 <= P, tap depth Mx2, alteration codes"
+value = "data/rules.csv"
+source = ["S1"]
+page = "04-057 to 04-058"
+status = "published"

@@ -12392,6 +12392,48 @@
    "sources_hash": "sha256:aea8559c6b6dd22cd4d9bb222d743c6735bb9c6e19ca0f133cb0b77361802b74"
   },
   {
+   "id": "misumi.shaft.ring-groove",
+   "name": "MISUMI Economy linear shafts with retaining ring grooves",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear shaft with retaining ring grooves",
+    "MISUMI Economy linear shaft"
+   ],
+   "keywords": [
+    "retaining ring groove",
+    "grooved shaft"
+   ],
+   "matches": [
+    {
+     "id": "economy-ring-groove",
+     "generator": "ring-groove",
+     "pattern": "^E-(?:P?SS?FAR|PSFGR)(?P<d>\\d+)-(?P<length>\\d+(?:\\.\\d+)?)(?:-[A-Z]+\\d*(?:\\.\\d+)?)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSFAR3-200",
+      "E-SFAR8-100",
+      "E-PSFGR30-1000"
+     ],
+     "negative_examples": [
+      "E-SFAJ8-100-F5-P6-T5",
+      "E-SFAR",
+      "E-SFRR8-100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shaft/ring-groove",
+   "level": "Checked",
+   "sources_hash": "sha256:a127fce3fd5b21128320b45759b71b1a9ad400153718f5bdbc2eb9433843972e"
+  },
+  {
    "id": "misumi.shaft.rotary-shaft",
    "name": "MISUMI Economy rotary shafts",
    "version": "0.1.5",
@@ -12433,6 +12475,133 @@
    "path": "vendors/misumi/shaft/rotary-shaft",
    "level": "Checked",
    "sources_hash": "sha256:44f553675e86d9489120c6c45eaa974cf1c8633275279771ad09338f905506a5"
+  },
+  {
+   "id": "misumi.shaft.stepped-both-ends",
+   "name": "MISUMI Economy linear shafts, both ends stepped or both ends tapped",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear shaft, both ends stepped",
+    "MISUMI Economy linear shaft"
+   ],
+   "keywords": [
+    "stepped shaft",
+    "tapped shaft",
+    "wrench flat alterations not modelled"
+   ],
+   "matches": [
+    {
+     "id": "economy-stepped-both-ends",
+     "generator": "stepped-both-ends",
+     "pattern": "^E-(?:P?SS?FA[HJ]|PSFG[HJ])(?P<d>\\d+)-(?P<length>\\d+(?:\\.\\d+)?)(?:-[A-Z]+\\d*(?:\\.\\d+)?)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSFAH8-200-F4-P6-M3-T4",
+      "E-SSFAJ15-100-F10-P13-T10",
+      "E-PSFGH20-500-F40-P17-M12-T40"
+     ],
+     "negative_examples": [
+      "E-SFAG12-100-F10-P8-M4",
+      "E-SFAH",
+      "E-SFPH8-100-F5-P6-M3-T5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shaft/stepped-both-ends",
+   "level": "Checked",
+   "sources_hash": "sha256:ade7230d2b4616144c829583a7ec654170bf55023ed06b0bf02b0c6af512eeba"
+  },
+  {
+   "id": "misumi.shaft.stepped-one-end",
+   "name": "MISUMI Economy linear shafts, one end stepped, tapped or plain",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear shaft, one end stepped",
+    "MISUMI Economy linear shaft"
+   ],
+   "keywords": [
+    "stepped shaft",
+    "tapped step end"
+   ],
+   "matches": [
+    {
+     "id": "economy-stepped-one-end",
+     "generator": "stepped-one-end",
+     "pattern": "^E-(?:P?SS?FA[GC]|PSFGG|PSCGC)(?P<d>\\d+)-(?P<length>\\d+(?:\\.\\d+)?)(?:-[A-Z]+\\d*(?:\\.\\d+)?)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSCGC12-200-F4-P6",
+      "E-SFAG12-100-F10-P8-M4",
+      "E-PSFGG20-500-F40-P17-M12"
+     ],
+     "negative_examples": [
+      "E-SFAH8-100-F5-P6-M3-T4",
+      "E-SFAC",
+      "E-SFAA8-100-F5-P6-M3-N3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shaft/stepped-one-end",
+   "level": "Checked",
+   "sources_hash": "sha256:abb71291621681b78af484b766e7b78f168066123d9cf6401b7412aa490f50ab"
+  },
+  {
+   "id": "misumi.shaft.stepped-one-end-tapped",
+   "name": "MISUMI Economy linear shafts, one end stepped, both ends or one end tapped",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear shaft, one end stepped, tapped",
+    "MISUMI Economy linear shaft"
+   ],
+   "keywords": [
+    "stepped shaft",
+    "tapped shaft"
+   ],
+   "matches": [
+    {
+     "id": "economy-stepped-one-end-tapped",
+     "generator": "stepped-one-end-tapped",
+     "pattern": "^E-(?:P?SS?F(?:AA|NA)|PSFGA|PSNGA)(?P<d>\\d+)-(?P<length>\\d+(?:\\.\\d+)?)(?:-[A-Z]+\\d*(?:\\.\\d+)?)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "diameter_mm": "{d}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "E-PSFAA8-200-F5-P6-M3-N3",
+      "E-SFNA12-100-F10-P8-N4",
+      "E-PSNGA20-300-F10-P15-N8"
+     ],
+     "negative_examples": [
+      "E-SFAG12-100-F10-P8-M4",
+      "E-SFNA",
+      "E-SFAR8-100"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/shaft/stepped-one-end-tapped",
+   "level": "Checked",
+   "sources_hash": "sha256:c1c5b1eb19fe368d82f56049506cbc6a619cd2d8b759e38bcddf9e43368d2b65"
   },
   {
    "id": "misumi.shf.shaft-holder",
