@@ -1,0 +1,26 @@
+id = "misumi.bearing.lock-nut-r"
+name = "MISUMI Economy R type and compact bearing lock nuts"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "C-RM25"
+[entry]
+build = "part:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["R type and compact bearing lock nuts"]
+keywords = ["bearing", "MISUMI Economy"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "bearing-lock-nut-r"
+generator = "lock-nut-r"
+pattern = '^(?:C-RM|E-PSLNS?)\d+$'
+flags = "i"
+confidence = "exact"
+examples = ["C-RM25"]
+negative_examples = ["INVALID", "C-RM25-OPTION"]
+[inputs]
+code = { type = "text" }
+[guarantee]
+not_guaranteed = ["Nominal geometry does not simulate manufacturing tolerances. Unspecified edge breaks, locking-hole depth and friction-ring serrations are appearance, approximate.", "Friction ring is represented by its nominal envelope; serration count, clamping detail and locking pins are unspecified. Bearing reference Ds is not additional geometry."]
