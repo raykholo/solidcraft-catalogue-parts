@@ -87,9 +87,9 @@ jobs:
           tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
-      - run: tools/check --shard "${{ matrix.shard }}/${{ needs.list.outputs.nshards }}" ${{ needs.list.outputs.dirs }}
       - name: Package build equivalence (this shard of the changed generators that have a package)
-        # sharded like the spec check: on a full run every packaged generator's builds together take longer than one job may run
+        # sharded like the spec check: on a full run every packaged generator's builds together take longer than one job may run;
+        # it runs before the spec check, which writes this shard's part of checks/<ver>/ and would leave the export a partial set
         run: |
           dirs="${{ needs.list.outputs.dirs }}"
           [ -n "$dirs" ] || dirs=$(ls -d vendors/*/*/*/)
@@ -99,6 +99,9 @@ jobs:
             [ -f "packages/$id.generator.json" ] && with_pkg="$with_pkg $d"
           done
           if [ -n "$with_pkg" ]; then tools/package-equiv --build --shard "${{ matrix.shard }}/${{ needs.list.outputs.nshards }}" $with_pkg; else echo "no changed generator has a package"; fi
+      - name: Spec check (this shard)
+        if: success() || failure()      # also after a package build difference, so both are reported
+        run: tools/check --shard "${{ matrix.shard }}/${{ needs.list.outputs.nshards }}" ${{ needs.list.outputs.dirs }}
       - name: Spec check reports (this shard)
         if: always()
         uses: actions/upload-artifact@v4
