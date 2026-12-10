@@ -1,0 +1,24 @@
+[meta]
+clean_room = "Only the supplied manufacturer catalogue page image and extracted text. No vendor CAD or external CAD library was consulted."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI Economy Series catalogue 2025: Bearings with Housings, Single Bearing, L-Shape with Retaining Ring"
+url = "https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page841.html"
+pages = "p.841 (printed 09-068)"
+
+[[dimension]]
+id = 1
+item = "All bearing envelope dimensions, housing dimensions, merged table cells and ordering selections in data/sizes.csv; all materials in data/types.csv; alterations in data/alterations.csv"
+value = ""
+source = ["S1"]
+page = "p.841 (printed 09-068), drawing, table and alterations"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "Unprinted ring and groove dimensions, axial clearance, and loose-part spacing in data/appearance.csv"
+value = ""
+source = ["S1"]
+page = "p.841 drawing"
+status = "approximate"

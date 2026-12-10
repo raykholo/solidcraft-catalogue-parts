@@ -1,0 +1,33 @@
+id = "misumi.lhb.block-double"
+name = "MISUMI Economy bearings with housings: double bearings, bottom mounting, without retaining ring (E-LBGBW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-LBGBW6200ZZ-30-30"
+
+[entry]
+build  = "part:parse_build"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing with housing, double bearings, bottom mounting", "E-LBGBW"]
+keywords = ["bearing housing", "bearing unit", "bearing block", "housed ball bearing", "bottom mounting bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "lhb-block-double"
+generator  = "block-double"
+pattern    = '^E-LBGBW(?:SA|S|B|A)?(?P<brg>\d{3,4})ZZ-\d{1,3}-\d{1,3}(?:-(?:KKC|KCC))?(?:-NA)?$'
+flags      = "i"
+confidence = "exact"
+params     = { bearing = "{brg}" }
+examples          = ["E-LBGBW624ZZ-15-10", "E-LBGBW6200ZZ-30-30", "E-LBGBWA6200ZZ-30-30-KKC-NA"]
+negative_examples = ["E-LBGBW", "E-LBGBW6000", "E-LBGBW6000ZZ", "E-LBHG12-15", "C-E6000ZZ"]
+
+[inputs]
+type = { choices = ["E-LBGBW", "E-LBGBWB", "E-LBGBWA", "E-LBGBWSA", "E-LBGBWS"] }
+code = { description = "Exact ordering code; only the table sizes and the selections printed for each are accepted" }
+
+[guarantee]
+not_guaranteed = ["Bearing internals (balls, cage, raceways, shields) are omitted (appearance, approximate): each bearing is the nominal d x D x B envelope", "The height selections h and width selections T of a size are read from merged cells where the size's own row prints none", "Mounting holes are placed G from each end face (reading of the labels G / 4-M; not dimension-checked)", "The bearings sit flush with the end faces (the note on 0.1 to 0.2 mm protrusion is not modelled)", "Tapped hole depth 1.5 x M (reading of the label M x 1.5) is not dimension-checked", "Alterations: KKC / KCC are 45 degree chamfers on the two top side edges; the position of loose parts with NA is appearance", "Tolerances (D H7, h +-0.02, B), bearing accuracy class, surface finish colours, loads and masses are not modelled"]
