@@ -88,6 +88,17 @@ jobs:
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
       - run: tools/check --shard "${{ matrix.shard }}/${{ needs.list.outputs.nshards }}" ${{ needs.list.outputs.dirs }}
+      - name: Package build equivalence (this shard of the changed generators that have a package)
+        # sharded like the spec check: on a full run every packaged generator's builds together take longer than one job may run
+        run: |
+          dirs="${{ needs.list.outputs.dirs }}"
+          [ -n "$dirs" ] || dirs=$(ls -d vendors/*/*/*/)
+          with_pkg=""
+          for d in $dirs; do
+            id=${d#vendors/}; id=${id%/}; id=${id//\//-}
+            [ -f "packages/$id.generator.json" ] && with_pkg="$with_pkg $d"
+          done
+          if [ -n "$with_pkg" ]; then tools/package-equiv --build --shard "${{ matrix.shard }}/${{ needs.list.outputs.nshards }}" $with_pkg; else echo "no changed generator has a package"; fi
       - name: Spec check reports (this shard)
         if: always()
         uses: actions/upload-artifact@v4
@@ -158,13 +169,3 @@ jobs:
       # Python generator's commands for every code (no SolidCraft needed); changed generators that have a package are also built both ways.
       - run: tools/export-package --check
       - run: tools/package-equiv
-      - name: Package build equivalence (changed generators that have a package)
-        run: |
-          dirs="${{ needs.list.outputs.dirs }}"
-          [ -n "$dirs" ] || dirs=$(ls -d vendors/*/*/*/)
-          with_pkg=""
-          for d in $dirs; do
-            id=${d#vendors/}; id=${id%/}; id=${id//\//-}
-            [ -f "packages/$id.generator.json" ] && with_pkg="$with_pkg $d"
-          done
-          if [ -n "$with_pkg" ]; then tools/package-equiv --build $with_pkg; else echo "no changed generator has a package"; fi
