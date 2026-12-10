@@ -46,7 +46,15 @@ fn resolve(fields) {
     if width == () { return refuse("invalid", "Nominal width not listed for profile"); }
     let description = "MISUMI Economy " + profile + " endless timing belt, " + g(length.teeth) + " teeth, ";
     description += g(width.width) + " mm wide; tooth contour and circular layout (appearance, approximate)";
-    #{configuration: code, parameters: #{}, properties: #{part_number: code,
-      description: description, material: "Chloroprene rubber; glass fiber core", surface: ""}}
+    let teeth = length.teeth.to_int();
+    let k = (teeth + 499) / 500;
+    let repeats = teeth / k;
+    let r = teeth % k;
+    #{configuration: "Topology " + k + " " + r, parameters: #{
+      pitch: g(row.pitch) + " mm", width: g(width.width) + " mm",
+      thickness: g(row.thickness) + " mm", tooth_height: g(row.tooth_height) + " mm",
+      teeth: teeth.to_string(), repeats: repeats.to_string()}, properties: #{part_number: code,
+      description: description, material: "Chloroprene rubber; glass fiber core", surface: "",
+      source: row.source, page: row.page}}
 }
 fn fields(configuration, parameters) { #{raw: configuration} }

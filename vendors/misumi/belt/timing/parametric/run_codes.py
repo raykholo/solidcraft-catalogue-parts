@@ -4,14 +4,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4]))
 from runtime.parametric.harness import Harness, main
-from runtime.table import read_csv
-from vendors.misumi.belt.timing.src.belt import Belt
+from vendors.misumi.belt.timing.parametric.build import catalogue
+from vendors.misumi.belt.timing.src.belt import parse
 PKG = HERE/'timing-belt'
-ROWS = {r['key']:r for r in read_csv(PKG/'tables'/'codes.csv')}
+ROWS = {b.code: b for b in catalogue()}
 def support_from(h, res, code):
-    r = ROWS[res['configuration']]
-    return Belt(code, r['profile'], r['number'], r['nominal'], int(r['teeth']),
-                *[float(r[n]) for n in ('pitch','width','thickness','tooth_height')], r['source'],r['page'])
+    return parse(code)
 if __name__ == '__main__':
     h = Harness(HERE.parent, PKG, 'timing-belt.sc', support_from, [],
                 [('C-HTBN400S2M-60','C-TBN154L050')], [], extra_valid=list(ROWS))

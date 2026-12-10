@@ -136,8 +136,17 @@ class Harness:
                 ent = {"from": a, "to": b}
                 sta, _ = self.resolve(a); stb, _ = self.resolve(b)
                 wc = work / f"rb_{scrun.slug(a)}_{scrun.slug(b)}.sc"
-                r, err = cli([{"command": "config.activate", "params": {"row": sta[1]["configuration"]}},
-                              {"command": "config.activate", "params": {"row": stb[1]["configuration"]}}], src=self.model, save=wc)
+                commands = []
+                for code, resolved in ((a, sta[1]), (b, stb[1])):
+                    name = resolved["configuration"]
+                    if resolved.get("parameters"):
+                        # Rebuild the same per-code overrides used by insert().
+                        name = code
+                        commands.append({"command": "config.row", "params": {
+                            "name": name, "from": resolved["configuration"],
+                            "values": {"param:"+k: v for k, v in resolved["parameters"].items()}}})
+                    commands.append({"command": "config.activate", "params": {"row": name}})
+                r, err = cli(commands, src=self.model, save=wc)
                 if err: ent["error"] = err if isinstance(err, str) else json.dumps(err)
                 else:
                     ent["changed"] = measure(wc, work, "rb.changed")
