@@ -7851,6 +7851,43 @@
    "sources_hash": "sha256:6a6a3c5fe492feac57969e903e9571fee53b7a8dd1a3f61cdc95ca0c2d82f0b1"
   },
   {
+   "id": "misumi.ls.adjusting-stopper-screw",
+   "name": "MISUMI Economy hex socket adjusting stopper screws",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.49.1",
+   "vendor": "MISUMI",
+   "labels": [
+    "Adjusting stopper screw"
+   ],
+   "keywords": [
+    "stopper",
+    "fine thread",
+    "lock nut"
+   ],
+   "matches": [
+    {
+     "id": "adjusting-stopper-screw",
+     "generator": "adjusting-stopper-screw",
+     "pattern": "^E-ANB(?:NS|N|S)?\\d+-\\d+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "E-ANBN5-30",
+      "E-ANBS8-40"
+     ],
+     "negative_examples": [
+      "E-ANB",
+      "E-ANBX5-30",
+      "E-ANB5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/ls/adjusting-stopper-screw",
+   "level": "Checked",
+   "sources_hash": "sha256:090e37cdc7d0372600b6a953b9a0568d09e64be482e8aeb55100f6eda46f5b2c"
+  },
+  {
    "id": "misumi.ls.lead-screw",
    "name": "MISUMI Economy lead screws and flanged nuts",
    "version": "0.2.3",

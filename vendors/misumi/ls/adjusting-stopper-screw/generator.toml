@@ -1,0 +1,28 @@
+id = "misumi.ls.adjusting-stopper-screw"
+name = "MISUMI Economy hex socket adjusting stopper screws"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.49.1"
+preview_code = "E-ANBN5-30"
+[entry]
+build = "screw:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Adjusting stopper screw"]
+keywords = ["stopper", "fine thread", "lock nut"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "adjusting-stopper-screw"
+generator = "adjusting-stopper-screw"
+pattern = '^E-ANB(?:NS|N|S)?\d+-\d+$'
+flags = "i"
+confidence = "exact"
+examples = ["E-ANBN5-30", "E-ANBS8-40"]
+negative_examples = ["E-ANB", "E-ANBX5-30", "E-ANB5"]
+[inputs]
+thread_mm = { min = 3, max = 20 }
+length_mm = { min = 10, max = 120 }
+
+[guarantee]
+not_guaranteed = ["Tip curvature, edge breaks and socket depth (appearance, approximate).", "Nut pilot diameter and thread relief (appearance, approximate); cosmetic threads do not model helical geometry.", "Nut placement (appearance, approximate); tolerances, hardness and surface finish are not simulated."]
