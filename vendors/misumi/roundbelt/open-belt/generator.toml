@@ -1,0 +1,26 @@
+id = "misumi.roundbelt.open-belt"
+name = "MISUMI Economy open end polyurethane round belts"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.52.0"
+preview_code = "E-MBT-N3-10"
+[entry]
+build = "belt:parse_build"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Round belt"]
+keywords = ["MISUMI", "Economy", "polyurethane", "round belt"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "belt"
+generator = "open-belt"
+pattern = '^E-MBT-N[0-9]+(?:\.[0-9]+)?-[0-9]+$'
+confidence = "exact"
+examples = ["E-MBT-N3-10"]
+negative_examples = ["E-MBT-N3", "E-MBT-N3-10-X"]
+[inputs]
+diameter = { description = "Catalogue diameter in mm" }
+length = { description = "Open length in metres, 1 m increments; limits depend on diameter" }
+[guarantee]
+not_guaranteed = ["Straight relaxed layout and end finish (appearance, approximate)", "Colour, elasticity, tension and thermal performance"]
