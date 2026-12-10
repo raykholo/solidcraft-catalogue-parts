@@ -16,9 +16,9 @@ concurrency:
 jobs:
   list:
     # Which generators to check, and the shards: valid codes are dealt round robin (tools/check --shard I/N), about
-    # PER_SHARD codes per shard so each shard job stays well under 30 minutes (1000 codes took about 45 minutes on
-    # flyer-cp with SC 0.59.0, so 500 is about 23); the shard count is capped so releases x shards stays under GitHub's
-    # 256-job matrix limit.
+    # PER_SHARD codes per shard so each shard job stays well under 30 minutes (500 codes took 29 to 45 minutes on
+    # flyer-cp with SC 0.59.0 under load, so 250 takes about 15 to 23); the shard count is capped so releases x shards
+    # stays under GitHub's 256-job matrix limit.
     runs-on: ubuntu-24.04
     outputs:
       dirs: ${{ steps.l.outputs.dirs }}
@@ -31,7 +31,7 @@ jobs:
       - id: l
         env:
           SC_VERS: ${{ inputs.sc_vers }}
-          PER_SHARD: "500"
+          PER_SHARD: "250"
         run: |
           python3 -c 'import json,os; print("sc_vers=" + json.dumps(json.loads(os.environ.get("SC_VERS") or "null") or ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]))' >> "$GITHUB_OUTPUT"
           dirs=""
